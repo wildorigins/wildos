@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mans motīvs</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Fonu neizdevās saglabāt kopā ar motīvu. Izvēlieties attēlu kā fonu un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Motīvu neizdevās saglabāt.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Šis nav Wild OS motīvs, vai arī fails ir bojāts.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Nekas netika mainīts</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Motīvs</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 opcijas</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Pārdēvēt</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Kopīgot</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Dzēst</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Jūsu motīvi</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Saglabājiet datora pašreizējo izskatu kā motīvu: fonu, gaišo vai tumšo režīmu, akcenta krāsu, uzdevumjoslu un apakšējo gaismu. Varat to kopīgot kā failu un atvērt tādu, ko kāds kopīgojis ar jums</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Atvērt motīvu</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Saglabāt šo izskatu</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Motīva nosaukums</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Saglabāt</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Vai dzēst %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Jūsu dators saglabā pašreizējo izskatu.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

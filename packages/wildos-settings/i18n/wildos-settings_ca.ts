@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>El meu tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>No s'ha pogut desar el fons de pantalla amb el tema. Tria una imatge com a fons i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>No s'ha pogut desar el tema.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Això no és un tema de Wild OS, o el fitxer està malmès.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>No s'ha canviat res</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opcions de %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Canvia el nom</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Comparteix</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Suprimeix</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Els teus temes</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Desa l'aspecte actual del PC com a tema: fons de pantalla, clar o fosc, color d'èmfasi, barra de tasques i llum inferior. El pots compartir com a fitxer i obrir-ne un que algú hagi compartit amb tu</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Obre un tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Desa aquest aspecte</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Nom del tema</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Desa</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Vols suprimir %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>El teu PC conserva l'aspecte que té ara.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>నా థీమ్</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>థీమ్‌తో వాల్‌పేపర్‌ను సేవ్ చేయలేకపోయాం. వాల్‌పేపర్‌గా ఒక చిత్రాన్ని ఎంచుకుని మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>థీమ్‌ను సేవ్ చేయలేకపోయాం.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>ఇది Wild OS థీమ్ కాదు, లేదా ఫైల్ పాడైంది.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>ఏదీ మార్చబడలేదు</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>థీమ్</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 కోసం ఎంపికలు</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>పేరు మార్చు</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>షేర్ చేయి</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>తొలగించు</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>మీ సొంత థీమ్‌లు</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>మీ PC ఇప్పుడు కనిపించే తీరును థీమ్‌గా సేవ్ చేయండి: వాల్‌పేపర్, లైట్ లేదా డార్క్, యాక్సెంట్ రంగు, టాస్క్‌బార్, అండర్‌గ్లో. దాన్ని ఫైల్‌గా షేర్ చేయవచ్చు, ఎవరైనా మీతో షేర్ చేసిన దాన్ని తెరవవచ్చు</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>థీమ్‌ను తెరవండి</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>ఈ రూపాన్ని సేవ్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>థీమ్ పేరు</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>సేవ్ చేయి</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1ను తొలగించాలా?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>మీ PC ఇప్పుడు ఉన్నట్లే కనిపిస్తుంది.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

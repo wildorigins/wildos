@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
+import QtCore
 import QtQuick
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import WildOS.Settings
@@ -19,7 +21,32 @@ PageScroll {
     readonly property bool underglowShown: (theme.underglow || false) || Themes.underglow
     readonly property bool custom: Themes.underglowColour === "custom"
 
-    Component.onCompleted: Themes.refreshRgbDevices()
+    function say(problem: string): void {
+        if (problem.length > 0) {
+            notice.show(qsTr("Nothing was changed"), problem, true);
+        } else {
+            notice.hide();
+        }
+    }
+
+    Component.onCompleted: {
+        Themes.refreshRgbDevices();
+        const problem = Themes.takeProblem();
+        if (problem.length > 0) {
+            say(problem);
+        }
+    }
+
+    Connections {
+        target: Themes
+        function onFileOpened() {
+            page.say(Themes.takeProblem());
+        }
+    }
+
+    Notice {
+        id: notice
+    }
 
     GridLayout {
         Layout.fillWidth: true
@@ -49,6 +76,13 @@ PageScroll {
                 Accessible.description: modelData.description
                 Accessible.checked: selected
                 onClicked: Themes.apply(modelData.id)
+                Keys.onMenuPressed: if (modelData.isMine) page.openMenu(modelData, card, width / 2, frame.height / 2)
+
+                TapHandler {
+                    acceptedButtons: Qt.RightButton
+                    enabled: card.modelData.isMine
+                    onTapped: point => page.openMenu(card.modelData, card, point.position.x, point.position.y)
+                }
 
                 UI.Tooltip {
                     text: card.modelData.description
@@ -92,6 +126,8 @@ PageScroll {
                         UI.Label {
                             Layout.fillWidth: true
                             text: card.modelData.name
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
                             size: 13
                             font.weight: card.selected ? UI.Style.weightSemiBold : UI.Style.weightMedium
                         }
@@ -105,10 +141,156 @@ PageScroll {
                             border.color: UI.Style.tone(0.20)
                             Accessible.ignored: true
                         }
+
+                        UI.IconButton {
+                            id: more
+                            visible: card.modelData.isMine
+                            Layout.preferredWidth: 24
+                            Layout.preferredHeight: 24
+                            iconName: "more"
+                            tip: qsTr("Options for %1").arg(card.modelData.name)
+                            onClicked: page.openMenu(card.modelData, more, 0, height + 4)
+                        }
                     }
                 }
             }
         }
+    }
+
+    function openMenu(theme: var, item: Item, x: real, y: real): void {
+        themeMenu.entries = [
+            { text: qsTr("Rename"), icon: "pencil", run: () => nameDialog.ask(theme) },
+            { text: qsTr("Share"), icon: "share", run: () => shareDialog.ask(theme) },
+            { separator: true },
+            { text: qsTr("Delete"), icon: "trash", danger: true, run: () => deleteDialog.ask(theme) }
+        ];
+        themeMenu.popup(item, x, y);
+    }
+
+    UI.Card {
+        Layout.fillWidth: true
+
+        Column {
+            width: parent.width
+
+            UI.SettingRow {
+                title: qsTr("Your own themes")
+                description: qsTr("Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you")
+
+                UI.Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: "small"
+                    text: qsTr("Open a theme")
+                    onClicked: openDialog.open()
+                }
+                UI.Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: "small"
+                    text: qsTr("Save this look")
+                    onClicked: nameDialog.ask(null)
+                }
+            }
+        }
+    }
+
+    UI.Menu {
+        id: themeMenu
+    }
+
+    UI.Dialog {
+        id: nameDialog
+
+        // The theme being renamed; null to save a new one.
+        property var theme: null
+        readonly property string trimmed: nameField.text.trim()
+
+        function ask(which): void {
+            theme = which;
+            nameField.text = which ? which.name : Themes.freeName();
+            open();
+            nameField.selectAll();
+            nameField.forceActiveFocus();
+        }
+
+        title: theme ? qsTr("Rename") : qsTr("Save this look")
+
+        UI.TextField {
+            id: nameField
+            Layout.fillWidth: true
+            placeholderText: qsTr("Theme name")
+            maximumLength: 40
+            onAccepted: nameButton.clicked()
+        }
+
+        buttons: [
+            UI.Button {
+                id: nameButton
+                kind: "primary"
+                text: nameDialog.theme ? qsTr("Rename") : qsTr("Save")
+                enabled: nameDialog.trimmed.length > 0
+                onClicked: {
+                    if (!enabled) {
+                        return;
+                    }
+                    const theme = nameDialog.theme;
+                    nameDialog.close();
+                    page.say(theme ? Themes.rename(theme.id, nameDialog.trimmed) : Themes.saveCurrent(nameDialog.trimmed));
+                }
+            },
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: nameDialog.close()
+            }
+        ]
+    }
+
+    UI.Dialog {
+        id: deleteDialog
+        property var theme: ({})
+        function ask(which): void {
+            theme = which;
+            open();
+        }
+        title: qsTr("Delete %1?").arg(theme.name || "")
+        text: qsTr("Your PC keeps looking as it does now.")
+        buttons: [
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Delete")
+                onClicked: {
+                    deleteDialog.close();
+                    Themes.remove(deleteDialog.theme.id);
+                }
+            },
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: deleteDialog.close()
+            }
+        ]
+    }
+
+    FileDialog {
+        id: openDialog
+        title: qsTr("Open a theme")
+        nameFilters: ["Wild OS" + " (*.wildostheme)"]
+        currentFolder: StandardPaths.writableLocation(StandardPaths.DownloadLocation)
+        onAccepted: page.say(Themes.importFrom(selectedFile))
+    }
+
+    FileDialog {
+        id: shareDialog
+        property var theme: ({})
+        function ask(which): void {
+            theme = which;
+            selectedFile = StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/"
+                + encodeURIComponent(which.name.replace(/[\/\\:*?"<>|]/g, " ").trim() || "theme") + ".wildostheme";
+            open();
+        }
+        title: qsTr("Share")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "wildostheme"
+        nameFilters: ["Wild OS" + " (*.wildostheme)"]
+        onAccepted: page.say(Themes.exportTo(theme.id, selectedFile))
     }
 
     UI.Card {

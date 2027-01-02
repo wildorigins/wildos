@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Моята тема</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Тапетът не можа да бъде запазен с темата. Изберете снимка за тапет и опитайте отново.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Темата не можа да бъде запазена.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Това не е тема на Wild OS или файлът е повреден.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Нищо не е променено</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Опции за %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Преименуване</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Споделяне</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Изтриване</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Вашите собствени теми</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Запазете сегашния вид на компютъра като тема: тапет, светло или тъмно, акцентен цвят, лента на задачите и светлинния ѝ ефект. Можете да я споделите като файл и да отворите тема, която някой е споделил с вас</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Отваряне на тема</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Запазване на този вид</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Име на темата</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Запазване</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Изтриване на %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Компютърът ви запазва сегашния си вид.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

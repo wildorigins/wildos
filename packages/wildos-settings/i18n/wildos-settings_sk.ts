@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Môj motív</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Tapetu sa nepodarilo uložiť s motívom. Vyberte ako tapetu obrázok a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Motív sa nepodarilo uložiť.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Toto nie je motív Wild OS alebo je súbor poškodený.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Nič sa nezmenilo</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Téma</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Možnosti pre %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Premenovať</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Zdieľať</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Odstrániť</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Vaše vlastné motívy</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Uložte súčasný vzhľad počítača ako motív: tapetu, svetlý alebo tmavý režim, farbu zvýraznenia, panel úloh a podsvietenie. Môžete ho zdieľať ako súbor a otvoriť motív, ktorý s vami niekto zdieľal</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Otvoriť motív</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Uložiť tento vzhľad</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Názov motívu</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Uložiť</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Odstrániť %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Počítač si ponechá súčasný vzhľad.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

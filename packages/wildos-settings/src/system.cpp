@@ -1013,6 +1013,17 @@ void System::setColours(const QString &name, const QColor &newAccent)
     applyScheme(name, newAccent, name == QLatin1String("WildOSLight") ? QStringLiteral("light") : QStringLiteral("dark"));
 }
 
+void System::setColoursApart(const QString &name, const QColor &newAccent, const QString &shell)
+{
+    setShellTheme(shell);
+    applyScheme(name, newAccent, QStringLiteral("custom"));
+}
+
+QString System::largestPicture(const QString &package) const
+{
+    return largestImage(package);
+}
+
 void System::applyScheme(const QString &name, const QColor &newAccent, const QString &mode)
 {
     // On the way out of Custom the taskbar goes by the scheme again, which

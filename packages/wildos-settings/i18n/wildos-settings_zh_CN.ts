@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>我的主题</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>无法随主题保存壁纸。请选择一张图片作为壁纸，然后重试。</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>无法保存主题。</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>这不是 Wild OS 主题，或者文件已损坏。</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>未做任何更改</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>主题</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 的选项</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>重命名</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>共享</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>您自己的主题</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>将电脑当前的外观保存为主题：壁纸、浅色或深色、强调色、任务栏和底部灯效。您可以将其作为文件分享，也可以打开别人分享给您的主题</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>打开主题</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>保存此外观</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>主题名称</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>删除 %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>您的电脑会保持现在的外观。</translation>
         </message>
         <message>
             <source>Wallpaper</source>

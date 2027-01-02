@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Моя тема</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Не удалось сохранить обои вместе с темой. Выберите изображение для обоев и повторите попытку.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Не удалось сохранить тему.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Это не тема Wild OS, или файл повреждён.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Ничего не изменено</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Параметры для «%1»</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Переименовать</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Поделиться</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Ваши темы</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Сохраните нынешний вид компьютера как тему: обои, светлый или тёмный режим, цвет акцента, панель задач и подсветку. Её можно отправить файлом и открыть тему, которой поделились с вами</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Открыть тему</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Сохранить этот вид</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Название темы</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Удалить %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Вид компьютера останется таким, как сейчас.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

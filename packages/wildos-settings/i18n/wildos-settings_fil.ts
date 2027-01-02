@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Aking tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Hindi ma-save ang wallpaper kasama ng tema. Pumili ng larawan bilang wallpaper at subukan ulit.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Hindi ma-save ang tema.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Hindi ito tema ng Wild OS, o sira ang file.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Walang binago</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Theme</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Mga opsyon para sa %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Palitan ang pangalan</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Ibahagi</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Tanggalin</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Sarili mong mga tema</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>I-save ang itsura ng PC mo ngayon bilang tema: wallpaper, maliwanag o madilim, accent na kulay, taskbar at underglow. Puwede mo itong ibahagi bilang file, at magbukas ng ibinahagi sa iyo</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Magbukas ng tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>I-save ang itsurang ito</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Pangalan ng tema</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>I-save</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Burahin ang %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Mananatili ang itsura ng PC mo ngayon.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

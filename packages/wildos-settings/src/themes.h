@@ -3,9 +3,14 @@
 #include <QColor>
 #include <QObject>
 #include <QQmlEngine>
+#include <QUrl>
 #include <QVariantList>
 
 #include <KConfigWatcher>
+
+#include "themefile.h"
+
+#include <utility>
 
 class QProcess;
 
@@ -32,7 +37,8 @@ class Themes : public QObject
     // Every installed theme in its order: {id, name, description, mode,
     // accent, accentName, textOnAccent, glass, taskbarGlass, wallpaper,
     // moreWallpaperNames, underglow, isDefault}.
-    Q_PROPERTY(QVariantList themes READ themes CONSTANT)
+    // A theme of their own also has isMine, and comes after the built-in ones.
+    Q_PROPERTY(QVariantList themes READ themes NOTIFY themesChanged)
     Q_PROPERTY(QString current READ current NOTIFY currentChanged)
     Q_PROPERTY(QVariantMap currentTheme READ currentTheme NOTIFY currentChanged)
 
@@ -63,6 +69,21 @@ public:
 
     Q_INVOKABLE void apply(const QString &id);
 
+    // Themes of their own (themefile.h). Each says what went wrong, or
+    // nothing when it worked.
+    Q_INVOKABLE QString saveCurrent(const QString &name);
+    Q_INVOKABLE QString rename(const QString &id, const QString &name);
+    Q_INVOKABLE void remove(const QString &id);
+    Q_INVOKABLE QString exportTo(const QString &id, const QUrl &file);
+    // Adds the theme in a file and puts it on.
+    Q_INVOKABLE QString importFrom(const QUrl &file);
+    // The same for a file opened from outside. The page says how it went
+    // with takeProblem(), which may be before it's there or after.
+    void openFile(const QString &path);
+    Q_INVOKABLE QString takeProblem() { return std::exchange(m_problem, QString()); }
+    // A name for the next one that isn't taken.
+    Q_INVOKABLE QString freeName() const;
+
     Q_INVOKABLE void setUnderglow(bool on);
     // accent, custom or rgb; the effect follows (rgb flows, the others are
     // steady unless breathing was chosen).
@@ -76,17 +97,25 @@ public:
     Q_INVOKABLE QString accentName(const QColor &colour) const;
 
 Q_SIGNALS:
+    void themesChanged();
+    void fileOpened();
     void currentChanged();
     void underglowChanged();
     void rgbDevicesChanged();
 
 private:
     void loadThemes();
+    QString freeName(const QString &wanted) const;
+    QJsonObject builtIn(const QString &id) const;
+    // Writes a theme of their own, with its picture, and gives its id.
+    QString store(ThemeFile::Choices choices, const QImage &picture);
+    void applyChoices(const ThemeFile::Choices &choices);
     void read();
     void writeUnderglow(const QString &key, const QVariant &value);
 
     QVariantList m_themes;
     QString m_current;
+    QString m_problem;
     bool m_underglow = false;
     bool m_underglowFromTheme = false;
     QString m_underglowColour;

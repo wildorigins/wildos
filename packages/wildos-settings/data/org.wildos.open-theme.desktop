@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Adds a Wild OS theme and uses it
+Exec=wildos-settings --theme %f
+Icon=preferences-system
+NoDisplay=true
+StartupNotify=true
+MimeType=application/x-wildos-theme;

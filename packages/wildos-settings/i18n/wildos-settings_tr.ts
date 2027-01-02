@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Temam</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Duvar kağıdı temayla birlikte kaydedilemedi. Duvar kağıdı olarak bir resim seçip yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Tema kaydedilemedi.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Bu bir Wild OS teması değil ya da dosya bozuk.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Hiçbir şey değiştirilmedi</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 seçenekleri</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Yeniden adlandır</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Paylaş</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Sil</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Kendi temalarınız</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Bilgisayarınızın şu anki görünümünü tema olarak kaydedin: duvar kağıdı, açık veya koyu, vurgu rengi, görev çubuğu ve alt ışık. Dosya olarak paylaşabilir, sizinle paylaşılan bir temayı açabilirsiniz</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Tema aç</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Bu görünümü kaydet</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Tema adı</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Kaydet</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 silinsin mi?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Bilgisayarınız şu anki gibi görünmeye devam eder.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

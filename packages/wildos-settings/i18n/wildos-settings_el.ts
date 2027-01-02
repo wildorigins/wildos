@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Το θέμα μου</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Δεν ήταν δυνατή η αποθήκευση της ταπετσαρίας με το θέμα. Επιλέξτε μια εικόνα ως ταπετσαρία και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Δεν ήταν δυνατή η αποθήκευση του θέματος.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Αυτό δεν είναι θέμα του Wild OS ή το αρχείο είναι κατεστραμμένο.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Δεν άλλαξε τίποτα</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Θέμα</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Επιλογές για το %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Μετονομασία</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Κοινή χρήση</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Διαγραφή</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Τα δικά σας θέματα</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Αποθηκεύστε την τωρινή εμφάνιση του υπολογιστή ως θέμα: ταπετσαρία, φωτεινό ή σκούρο, χρώμα έμφασης, γραμμή εργασιών και φωτισμό από κάτω. Μπορείτε να το μοιραστείτε ως αρχείο και να ανοίξετε κάποιο που μοιράστηκαν μαζί σας</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Άνοιγμα θέματος</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Αποθήκευση αυτής της εμφάνισης</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Όνομα θέματος</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Αποθήκευση</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Διαγραφή του %1;</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Ο υπολογιστής σας διατηρεί την τωρινή του εμφάνιση.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Oma teema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Taustakuvaa ei voitu tallentaa teeman mukana. Valitse taustaksi kuva ja yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Teemaa ei voitu tallentaa.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Tämä ei ole Wild OS -teema, tai tiedosto on vioittunut.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Mitään ei muutettu</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Teema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Asetukset: %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Nimeä uudelleen</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Jaa</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Poista</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Omat teemasi</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Tallenna tietokoneen nykyinen ulkoasu teemaksi: taustakuva, vaalea tai tumma, korostusväri, tehtäväpalkki ja alavalo. Voit jakaa sen tiedostona ja avata teeman, jonka joku on jakanut kanssasi</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Avaa teema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Tallenna tämä ulkoasu</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Teeman nimi</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Tallenna</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Poistetaanko %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Tietokoneesi näyttää jatkossakin samalta kuin nyt.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

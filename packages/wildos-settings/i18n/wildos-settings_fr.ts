@@ -23899,10 +23899,81 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mon thème</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Le fond d'écran n'a pas pu être enregistré avec le thème. Choisissez une image comme fond d'écran et réessayez.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Le thème n'a pas pu être enregistré.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Ce n'est pas un thème Wild OS, ou le fichier est endommagé.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
         <message>
             <source>Theme</source>
             <translation>Thème</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Options pour %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Renommer</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Partager</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Supprimer</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Vos propres thèmes</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Enregistrez l'apparence actuelle de votre PC comme thème : fond d'écran, clair ou sombre, couleur d'accentuation, barre des tâches et lueur sous la barre. Vous pouvez le partager sous forme de fichier et en ouvrir un que quelqu'un a partagé avec vous</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Ouvrir un thème</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Enregistrer cette apparence</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Nom du thème</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Enregistrer</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuler</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Supprimer %1 ?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Votre PC garde son apparence actuelle.</translation>
         </message>
         <message>
             <source>Wallpaper</source>
@@ -24019,6 +24090,10 @@
         <message>
             <source>On most gaming keyboards, mice and laptops. Follows the underglow unless Cooler sets an effect</source>
             <translation>Sur la plupart des claviers, souris et portables gaming. Suit la lueur de la barre, sauf si Cooler définit un effet</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Rien n'a été modifié</translation>
         </message>
         <message>
             <source>Keyboard and mouse lighting copies these unless Cooler sets an effect</source>

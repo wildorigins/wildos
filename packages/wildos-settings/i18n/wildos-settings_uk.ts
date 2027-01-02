@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Моя тема</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Не вдалося зберегти шпалери разом із темою. Виберіть зображення для шпалер і спробуйте ще раз.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Не вдалося зберегти тему.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Це не тема Wild OS, або файл пошкоджено.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Нічого не змінено</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Параметри для %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Перейменувати</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Поділитися</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Видалити</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Ваші власні теми</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Збережіть теперішній вигляд комп'ютера як тему: шпалери, світлий або темний режим, колір акценту, панель завдань і підсвічування. Її можна поширити файлом і відкрити тему, якою поділилися з вами</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Відкрити тему</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Зберегти цей вигляд</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Назва теми</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Зберегти</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Видалити %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Вигляд комп'ютера залишиться таким, як зараз.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

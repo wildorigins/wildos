@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mój motyw</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Nie udało się zapisać tapety z motywem. Wybierz obraz jako tapetę i spróbuj ponownie.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Nie udało się zapisać motywu.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>To nie jest motyw Wild OS albo plik jest uszkodzony.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Nic nie zostało zmienione</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Motyw</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opcje: %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Zmień nazwę</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Udostępnij</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Usuń</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Twoje własne motywy</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Zapisz obecny wygląd komputera jako motyw: tapetę, tryb jasny lub ciemny, kolor akcentu, pasek zadań i poświatę. Możesz go udostępnić jako plik i otworzyć motyw, który ktoś Ci udostępnił</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Otwórz motyw</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Zapisz ten wygląd</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Nazwa motywu</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Zapisz</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Usunąć %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Komputer zachowa obecny wygląd.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

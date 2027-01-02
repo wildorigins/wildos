@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Minu teema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Taustapilti ei saanud teemaga salvestada. Vali taustaks pilt ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Teemat ei saanud salvestada.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>See pole Wild OS-i teema või on fail rikutud.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Midagi ei muudetud</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Teema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Valikud: %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Nimeta ümber</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Jaga</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Kustuta</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Sinu enda teemad</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Salvesta arvuti praegune välimus teemana: taustapilt, hele või tume, rõhuvärv, tegumiriba ja helendus. Saad seda failina jagada ja avada teema, mida keegi sinuga jagas</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Ava teema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Salvesta see välimus</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Teema nimi</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvesta</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Kas kustutada %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Sinu arvuti jääb välja nägema nii nagu praegu.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

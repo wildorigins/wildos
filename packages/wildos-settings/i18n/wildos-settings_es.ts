@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mi tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>No se pudo guardar el fondo de pantalla con el tema. Elige una imagen como fondo e inténtalo de nuevo.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>No se pudo guardar el tema.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Esto no es un tema de Wild OS, o el archivo está dañado.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>No se ha cambiado nada</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opciones de %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Cambiar nombre</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Compartir</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Eliminar</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Tus propios temas</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Guarda el aspecto actual de tu PC como tema: fondo de pantalla, claro u oscuro, color de énfasis, barra de tareas y luz inferior. Puedes compartirlo como archivo y abrir uno que alguien haya compartido contigo</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Abrir un tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Guardar este aspecto</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Nombre del tema</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Guardar</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>¿Eliminar %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Tu PC conserva el aspecto que tiene ahora.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

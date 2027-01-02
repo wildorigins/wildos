@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>マイ テーマ</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>壁紙をテーマと一緒に保存できませんでした。壁紙に画像を選んで、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>テーマを保存できませんでした。</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>これは Wild OS のテーマではないか、ファイルが壊れています。</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>何も変更されませんでした</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>テーマ</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 のオプション</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>名前の変更</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>共有</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>削除</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>自分のテーマ</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>PC の現在の外観をテーマとして保存します。壁紙、ライトまたはダーク、アクセント カラー、タスクバー、アンダーグローが含まれます。ファイルとして共有したり、共有されたテーマを開いたりできます</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>テーマを開く</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>この外観を保存</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>テーマの名前</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 を削除しますか?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>PC の外観は今のまま変わりません。</translation>
         </message>
         <message>
             <source>Wallpaper</source>

@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Il mio tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Impossibile salvare lo sfondo con il tema. Scegli un'immagine come sfondo e riprova.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Impossibile salvare il tema.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Questo non è un tema di Wild OS, oppure il file è danneggiato.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Non è stato modificato nulla</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opzioni per %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Rinomina</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Condividi</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Elimina</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>I tuoi temi</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Salva l'aspetto attuale del PC come tema: sfondo, chiaro o scuro, colore principale, barra delle applicazioni e underglow. Puoi condividerlo come file e aprirne uno che qualcuno ha condiviso con te</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Apri un tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Salva questo aspetto</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Nome del tema</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salva</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annulla</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Eliminare %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Il PC mantiene l'aspetto che ha ora.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

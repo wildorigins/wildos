@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>我的佈景主題</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>無法隨佈景主題儲存桌布。請選擇一張圖片作為桌布，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>無法儲存佈景主題。</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>這不是 Wild OS 佈景主題，或檔案已損毀。</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>沒有變更任何內容</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>主題</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 的選項</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>重新命名</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>分享</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>您自己的佈景主題</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>將電腦目前的外觀儲存為佈景主題：桌布、淺色或深色、輔色、工作列和底光。您可以將它當成檔案分享，也可以開啟別人分享給您的佈景主題</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>開啟佈景主題</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>儲存此外觀</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>佈景主題名稱</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>儲存</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>刪除 %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>您的電腦會維持現在的外觀。</translation>
         </message>
         <message>
             <source>Wallpaper</source>

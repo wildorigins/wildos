@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>내 테마</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>배경 화면을 테마와 함께 저장할 수 없습니다. 사진을 배경 화면으로 선택하고 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>테마를 저장할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Wild OS 테마가 아니거나 파일이 손상되었습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>변경된 내용이 없습니다</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>테마</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 옵션</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>공유</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>나만의 테마</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>PC의 지금 모습을 테마로 저장하세요. 배경 화면, 밝게 또는 어둡게, 강조 색, 작업 표시줄, 언더글로우가 포함됩니다. 파일로 공유하거나 다른 사람이 공유한 테마를 열 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>테마 열기</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>이 모습 저장</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>테마 이름</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1을(를) 삭제할까요?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>PC의 모습은 지금 그대로 유지됩니다.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

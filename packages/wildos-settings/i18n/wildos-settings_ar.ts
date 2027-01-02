@@ -23959,10 +23959,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>سمتي</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>تعذر حفظ الخلفية مع السمة. اختر صورة كخلفية وحاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>تعذر حفظ السمة.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>هذه ليست سمة لـ Wild OS، أو أن الملف تالف.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>لم يتغير شيء</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>السمة</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>خيارات %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>إعادة التسمية</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>مشاركة</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>حذف</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>سماتك الخاصة</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>احفظ مظهر جهازك الحالي كسمة: الخلفية، والوضع الفاتح أو الداكن، ولون التمييز، وشريط المهام، والتوهج السفلي. يمكنك مشاركتها كملف، وفتح سمة شاركها معك شخص آخر</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>فتح سمة</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>حفظ هذا المظهر</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>اسم السمة</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>حفظ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>حذف %1؟</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>سيبقى مظهر جهازك كما هو الآن.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

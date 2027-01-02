@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mijn thema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>De achtergrond kon niet met het thema worden opgeslagen. Kies een afbeelding als achtergrond en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Het thema kon niet worden opgeslagen.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Dit is geen Wild OS-thema, of het bestand is beschadigd.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Er is niets gewijzigd</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Thema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opties voor %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Naam wijzigen</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Delen</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Verwijderen</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Je eigen thema's</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Sla op hoe je pc er nu uitziet als thema: achtergrond, licht of donker, accentkleur, taakbalk en onderverlichting. Je kunt het delen als bestand, en er een openen die iemand met je heeft gedeeld</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Een thema openen</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Dit uiterlijk opslaan</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Naam van het thema</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Opslaan</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuleren</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 verwijderen?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Je pc blijft eruitzien zoals nu.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

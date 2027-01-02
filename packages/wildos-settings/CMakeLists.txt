@@ -65,6 +65,7 @@ qt_add_qml_module(wildos-settings
         src/system.cpp src/system.h
         src/wallpaperpair.cpp src/wallpaperpair.h
         src/themes.cpp src/themes.h
+        src/themefile.cpp src/themefile.h
         src/updates.cpp src/updates.h
         src/pccheck.cpp src/pccheck.h
         src/pcstate.cpp src/pcstate.h
@@ -161,7 +162,7 @@ target_link_libraries(wildos-settings PRIVATE
     Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::PrintSupport
     KF6::KCMUtils KF6::KCMUtilsQuick KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::I18n KF6::ColorScheme KF6::SonnetCore
     KF6::WindowSystem
-    KF6::GlobalAccel KF6::GuiAddons
+    KF6::GlobalAccel KF6::GuiAddons KF6::Archive
     KF6::Screen
     KF6::NetworkManagerQt
     PK::packagekitqt6
@@ -208,6 +209,11 @@ if(WILDOS_SETTINGS_TESTS)
     target_include_directories(pcstate-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(pcstate-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME pcstate COMMAND pcstate-test)
+
+    qt_add_executable(themefile-test tests/themefile_test.cpp src/themefile.cpp)
+    target_include_directories(themefile-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(themefile-test PRIVATE Qt6::Gui Qt6::Test KF6::Archive)
+    add_test(NAME themefile COMMAND themefile-test)
 
     qt_add_executable(kcmhost-test tests/kcmhost_test.cpp src/kcmhost.cpp src/kcmhost.h)
     target_include_directories(kcmhost-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
@@ -333,7 +339,8 @@ install(FILES data/fcitx5-lotus-server-hardening.conf DESTINATION ${CMAKE_INSTAL
 # The on-screen keyboard's language key (over Maliit's own, see debian/preinst)
 # and the handler for the settings link its language menu opens.
 install(FILES data/maliit/LanguageKey.qml DESTINATION ${CMAKE_INSTALL_LIBDIR}/maliit/keyboard2/qml/keys)
-install(FILES data/org.wildos.settings-link.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.wildos.settings-link.desktop data/org.wildos.open-theme.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/wildos-theme.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/mime/packages)
 # Hands Typing's spelling languages to Brave, from Settings and once a session.
 qt_add_executable(wildos-brave-spelling src/bravespelling/main.cpp)
 target_link_libraries(wildos-brave-spelling PRIVATE Qt6::Core KF6::SonnetCore)

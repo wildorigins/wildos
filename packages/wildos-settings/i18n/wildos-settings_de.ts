@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mein Design</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Das Hintergrundbild konnte nicht mit dem Design gespeichert werden. Wählen Sie ein Bild als Hintergrund und versuchen Sie es erneut.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Das Design konnte nicht gespeichert werden.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Das ist kein Wild OS-Design, oder die Datei ist beschädigt.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Es wurde nichts geändert</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Design</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Optionen für %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Umbenennen</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Teilen</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Ihre eigenen Designs</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Speichern Sie das jetzige Aussehen Ihres PCs als Design: Hintergrundbild, hell oder dunkel, Akzentfarbe, Taskleiste und Unterbeleuchtung. Sie können es als Datei teilen und eines öffnen, das jemand mit Ihnen geteilt hat</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Design öffnen</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Dieses Aussehen speichern</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Name des Designs</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Speichern</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 löschen?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Ihr PC sieht weiter so aus wie jetzt.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

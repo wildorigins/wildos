@@ -1,4 +1,5 @@
 #include "kcmhost.h"
+#include "themes.h"
 
 #include <KColorScheme>
 #include <KConfigGroup>
@@ -12,6 +13,7 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
+#include <QFileInfo>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
@@ -80,6 +82,16 @@ public Q_SLOTS:
                 window->requestActivate();
             }
         }
+    }
+
+    // A theme file opened from Files: added and put on, with the Themes page
+    // there to see it and to say so if it couldn't be.
+    Q_SCRIPTABLE void openTheme(const QString &path, const QString &token)
+    {
+        if (auto *themes = m_engine->singletonInstance<Themes *>("WildOS.Settings", "Themes")) {
+            themes->openFile(path);
+        }
+        showTopicActivated(QStringLiteral("themes"), QString(), token);
     }
 
     // The setting Show me is pointing at, empty when it points at nothing.
@@ -155,12 +167,21 @@ int main(int argc, char *argv[])
     parser.addOption(pageOption);
     QCommandLineOption showOption(QStringLiteral("show"), QStringLiteral("Point at the setting this topic in Help is about."), QStringLiteral("topic"));
     parser.addOption(showOption);
+    QCommandLineOption themeOption(QStringLiteral("theme"), QStringLiteral("Add the theme in this .wildostheme file and use it."), QStringLiteral("file"));
+    parser.addOption(themeOption);
     parser.process(app);
-    const QString page = parser.value(pageOption);
+    const QString theme = parser.isSet(themeOption) ? QFileInfo(parser.value(themeOption)).absoluteFilePath() : QString();
+    const QString page = theme.isEmpty() ? parser.value(pageOption) : QStringLiteral("themes");
     const QString topic = parser.value(showOption);
 
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (bus.isConnected() && bus.interface()->isServiceRegistered(serviceName)) {
+        if (!theme.isEmpty()) {
+            auto message = QDBusMessage::createMethodCall(serviceName, objectPath, interfaceName, QStringLiteral("openTheme"));
+            message << theme << activationToken;
+            bus.call(message, QDBus::Block, 15000);
+            return 0;
+        }
         auto message = QDBusMessage::createMethodCall(serviceName, objectPath, interfaceName,
                                                       topic.isEmpty() ? QStringLiteral("showPageActivated") : QStringLiteral("showTopicActivated"));
         message << page;
@@ -218,6 +239,11 @@ int main(int argc, char *argv[])
         auto remote = new Remote(engine.get());
         bus.registerObject(objectPath, remote, QDBusConnection::ExportScriptableSlots);
         bus.registerService(serviceName);
+    }
+    if (!theme.isEmpty()) {
+        if (auto *themes = engine->singletonInstance<Themes *>("WildOS.Settings", "Themes")) {
+            themes->openFile(theme);
+        }
     }
 
     const int code = app.exec();

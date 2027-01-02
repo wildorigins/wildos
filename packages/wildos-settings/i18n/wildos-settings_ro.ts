@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Tema mea</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Fundalul nu a putut fi salvat cu tema. Alege o imagine ca fundal și încearcă din nou.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Tema nu a putut fi salvată.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Aceasta nu este o temă Wild OS sau fișierul este deteriorat.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Nu s-a modificat nimic</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Temă</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opțiuni pentru %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Redenumire</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Partajare</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Ștergere</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Temele tale</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Salvează aspectul actual al PC-ului ca temă: fundal, luminos sau întunecat, culoare de accent, bară de activități și strălucirea de sub ea. O poți partaja ca fișier și poți deschide una pe care cineva a partajat-o cu tine</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Deschide o temă</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Salvează acest aspect</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Numele temei</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvare</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Ștergeți %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>PC-ul tău își păstrează aspectul de acum.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

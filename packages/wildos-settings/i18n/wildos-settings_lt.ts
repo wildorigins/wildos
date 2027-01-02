@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mano tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Fono nepavyko įrašyti su tema. Pasirinkite paveikslėlį kaip foną ir bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Temos įrašyti nepavyko.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Tai ne „Wild OS“ tema arba failas sugadintas.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Niekas nepakeista</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>„%1“ parinktys</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Pervadinti</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Bendrinti</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Naikinti</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Jūsų temos</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Įrašykite dabartinę kompiuterio išvaizdą kaip temą: darbalaukio foną, šviesų ar tamsų režimą, akcento spalvą, užduočių juostą ir jos švytėjimą. Galite ja dalytis kaip failu ir atidaryti tą, kuria kas nors pasidalijo su jumis</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Atidaryti temą</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Įrašyti šią išvaizdą</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Temos pavadinimas</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Įrašyti</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Ištrinti %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Jūsų kompiuteris ir toliau atrodys taip, kaip dabar.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

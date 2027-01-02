@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Tema saya</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Wallpaper tidak dapat disimpan bersama tema. Pilih gambar sebagai wallpaper, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Tema tidak dapat disimpan.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Ini bukan tema Wild OS, atau filenya rusak.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Tidak ada yang diubah</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opsi untuk %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Ganti nama</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Bagikan</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Hapus</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Tema Anda sendiri</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Simpan tampilan PC Anda saat ini sebagai tema: wallpaper, terang atau gelap, warna aksen, bilah tugas, dan underglow. Anda dapat membagikannya sebagai file, dan membuka tema yang dibagikan kepada Anda</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Buka tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Simpan tampilan ini</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Nama tema</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Simpan</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Hapus %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Tampilan PC Anda tetap seperti sekarang.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

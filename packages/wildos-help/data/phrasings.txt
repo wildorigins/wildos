@@ -3330,6 +3330,22 @@ theme for creative work
 undo the theme i picked
 ready made designs
 
+[using/appearance#save-and-share-your-own-theme]
+save my theme
+make my own theme
+create a custom theme
+keep how my desktop looks now
+share my theme with a friend
+send someone my theme
+export theme to a file
+import a theme
+open a wildostheme file
+install a theme someone sent me
+rename my theme
+delete a theme i made
+back up my wallpaper and colours
+does a shared theme include my photo location
+
 [using/appearance#light-dark-or-automatic]
 switch to light mode
 night mode for apps

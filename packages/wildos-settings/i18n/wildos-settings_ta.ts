@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>என் தீம்</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>வால்பேப்பரைத் தீமுடன் சேமிக்க முடியவில்லை. ஒரு படத்தை வால்பேப்பராகத் தேர்ந்தெடுத்து மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>தீமைச் சேமிக்க முடியவில்லை.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>இது Wild OS தீம் அல்ல, அல்லது கோப்பு சேதமடைந்துள்ளது.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>எதுவும் மாற்றப்படவில்லை</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>தீம்</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 க்கான விருப்பங்கள்</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>மறுபெயரிடு</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>பகிர்</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>நீக்கு</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>உங்கள் சொந்த தீம்கள்</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>உங்கள் கணினியின் தற்போதைய தோற்றத்தைத் தீமாகச் சேமிக்கவும்: வால்பேப்பர், வெளிர் அல்லது அடர், அழுத்த நிறம், பணிப்பட்டி, அடிஒளி. அதைக் கோப்பாகப் பகிரலாம், மற்றவர் பகிர்ந்த தீமையும் திறக்கலாம்</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>தீமைத் திற</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>இந்தத் தோற்றத்தைச் சேமி</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>தீமின் பெயர்</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>சேமி</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 ஐ நீக்கவா?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>உங்கள் கணினி இப்போது இருப்பது போலவே தோன்றும்.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

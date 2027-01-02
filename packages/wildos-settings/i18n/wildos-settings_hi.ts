@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>मेरी थीम</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>वॉलपेपर थीम के साथ सहेजा नहीं जा सका। वॉलपेपर के लिए कोई तस्वीर चुनें और फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>थीम सहेजी नहीं जा सकी।</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>यह Wild OS की थीम नहीं है, या फ़ाइल खराब है।</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>कुछ भी नहीं बदला गया</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>थीम</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 के विकल्प</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>नाम बदलें</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>साझा करें</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>हटाएँ</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>आपकी अपनी थीम</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>आपका PC अभी जैसा दिखता है उसे थीम के रूप में सहेजें: वॉलपेपर, हल्का या गहरा, एक्सेंट रंग, टास्कबार और अंडरग्लो। आप इसे फ़ाइल के रूप में साझा कर सकते हैं, और किसी की साझा की हुई थीम खोल सकते हैं</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>थीम खोलें</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>यह रूप सहेजें</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>थीम का नाम</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>सहेजें</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करें</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 हटाएँ?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>आपका PC वैसा ही दिखता रहेगा जैसा अभी है।</translation>
         </message>
         <message>
             <source>Wallpaper</source>

@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>আমার থিম</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>থিমের সঙ্গে ওয়ালপেপার সংরক্ষণ করা যায়নি। ওয়ালপেপার হিসেবে একটি ছবি বেছে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>থিমটি সংরক্ষণ করা যায়নি।</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>এটি Wild OS থিম নয়, অথবা ফাইলটি নষ্ট।</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>কিছুই বদলানো হয়নি</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>থিম</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1-এর বিকল্প</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>নাম পরিবর্তন করুন</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>শেয়ার করুন</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>মুছুন</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>আপনার নিজের থিম</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>আপনার পিসি এখন যেমন দেখাচ্ছে তা থিম হিসেবে সংরক্ষণ করুন: ওয়ালপেপার, হালকা বা গাঢ়, অ্যাকসেন্ট রং, টাস্কবার ও আন্ডারগ্লো। আপনি এটি ফাইল হিসেবে শেয়ার করতে পারেন এবং কেউ আপনাকে শেয়ার করা থিম খুলতে পারেন</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>একটি থিম খুলুন</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>এই চেহারা সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>থিমের নাম</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 মুছবেন?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>আপনার পিসি এখন যেমন দেখাচ্ছে তেমনই থাকবে।</translation>
         </message>
         <message>
             <source>Wallpaper</source>

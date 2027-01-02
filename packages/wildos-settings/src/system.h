@@ -303,6 +303,10 @@ public:
     // A scheme and an accent together (a theme), applied one after the
     // other so neither undoes the other.
     Q_INVOKABLE void setColours(const QString &name, const QColor &accent);
+    // The same with the taskbar and Start light or dark on their own.
+    void setColoursApart(const QString &name, const QColor &accent, const QString &shell);
+    // The biggest picture of a wallpaper that comes in several sizes.
+    QString largestPicture(const QString &package) const;
     Q_INVOKABLE void setFolderColour(const QString &colour);
     Q_INVOKABLE void setFolderCustomColour(const QColor &colour);
     Q_INVOKABLE void setAutomaticTheme();

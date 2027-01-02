@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Chủ đề của tôi</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Không thể lưu hình nền cùng chủ đề. Hãy chọn một ảnh làm hình nền rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Không thể lưu chủ đề.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Đây không phải là chủ đề Wild OS, hoặc tệp bị hỏng.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Chưa có gì bị thay đổi</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Chủ đề</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Tùy chọn cho %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Đổi tên</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Chia sẻ</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Xóa</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Chủ đề của riêng bạn</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Lưu giao diện hiện tại của PC thành chủ đề: hình nền, sáng hoặc tối, màu nhấn, thanh tác vụ và ánh sáng dưới. Bạn có thể chia sẻ dưới dạng tệp và mở chủ đề người khác chia sẻ với bạn</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Mở chủ đề</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Lưu giao diện này</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Tên chủ đề</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lưu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Xóa %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>PC của bạn vẫn giữ giao diện như bây giờ.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

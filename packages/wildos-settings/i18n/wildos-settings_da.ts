@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mit tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Baggrunden kunne ikke gemmes med temaet. Vælg et billede som baggrund, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Temaet kunne ikke gemmes.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Dette er ikke et Wild OS-tema, eller filen er beskadiget.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Intet blev ændret</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Indstillinger for %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Omdøb</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Del</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Slet</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Dine egne temaer</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Gem pc'ens nuværende udseende som et tema: baggrund, lys eller mørk, accentfarve, proceslinje og lyset under den. Du kan dele det som en fil og åbne et, som nogen har delt med dig</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Åbn et tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Gem dette udseende</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Temanavn</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Gem</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Slet %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Din pc bliver ved med at se ud, som den gør nu.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

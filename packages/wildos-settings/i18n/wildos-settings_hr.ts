@@ -23914,10 +23914,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Moja tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Pozadinu nije bilo moguće spremiti s temom. Odaberite sliku za pozadinu i pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Temu nije bilo moguće spremiti.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Ovo nije tema za Wild OS ili je datoteka oštećena.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Ništa nije promijenjeno</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Mogućnosti za %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Preimenuj</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Dijeli</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Izbriši</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Vaše vlastite teme</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Spremite trenutačni izgled računala kao temu: pozadinu, svijetlo ili tamno, boju isticanja, programsku traku i podsvjetljenje. Možete je podijeliti kao datoteku i otvoriti onu koju je netko podijelio s vama</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Otvori temu</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Spremi ovaj izgled</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Naziv teme</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Spremi</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Izbrisati %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Vaše računalo i dalje izgleda kao sada.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

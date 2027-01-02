@@ -23899,10 +23899,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Mitt tema</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>Bakgrunden kunde inte sparas med temat. Välj en bild som bakgrund och försök igen.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>Temat kunde inte sparas.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Det här är inget Wild OS-tema, eller så är filen skadad.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Inget har ändrats</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Alternativ för %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Byt namn</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Dela</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Ta bort</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Dina egna teman</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Spara hur datorn ser ut nu som ett tema: bakgrund, ljust eller mörkt, accentfärg, aktivitetsfält och underglow. Du kan dela det som en fil och öppna ett som någon har delat med dig</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Öppna ett tema</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>Spara det här utseendet</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>Temats namn</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Spara</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Ta bort %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>Datorn fortsätter att se ut som nu.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

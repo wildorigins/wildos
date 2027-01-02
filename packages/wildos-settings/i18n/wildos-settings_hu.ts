@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>Saját téma</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>A háttérképet nem sikerült a témával menteni. Válasszon egy képet háttérnek, és próbálja újra.</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>A témát nem sikerült menteni.</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>Ez nem Wild OS-téma, vagy a fájl sérült.</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Semmi nem változott</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>Téma</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 beállításai</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>Átnevezés</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>Megosztás</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Törlés</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>Saját témák</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>Mentse a gép mostani megjelenését témaként: háttérkép, világos vagy sötét mód, kiemelőszín, tálca és alsó fény. Fájlként megoszthatja, és megnyithat egyet, amelyet valaki Önnel osztott meg</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>Téma megnyitása</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>A megjelenés mentése</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>A téma neve</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Mentés</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Törli: %1?</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>A gép megjelenése a mostani marad.</translation>
         </message>
         <message>
             <source>Wallpaper</source>

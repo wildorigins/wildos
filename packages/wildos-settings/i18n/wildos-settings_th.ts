@@ -23884,10 +23884,85 @@
         </message>
     </context>
     <context>
+        <name>Themes</name>
+        <message>
+            <source>My theme</source>
+            <translation>ธีมของฉัน</translation>
+        </message>
+        <message>
+            <source>The wallpaper couldn't be saved with the theme. Choose a picture as your wallpaper and try again.</source>
+            <translation>บันทึกพื้นหลังไปกับธีมไม่ได้ เลือกรูปภาพเป็นพื้นหลังแล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>The theme couldn't be saved.</source>
+            <translation>บันทึกธีมไม่ได้</translation>
+        </message>
+        <message>
+            <source>This isn't a Wild OS theme, or the file is damaged.</source>
+            <translation>นี่ไม่ใช่ธีมของ Wild OS หรือไฟล์เสียหาย</translation>
+        </message>
+    </context>
+    <context>
         <name>ThemesPage</name>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>ไม่มีการเปลี่ยนแปลง</translation>
+        </message>
         <message>
             <source>Theme</source>
             <translation>ธีม</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>ตัวเลือกสำหรับ %1</translation>
+        </message>
+        <message>
+            <source>Rename</source>
+            <translation>เปลี่ยนชื่อ</translation>
+        </message>
+        <message>
+            <source>Share</source>
+            <translation>แชร์</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>ลบ</translation>
+        </message>
+        <message>
+            <source>Your own themes</source>
+            <translation>ธีมของคุณเอง</translation>
+        </message>
+        <message>
+            <source>Save how your PC looks now as a theme: wallpaper, light or dark, accent colour, taskbar and underglow. You can share it as a file, and open one somebody shared with you</source>
+            <translation>บันทึกรูปลักษณ์ของพีซีตอนนี้เป็นธีม ได้แก่ พื้นหลัง โหมดสว่างหรือมืด สีเน้น แถบงาน และแสงใต้แถบงาน คุณแชร์เป็นไฟล์ได้ และเปิดธีมที่คนอื่นแชร์ให้คุณได้</translation>
+        </message>
+        <message>
+            <source>Open a theme</source>
+            <translation>เปิดธีม</translation>
+        </message>
+        <message>
+            <source>Save this look</source>
+            <translation>บันทึกรูปลักษณ์นี้</translation>
+        </message>
+        <message>
+            <source>Theme name</source>
+            <translation>ชื่อธีม</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>บันทึก</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>ลบ %1 ไหม</translation>
+        </message>
+        <message>
+            <source>Your PC keeps looking as it does now.</source>
+            <translation>พีซีของคุณจะยังดูเหมือนตอนนี้</translation>
         </message>
         <message>
             <source>Wallpaper</source>
