@@ -6,7 +6,7 @@ wildos-backup (0.1.33) trixie; urgency=medium
   * A backup cut off when the drive was unplugged no longer stops old backups
     being tidied away.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:10:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 11:48:00 +0000
 
 wildos-backup (0.1.32) trixie; urgency=medium
 

@@ -1,3 +1,10 @@
+wildos-desktop (0.1.103) trixie; urgency=medium
+
+  * An app that is new in Wild OS waits for the restart when it needs a newer Qt
+    than the running desktop, instead of bringing it in straight away.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 11:27:48 +0000
+
 wildos-desktop (0.1.102) trixie; urgency=medium
 
   * Checking the scale of Chromium apps waits until an update settles, instead

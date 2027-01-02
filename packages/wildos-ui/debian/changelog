@@ -4,7 +4,7 @@ wildos-ui (0.1.154) trixie; urgency=medium
     main button twice, so a game added with Enter was in Games twice, or
     press it while also moving on to the next field.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:05:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 11:48:00 +0000
 
 wildos-ui (0.1.153) trixie; urgency=medium
 
