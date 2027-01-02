@@ -5,6 +5,8 @@ wildos-settings (0.1.426) trixie; urgency=medium
   * What's new starts with the update that is ready to install, when there is
     one (#725).
   * A lone line on a card of Settings' Home sits in the middle (#907).
+  * Display shows its screens on PCs where the graphics card takes a moment to
+    answer, instead of saying they are not available (#967).
   * Searching for transparency finds Personalisation first (#996).
   * Settings no longer opens by itself when Discord starts (#981).
   * With the display language set to American English, Wild OS's own apps use

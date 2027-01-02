@@ -178,6 +178,9 @@ Displays::Displays(QObject *parent)
     m_applySoon.setInterval(150);
     connect(&m_applySoon, &QTimer::timeout, this, &Displays::apply);
 
+    m_askAgain.setSingleShot(true);
+    connect(&m_askAgain, &QTimer::timeout, this, &Displays::reload);
+
     reload();
 }
 
@@ -193,8 +196,19 @@ void Displays::reload()
         return;
     }
     m_loading = true;
+    m_askAgain.stop();
     connect(new GetConfigOperation(), &GetConfigOperation::finished, this, [this](ConfigOperation *op) {
         m_loading = false;
+        // KScreen gives KWin 300 ms to describe the screens, and a graphics
+        // driver busy with a monitor can hold KWin up for longer. It then
+        // starts over only when asked again (#967).
+        constexpr int tries = 8;
+        if (op->hasError() && ++m_unanswered < tries) {
+            m_askAgain.start(250 * m_unanswered);
+            m_reloadAgain = false;
+            return;
+        }
+        m_unanswered = 0;
         m_ready = true;
         if (op->hasError()) {
             m_config.reset();

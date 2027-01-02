@@ -104,9 +104,11 @@ private:
     bool m_ready = false;
     bool m_loading = false;
     bool m_reloadAgain = false;
+    int m_unanswered = 0;
     int m_applying = 0;
     int m_secondsLeft = 0;
     QTimer m_countdown;
     QTimer m_reloadSoon;
+    QTimer m_askAgain;
     QTimer m_applySoon;
 };

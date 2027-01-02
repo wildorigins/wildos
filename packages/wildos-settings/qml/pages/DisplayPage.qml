@@ -101,9 +101,22 @@ PageScroll {
         if (Displays.confirming) {
             keepDialog.open();
         }
-        // Monitors answer slowly; their contrast and DDC/CI state arrive
-        // when ddcutil has them.
-        MonitorControl.detect();
+        detectMonitors();
+    }
+
+    // Monitors answer slowly; their contrast and DDC/CI state arrive when
+    // ddcutil has them. Asking them can hold up the whole screen on some
+    // graphics cards, so it waits until KWin has described the screens.
+    property bool monitorsAsked: false
+    function detectMonitors(): void {
+        if (Displays.ready && !monitorsAsked) {
+            monitorsAsked = true;
+            MonitorControl.detect();
+        }
+    }
+    Connections {
+        target: Displays
+        function onChanged(): void { page.detectMonitors(); }
     }
 
     Rectangle {
