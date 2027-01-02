@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Saját mappa</translation>
+            <translation>Kezdőlap</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2127,7 +2127,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>A Saját mappa elfelejti a nemrég megnyitott fájlokat és a leggyakrabban megnyitott mappákat. A Start ajánlott fájljai és a legutóbbi keresések is törlődnek. A fájlok és a kedvencek változatlanok maradnak.</translation>
+            <translation>A Kezdőlap elfelejti a nemrég megnyitott fájlokat és a leggyakrabban megnyitott mappákat. A Start ajánlott fájljai és a legutóbbi keresések is törlődnek. A fájlok és a kedvencek változatlanok maradnak.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2195,7 +2195,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Saját mappa</translation>
+            <translation>Kezdőlap</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2257,7 +2257,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Saját mappa</translation>
+            <translation>Kezdőlap</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2902,7 +2902,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Saját mappa</translation>
+            <translation>Kezdőlap</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3168,7 +3168,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Saját mappa</translation>
+            <translation>Kezdőlap</translation>
         </message>
         <message>
             <source>Desktop</source>

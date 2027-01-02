@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Домашняя папка</translation>
+            <translation>Главная</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2131,7 +2131,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>Домашняя папка забудет недавно открытые файлы и самые часто открываемые папки. Рекомендуемые файлы в меню «Пуск» и последние поисковые запросы тоже будут очищены. Ваши файлы и избранное останутся без изменений.</translation>
+            <translation>Страница «Главная» забудет недавно открытые файлы и самые часто открываемые папки. Рекомендуемые файлы в меню «Пуск» и последние поисковые запросы тоже будут очищены. Ваши файлы и избранное останутся без изменений.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2199,7 +2199,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Домашняя папка</translation>
+            <translation>Главная</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2261,7 +2261,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Домашняя папка</translation>
+            <translation>Главная</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2908,7 +2908,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Домашняя папка</translation>
+            <translation>Главная</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3180,7 +3180,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Домашняя папка</translation>
+            <translation>Главная</translation>
         </message>
         <message>
             <source>Desktop</source>

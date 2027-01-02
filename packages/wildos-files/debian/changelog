@@ -1,3 +1,10 @@
+wildos-files (0.1.128) trixie; urgency=medium
+
+  * Home in Files is called the home page and no longer a personal folder in
+    Polish, German, French, Spanish and 13 other languages (#1004).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:20:00 +0000
+
 wildos-files (0.1.127) trixie; urgency=medium
 
   * Several files or folders can be renamed at once. Select them, press F2 and

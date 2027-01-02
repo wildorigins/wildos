@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Лична фасцикла</translation>
+            <translation>Почетна</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2131,7 +2131,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>Лична фасцикла ће заборавити недавно отваране датотеке и најчешће отваране фасцикле. Обрисаће се и препоручене датотеке у менију Старт и недавне претраге. Ваше датотеке и омиљене ставке остају какве јесу.</translation>
+            <translation>Почетна ће заборавити недавно отваране датотеке и најчешће отваране фасцикле. Обрисаће се и препоручене датотеке у менију Старт и недавне претраге. Ваше датотеке и омиљене ставке остају какве јесу.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2199,7 +2199,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Лична фасцикла</translation>
+            <translation>Почетна</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2261,7 +2261,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Лична фасцикла</translation>
+            <translation>Почетна</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2908,7 +2908,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Лична фасцикла</translation>
+            <translation>Почетна</translation>
         </message>
         <message>
             <source>1 item</source>
@@ -3180,7 +3180,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Лична фасцикла</translation>
+            <translation>Почетна</translation>
         </message>
         <message>
             <source>Desktop</source>

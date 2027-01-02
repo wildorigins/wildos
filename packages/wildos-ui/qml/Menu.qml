@@ -27,6 +27,15 @@ import QtQuick.Templates as T
 T.Menu {
     id: control
 
+    // Qt 6.12 hides separators at the top of a menu or next to each other,
+    // and our headings are separators (MenuHeader), so the heading over the
+    // first rows was gone. Older Qt has no such setting.
+    Component.onCompleted: {
+        if ("separatorsCollapsible" in control) {
+            control["separatorsCollapsible"] = false;
+        }
+    }
+
     property var entries: []
     property real minimumWidth: 200
     property real maximumWidth: 380

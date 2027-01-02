@@ -262,6 +262,11 @@ if(WILDOS_UI_TESTS)
     set_tests_properties(menu-settles PROPERTIES ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=1.25;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
 
+    # Headings over the rows, which Qt would hide at the top of a menu.
+    add_test(NAME menu-headers COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_headers.qml)
+    set_tests_properties(menu-headers PROPERTIES ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
+
     # A menu in a window of its own is asked for at its own x and y.
     add_test(NAME menu-window COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_window.qml)
     set_tests_properties(menu-window PROPERTIES ENVIRONMENT

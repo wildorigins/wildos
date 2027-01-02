@@ -20,11 +20,15 @@ T.AbstractButton {
     property bool link: false
     property bool chevron: true
     property int rowHeight: 30
+    // The only line in its card: it takes the whole space under the header
+    // and sits in the middle of it.
+    property bool alone: false
     property real titleSize: 13
     property real valueSize: 12.5
 
     Layout.fillWidth: true
-    implicitHeight: rowHeight
+    Layout.fillHeight: alone
+    implicitHeight: alone ? Math.max(rowHeight, 44) : rowHeight
     padding: 0
     leftPadding: 18
     rightPadding: 18

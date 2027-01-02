@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Αρχικός φάκελος</translation>
+            <translation>Αρχική σελίδα</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2129,7 +2129,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>Ο Αρχικός φάκελος θα ξεχάσει τα αρχεία που ανοίξατε πρόσφατα και τους φακέλους που ανοίγετε συχνότερα. Τα προτεινόμενα αρχεία της Έναρξης και οι πρόσφατες αναζητήσεις διαγράφονται επίσης. Τα αρχεία και τα αγαπημένα σας παραμένουν ως έχουν.</translation>
+            <translation>Η Αρχική σελίδα θα ξεχάσει τα αρχεία που ανοίξατε πρόσφατα και τους φακέλους που ανοίγετε συχνότερα. Τα προτεινόμενα αρχεία της Έναρξης και οι πρόσφατες αναζητήσεις διαγράφονται επίσης. Τα αρχεία και τα αγαπημένα σας παραμένουν ως έχουν.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2197,7 +2197,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Αρχικός φάκελος</translation>
+            <translation>Αρχική σελίδα</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2259,7 +2259,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Αρχικός φάκελος</translation>
+            <translation>Αρχική σελίδα</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2905,7 +2905,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Αρχικός φάκελος</translation>
+            <translation>Αρχική σελίδα</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3174,7 +3174,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Αρχικός φάκελος</translation>
+            <translation>Αρχική σελίδα</translation>
         </message>
         <message>
             <source>Desktop</source>

@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Folder osobisty</translation>
+            <translation>Strona główna</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2131,7 +2131,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>Folder osobisty zapomni ostatnio otwierane pliki i najczęściej otwierane foldery. Wyczyszczone zostaną też polecane pliki w menu Start i ostatnie wyszukiwania. Twoje pliki i ulubione pozostaną bez zmian.</translation>
+            <translation>Strona główna zapomni ostatnio otwierane pliki i najczęściej otwierane foldery. Wyczyszczone zostaną też polecane pliki w menu Start i ostatnie wyszukiwania. Twoje pliki i ulubione pozostaną bez zmian.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2199,7 +2199,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Folder osobisty</translation>
+            <translation>Strona główna</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2261,7 +2261,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Folder osobisty</translation>
+            <translation>Strona główna</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2908,7 +2908,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Folder osobisty</translation>
+            <translation>Strona główna</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3180,7 +3180,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Folder osobisty</translation>
+            <translation>Strona główna</translation>
         </message>
         <message>
             <source>Desktop</source>

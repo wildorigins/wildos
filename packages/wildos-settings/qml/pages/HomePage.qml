@@ -373,6 +373,7 @@ PageScroll {
             // Nothing to list: one line that says so and what to do.
             CardRow {
                 visible: page.summariesReady && (bluetoothCard.bt === null || !bluetoothCard.ready || bluetoothCard.devices.length === 0)
+                alone: true
                 chevron: false
                 enabled: bluetoothCard.ready
                 title: bluetoothCard.bt === null || !bluetoothCard.bt.present ? qsTr("This computer has no Bluetooth")
@@ -452,6 +453,7 @@ PageScroll {
             // Not set up or not installed: one line saying so and what to do.
             CardRow {
                 visible: !windowsCard.ready
+                alone: true
                 chevron: false
                 title: WindowsMode.installed ? qsTr("Run Windows apps in their own windows.") : qsTr("Get Windows mode from the Store.")
                 titleColor: UI.Style.inkMuted

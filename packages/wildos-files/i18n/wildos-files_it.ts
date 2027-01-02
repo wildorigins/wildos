@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Cartella personale</translation>
+            <translation>Home</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2129,7 +2129,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>Cartella personale dimenticherà i file aperti di recente e le cartelle che apri più spesso. Vengono cancellati anche i file consigliati di Start e le ricerche recenti. I tuoi file e i Preferiti restano come sono.</translation>
+            <translation>Home dimenticherà i file aperti di recente e le cartelle che apri più spesso. Vengono cancellati anche i file consigliati di Start e le ricerche recenti. I tuoi file e i Preferiti restano come sono.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2197,7 +2197,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Cartella personale</translation>
+            <translation>Home</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2259,7 +2259,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Cartella personale</translation>
+            <translation>Home</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2905,7 +2905,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Cartella personale</translation>
+            <translation>Home</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3174,7 +3174,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Cartella personale</translation>
+            <translation>Home</translation>
         </message>
         <message>
             <source>Desktop</source>

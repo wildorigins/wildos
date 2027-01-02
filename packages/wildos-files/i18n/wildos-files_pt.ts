@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Pasta pessoal</translation>
+            <translation>Página inicial</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2129,7 +2129,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>A Pasta pessoal vai esquecer os ficheiros abertos recentemente e as pastas que mais abre. Os ficheiros recomendados de Iniciar e as pesquisas recentes também são limpos. Os seus ficheiros e favoritos ficam como estão.</translation>
+            <translation>A Página inicial vai esquecer os ficheiros abertos recentemente e as pastas que mais abre. Os ficheiros recomendados de Iniciar e as pesquisas recentes também são limpos. Os seus ficheiros e favoritos ficam como estão.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2197,7 +2197,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Pasta pessoal</translation>
+            <translation>Página inicial</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2259,7 +2259,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Pasta pessoal</translation>
+            <translation>Página inicial</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2905,7 +2905,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Pasta pessoal</translation>
+            <translation>Página inicial</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3174,7 +3174,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Pasta pessoal</translation>
+            <translation>Página inicial</translation>
         </message>
         <message>
             <source>Desktop</source>

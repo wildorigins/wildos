@@ -974,7 +974,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Persönlicher Ordner</translation>
+            <translation>Startseite</translation>
         </message>
         <message>
             <source>this folder</source>
@@ -2129,7 +2129,7 @@
         </message>
         <message>
             <source>Home will forget the files you opened recently and the folders you open most. Start's recommended files and recent searches are cleared too. Your files and favourites stay as they are.</source>
-            <translation>Persönlicher Ordner vergisst die zuletzt geöffneten Dateien und die am häufigsten geöffneten Ordner. Die empfohlenen Dateien in Start und die letzten Suchvorgänge werden ebenfalls gelöscht. Ihre Dateien und Favoriten bleiben unverändert.</translation>
+            <translation>Die Startseite vergisst die zuletzt geöffneten Dateien und die am häufigsten geöffneten Ordner. Die empfohlenen Dateien in Start und die letzten Suchvorgänge werden ebenfalls gelöscht. Ihre Dateien und Favoriten bleiben unverändert.</translation>
         </message>
         <message>
             <source>Remove this cloud drive?</source>
@@ -2197,7 +2197,7 @@
         </message>
         <message>
             <source>Home</source>
-            <translation>Persönlicher Ordner</translation>
+            <translation>Startseite</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2259,7 +2259,7 @@
         <name>FolderModel</name>
         <message>
             <source>Home</source>
-            <translation>Persönlicher Ordner</translation>
+            <translation>Startseite</translation>
         </message>
         <message>
             <source>This computer</source>
@@ -2905,7 +2905,7 @@
         <name>ItemInfo</name>
         <message>
             <source>Home</source>
-            <translation>Persönlicher Ordner</translation>
+            <translation>Startseite</translation>
         </message>
         <message>
             <source>Folders</source>
@@ -3174,7 +3174,7 @@
         <name>PlacesModel</name>
         <message>
             <source>Home</source>
-            <translation>Persönlicher Ordner</translation>
+            <translation>Startseite</translation>
         </message>
         <message>
             <source>Desktop</source>
