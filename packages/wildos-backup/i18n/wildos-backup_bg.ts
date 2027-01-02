@@ -1354,6 +1354,10 @@
             <translation>Нещо се обърка.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Архивиране чака от %1. То започва само, когато %2 отново е достъпно.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Резервно копие чака от %1. Започва само когато включите %2.</translation>
         </message>

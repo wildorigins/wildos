@@ -51,7 +51,7 @@ Item {
             compare(press(plain, Qt.Key_Return), 1);
         }
         function test_afterAFieldWithItsOwn() {
-            press(last, Qt.Key_Return);
+            compare(press(last, Qt.Key_Return), 1);
             other.forceActiveFocus();
             keyClick(Qt.Key_Return);
             compare(root.pressed, 2);

@@ -1354,6 +1354,10 @@
             <translation>कुछ गड़बड़ हो गई।</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 से एक बैकअप इंतज़ार कर रहा है। %2 तक फिर पहुँच होने पर यह अपने आप शुरू होगा।</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>एक बैकअप %1 से प्रतीक्षा में है। %2 प्लग इन करते ही यह अपने आप शुरू हो जाता है।</translation>
         </message>

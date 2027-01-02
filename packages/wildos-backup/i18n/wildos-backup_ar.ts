@@ -1354,6 +1354,10 @@
             <translation>حدث خطأ ما.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>هناك نسخة احتياطية في الانتظار منذ %1. ستبدأ من تلقاء نفسها عندما يمكن الوصول إلى %2 مجددًا.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>هناك نسخة احتياطية في الانتظار منذ %1. ستبدأ من تلقاء نفسها عند توصيل %2.</translation>
         </message>

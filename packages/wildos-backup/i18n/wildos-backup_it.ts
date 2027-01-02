@@ -1354,6 +1354,10 @@
             <translation>Qualcosa è andato storto.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Un backup è in attesa da %1. Parte da solo quando %2 è di nuovo raggiungibile.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Un backup è in attesa dal %1. Parte da solo quando colleghi %2.</translation>
         </message>

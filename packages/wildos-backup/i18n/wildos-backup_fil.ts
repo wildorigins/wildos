@@ -1354,6 +1354,10 @@
             <translation>May nangyaring mali.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>May backup na naghihintay mula pa %1. Kusa itong magsisimula kapag naaabot na ulit ang %2.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>May backup na naghihintay mula pa noong %1. Kusa itong magsisimula kapag isinaksak mo ang %2.</translation>
         </message>

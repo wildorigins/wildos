@@ -1354,6 +1354,10 @@
             <translation>Bir sorun oluştu.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 tarihinden beri bekleyen bir yedekleme var. %2 yeniden erişilebilir olduğunda kendiliğinden başlar.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Bir yedekleme %1 tarihinden beri bekliyor. %2 takıldığında kendiliğinden başlar.</translation>
         </message>

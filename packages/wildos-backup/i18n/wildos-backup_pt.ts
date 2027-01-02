@@ -1354,6 +1354,10 @@
             <translation>Algo correu mal.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Há uma cópia de segurança à espera desde %1. Começa sozinha quando for possível aceder de novo a %2.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Há uma cópia de segurança em espera desde %1. Começa sozinha quando ligar %2.</translation>
         </message>

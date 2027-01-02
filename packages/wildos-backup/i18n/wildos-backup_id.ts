@@ -1354,6 +1354,10 @@
             <translation>Terjadi kesalahan.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Ada cadangan yang menunggu sejak %1. Cadangan dimulai sendiri saat %2 dapat dijangkau lagi.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Ada pencadangan yang menunggu sejak %1. Pencadangan dimulai sendiri saat Anda menyambungkan %2.</translation>
         </message>

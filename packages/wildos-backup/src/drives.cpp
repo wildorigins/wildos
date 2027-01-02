@@ -86,7 +86,7 @@ QVariantMap DriveInfo::toMap() const
         {QStringLiteral("size"), double(total > 0 ? total : size)},
         {QStringLiteral("free"), double(room)},
         {QStringLiteral("mountPoint"), mountPoint},
-        {QStringLiteral("connected"), true},
+        {QStringLiteral("connected"), !away},
         {QStringLiteral("network"), network},
         {QStringLiteral("known"), !uuid.isEmpty() && !Settings::instance()->drive(uuid).isEmpty()},
     };
@@ -124,6 +124,7 @@ Drives *Drives::create(QQmlEngine *, QJSEngine *)
         drives->m_sizes->refresh(false);
     }
     drives->watch();
+    drives->askRoom();
     return drives;
 }
 
@@ -272,7 +273,7 @@ QString Drives::pluggedIn() const
     for (const QJsonValue &v : settings->driveList()) {
         const QString uuid = v.toObject().value(QStringLiteral("uuid")).toString();
         for (const DriveInfo &d : m_drives) {
-            if (d.uuid == uuid && (found.isEmpty() || uuid == preferred)) {
+            if (d.uuid == uuid && !d.away && (found.isEmpty() || uuid == preferred)) {
                 found = uuid;
             }
         }
@@ -426,6 +427,7 @@ void Drives::refresh()
             const QPair<qint64, qint64> room = m_room.value(d.uuid, {0, -1});
             d.size = room.first;
             d.free = room.second;
+            d.away = m_away.contains(d.uuid);
         }
     }
     askRoom();
@@ -453,22 +455,32 @@ void Drives::askRoom()
     QPointer<Drives> guard(this);
     QThread *thread = QThread::create([guard, ask] {
         QHash<QString, QPair<qint64, qint64>> room;
+        QSet<QString> away;
         for (auto it = ask.cbegin(); it != ask.cend(); ++it) {
             if (NetDrives::answers(it.value())) {
                 room.insert(it.key(), {qMax<qint64>(0, totalBytes(it.value().point)), freeBytes(it.value().point)});
+            } else {
+                away.insert(it.key());
             }
         }
-        QMetaObject::invokeMethod(QCoreApplication::instance(), [guard, room] {
+        QMetaObject::invokeMethod(QCoreApplication::instance(), [guard, room, away] {
             if (!guard) {
                 return;
             }
             guard->m_asking = false;
+            // A NAS comes and goes with nothing to say so.
+            QTimer::singleShot(60000, guard, &Drives::askRoom);
+            if (guard->m_room == room && guard->m_away == away) {
+                return;
+            }
             guard->m_room = room;
+            guard->m_away = away;
             for (DriveInfo &d : guard->m_drives) {
                 if (d.network) {
                     const QPair<qint64, qint64> now = room.value(d.uuid, {0, -1});
                     d.size = now.first;
                     d.free = now.second;
+                    d.away = away.contains(d.uuid);
                 }
             }
             Q_EMIT guard->changed();

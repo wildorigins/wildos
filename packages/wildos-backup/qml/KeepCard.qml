@@ -83,6 +83,8 @@ Panel {
         UI.Label {
             Layout.fillWidth: true
             Layout.topMargin: 2
+            // On a shared folder Backup leaves them: other files fill it too.
+            visible: !Drives.onNetwork
             text: qsTr("Oldest backups go first when the drive is nearly full.")
             size: 12.5
             color: UI.Style.inkMuted

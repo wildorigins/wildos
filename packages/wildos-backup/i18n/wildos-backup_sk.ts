@@ -1354,6 +1354,10 @@
             <translation>Niečo sa pokazilo.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Záloha čaká od %1. Spustí sa sama, keď bude %2 znova dostupný.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Záloha čaká od %1. Spustí sa sama, keď pripojíte %2.</translation>
         </message>

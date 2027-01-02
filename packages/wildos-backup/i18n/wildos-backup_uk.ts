@@ -1354,6 +1354,10 @@
             <translation>Щось пішло не так.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Резервне копіювання чекає з %1. Воно почнеться саме, коли %2 знову буде доступний.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Резервне копіювання очікує з %1. Воно запуститься саме, щойно ви підключите %2.</translation>
         </message>

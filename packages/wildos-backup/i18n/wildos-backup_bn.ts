@@ -1354,6 +1354,10 @@
             <translation>কিছু একটা সমস্যা হয়েছে।</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 থেকে একটি ব্যাকআপ অপেক্ষা করছে। %2 আবার নাগালে এলে এটি নিজে থেকেই শুরু হবে।</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>%1 থেকে একটি ব্যাকআপ অপেক্ষায় আছে। %2 লাগালে এটি নিজে থেকে শুরু হবে।</translation>
         </message>

@@ -1354,6 +1354,10 @@
             <translation>Sesuatu tidak kena.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Satu sandaran telah menunggu sejak %1. Ia bermula sendiri apabila %2 dapat dicapai semula.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Satu sandaran telah menunggu sejak %1. Ia bermula sendiri apabila anda memalamkan %2.</translation>
         </message>

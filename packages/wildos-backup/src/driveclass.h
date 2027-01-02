@@ -36,6 +36,8 @@ struct DriveInfo {
     // for off the main thread: -1 until it answers.
     bool network = false;
     qint64 free = -1;
+    // Still connected, but its server didn't answer when last asked.
+    bool away = false;
 
     QVariantMap toMap() const;
 };

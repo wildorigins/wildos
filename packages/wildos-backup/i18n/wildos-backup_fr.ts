@@ -1354,6 +1354,10 @@
             <translation>Un problème est survenu.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Une sauvegarde attend depuis %1. Elle démarrera d'elle-même quand %2 sera de nouveau accessible.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Une sauvegarde attend depuis %1. Elle démarrera d'elle-même quand vous brancherez %2.</translation>
         </message>

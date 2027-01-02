@@ -1354,6 +1354,10 @@
             <translation>Ceva nu a mers bine.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>O copie de rezervă așteaptă din %1. Pornește singură când %2 poate fi accesat din nou.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>O copie de rezervă așteaptă din %1. Pornește singură când conectați %2.</translation>
         </message>

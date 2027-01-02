@@ -2,6 +2,7 @@
 
 #include <QHash>
 #include <QList>
+#include <QSet>
 #include <QObject>
 #include <QQmlEngine>
 #include <QTimer>
@@ -92,6 +93,7 @@ private:
     QList<DriveInfo> m_drives;
     // Network drives by id: how big and how free they were when last asked.
     QHash<QString, QPair<qint64, qint64>> m_room;
+    QSet<QString> m_away;
     bool m_asking = false;
     Sizes *m_sizes = nullptr;
     QTimer m_debounce;

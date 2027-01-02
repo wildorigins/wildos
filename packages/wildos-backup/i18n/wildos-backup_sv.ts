@@ -1354,6 +1354,10 @@
             <translation>Något gick fel.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>En säkerhetskopiering har väntat sedan %1. Den startar av sig själv när %2 kan nås igen.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>En säkerhetskopiering har väntat sedan %1. Den startar av sig själv när du ansluter %2.</translation>
         </message>

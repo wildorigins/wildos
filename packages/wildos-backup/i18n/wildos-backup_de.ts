@@ -1354,6 +1354,10 @@
             <translation>Es ist ein Fehler aufgetreten.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Eine Sicherung wartet seit %1. Sie startet von selbst, sobald %2 wieder erreichbar ist.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Eine Sicherung wartet seit %1. Sie startet automatisch, wenn Sie %2 anschließen.</translation>
         </message>

@@ -1354,6 +1354,10 @@
             <translation>Kažkas nepavyko.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Atsarginė kopija laukia nuo %1. Ji prasidės pati, kai %2 vėl bus pasiekiamas.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Atsarginė kopija laukia nuo %1. Ji prasidės pati, kai prijungsite %2.</translation>
         </message>

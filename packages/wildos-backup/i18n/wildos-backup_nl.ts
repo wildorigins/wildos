@@ -1354,6 +1354,10 @@
             <translation>Er is iets misgegaan.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Er wacht een back-up sinds %1. Die start vanzelf zodra %2 weer bereikbaar is.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Er wacht een back-up sinds %1. Die start vanzelf als je %2 aansluit.</translation>
         </message>

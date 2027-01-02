@@ -1354,6 +1354,10 @@
             <translation>문제가 생겼습니다.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1부터 백업이 대기 중입니다. %2에 다시 연결할 수 있으면 저절로 시작됩니다.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>%1부터 백업이 대기 중입니다. %2을(를) 연결하면 자동으로 시작됩니다.</translation>
         </message>

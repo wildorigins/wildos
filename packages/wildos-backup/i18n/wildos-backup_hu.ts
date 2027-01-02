@@ -1354,6 +1354,10 @@
             <translation>Hiba történt.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Egy biztonsági mentés vár %1 óta. Magától elindul, amint a(z) %2 újra elérhető.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Egy biztonsági mentés %1 óta várakozik. Magától elindul, amint csatlakoztatja ezt: %2.</translation>
         </message>

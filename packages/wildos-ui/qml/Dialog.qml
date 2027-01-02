@@ -137,7 +137,14 @@ T.Dialog {
         }
     }
     // Once its buttons count as shown, which they don't before it opens.
-    onVisibleChanged: if (visible) Qt.callLater(giveAccessKeys)
+    onVisibleChanged: {
+        if (visible) {
+            // AccessKeys watches the keys from its first use on, which has to
+            // be before the first Enter here.
+            AccessKeys.enterUsed();
+            Qt.callLater(giveAccessKeys);
+        }
+    }
 
     parent: T.Overlay.overlay
     anchors.centerIn: parent

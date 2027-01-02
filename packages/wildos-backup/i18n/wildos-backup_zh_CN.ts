@@ -1354,6 +1354,10 @@
             <translation>出了点问题。</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>有一个备份自%1起一直在等待。当可以再次访问 %2 时，它会自动开始。</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>有一个备份自 %1 起一直在等待。插入 %2 后会自动开始。</translation>
         </message>

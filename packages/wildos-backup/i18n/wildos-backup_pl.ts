@@ -1354,6 +1354,10 @@
             <translation>Coś poszło nie tak.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Kopia zapasowa czeka od %1. Zacznie się sama, gdy %2 będzie znowu osiągalny.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Kopia zapasowa czeka od %1. Rozpocznie się sama, gdy podłączysz %2.</translation>
         </message>

@@ -1354,6 +1354,10 @@
             <translation>काहीतरी चुकले.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 पासून एक बॅकअप थांबला आहे. %2 पुन्हा पोहोचता आल्यावर तो आपोआप सुरू होईल.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>%1 पासून एक बॅकअप प्रतीक्षेत आहे. तुम्ही %2 जोडताच तो आपोआप सुरू होतो.</translation>
         </message>

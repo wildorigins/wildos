@@ -1354,6 +1354,10 @@
             <translation>Nekaj je šlo narobe.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Varnostna kopija čaka od %1. Začne se sama, ko bo %2 spet dosegljiv.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Varnostna kopija čaka od %1. Začne se sama, ko priključite %2.</translation>
         </message>

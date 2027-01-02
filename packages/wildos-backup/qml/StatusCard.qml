@@ -32,8 +32,9 @@ Panel {
         if (plugged.length === 0) {
             Drives.refresh();
         }
-        if (Drives.pluggedIn.length === 0) {
-            app.say(Drives.onNetwork ? qsTr("Your network drive isn't connected") : qsTr("Plug in your backup drive first"));
+        // Whether a NAS is back is for the run to find out.
+        if (Drives.pluggedIn.length === 0 && !Drives.onNetwork) {
+            app.say(qsTr("Plug in your backup drive first"));
             return;
         }
         Backup.backUpNow();
@@ -82,7 +83,8 @@ Panel {
             return last.reason || qsTr("Something went wrong.");
         case "missing": {
             const drive = Settings.drives.find(d => d.uuid === Settings.defaultDrive);
-            return qsTr("A backup has been waiting since %1. It starts by itself when you plug in %2.")
+            return (Drives.onNetwork ? qsTr("A backup has been waiting since %1. It starts by itself when %2 can be reached again.")
+                : qsTr("A backup has been waiting since %1. It starts by itself when you plug in %2."))
                 .arg(BackupStyle.whenInSentence(Backup.pendingSince)).arg(drive ? drive.name : qsTr("the drive"));
         }
         case "never": {
@@ -178,7 +180,7 @@ Panel {
                 onClicked: card.app.navigate("restore")
             }
             BoardButton {
-                visible: card.variant !== "running" && card.variant !== "missing"
+                visible: card.variant !== "running" && (card.variant !== "missing" || Drives.onNetwork)
                 kind: "primary"
                 text: card.variant === "failed" ? qsTr("Try again") : qsTr("Back up now")
                 iconName: "refresh"

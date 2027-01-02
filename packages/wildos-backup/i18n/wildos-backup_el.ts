@@ -1354,6 +1354,10 @@
             <translation>Κάτι πήγε στραβά.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Ένα αντίγραφο ασφαλείας περιμένει από %1. Ξεκινά μόνο του όταν το %2 είναι ξανά προσβάσιμο.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Ένα αντίγραφο ασφαλείας περιμένει από τις %1. Ξεκινά αυτόματα όταν συνδέσετε %2.</translation>
         </message>

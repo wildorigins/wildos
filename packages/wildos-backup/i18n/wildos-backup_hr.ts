@@ -1354,6 +1354,10 @@
             <translation>Nešto je pošlo po zlu.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Sigurnosna kopija čeka od %1. Pokrenut će se sama kad %2 opet bude dostupan.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Sigurnosna kopija čeka od %1. Pokreće se sama kad priključite %2.</translation>
         </message>

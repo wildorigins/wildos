@@ -1354,6 +1354,10 @@
             <translation>問題が発生しました。</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 からバックアップが待機しています。%2 に再びアクセスできるようになると、自動的に始まります。</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>%1 からバックアップが待機しています。%2 を接続すると自動的に開始されます。</translation>
         </message>

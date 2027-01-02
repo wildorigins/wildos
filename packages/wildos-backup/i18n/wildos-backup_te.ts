@@ -1354,6 +1354,10 @@
             <translation>ఏదో తప్పు జరిగింది.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 నుండి ఒక బ్యాకప్ వేచి ఉంది. %2 మళ్లీ అందుబాటులోకి వచ్చినప్పుడు అది తనంతట తానే మొదలవుతుంది.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>%1 నుండి ఒక బ్యాకప్ వేచి ఉంది. మీరు %2 ప్లగ్ ఇన్ చేసినప్పుడు అది దానంతట అదే ప్రారంభమవుతుంది.</translation>
         </message>

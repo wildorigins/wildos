@@ -1354,6 +1354,10 @@
             <translation>เกิดข้อผิดพลาดบางอย่าง</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>มีการสำรองข้อมูลรออยู่ตั้งแต่ %1 จะเริ่มเองเมื่อเข้าถึง %2 ได้อีกครั้ง</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>มีการสำรองข้อมูลที่รออยู่ตั้งแต่ %1 จะเริ่มเองเมื่อคุณเสียบ%2</translation>
         </message>

@@ -1354,6 +1354,10 @@
             <translation>Alguna cosa ha anat malament.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Hi ha una còpia esperant des de %1. Començarà sola quan es pugui tornar a accedir a %2.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Hi ha una còpia esperant des de %1. Començarà soles quan connectis %2.</translation>
         </message>

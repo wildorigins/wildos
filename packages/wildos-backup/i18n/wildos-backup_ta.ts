@@ -1354,6 +1354,10 @@
             <translation>ஏதோ தவறு நடந்தது.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>%1 முதல் ஒரு காப்புப்பிரதி காத்திருக்கிறது. %2 மீண்டும் அணுகக்கூடியதாகும்போது அது தானாகவே தொடங்கும்.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>%1 முதல் ஒரு காப்புப் பிரதி காத்திருக்கிறது. நீங்கள் %2 ஐ இணைத்தவுடன் அது தானாகத் தொடங்கும்.</translation>
         </message>

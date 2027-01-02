@@ -1354,6 +1354,10 @@
             <translation>Đã xảy ra lỗi.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Một bản sao lưu đang chờ từ %1. Bản sao lưu tự bắt đầu khi có thể truy cập lại %2.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Một bản sao lưu đang chờ từ %1. Bản sao lưu tự bắt đầu khi bạn cắm %2.</translation>
         </message>

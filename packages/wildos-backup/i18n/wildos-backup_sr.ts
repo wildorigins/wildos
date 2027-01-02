@@ -1354,6 +1354,10 @@
             <translation>Нешто је пошло наопако.</translation>
         </message>
         <message>
+            <source>A backup has been waiting since %1. It starts by itself when %2 can be reached again.</source>
+            <translation>Резервна копија чека од %1. Покренуће се сама када %2 поново буде доступан.</translation>
+        </message>
+        <message>
             <source>A backup has been waiting since %1. It starts by itself when you plug in %2.</source>
             <translation>Резервна копија чека од %1. Покреће се сама када прикључите %2.</translation>
         </message>
