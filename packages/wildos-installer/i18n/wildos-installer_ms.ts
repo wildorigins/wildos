@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Gantikan satu partisyen</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Menggantikan satu partisyen dengan %1.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 dan program Windows memerlukan %2. Berikan %1 lebih banyak ruang, atau matikan program Windows dalam “Persediaan anda”.</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>%1 dan setiap fail di dalamnya dipadamkan.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>%1 dan %2 fail di dalamnya dipadamkan.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 mendapat %2 untuk sistemnya dan program Windows, serta %3 untuk fail anda.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Pilih partisyen dan kegunaan setiap satunya. Untuk pengguna berpengalaman.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Salin dahulu apa-apa yang ingin anda simpan.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>Berapa banyak ruang untuk %1?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>Sedang digunakan. Keluarkannya dalam Fail, kemudian mulakan pemasang semula.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>Ia sebahagian daripada volum yang lebih besar.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Kekalkan %1 dan tambah %2</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Tidak tersedia sehingga tetapan Windows dalam “PC ini” diubah.</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Tiada apa-apa lagi pada cakera ini dipadamkan.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Terkecil, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Sistem pada cakera ini bermula daripadanya.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Yang ini tidak boleh diganti</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>Ini ialah cakera %1 dengan sistem lain padanya.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Jenis cakera lama ini (MBR) tiada ruang untuk partisyen tambahan yang %1 perlukan.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>Terlalu kecil. %1 memerlukan %2.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Gunakan seluruh cakera</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>Partisyen mana yang patut digantikan oleh %1?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Anda memilih partisyen. Ia dipadamkan, %1 mengambil tempatnya dan yang lain kekal.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -630,6 +680,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Paling sesuai jika anda tidak lagi memerlukan Windows. Semua pada cakera akan dipadamkan, jadi salin dahulu fail anda ke pemacu USB atau storan dalam talian. Wild OS mendapat seluruh cakera.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Gantikan satu partisyen</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Terbaik jika anda sudah membuat partisyen untuk Wild OS, atau mahu ia menggantikan sistem lain. Anda memilih satu partisyen dan hanya itu yang dipadamkan. Semua yang Wild OS perlukan masuk ke dalamnya.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2224,6 +2282,11 @@ Tiada output daripada arahan.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Di sebelah sistem yang satu lagi, yang dikecilkan kepada %1</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>Menggantikan %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

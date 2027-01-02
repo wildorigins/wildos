@@ -182,7 +182,10 @@ Item {
             color: UI.Style.inkSubtle
         }
         UI.Label {
-            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
             text: page.atTop ? qsTr("No videos in your Videos folder yet") : qsTr("No videos in this folder")
             size: 16
             font.weight: UI.Style.weightSemiBold

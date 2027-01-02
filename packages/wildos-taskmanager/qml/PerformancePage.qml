@@ -112,23 +112,41 @@ Item {
             width: detail.width - 2 * x
             spacing: 12
 
-            RowLayout {
+            GridLayout {
+                id: heading
+                // The model's name goes under the title where the two and the
+                // switch don't fit in one line.
+                readonly property bool stacked: width < titleLabel.implicitWidth + (coreSwitch.visible ? coreSwitch.implicitWidth : 0) + 180 * UI.Style.textScale
                 Layout.fillWidth: true
-                spacing: 14
+                columnSpacing: 14
+                rowSpacing: 4
 
                 UI.Label {
+                    id: titleLabel
+                    Layout.row: 0
+                    Layout.column: 0
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: heading.stacked ? Number.POSITIVE_INFINITY : Math.ceil(implicitWidth)
                     text: page.info.title || ""
                     size: 22
                     font.weight: UI.Style.weightSemiBold
                 }
 
                 UI.Label {
+                    Layout.row: heading.stacked ? 1 : 0
+                    Layout.column: heading.stacked ? 0 : 1
+                    Layout.columnSpan: heading.stacked ? 2 : 1
                     Layout.fillWidth: true
                     text: page.info.subtitle || ""
                     color: UI.Style.inkStatus
                 }
 
                 Segmented {
+                    id: coreSwitch
+                    readonly property bool below: heading.width < titleLabel.implicitWidth + implicitWidth + heading.columnSpacing
+                    Layout.row: below ? 2 : 0
+                    Layout.column: below ? 0 : heading.stacked ? 1 : 2
+                    Layout.columnSpan: below ? 2 : 1
                     visible: page.current === "cpu"
                     options: [qsTr("Overall"), qsTr("Each core")]
                     currentIndex: page.eachCore ? 1 : 0

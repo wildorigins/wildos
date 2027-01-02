@@ -516,6 +516,12 @@ QLabel#wildNote {
     border: 2px solid #eef1f8;
 }
 
+/* The partitions under "Replace a partition": the same card, one step down. */
+#ChoicePage Calamares--Widgets--PrettyRadioButton[row="true"] {
+    border-radius: 9px;
+    background-color: transparent;
+}
+
 /* An alongside choice blocked by a Windows setting stays visible. */
 #ChoicePage Calamares--Widgets--PrettyRadioButton:disabled {
     background-color: rgba(255, 255, 255, 0.02);

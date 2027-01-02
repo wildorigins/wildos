@@ -113,7 +113,8 @@ FocusScope {
             }
             UI.Button {
                 visible: page.source.count > 0
-                text: qsTr("Slideshow")
+                text: page.narrow ? "" : qsTr("Slideshow")
+                Accessible.name: qsTr("Slideshow")
                 iconName: "play"
                 onClicked: page.slideshowRequested()
             }

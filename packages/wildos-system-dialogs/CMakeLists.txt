@@ -41,7 +41,7 @@ qt_add_qml_module(wildos-dialogs
         src/updaterestart.cpp src/updaterestart.h
         src/lockupdates.cpp src/lockupdates.h
         src/session.cpp src/session.h
-        src/devices.cpp src/phoneready.cpp src/devices.h
+        src/devices.cpp src/phoneready.cpp src/speakers.cpp src/speakers.h src/devices.h
         src/installs.cpp src/installs.h
         src/networknotice.cpp src/networknotice.h
         src/signinnotice.cpp src/signinnotice.h
@@ -82,6 +82,10 @@ if(WILDOS_DIALOGS_TESTS)
     target_include_directories(phoneready-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(phoneready-test PRIVATE Qt6::Core Qt6::DBus Qt6::Test)
     add_test(NAME phoneready COMMAND dbus-run-session -- $<TARGET_FILE:phoneready-test>)
+    qt_add_executable(speakers-test tests/speakers_test.cpp src/speakers.cpp src/speakers.h)
+    target_include_directories(speakers-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(speakers-test PRIVATE Qt6::Core Qt6::DBus Qt6::Test)
+    add_test(NAME speakers COMMAND dbus-run-session -- $<TARGET_FILE:speakers-test>)
     # Plays Ganger, KDE's sign-out and logind, on buses of its own.
     qt_add_executable(leaving-test tests/leaving_test.cpp src/security.cpp src/security.h src/session.cpp src/session.h)
     target_include_directories(leaving-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

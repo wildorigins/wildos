@@ -101,6 +101,8 @@ WPage {
         const place = mode === "alongside"
             ? windows ? qsTr("Beside Windows, which shrinks to %1").arg(gb(plan.otherSize || 0))
                       : qsTr("Beside the other system, which shrinks to %1").arg(gb(plan.otherSize || 0))
+            //: %1 is the name of a partition, such as "Data".
+            : mode === "replace" ? qsTr("In place of %1").arg(erased[0] || "")
             : mode === "erase" ? windows ? qsTr("In place of Windows") : qsTr("The whole disk")
             : qsTr("The partitions you set up");
         //: %1 is where Wild OS goes, such as "In place of Windows".
@@ -160,7 +162,9 @@ WPage {
                 : page.mode !== "alongside" && page.erased.length ? page.erased.join(", ") : qsTr("Nothing")
             description: page.mode === "erase" && page.other !== ""
                 ? page.windows ? qsTr("Including Windows and all its files and programs.")
-                               : qsTr("Including the other system and all its files.") : ""
+                               : qsTr("Including the other system and all its files.")
+                // Names can repeat on a disk; this is the one the cards showed.
+                : page.mode === "replace" ? qsTr("%1, %2").arg(page.plan.eraseNode).arg(page.gb(page.plan.eraseSize)) : ""
             step: page.diskStep
         }
         Line {

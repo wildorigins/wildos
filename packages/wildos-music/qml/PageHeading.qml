@@ -12,12 +12,15 @@ Item {
     property string subtitle
     default property alias actions: actionRow.data
 
-    implicitHeight: column.implicitHeight + 28 + 18
+    // The buttons go under the title when they leave it no room.
+    readonly property bool stacked: actionRow.naturalWidth > 0 && width - 72 - actionRow.naturalWidth < Math.min(160, titleLabel.implicitWidth)
+
+    implicitHeight: column.implicitHeight + (stacked ? 12 + actionRow.implicitHeight : 0) + 28 + 18
 
     ColumnLayout {
         id: column
         anchors.left: parent.left
-        anchors.right: actionRow.left
+        anchors.right: heading.stacked ? parent.right : actionRow.left
         anchors.top: parent.top
         anchors.leftMargin: 28
         anchors.rightMargin: 16
@@ -25,6 +28,7 @@ Item {
         spacing: 4
 
         UI.Label {
+            id: titleLabel
             Layout.fillWidth: true
             text: heading.title
             size: 28
@@ -40,11 +44,18 @@ Item {
         }
     }
 
-    Row {
+    Flow {
         id: actionRow
-        anchors.right: parent.right
-        anchors.rightMargin: 28
-        anchors.bottom: column.bottom
+        readonly property real naturalWidth: {
+            let sum = 0;
+            for (let i = 0; i < children.length; ++i) {
+                sum += children[i].visible && children[i].width > 0 ? children[i].width + spacing : 0;
+            }
+            return Math.ceil(Math.max(0, sum - spacing));
+        }
+        width: heading.stacked ? Math.min(naturalWidth, heading.width - 56) : naturalWidth
+        x: heading.stacked ? 28 : parent.width - 28 - width
+        y: heading.stacked ? column.y + column.height + 12 : column.y + column.height - height
         spacing: 8
     }
 }

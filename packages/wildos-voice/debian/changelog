@@ -1,3 +1,10 @@
+wildos-voice (0.1.22) trixie; urgency=medium
+
+  * The microphone's name at the top right is shown in full again, and not
+    cut off at the window's edge.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
+
 wildos-voice (0.1.21) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

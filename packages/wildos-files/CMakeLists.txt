@@ -123,7 +123,7 @@ if(WILDOS_FILES_TESTS)
     add_test(NAME sharer COMMAND sharer-test)
     # On Files' own code, everything but its main(). The sidebar's needs an
     # installed wildos-ui.
-    foreach(name sidebar siteicon)
+    foreach(name sidebar siteicon searchwalk)
         qt_add_executable(${name}-test tests/${name}_test.cpp)
         target_sources(${name}-test PRIVATE $<FILTER:$<TARGET_OBJECTS:wildos-files>,EXCLUDE,/main\\.cpp\\.>)
         target_include_directories(${name}-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

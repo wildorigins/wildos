@@ -46,6 +46,7 @@ Rectangle {
                 font.weight: UI.Style.weightSemiBold
             }
             UI.Label {
+                Layout.maximumWidth: card.width * 0.5
                 text: qsTr("Made on this PC")
                 size: 12
                 color: UI.Style.inkMuted

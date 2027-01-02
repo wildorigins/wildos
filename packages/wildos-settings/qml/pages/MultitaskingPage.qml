@@ -243,12 +243,11 @@ PageScroll {
                         title: modelData.text
                         description: qsTr("Push the pointer against the middle of the edge")
 
-                        Row {
+                        Flow {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 8
 
                             UI.ComboBox {
-                                anchors.verticalCenter: parent.verticalCenter
                                 width: 190
                                 Accessible.name: edgeRow.modelData.text
                                 model: corners.actions
@@ -257,14 +256,14 @@ PageScroll {
                             }
 
                             UI.Label {
-                                anchors.verticalCenter: parent.verticalCenter
+                                height: holdKey.height
                                 text: qsTr("Hold")
                                 size: 13
                                 color: UI.Style.inkMuted
                             }
 
                             UI.ComboBox {
-                                anchors.verticalCenter: parent.verticalCenter
+                                id: holdKey
                                 Accessible.name: qsTr("%1, key to hold").arg(edgeRow.modelData.text)
                                 model: corners.keys
                                 currentIndex: Math.max(0, model.findIndex(o => o.value === edgeRow.edgeKey))

@@ -1,8 +1,16 @@
-wildos-settings (0.1.427) trixie; urgency=medium
+wildos-settings (0.1.428) trixie; urgency=medium
 
   * Opening the Windows desktop no longer freezes Settings while Windows starts.
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:25:54 +0000
+
+wildos-settings (0.1.427) trixie; urgency=medium
+
+  * Text, buttons and cards keep their places in long languages, with large
+    text and in narrow windows. Buttons go under the words they used to
+    squeeze into a column.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
 
 wildos-settings (0.1.426) trixie; urgency=medium
 

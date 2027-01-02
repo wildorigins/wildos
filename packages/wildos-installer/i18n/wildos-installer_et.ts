@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Asenda partitsioon</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Partitsiooni asemele tuleb %1.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 ja Windowsi programmid vajavad %2. Anna süsteemile %1 rohkem ruumi või lülita Windowsi programmid jaotises „Sinu seadistus“ välja.</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>%1 ja kõik seal olevad failid kustutatakse.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>%1 ja seal olevad failid (%2) kustutatakse.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 saab %2 endale ja Windowsi programmidele ning %3 sinu failidele.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Vali partitsioonid ja see, milleks igaüks on. Kogenud kasutajatele.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Kopeeri enne see, mida soovid alles jätta.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>Kui palju ruumi peaks %1 saama?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>Praegu kasutusel. Väljuta see rakenduses Failid ja käivita paigaldaja uuesti.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>See on osa suuremast köitest.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Jäta %1 alles ja lisa %2</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Pole saadaval enne, kui jaotises „See arvuti“ toodud Windowsi sätted on muudetud.</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Midagi muud sellelt kettalt ei kustutata.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Vähim, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Selle ketta süsteemid käivituvad sellelt.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Neid ei saa asendada</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>See on ketas (%1), millel on teised süsteemid.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Sellel vanemat tüüpi kettal (MBR) pole ruumi lisapartitsioonidele, mida %1 vajab.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>Liiga väike. %1 vajab %2.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Kasuta kogu ketast</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>Millise partitsiooni peaks %1 asendama?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Sina valid partitsiooni. See kustutatakse, %1 läheb selle asemele ja teised jäävad alles.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -632,6 +682,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Parim, kui sa Windowsi enam ei vaja. Kõik kettal olev kustutatakse, seega kopeeri oma failid enne USB-draivile või veebisalvestusruumi. Wild OS saab kogu ketta.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Asenda partitsioon</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Parim, kui oled Wild OS-i jaoks partitsiooni juba teinud või soovid seda mõne teise süsteemi asemele. Valid ühe partitsiooni ja ainult see kustutatakse. Kõik, mida Wild OS vajab, läheb selle sisse.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2228,6 +2286,11 @@ Käsul polnud väljundit.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Teise süsteemi kõrvale, selle uus suurus on %1</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>Asemele: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

@@ -18,6 +18,7 @@ Item {
 
     readonly property bool minimal: width < threshold
     property bool open: false
+    property real titleHeight: 34
     readonly property int buttonRoom: minimal ? 44 : 0
 
     // Ctrl+F and the search button: the box lives in the navigation.
@@ -89,7 +90,8 @@ Item {
     UI.IconButton {
         visible: pane.minimal && !pane.open
         x: 12
-        y: pane.nav.y + 8
+        // Level with the page's title, however tall its letters are.
+        y: pane.nav.y + 8 + Math.round((pane.titleHeight - 34) / 2)
         iconName: "list"
         tip: qsTr("Open navigation")
         onClicked: pane.open = true

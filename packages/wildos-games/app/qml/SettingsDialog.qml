@@ -225,8 +225,9 @@ UI.Dialog {
                 text: Say.engine(EpicAchievements?.statusText) + "\n" + qsTr("Sign in on Epic's page, select all the text it then shows, copy it, and choose Use the copied page.")
             }
 
-            Row {
+            Flow {
                 visible: EpicAchievements !== null
+                width: parent.width
                 spacing: 8
 
                 UI.Button {

@@ -38,7 +38,7 @@ Rectangle {
                 readonly property bool needsYou: modelData.state === "attention"
                 readonly property bool off: modelData.state === "off"
                 width: rowsColumn.width
-                height: 50
+                height: Math.max(50, Math.ceil(words.implicitHeight) + 12)
                 hoverEnabled: true
                 focusPolicy: Qt.StrongFocus
                 Accessible.role: Accessible.Button
@@ -76,6 +76,7 @@ Rectangle {
                     }
 
                     ColumnLayout {
+                        id: words
                         Layout.fillWidth: true
                         spacing: 1
 
@@ -118,6 +119,9 @@ Rectangle {
                         }
 
                         UI.Label {
+                            // The mark says it alone beside a button in a
+                            // narrow window.
+                            visible: !deviceRow.needsYou || deviceRow.modelData.action === "" || deviceRow.width > 440 * UI.Style.textScale
                             text: deviceRow.needsYou || deviceRow.off ? deviceRow.modelData.badge : qsTr("Working")
                             size: 12.5
                             color: deviceRow.needsYou ? card.amber : UI.Style.inkMuted

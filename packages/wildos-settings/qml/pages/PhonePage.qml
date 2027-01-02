@@ -102,10 +102,15 @@ PageScroll {
             width: parent.width
             spacing: 14
 
-            RowLayout {
+            GridLayout {
+                id: intro
+                // The button goes under the words in a narrow window.
+                readonly property bool narrow: width < 260 + linkButton.implicitWidth + 80
                 Layout.fillWidth: true
                 Layout.margins: 20
-                spacing: 18
+                columns: narrow ? 2 : 3
+                columnSpacing: 18
+                rowSpacing: 14
 
                 PhoneOutline {}
 
@@ -114,9 +119,12 @@ PageScroll {
                     spacing: 4
 
                     UI.Label {
+                        Layout.fillWidth: true
                         text: qsTr("Link your phone or another PC")
                         size: 18
                         font.weight: UI.Style.weightSemiBold
+                        wrapMode: Text.Wrap
+                        elide: Text.ElideNone
                     }
                     UI.Label {
                         Layout.fillWidth: true
@@ -142,6 +150,9 @@ PageScroll {
                 }
 
                 UI.Button {
+                    id: linkButton
+                    Layout.column: intro.narrow ? 1 : 2
+                    Layout.row: intro.narrow ? 1 : 0
                     kind: "primary"
                     text: qsTr("Link a device")
                     onClicked: pairDialog.start()

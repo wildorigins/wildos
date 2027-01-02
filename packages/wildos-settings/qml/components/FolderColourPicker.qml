@@ -7,7 +7,7 @@ import WildOS.UI as UI
 // from, as discs like the accent picker's. Picking one switches to the small
 // icon theme with folders in that colour (System.setFolderColour). The tenth
 // is any colour, from the colour picker (System.setFolderCustomColour).
-Row {
+Flow {
     id: picker
 
     property int size: 32

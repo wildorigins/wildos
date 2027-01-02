@@ -49,16 +49,25 @@ PageScroll {
 
     UI.Card {
         Layout.fillWidth: true
-        implicitHeight: 96
+        implicitHeight: Math.max(96, topRow.implicitHeight + 36)
 
-        RowLayout {
-            anchors.fill: parent
+        GridLayout {
+            id: topRow
+            // Wild OS above this PC when they don't fit side by side.
+            readonly property bool narrow: width < markRow.implicitWidth + renameThis.implicitWidth + 96 + 60 + 160
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
             anchors.leftMargin: 24
             anchors.rightMargin: 24
-            spacing: 18
+            columns: narrow ? 2 : 4
+            columnSpacing: 18
+            rowSpacing: 14
 
             // The mark, name and version, then a divider before this PC.
             RowLayout {
+                id: markRow
+                Layout.columnSpan: topRow.narrow ? 2 : 1
                 Layout.rightMargin: 6
                 spacing: 16
 
@@ -89,6 +98,7 @@ PageScroll {
                 }
 
                 Rectangle {
+                    visible: !topRow.narrow
                     Layout.preferredWidth: 1
                     Layout.preferredHeight: 52
                     color: UI.Style.divider
@@ -133,6 +143,8 @@ PageScroll {
             }
 
             UI.Button {
+                id: renameThis
+                Layout.columnSpan: topRow.narrow ? 2 : 1
                 text: qsTr("Rename this PC")
                 onClicked: renameDialog.open()
             }

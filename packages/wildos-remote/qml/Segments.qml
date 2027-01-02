@@ -76,6 +76,7 @@ Rectangle {
                 UI.Label {
                     id: segLabel
                     anchors.centerIn: parent
+                    width: Math.min(implicitWidth, parent.width - 8)
                     text: seg.modelData.text
                     size: 14
                     font.weight: seg.current ? UI.Style.weightSemiBold : UI.Style.weightMedium

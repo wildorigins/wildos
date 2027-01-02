@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Thay thế một phân vùng</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Thay thế một phân vùng bằng %1.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 và chương trình Windows cần %2. Hãy dành thêm chỗ cho %1 hoặc tắt chương trình Windows trong "Thiết lập của bạn".</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>%1 và mọi tệp trên đó sẽ bị xóa.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>%1 và %2 tệp trên đó sẽ bị xóa.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 có %2 cho hệ thống và chương trình Windows, cùng %3 cho các tệp của bạn.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Chọn phân vùng và mục đích của từng phân vùng. Dành cho người dùng có kinh nghiệm.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Trước tiên hãy sao chép những gì bạn muốn giữ.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>Dành bao nhiêu cho %1?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>Đang được sử dụng. Hãy đẩy nó ra trong Tệp, rồi mở lại trình cài đặt.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>Đây là một phần của ổ đĩa logic lớn hơn.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Giữ %1 và thêm %2</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Chưa dùng được cho đến khi thay đổi các cài đặt Windows nêu trong "PC này".</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Không có gì khác trên ổ đĩa này bị xóa.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Nhỏ nhất, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Các hệ thống trên ổ đĩa này khởi động từ đây.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Không thể thay thế những phân vùng này</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>Đây là ổ đĩa %1, trên đó có các hệ thống khác.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Loại ổ đĩa cũ này (MBR) không còn chỗ cho các phân vùng bổ sung mà %1 cần.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>Quá nhỏ. %1 cần %2.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Dùng toàn bộ ổ đĩa</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>%1 nên thay thế phân vùng nào?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Bạn chọn phân vùng. Phân vùng đó bị xóa, %1 vào thay chỗ và các phân vùng khác vẫn còn.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -630,6 +680,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Phù hợp nhất nếu bạn không còn dùng Windows. Mọi thứ trên ổ đĩa sẽ bị xóa, nên trước tiên hãy sao chép tệp của bạn sang ổ USB hoặc bộ nhớ trực tuyến. Wild OS sẽ dùng toàn bộ ổ đĩa.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Thay thế một phân vùng</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Phù hợp nhất nếu bạn đã tạo sẵn phân vùng cho Wild OS, hoặc muốn dùng nó thay cho một hệ thống khác. Bạn chọn một phân vùng và chỉ phân vùng đó bị xóa. Mọi thứ Wild OS cần đều nằm bên trong.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2224,6 +2282,11 @@ Không có đầu ra từ lệnh.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Bên cạnh hệ thống kia, được thu nhỏ còn %1</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>Thay cho %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

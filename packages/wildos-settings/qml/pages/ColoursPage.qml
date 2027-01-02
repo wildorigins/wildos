@@ -77,11 +77,15 @@ PageScroll {
             padding: 18
             clipContent: false
 
-            RowLayout {
-                spacing: 20
+            GridLayout {
+                width: parent.width
+                columns: width >= folders.implicitWidth + 160 ? 2 : 1
+                columnSpacing: 20
 
                 FolderColourPicker {
                     id: folders
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: implicitWidth
                     Layout.leftMargin: 5
                     Layout.topMargin: 5
                     Layout.bottomMargin: 5
@@ -91,6 +95,7 @@ PageScroll {
                     Layout.fillWidth: true
                     text: folders.nameOf(System.folderColour)
                     color: UI.Style.inkMuted
+                    wrapMode: Text.Wrap
                 }
             }
         }

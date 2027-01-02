@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>ఒక విభజనను భర్తీ చేయి</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>ఒక విభజన స్థానంలో %1ను ఇన్‌స్టాల్ చేస్తుంది.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1కు, Windows ప్రోగ్రామ్‌లకు %2 అవసరం. %1కు ఇంకా ఎక్కువ చోటు ఇవ్వండి, లేదా “మీ సెటప్”లో Windows ప్రోగ్రామ్‌లను ఆఫ్ చేయండి.</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>%1, అందులోని ప్రతి ఫైల్ చెరిపివేయబడతాయి.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>%1, అందులోని %2 ఫైల్‌లు చెరిపివేయబడతాయి.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1కు తన కోసం, Windows ప్రోగ్రామ్‌ల కోసం %2, మీ ఫైల్‌ల కోసం %3 లభిస్తుంది.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>విభజనలను, ప్రతి ఒక్కటి దేని కోసమో ఎంచుకోండి. అనుభవం ఉన్న వినియోగదారుల కోసం.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>మీరు ఉంచుకోవాలనుకునే ఏదైనా ముందుగా కాపీ చేయండి.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1కు ఎంత చోటు ఇవ్వాలి?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>ఇప్పుడు వాడుకలో ఉంది. ఫైల్స్‌లో దాన్ని ఎజెక్ట్ చేసి, ఇన్‌స్టాలర్‌ను మళ్లీ ప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>ఇది ఒక పెద్ద వాల్యూమ్‌లో భాగం.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>%1ను ఉంచి %2ను జోడించు</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>“ఈ PC”లోని Windows సెట్టింగ్‌లు మార్చే వరకు అందుబాటులో ఉండదు.</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>ఈ డిస్క్‌లో మరేదీ చెరిపివేయబడదు.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>అతి తక్కువ, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>ఈ డిస్క్‌లోని సిస్టమ్‌లు దీని నుండి ప్రారంభమవుతాయి.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>వీటిని భర్తీ చేయలేరు</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>ఇది %1 డిస్క్, దీనిలో ఇతర సిస్టమ్‌లు ఉన్నాయి.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>ఈ పాత రకం డిస్క్‌లో (MBR) %1కు అవసరమైన అదనపు విభజనలకు చోటు లేదు.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>చాలా చిన్నది. %1కు %2 అవసరం.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>మొత్తం డిస్క్‌ను ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>%1 ఏ విభజన స్థానంలోకి రావాలి?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>విభజనను మీరే ఎంచుకుంటారు. అది చెరిపివేయబడి, %1 దాని స్థానంలోకి వస్తుంది, మిగతావి అలాగే ఉంటాయి.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -632,6 +682,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>మీకు ఇక Windows అవసరం లేకపోతే ఇది ఉత్తమం. డిస్క్‌లోని ప్రతిదీ చెరిపివేయబడుతుంది, కాబట్టి ముందుగా మీ ఫైల్‌లను USB డ్రైవ్‌కు లేదా ఆన్‌లైన్ నిల్వకు కాపీ చేయండి. Wild OSకు మొత్తం డిస్క్ లభిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>ఒక విభజనను భర్తీ చేయండి</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>మీరు ఇప్పటికే Wild OS కోసం విభజన చేసి ఉంటే, లేదా వేరే సిస్టమ్ స్థానంలో ఇది కావాలంటే ఉత్తమం. మీరు ఒక విభజనను ఎంచుకుంటారు, అది మాత్రమే చెరిపివేయబడుతుంది. Wild OSకు కావలసినవన్నీ దాని లోపలికి వెళ్తాయి.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2228,6 +2286,11 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>మరో సిస్టమ్ పక్కన, అది %1కి తగ్గుతుంది</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>%1 స్థానంలో</translation>
         </message>
         <message>
             <source>In place of Windows</source>

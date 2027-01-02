@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Αντικατάσταση κατάτμησης</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Αντικαθιστά μια κατάτμηση με %1.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>Το %1 και τα προγράμματα Windows χρειάζονται %2. Δώστε περισσότερο χώρο στο %1 ή απενεργοποιήστε τα προγράμματα Windows στην ενότητα «Η ρύθμισή σας».</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>Διαγράφεται το %1 με όλα τα αρχεία του.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>Διαγράφεται το %1 με τα %2 αρχείων του.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>Το %1 παίρνει %2 για το ίδιο και τα προγράμματα Windows, και %3 για τα αρχεία σας.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Επιλέξτε κατατμήσεις και σε τι χρησιμεύει η καθεμία. Για έμπειρους χρήστες.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Αντιγράψτε πρώτα ό,τι θέλετε να κρατήσετε.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>Πόσο χώρο να πάρει το %1;</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>Χρησιμοποιείται τώρα. Κάντε εξαγωγή στα Αρχεία και ξεκινήστε ξανά το πρόγραμμα εγκατάστασης.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>Είναι τμήμα ενός μεγαλύτερου τόμου.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Διατήρηση %1 και προσθήκη %2</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Δεν είναι διαθέσιμο μέχρι να αλλάξουν οι ρυθμίσεις των Windows στην ενότητα «Αυτός ο υπολογιστής».</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Τίποτα άλλο σε αυτόν τον δίσκο δεν διαγράφεται.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Ελάχιστο, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Τα συστήματα αυτού του δίσκου ξεκινούν από εδώ.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Αυτές δεν μπορούν να αντικατασταθούν</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>Αυτός είναι ένας δίσκος %1 με άλλα συστήματα.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Αυτός ο παλαιότερος τύπος δίσκου (MBR) δεν έχει χώρο για τις επιπλέον κατατμήσεις που χρειάζεται το %1.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>Πολύ μικρή. Το %1 χρειάζεται %2.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Χρήση ολόκληρου του δίσκου</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>Ποια κατάτμηση να αντικαταστήσει το %1;</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Επιλέγετε εσείς την κατάτμηση. Διαγράφεται, το %1 μπαίνει στη θέση της και οι άλλες μένουν.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -632,6 +682,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Η καλύτερη επιλογή αν δεν χρειάζεστε πια τα Windows. Όλα στον δίσκο διαγράφονται, γι' αυτό αντιγράψτε πρώτα τα αρχεία σας σε μονάδα USB ή σε αποθηκευτικό χώρο στο Διαδίκτυο. Το Wild OS παίρνει ολόκληρο τον δίσκο.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Αντικατάσταση κατάτμησης</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Ιδανικό αν έχετε ήδη φτιάξει κατάτμηση για το Wild OS ή το θέλετε στη θέση άλλου συστήματος. Επιλέγετε μία κατάτμηση και διαγράφεται μόνο αυτή. Ό,τι χρειάζεται το Wild OS μπαίνει μέσα της.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2228,6 +2286,11 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Δίπλα στο άλλο σύστημα, που μικραίνει σε %1</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>Στη θέση: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

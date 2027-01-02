@@ -12,7 +12,9 @@ Rectangle {
 
     signal activated(string key)
 
-    implicitHeight: Math.max(72, words.implicitHeight, button.implicitHeight) + 44
+    // The button goes under the words where it would squeeze them.
+    readonly property bool stacked: width < 148 + button.width + 200 * UI.Style.textScale
+    implicitHeight: Math.max(72, words.implicitHeight + (stacked ? button.height + 12 : 0), button.implicitHeight) + 44
     radius: Metrics.radiusCard
 
     // Lightens under the pointer, as the list's rows do.
@@ -55,9 +57,9 @@ Rectangle {
         id: words
         anchors.left: icon.right
         anchors.leftMargin: 18
-        anchors.right: button.left
-        anchors.rightMargin: 18
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: card.stacked ? parent.right : button.left
+        anchors.rightMargin: card.stacked ? 22 : 18
+        y: Math.round((parent.height - height - (card.stacked ? button.height + 12 : 0)) / 2)
         spacing: 4
 
         UI.Label {
@@ -82,9 +84,8 @@ Rectangle {
 
     StoreButton {
         id: button
-        anchors.right: parent.right
-        anchors.rightMargin: 22
-        anchors.verticalCenter: parent.verticalCenter
+        x: card.stacked ? words.x : parent.width - width - 22
+        y: card.stacked ? words.y + words.height + 12 : Math.round((parent.height - height) / 2)
         look: "small"
         onDark: true
         app: own.app

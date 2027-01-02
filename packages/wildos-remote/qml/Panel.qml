@@ -14,7 +14,7 @@ T.Popup {
     anchors.centerIn: parent
     // The templates leave a popup's size to the style; this one has none.
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
-    implicitHeight: implicitContentHeight + topPadding + bottomPadding
+    implicitHeight: UI.Style.centred(Math.min(implicitContentHeight + topPadding + bottomPadding, parent ? parent.height - 32 : 2000), parent?.height)
     modal: true
     focus: true
     padding: 28

@@ -746,6 +746,7 @@ Item {
                                     }
                                     UI.Label {
                                         anchors.verticalCenter: parent.verticalCenter
+                                        width: parent.width
                                         visible: newTask.text.length === 0
                                         text: qsTr("Add a task")
                                         size: 13.5

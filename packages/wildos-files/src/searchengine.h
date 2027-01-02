@@ -25,8 +25,14 @@ struct SearchHit {
     QString relativeDir;
 };
 
-// What a search knows about a file from its listing.
-SearchItem searchItemFor(const KFileItem &item);
+// What a search knows about a file from its listing. Finding its type can
+// mean opening it, so that is only done when the search needs the type.
+SearchItem searchItemFor(const KFileItem &item, bool needsType = true);
+
+// Folders the system makes up as they are read: /proc, /sys, /dev and /run.
+// What is in them are not files anybody keeps, and reading some of them
+// never ends, so a search leaves them out.
+bool isMadeUpFolder(const QString &path);
 
 // One search through a folder and the folders inside it. With Baloo's
 // index switched on for the folder it asks the index, which answers at
@@ -60,6 +66,7 @@ Q_SIGNALS:
 private:
     void startIndexed();
     void startWalk();
+    void walkNext();
     void onWalkEntries(KIO::Job *job, const QList<KIO::UDSEntry> &entries);
     void onIndexEntries(KIO::Job *job, const QList<KIO::UDSEntry> &entries);
     void onScanned(int id, bool matched);
@@ -78,6 +85,11 @@ private:
     bool m_done = false;
     int m_count = 0;
     QPointer<KIO::ListJob> m_job;
+    // Folders still to walk, from the one searched, and the one being
+    // walked now; empty is the searched folder itself.
+    QStringList m_walks;
+    QString m_walk;
+    bool m_needsType = false;
     ContentScanner *m_scanner = nullptr;
     QHash<int, SearchHit> m_waiting;
     int m_nextId = 0;

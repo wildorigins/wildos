@@ -13,7 +13,8 @@ T.Popup {
     property bool onePageOnly: false
 
     width: 300
-    height: Math.min(implicitHeight, parent.height - 16)
+    height: Math.min(implicitHeight, parent.Window.height - 2 * margins)
+    margins: 8
     implicitHeight: column.implicitHeight + 32
     padding: 16
     closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutsideParent

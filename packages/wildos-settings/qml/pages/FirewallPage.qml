@@ -247,11 +247,13 @@ PageScroll {
             }
         }
 
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
             Layout.topMargin: 4
             Layout.bottomMargin: -4
-            spacing: 12
+            columns: page.width >= allowButton.implicitWidth + 260 * UI.Style.textScale ? 2 : 1
+            columnSpacing: 12
+            rowSpacing: 8
 
             SectionTitle {
                 Layout.fillWidth: true
@@ -259,6 +261,7 @@ PageScroll {
             }
 
             UI.Button {
+                id: allowButton
                 implicitHeight: 32
                 iconName: "plus"
                 text: qsTr("Allow an app or port")

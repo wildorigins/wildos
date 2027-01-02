@@ -72,11 +72,15 @@ export XDG_RUNTIME_DIR=/run/user/0
 [ -e /run/dbus/pid ] || dbus-daemon --system --fork
 pgrep polkitd >/dev/null || { /usr/lib/polkit-1/polkitd --no-debug >/dev/null 2>&1 & sleep 1; }
 
+plugins=/usr/lib/x86_64-linux-gnu/qt6/plugins/generic
+# tools/check-layout.py brings the probe built already.
+if [ ! -e $plugins/libwildosprobe.so ]; then
 cmake -S "$here" -B /tmp/probe -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build /tmp/probe >/tmp/probe.log 2>&1 || { cat /tmp/probe.log; exit 1; }
-install -D /tmp/probe/libwildosprobe.so /usr/lib/x86_64-linux-gnu/qt6/plugins/generic/libwildosprobe.so
+install -D /tmp/probe/libwildosprobe.so $plugins/libwildosprobe.so
+fi
 
-pgrep Xvfb >/dev/null || { Xvfb :7 -screen 0 1280x800x24 >/dev/null 2>&1 & sleep 1; }
+pgrep Xvfb >/dev/null || { Xvfb :7 -screen 0 ${WILDOS_CHECK_SCREEN:-1280x800}x24 >/dev/null 2>&1 & sleep 1; }
 export DISPLAY=:7
 # Without a window manager the installer does not get the whole screen.
 pgrep openbox >/dev/null || { openbox >/dev/null 2>&1 & sleep 1; }

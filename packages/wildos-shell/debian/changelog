@@ -1,3 +1,10 @@
+wildos-shell (0.1.171) trixie; urgency=medium
+
+  * A taskbar that hides itself comes back when the pointer rests at the edge
+    of the screen, in a virtual machine and over a remote desktop too (#1002).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:25:09 +0000
+
 wildos-shell (0.1.170) trixie; urgency=medium
 
   * Maximised and snapped windows can have gaps around them, off until turned on

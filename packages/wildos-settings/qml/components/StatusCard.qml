@@ -129,8 +129,9 @@ Rectangle {
             }
         }
 
-        Row {
+        Flow {
             id: actionRow
+            Layout.fillWidth: card.stacked
             Layout.row: card.stacked ? 1 : 0
             Layout.column: card.stacked ? 1 : 2
             spacing: 8

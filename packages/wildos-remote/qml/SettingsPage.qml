@@ -32,7 +32,8 @@ Item {
             spacing: 14
 
             UI.Label {
-                Layout.preferredHeight: 44
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.max(44, implicitHeight)
                 text: qsTr("Settings")
                 size: 26
                 font.weight: UI.Style.weightBold

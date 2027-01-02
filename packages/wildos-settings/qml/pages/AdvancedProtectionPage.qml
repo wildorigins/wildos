@@ -993,14 +993,15 @@ PageScroll {
                     onSwitched: on => Advanced.set("panic_key", on)
 
                     extra: Rectangle {
-                        width: 150
-                        height: 32
+                        width: Math.max(150, panicKeys.implicitWidth + 20)
+                        height: Math.max(32, panicKeys.implicitHeight + 8)
                         radius: 6
                         color: UI.Style.tone(0.05)
                         border.width: 1
                         border.color: UI.Style.tone(0.10)
 
                         UI.Label {
+                            id: panicKeys
                             anchors.left: parent.left
                             anchors.leftMargin: 10
                             anchors.verticalCenter: parent.verticalCenter
@@ -1012,9 +1013,13 @@ PageScroll {
             }
         }
 
-        RowLayout {
+        GridLayout {
+            id: resetRow
             Layout.fillWidth: true
-            spacing: 10
+            readonly property bool narrow: page.width < resetButton.implicitWidth + 300 * UI.Style.textScale
+            columns: narrow ? 2 : 3
+            columnSpacing: 10
+            rowSpacing: 10
 
             PathIcon {
                 name: "info-round"
@@ -1032,6 +1037,9 @@ PageScroll {
             }
 
             UI.Button {
+                id: resetButton
+                Layout.column: resetRow.narrow ? 1 : 2
+                Layout.row: resetRow.narrow ? 1 : 0
                 implicitHeight: 32
                 text: qsTr("Reset to defaults")
                 enabled: page.ready

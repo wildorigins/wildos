@@ -177,7 +177,9 @@ Panel {
 
             RowLayout {
                 id: waiting
-                anchors.centerIn: parent
+                x: Math.round((parent.width - width) / 2)
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, parent.width - 32)
                 spacing: 10
 
                 UI.Spinner {
@@ -185,6 +187,9 @@ Panel {
                     color: UI.Style.inkMuted
                 }
                 UI.Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    elide: Text.ElideNone
                     text: qsTr("Waiting for a drive. Plug one in and it shows up here.")
                     size: 13
                     color: UI.Style.inkMuted

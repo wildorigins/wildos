@@ -25,7 +25,9 @@
 #include <QUrlQuery>
 #include <QWaitCondition>
 
+#include <algorithm>
 #include <atomic>
+#include <sys/stat.h>
 #include <sys/xattr.h>
 
 namespace
@@ -103,7 +105,20 @@ QStringList readTags(const QString &path)
 }
 }
 
-SearchItem searchItemFor(const KFileItem &item)
+bool isMadeUpFolder(const QString &path)
+{
+    static const QStringList roots = {QStringLiteral("/proc"), QStringLiteral("/sys"), QStringLiteral("/dev"), QStringLiteral("/run")};
+    const QString clean = QDir::cleanPath(path);
+    // Drives plugged in are under here on some systems.
+    if (clean == QLatin1String("/run/media") || clean.startsWith(QLatin1String("/run/media/"))) {
+        return false;
+    }
+    return std::any_of(roots.cbegin(), roots.cend(), [&clean](const QString &root) {
+        return clean == root || clean.startsWith(root + QLatin1Char('/'));
+    });
+}
+
+SearchItem searchItemFor(const KFileItem &item, bool needsType)
 {
     SearchItem s;
     s.fileName = item.url().fileName();
@@ -114,7 +129,13 @@ SearchItem searchItemFor(const KFileItem &item)
     s.folder = parent.isLocalFile() ? parent.toLocalFile() : parent.toDisplayString(QUrl::PreferLocalFile);
     s.isDir = item.isDir();
     s.isLink = item.isLink();
-    s.mime = item.determineMimeType().name();
+    if (s.isDir) {
+        s.mime = QStringLiteral("inode/directory");
+    } else if (needsType && item.isLocalFile() && isMadeUpFolder(item.localPath())) {
+        s.mime = QMimeDatabase().mimeTypeForFile(s.fileName, QMimeDatabase::MatchExtension).name();
+    } else if (needsType) {
+        s.mime = item.determineMimeType().name();
+    }
     s.size = s.isDir ? 0 : qint64(item.size());
     s.modified = item.time(KFileItem::ModificationTime);
     return s;
@@ -376,16 +397,64 @@ void SearchJob::startWalk()
         connect(m_scanner, &ContentScanner::drained, this, &SearchJob::checkDone);
         m_scanner->start(QThread::LowPriority);
     }
+    m_needsType = m_contents || m_query.asksForType();
     m_listing = true;
-    m_job = KIO::listRecursive(m_folder, KIO::HideProgressInfo, m_hidden ? KIO::ListJob::ListFlags(KIO::ListJob::ListFlag::IncludeHidden) : KIO::ListJob::ListFlags());
-    connect(m_job, &KIO::ListJob::entries, this, &SearchJob::onWalkEntries);
-    connect(m_job, &KJob::result, this, [this] {
+    const QString path = m_folder.isLocalFile() ? QDir::cleanPath(m_folder.toLocalFile()) : QString();
+    if (path == QLatin1String("/")) {
+        // The whole system disk, one folder at a time, so the made-up ones
+        // can be left out. What is straight inside it, those included, is
+        // found by name like anything else.
+        const auto filters = QDir::AllEntries | QDir::System | QDir::NoDotAndDotDot | (m_hidden ? QDir::Hidden : QDir::Filters());
+        const QFileInfoList top = QDir(path).entryInfoList(filters, QDir::Name);
+        KIO::UDSEntryList entries;
+        for (const QFileInfo &info : top) {
+            KIO::UDSEntry entry;
+            entry.fastInsert(KIO::UDSEntry::UDS_NAME, info.fileName());
+            entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, info.isDir() ? S_IFDIR : S_IFREG);
+            entry.fastInsert(KIO::UDSEntry::UDS_SIZE, info.size());
+            entry.fastInsert(KIO::UDSEntry::UDS_MODIFICATION_TIME, info.lastModified().toSecsSinceEpoch());
+            if (info.isSymLink()) {
+                entry.fastInsert(KIO::UDSEntry::UDS_LINK_DEST, info.symLinkTarget());
+            }
+            entries.append(entry);
+            if (info.isDir() && !info.isSymLink() && !isMadeUpFolder(info.filePath())) {
+                m_walks.append(info.fileName());
+            }
+        }
+        if (QFileInfo(QStringLiteral("/run/media")).isDir()) {
+            m_walks.append(QStringLiteral("run/media"));
+        }
+        // Not before the caller is ready to hear about them.
+        QMetaObject::invokeMethod(this, [this, entries] {
+            onWalkEntries(nullptr, entries);
+            if (!m_done) {
+                walkNext();
+            }
+        }, Qt::QueuedConnection);
+        return;
+    }
+    m_walks.append(QString());
+    walkNext();
+}
+
+void SearchJob::walkNext()
+{
+    if (m_walks.isEmpty()) {
         m_listing = false;
         if (m_scanner) {
             m_scanner->close();
         }
         checkDone();
-    });
+        return;
+    }
+    m_walk = m_walks.takeFirst();
+    QUrl folder = m_folder;
+    if (!m_walk.isEmpty()) {
+        folder.setPath(withSlash(m_folder.path()) + m_walk);
+    }
+    m_job = KIO::listRecursive(folder, KIO::HideProgressInfo, m_hidden ? KIO::ListJob::ListFlags(KIO::ListJob::ListFlag::IncludeHidden) : KIO::ListJob::ListFlags());
+    connect(m_job, &KIO::ListJob::entries, this, &SearchJob::onWalkEntries);
+    connect(m_job, &KJob::result, this, &SearchJob::walkNext);
 }
 
 void SearchJob::onWalkEntries(KIO::Job *, const QList<KIO::UDSEntry> &entries)
@@ -401,10 +470,11 @@ void SearchJob::onWalkEntries(KIO::Job *, const QList<KIO::UDSEntry> &entries)
         if (m_done) {
             return;
         }
-        const QString relative = entry.stringValue(KIO::UDSEntry::UDS_NAME);
-        if (relative == QStringLiteral(".") || relative == QStringLiteral("..")) {
+        const QString name = entry.stringValue(KIO::UDSEntry::UDS_NAME);
+        if (name == QStringLiteral(".") || name == QStringLiteral("..")) {
             continue;
         }
+        const QString relative = m_walk.isEmpty() ? name : m_walk + QLatin1Char('/') + name;
         const auto slash = relative.lastIndexOf(QLatin1Char('/'));
         const QString leaf = relative.mid(slash + 1);
         if (isSystemName(leaf) || inRecycleBin(relative)) {
@@ -416,13 +486,13 @@ void SearchJob::onWalkEntries(KIO::Job *, const QList<KIO::UDSEntry> &entries)
         copy.replace(KIO::UDSEntry::UDS_NAME, leaf);
         const KFileItem item(copy, url, false, false);
         const QString dir = slash < 0 ? QString(QLatin1String("")) : relative.left(slash);
-        const SearchItem info = searchItemFor(item);
+        const SearchItem info = searchItemFor(item, m_needsType);
         switch (m_query.match(info, &quick)) {
         case SearchMatch::Yes:
             add(item, dir);
             break;
         case SearchMatch::Unknown:
-            if (m_scanner && item.isLocalFile()) {
+            if (m_scanner && item.isLocalFile() && !isMadeUpFolder(item.localPath())) {
                 const int id = m_nextId++;
                 m_waiting.insert(id, {item, dir});
                 m_scanner->add(id, info, item.localPath());
