@@ -1,3 +1,10 @@
+wildos-settings (0.1.424) trixie; urgency=medium
+
+  * Updates that wait for a restart wait their turn when something else is
+    installing, instead of failing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 11:27:48 +0000
+
 wildos-settings (0.1.423) trixie; urgency=medium
 
   * Updates to the parts the desktop is using (Qt, KWin, the taskbar, drivers,

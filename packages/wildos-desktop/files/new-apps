@@ -17,6 +17,7 @@ set -eu
 LIST=${WILDOS_NEW_APPS_LIST:-/usr/share/wildos/new-apps}
 GIVEN=${WILDOS_NEW_APPS_GIVEN:-/var/lib/wildos/new-apps-given}
 REPLACED=${WILDOS_REPLACED_APPS:-/var/lib/wildos/replaced-apps}
+AT_RESTART=${WILDOS_AT_RESTART:-/usr/libexec/wildos/updates-at-restart}
 DPKG_LOGS=${WILDOS_DPKG_LOGS:-/var/log/dpkg.log /var/log/dpkg.log.1}
 
 installed() {
@@ -76,6 +77,11 @@ while read -r app old <&3; do
     grep -qsxF "$app" "$GIVEN" && continue
     if [ "${1:-}" = --mark ] || installed "$app" || removed_before "$app"; then
         mark "$app"
+        continue
+    fi
+    # A newer Qt, say, which waits for the next restart or shutdown. The app
+    # goes in after that.
+    if [ -x "$AT_RESTART" ] && "$AT_RESTART" replaces "$app"; then
         continue
     fi
     # No internet, or shutting down: the rest can wait for the next time.
