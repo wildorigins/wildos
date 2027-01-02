@@ -50,6 +50,10 @@ Item {
             readonly property QtObject screen: modelData ? modelData : (rows.screens.length > 0 ? rows.screens[0] : null)
             readonly property string title: modelData ? modelData.label : qsTr("All screens")
 
+            WheelNotch {
+                id: sunNotch
+            }
+
             y: index * (rows.captionHeight + 32)
             width: rows.width
             height: rows.captionHeight + 44
@@ -92,9 +96,12 @@ Item {
                 height: 32
                 acceptedButtons: Qt.NoButton
                 onWheel: wheel => {
-                    const delta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : -wheel.angleDelta.x;
-                    rows.quick.stepBrightness(delta, entry.modelData ? entry.modelData.displayName : "");
-                    rows.adjusted();
+                    const angle = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : -wheel.angleDelta.x;
+                    const notches = sunNotch.take(angle);
+                    if (notches !== 0) {
+                        rows.quick.stepBrightness(notches, entry.modelData ? entry.modelData.displayName : "");
+                        rows.adjusted();
+                    }
                 }
 
                 UI.Glyph {
@@ -107,7 +114,7 @@ Item {
                 }
             }
 
-            UI.Slider {
+            WheelSlider {
                 id: slider
                 anchors.left: parent.left
                 anchors.leftMargin: 32
@@ -115,7 +122,6 @@ Item {
                 y: rows.captionHeight
                 height: 44
                 flat: true
-                wheelEnabled: true
                 accessibleName: rows.several ? qsTr("Brightness of %1").arg(entry.title) : qsTr("Brightness")
                 from: 1
                 onPressedChanged: rows.holding += pressed ? 1 : -1
@@ -132,6 +138,14 @@ Item {
                     } else {
                         rows.power.setAllPercent(Math.round(value));
                     }
+                }
+                onWheelStepped: steps => {
+                    if (entry.modelData) {
+                        rows.power.stepScreen(entry.modelData.displayName, steps);
+                    } else {
+                        rows.power.setAllPercent(rows.power.currentPercent(entry.screen) + steps);
+                    }
+                    rows.adjusted();
                 }
             }
 

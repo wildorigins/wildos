@@ -944,7 +944,7 @@ FocusScope {
                         onClicked: flyout.audio.toggleMute()
                     }
 
-                    UI.Slider {
+                    WheelSlider {
                         id: volumeSlider
                         anchors.left: parent.left
                         anchors.leftMargin: 32
@@ -953,12 +953,15 @@ FocusScope {
                         anchors.verticalCenter: parent.verticalCenter
                         height: 44
                         flat: true
-                        wheelEnabled: true
                         accessibleName: qsTr("Volume")
                         dimmed: flyout.hasVolume && flyout.audio.muted
-                        value: flyout.hasVolume ? flyout.audio.percent : 0
+                        value: flyout.hasVolume ? flyout.audio.shownPercent : 0
                         onMoved: {
                             flyout.audio.setPercent(value);
+                            flyout.levelAdjusted();
+                        }
+                        onWheelStepped: steps => {
+                            flyout.audio.stepPercent(steps);
                             flyout.levelAdjusted();
                         }
                     }

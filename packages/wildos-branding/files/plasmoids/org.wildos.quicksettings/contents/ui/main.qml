@@ -157,14 +157,14 @@ PlasmoidItem {
         Plasmoid.configuration.linkBrightness = linked;
     }
 
-    // A wheel step over the tray button with Ctrl held, or over a sun in the
+    // A wheel notch over the tray button with Ctrl held, or over a sun in the
     // flyout: 5% a notch, the way the volume moves. Linked screens all go
     // to the same level; otherwise each keeps its own.
-    function stepBrightness(delta: real, displayName: string): void {
-        if (!power || !power.brightnessAvailable) {
+    function stepBrightness(notches: int, displayName: string): void {
+        if (!power || !power.brightnessAvailable || notches === 0) {
             return;
         }
-        const step = Math.abs(delta) >= 120 ? 5 * Math.round(delta / 120) : delta / 24;
+        const step = 5 * notches;
         if (displayName.length > 0 && !linkBrightness) {
             power.stepScreen(displayName, step);
         } else if (linkBrightness) {
