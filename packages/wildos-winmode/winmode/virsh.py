@@ -210,26 +210,6 @@ def io_bytes(domain, dev):
     return total
 
 
-def start_progress(domain):
-    """How far a starting virtual PC has got: {"cpus": seconds each of its
-    processors has worked, "read" and "written": bytes across its drives},
-    or None when it can't say."""
-    try:
-        out = run("domstats", "--raw", "--vcpu", "--block", domain, timeout=10)
-    except VirshError:
-        return None
-    stats = dict(line.strip().split("=", 1) for line in out.splitlines() if "=" in line)
-
-    def values(pattern):
-        found = [(int(m.group(1)), int(v)) for k, v in stats.items() if (m := re.fullmatch(pattern, k)) and v.isdigit()]
-        return [v for _, v in sorted(found)]
-    cpus = values(r"vcpu\.(\d+)\.time")
-    if not cpus:
-        return None
-    return {"cpus": [v / 1e9 for v in cpus], "read": sum(values(r"block\.(\d+)\.rd\.bytes")),
-            "written": sum(values(r"block\.(\d+)\.wr\.bytes"))}
-
-
 def screenshot(domain, path):
     """The virtual PC's screen saved to `path`, in whichever format QEMU
     gives (PNG or PPM). True when it was saved."""

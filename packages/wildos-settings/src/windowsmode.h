@@ -28,8 +28,6 @@ class WindowsMode : public QObject
     // A product key is going in; it can take minutes (Windows starting,
     // then Microsoft's activation servers).
     Q_PROPERTY(bool activating READ activating NOTIFY activatingChanged)
-    // The Windows desktop was asked for and Windows may still be starting.
-    Q_PROPERTY(bool openingDesktop READ openingDesktop NOTIFY openingDesktopChanged)
     // The power action under way from Home's Windows mode card ("save",
     // "shutdown"), or empty. Saving or shutting down can take minutes.
     Q_PROPERTY(QString powerAction READ powerAction NOTIFY powerActionChanged)
@@ -50,7 +48,6 @@ public:
     QString state() const { return m_status.value(QStringLiteral("state")).toString(); }
     QVariantList memoryChoices() const;
     bool activating() const { return m_activating; }
-    bool openingDesktop() const { return m_openingDesktop; }
     QString powerAction() const { return m_powerAction; }
     bool removing() const { return m_removing; }
     bool borderSupported() const;
@@ -71,8 +68,7 @@ public:
     // text, warning}. Only a block Windows has confirmed reads as one.
     Q_INVOKABLE QVariantMap internetAccess(const QVariantMap &app) const;
     Q_INVOKABLE QString checkUpdates();
-    // Answers with desktopDone: "" once the window is opening, or why not.
-    Q_INVOKABLE void openDesktop();
+    Q_INVOKABLE QString openDesktop();
     // Activating with a licence on the person's Microsoft account: Windows
     // mode adds a second Windows account just for it and opens the Windows
     // desktop signed in to it. status.activation follows it (state:
@@ -113,8 +109,6 @@ Q_SIGNALS:
     void activatingChanged();
     void productKeyDone(const QString &result);
     void appInternetDone(const QString &app, const QString &result);
-    void openingDesktopChanged();
-    void desktopDone(const QString &result);
     void accountActivationDone(const QString &result);
     void powerActionChanged();
     void powerDone(const QString &result);
@@ -137,7 +131,6 @@ private:
     mutable QDBusInterface *m_service = nullptr;
     QVariantMap m_status;
     bool m_activating = false;
-    bool m_openingDesktop = false;
     QString m_powerAction;
     bool m_removing = false;
 };

@@ -30,10 +30,6 @@ const QString path = QStringLiteral("/org/wildos/WindowsMode1");
 WindowsMode::WindowsMode(QObject *parent)
     : QObject(parent)
 {
-    connect(this, &WindowsMode::desktopDone, this, [this] {
-        m_openingDesktop = false;
-        Q_EMIT openingDesktopChanged();
-    });
     if (!installed()) {
         return;
     }
@@ -267,15 +263,9 @@ QString WindowsMode::checkUpdates()
     return call(QStringLiteral("CheckUpdates"));
 }
 
-void WindowsMode::openDesktop()
+QString WindowsMode::openDesktop()
 {
-    if (m_openingDesktop) {
-        return;
-    }
-    m_openingDesktop = true;
-    Q_EMIT openingDesktopChanged();
-    // Answers once Windows is awake, which takes a minute or more from off.
-    callAsync(QStringLiteral("OpenDesktop"), 600000, &WindowsMode::desktopDone);
+    return call(QStringLiteral("OpenDesktop"));
 }
 
 void WindowsMode::activateWithAccount()
