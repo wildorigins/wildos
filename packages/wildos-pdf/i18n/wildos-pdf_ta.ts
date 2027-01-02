@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ta">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>ஒரு PDF-க்கு குறைந்தது ஒரு பக்கமாவது வேண்டும்.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF-களைச் சேர்</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>முன்னால் நகர்த்து</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>பின்னால் நகர்த்து</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>நீக்கு</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>பக்கங்களை ஒழுங்குபடுத்து</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>இவ்வாறு சேமி</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>பக்கம் %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>பக்கங்களை நகர்த்த இழுக்கவும். பலவற்றைத் தேர்வுசெய்ய Ctrl-ஐ அழுத்திப் பிடிக்கவும்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF ஐ எழுத முடியவில்லை. வட்டு நிறைந்திருக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 படிக்கக்கூடிய PDF அல்ல, அல்லது சேதமடைந்துள்ளது.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1-க்கு கடவுச்சொல் உள்ளது, எனவே அதன் பக்கங்களைச் சேர்க்க முடியாது.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1-ஐ உருவாக்கியவர் அதன் பக்கங்களை மாற்ற முடியாதபடி அமைத்துள்ளார்.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (ஒழுங்குபடுத்தியது)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF ஐ எழுத முடியவில்லை.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>வாசிப்பானால் அந்தக் கோப்புறையில் எழுத முடியாது. ஆவணங்கள் போன்ற வேறு இடத்தில் சேமித்துப் பார்க்கவும்.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>தலைப்பு, எழுத்தாளர், கோப்புப் பெயர்</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>PDF-களை இணை</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>கோப்பைத் திற</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>முதலில் கையொப்பத்தை வைக்க ஒரு பக்கத்தில் கிளிக் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1-ஐ உருவாக்கியவர் அதன் பக்கங்களை மாற்ற முடியாதபடி அமைத்துள்ளார்.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>சிக்கலைப் புகாரளி</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>பக்கங்களை ஒழுங்குபடுத்து</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>இந்த PDF க்குக் கடவுச்சொல் உள்ளது</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>அந்தப் படத்தைப் பயன்படுத்த முடியவில்லை. வெள்ளைத் தாளில் உள்ள உங்கள் கையொப்பத்தின் புகைப்படம் அல்லது ஸ்கேனை முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF-களைச் சேர்</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>PDF-களை இணை</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>சேமிக்க வேண்டாம்</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>பக்கங்களைச் சேமிக்காமல் மூடவா?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>நீங்கள் ஒழுங்குபடுத்திய பக்கங்கள் இன்னும் எங்கும் சேமிக்கப்படவில்லை.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>பக்கம் %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>பக்கங்களை ஒழுங்குபடுத்து</translation>
         </message>
     </context>
 </TS>

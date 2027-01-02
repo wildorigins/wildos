@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>Un PDF necessita com a mínim una pàgina.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Afegeix PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Mou abans</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Mou després</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Suprimeix</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Desfés</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Organitza les pàgines</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Desa com a</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Pàgina %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Arrossegueu les pàgines per moure-les. Manteniu premuda Ctrl per triar-ne diverses.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>No s'ha pogut escriure el PDF. Potser el disc és ple.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 no és un PDF que es pugui llegir o està malmès.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 té contrasenya i, per tant, no se'n poden afegir les pàgines.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Qui va crear %1 ha impedit que se'n canviïn les pàgines.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (organitzat)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>No s'ha pogut escriure el PDF.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Lector no pot escriure en aquesta carpeta. Prova de desar-lo en un altre lloc, com ara Documents.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>Títol, autor o nom del fitxer</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Combina PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Obre un fitxer</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Primer fes clic en una pàgina per col·locar la signatura.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Qui va crear %1 ha impedit que se'n canviïn les pàgines.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>Informa d'un problema</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Organitza les pàgines</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Aquest PDF té una contrasenya</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>No s'ha pogut utilitzar aquesta imatge. Prova amb una foto o un escàner de la teva signatura en paper blanc.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Afegeix PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Combina PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>No ho desis</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Voleu tancar sense desar les pàgines?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Les pàgines tal com les heu organitzat encara no s'han desat enlloc.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>Pàgina %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Organitza les pàgines</translation>
         </message>
     </context>
 </TS>

@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF 至少需要一页。</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>添加 PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>前移</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>后移</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>删除</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>撤消</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>整理页面</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>另存为</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>第 %1 页</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>拖动页面即可移动。按住 Ctrl 可选择多页。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>无法写入 PDF。磁盘可能已满。</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 不是可读取的 PDF，或者已损坏。</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 有密码，因此无法添加其页面。</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 的制作者已设置为不允许更改页面。</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (已整理)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>无法写入 PDF。</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>阅读器无法写入该文件夹。请尝试保存到其他位置，例如“文档”。</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -339,6 +417,10 @@
             <translation>书名、作者或文件名</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>合并 PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>打开文件</translation>
         </message>
@@ -472,6 +554,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>请先在页面上单击以放置签名。</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 的制作者已设置为不允许更改页面。</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -614,6 +700,10 @@
             <translation>报告问题</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>整理页面</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>此 PDF 有密码</translation>
         </message>
@@ -640,6 +730,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>无法使用该图片。请尝试使用白纸上签名的照片或扫描件。</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>添加 PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>合并 PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -684,6 +782,14 @@
         <message>
             <source>Don't save</source>
             <translation>不保存</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>不保存页面就关闭吗？</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>您整理好的页面还没有保存到任何位置。</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1178,6 +1284,10 @@
         <message>
             <source>Page %1</source>
             <translation>第 %1 页</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>整理页面</translation>
         </message>
     </context>
 </TS>

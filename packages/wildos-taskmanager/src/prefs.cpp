@@ -15,6 +15,7 @@ Prefs::Prefs(QObject *parent)
     const KConfigGroup group = config.group(QStringLiteral("General"));
     m_startPage = group.readEntry("StartPage", m_startPage);
     m_updateSpeed = group.readEntry("UpdateSpeed", m_updateSpeed);
+    m_navFolded = group.readEntry("PageListFolded", m_navFolded);
     m_showSystem = group.readEntry("ShowSystemProcesses", m_showSystem);
 }
 
@@ -24,6 +25,7 @@ void Prefs::save()
     KConfigGroup group = config.group(QStringLiteral("General"));
     group.writeEntry("StartPage", m_startPage);
     group.writeEntry("UpdateSpeed", m_updateSpeed);
+    group.writeEntry("PageListFolded", m_navFolded);
     group.writeEntry("ShowSystemProcesses", m_showSystem);
     config.sync();
 }
@@ -83,6 +85,16 @@ int Prefs::updateInterval() const
         return 4000;
     }
     return 1000;
+}
+
+void Prefs::setNavFolded(bool folded)
+{
+    if (folded == m_navFolded) {
+        return;
+    }
+    m_navFolded = folded;
+    save();
+    Q_EMIT changed();
 }
 
 void Prefs::setShowSystem(bool show)

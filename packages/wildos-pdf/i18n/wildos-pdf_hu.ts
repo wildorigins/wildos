@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>Egy PDF-nek legalább egy oldala kell legyen.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF-ek hozzáadása</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Mozgatás előrébb</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Mozgatás hátrébb</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Törlés</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Visszavonás</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Oldalak rendezése</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Mentés másként</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>%1. oldal</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Húzd az oldalakat az áthelyezéshez. Több kijelöléséhez tartsd lenyomva a Ctrl billentyűt.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>A PDF nem írható. Lehet, hogy megtelt a lemez.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>A(z) %1 nem olvasható PDF, vagy sérült.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>A(z) %1 jelszóval védett, ezért az oldalai nem adhatók hozzá.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>A(z) %1 készítője letiltotta az oldalai módosítását.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (rendezett)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>A PDF nem írható.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Az Olvasó nem tud írni ebbe a mappába. Próbálja máshová menteni, például a Dokumentumokba.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -339,6 +417,10 @@
             <translation>Cím, szerző vagy fájlnév</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>PDF-ek egyesítése</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Fájl megnyitása</translation>
         </message>
@@ -472,6 +554,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Az aláírás elhelyezéséhez előbb kattintson egy oldalra.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>A(z) %1 készítője letiltotta az oldalai módosítását.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -614,6 +700,10 @@
             <translation>Probléma jelentése</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Oldalak rendezése</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Ez a PDF jelszóval védett</translation>
         </message>
@@ -640,6 +730,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>A kép nem használható. Próbáljon fényképet vagy szkennelt képet készíteni az aláírásról fehér papíron.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF-ek hozzáadása</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>PDF-ek egyesítése</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -684,6 +782,14 @@
         <message>
             <source>Don't save</source>
             <translation>Ne mentse</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Bezárod az oldalak mentése nélkül?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Az általad rendezett oldalak még nincsenek elmentve sehova.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1178,6 +1284,10 @@
         <message>
             <source>Page %1</source>
             <translation>%1. oldal</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Oldalak rendezése</translation>
         </message>
     </context>
 </TS>

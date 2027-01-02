@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF-is peab olema vähemalt üks leht.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Lisa PDF-e</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Liiguta ettepoole</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Liiguta tahapoole</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Kustuta</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Võta tagasi</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Korralda lehti</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Salvesta nimega</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Leht %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Lohista lehti, et neid liigutada. Mitme valimiseks hoia all klahvi Ctrl.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF-i ei saanud kirjutada. Ketas võib olla täis.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 pole loetav PDF või on see rikutud.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>Failil %1 on parool, seega ei saa selle lehti lisada.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Faili %1 looja on selle lehtede muutmise keelanud.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (korraldatud)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF-i ei saanud kirjutada.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Lugeja ei saa sellesse kausta kirjutada. Proovi salvestada mujale, näiteks kausta Dokumendid.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>Pealkiri, autor või failinimi</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Ühenda PDF-id</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Ava fail</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Allkirja paigutamiseks klõpsa kõigepealt lehel.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Faili %1 looja on selle lehtede muutmise keelanud.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>Teata probleemist</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Korralda lehti</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Sellel PDF-il on parool</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Seda pilti ei saanud kasutada. Proovi valgel paberil oleva allkirja fotot või skannitud pilti.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Lisa PDF-e</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Ühenda PDF-id</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>Ära salvesta</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Kas sulgeda lehti salvestamata?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Sinu korraldatud lehti pole veel kuhugi salvestatud.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>Leht %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Korralda lehti</translation>
         </message>
     </context>
 </TS>

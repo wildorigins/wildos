@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ms">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF memerlukan sekurang-kurangnya satu halaman.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Tambah PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Alih lebih awal</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Alih lebih lewat</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Padam</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Buat asal</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Susun halaman</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Simpan sebagai</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Halaman %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Seret halaman untuk mengalihkannya. Tahan Ctrl untuk memilih beberapa.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF tidak dapat ditulis. Cakera mungkin penuh.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 bukan PDF yang boleh dibaca, atau ia rosak.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 mempunyai kata laluan, jadi halamannya tidak boleh ditambah.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Pembuat %1 telah menetapkan supaya halamannya tidak boleh diubah.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (disusun)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF tidak dapat ditulis.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Pembaca tidak boleh menulis ke folder itu. Cuba simpan di tempat lain, seperti Dokumen.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -339,6 +417,10 @@
             <translation>Tajuk, penulis atau nama fail</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Gabungkan PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Buka fail</translation>
         </message>
@@ -472,6 +554,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Klik pada halaman untuk meletakkan tandatangan anda dahulu.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Pembuat %1 telah menetapkan supaya halamannya tidak boleh diubah.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -614,6 +700,10 @@
             <translation>Laporkan masalah</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Susun halaman</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>PDF ini mempunyai kata laluan</translation>
         </message>
@@ -640,6 +730,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Gambar itu tidak dapat digunakan. Cuba foto atau imbasan tandatangan anda pada kertas putih.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Tambah PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Gabungkan PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -684,6 +782,14 @@
         <message>
             <source>Don't save</source>
             <translation>Jangan simpan</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Tutup tanpa menyimpan halaman?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Halaman yang anda susun belum disimpan di mana-mana.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1178,6 +1284,10 @@
         <message>
             <source>Page %1</source>
             <translation>Halaman %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Susun halaman</translation>
         </message>
     </context>
 </TS>

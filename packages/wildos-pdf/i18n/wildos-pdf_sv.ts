@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sv">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>En PDF behöver minst en sida.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Lägg till PDF-filer</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Flytta tidigare</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Flytta senare</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Ta bort</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Ångra</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Ordna sidor</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Spara som</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Sida %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Dra sidor för att flytta dem. Håll ned Ctrl för att välja flera.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF-filen kunde inte skrivas. Disken kan vara full.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 är inte en PDF-fil som går att läsa, eller så är den skadad.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 har ett lösenord, så dess sidor kan inte läggas till.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Den som skapade %1 har spärrat ändring av sidorna.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (ordnad)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF-filen kunde inte skrivas.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Läsare kan inte skriva till den mappen. Prova att spara någon annanstans, till exempel i Dokument.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>Titel, författare eller filnamn</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Slå ihop PDF-filer</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Öppna en fil</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Klicka på en sida för att placera din signatur först.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Den som skapade %1 har spärrat ändring av sidorna.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>Rapportera ett problem</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Ordna sidor</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Den här PDF-filen har ett lösenord</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Bilden gick inte att använda. Prova ett foto eller en skanning av din signatur på vitt papper.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Lägg till PDF-filer</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Slå ihop PDF-filer</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>Spara inte</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Stänga utan att spara sidorna?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Sidorna som du har ordnat dem är inte sparade någonstans än.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>Sida %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Ordna sidor</translation>
         </message>
     </context>
 </TS>

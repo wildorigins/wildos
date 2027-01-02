@@ -17,6 +17,7 @@ FocusScope {
     readonly property bool searching: Library.search.length > 0
 
     signal openRequested()
+    signal mergeRequested()
     signal chosen(url file)
     signal menuRequested(var entry, Item item, real x, real y)
 
@@ -141,6 +142,11 @@ FocusScope {
                             }
                         }
                     }
+                }
+                UI.Button {
+                    visible: !(home.narrow && finder.shown)
+                    text: qsTr("Merge PDFs")
+                    onClicked: home.mergeRequested()
                 }
                 UI.Button {
                     kind: "primary"
@@ -437,6 +443,12 @@ FocusScope {
             kind: "primary"
             text: qsTr("Open a file")
             onClicked: home.openRequested()
+        }
+        UI.Button {
+            Layout.alignment: Qt.AlignHCenter
+            kind: "text"
+            text: qsTr("Merge PDFs")
+            onClicked: home.mergeRequested()
         }
     }
 }

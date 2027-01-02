@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF failā jābūt vismaz vienai lapai.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Pievienot PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Pārvietot agrāk</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Pārvietot vēlāk</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Dzēst</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Atsaukt</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Kārtot lapas</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Saglabāt kā</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>%1. lapa</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Velciet lapas, lai tās pārvietotu. Turiet Ctrl, lai izvēlētos vairākas.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF nevarēja ierakstīt. Iespējams, disks ir pilns.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 nav lasāms PDF vai ir bojāts.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 ir parole, tāpēc tā lapas nevar pievienot.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 autors ir liedzis mainīt tā lapas.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (sakārtots)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF nevarēja ierakstīt.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Lasītājs nevar rakstīt šajā mapē. Mēģiniet saglabāt citur, piemēram, mapē Dokumenti.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -341,6 +419,10 @@
             <translation>Nosaukums, autors vai faila nosaukums</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Apvienot PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Atvērt failu</translation>
         </message>
@@ -478,6 +560,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Vispirms noklikšķiniet uz lapas, lai novietotu parakstu.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 autors ir liedzis mainīt tā lapas.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -620,6 +706,10 @@
             <translation>Ziņot par problēmu</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Kārtot lapas</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Šim PDF ir parole</translation>
         </message>
@@ -646,6 +736,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Šo attēlu nevarēja izmantot. Izmēģiniet sava paraksta fotoattēlu vai skenējumu uz balta papīra.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Pievienot PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Apvienot PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -690,6 +788,14 @@
         <message>
             <source>Don't save</source>
             <translation>Nesaglabāt</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Vai aizvērt, nesaglabājot lapas?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Jūsu sakārtotās lapas vēl nekur nav saglabātas.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1188,6 +1294,10 @@
         <message>
             <source>Page %1</source>
             <translation>%1. lapa</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Kārtot lapas</translation>
         </message>
     </context>
 </TS>

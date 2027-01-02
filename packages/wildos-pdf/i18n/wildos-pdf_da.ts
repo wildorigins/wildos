@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>En PDF skal have mindst én side.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Tilføj PDF-filer</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Flyt frem</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Flyt tilbage</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Slet</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Fortryd</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Arranger sider</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Gem som</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Side %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Træk sider for at flytte dem. Hold Ctrl nede for at vælge flere.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF-filen kunne ikke skrives. Disken er måske fuld.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 er ikke en PDF, der kan læses, eller den er beskadiget.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 har en adgangskode, så dens sider kan ikke tilføjes.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Den, der lavede %1, har gjort, at siderne ikke kan ændres.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (arrangeret)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF-filen kunne ikke skrives.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Læser kan ikke skrive til den mappe. Prøv at gemme et andet sted, for eksempel i Dokumenter.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>Titel, forfatter eller filnavn</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Flet PDF-filer</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Åbn en fil</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Klik på en side for at placere din signatur først.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Den, der lavede %1, har gjort, at siderne ikke kan ændres.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>Rapportér et problem</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Arranger sider</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Denne PDF har en adgangskode</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Det billede kunne ikke bruges. Prøv et foto eller en scanning af din underskrift på hvidt papir.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Tilføj PDF-filer</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Flet PDF-filer</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>Gem ikke</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Luk uden at gemme siderne?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Siderne, som du har arrangeret dem, er ikke gemt nogen steder endnu.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>Side %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Arranger sider</translation>
         </message>
     </context>
 </TS>

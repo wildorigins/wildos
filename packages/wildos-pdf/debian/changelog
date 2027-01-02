@@ -1,3 +1,10 @@
+wildos-pdf (0.2.3) trixie; urgency=medium
+
+  * Arrange pages: move, add and take out pages, and merge PDFs, into a new
+    file.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:40:00 +0000
+
 wildos-pdf (0.2.2) trixie; urgency=medium
 
   * Works with Qt 6.12. Thanks to Losses.

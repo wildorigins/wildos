@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF:ssä on oltava vähintään yksi sivu.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Lisää PDF-tiedostoja</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Siirrä aiemmaksi</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Siirrä myöhemmäksi</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Poista</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Kumoa</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Järjestä sivut</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Tallenna nimellä</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Sivu %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Siirrä sivuja vetämällä. Valitse useita pitämällä Ctrl-näppäintä painettuna.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF-tiedostoa ei voitu kirjoittaa. Levy voi olla täynnä.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 ei ole luettavissa oleva PDF tai se on vioittunut.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>Tiedostolla %1 on salasana, joten sen sivuja ei voi lisätä.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Tiedoston %1 tekijä on estänyt sen sivujen muuttamisen.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (järjestetty)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF-tiedostoa ei voitu kirjoittaa.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Lukija ei voi kirjoittaa tuohon kansioon. Kokeile tallentaa muualle, esimerkiksi Asiakirjat-kansioon.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>Nimi, tekijä tai tiedostonimi</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Yhdistä PDF-tiedostoja</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Avaa tiedosto</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Napsauta ensin sivua, jolle allekirjoitus sijoitetaan.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Tiedoston %1 tekijä on estänyt sen sivujen muuttamisen.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>Ilmoita ongelmasta</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Järjestä sivut</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Tämä PDF on suojattu salasanalla</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Kuvaa ei voitu käyttää. Kokeile allekirjoituksesi valokuvaa tai skannausta valkoisella paperilla.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Lisää PDF-tiedostoja</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Yhdistä PDF-tiedostoja</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>Älä tallenna</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Suljetaanko tallentamatta sivuja?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Järjestämiäsi sivuja ei ole vielä tallennettu mihinkään.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>Sivu %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Järjestä sivut</translation>
         </message>
     </context>
 </TS>

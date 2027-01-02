@@ -16,6 +16,8 @@ class Prefs : public QObject
     // seconds) or "paused", as in Windows.
     Q_PROPERTY(QString updateSpeed READ updateSpeed WRITE setUpdateSpeed NOTIFY changed)
     Q_PROPERTY(int updateInterval READ updateInterval NOTIFY changed)
+    // The page list was folded to its icons by hand.
+    Q_PROPERTY(bool navFolded READ navFolded WRITE setNavFolded NOTIFY changed)
     Q_PROPERTY(bool showSystem READ showSystem WRITE setShowSystem NOTIFY changed)
 
 public:
@@ -26,6 +28,8 @@ public:
     QString updateSpeed() const { return m_updateSpeed; }
     void setUpdateSpeed(const QString &speed);
     int updateInterval() const;
+    bool navFolded() const { return m_navFolded; }
+    void setNavFolded(bool folded);
     bool showSystem() const { return m_showSystem; }
     void setShowSystem(bool show);
 
@@ -47,5 +51,6 @@ private:
 
     QString m_startPage = QStringLiteral("processes");
     QString m_updateSpeed = QStringLiteral("normal");
+    bool m_navFolded = false;
     bool m_showSystem = true;
 };

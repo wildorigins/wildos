@@ -4497,6 +4497,12 @@ start in my own folder when i open files
 file manager opens in the wrong place
 
 [using/files#rename-a-file-or-folder]
+rename several files at once
+rename lots of photos together
+bulk rename
+batch rename files
+number my files in order
+give a group of files the same name
 rename a file
 change a file's name
 click the name to rename
@@ -8739,6 +8745,15 @@ see the contents list
 make the page larger
 
 [apps/pdf#filling-in-and-marking-up]
+merge pdfs
+combine two pdfs into one
+join pdf files together
+delete a page from a pdf
+remove pages from a pdf
+reorder pdf pages
+move a page in a pdf
+add pages to a pdf
+arrange pages
 fill in a form
 tick boxes on a pdf application
 highlight text in a pdf
@@ -9093,6 +9108,9 @@ games run at usual speed option
 performance governor while playing
 
 [apps/task-manager]
+shrink the task manager menu to icons
+collapse task manager sidebar
+task manager icons only
 open task manager
 ctrl alt del equivalent
 where is task manager
