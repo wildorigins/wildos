@@ -237,6 +237,11 @@ for name in libqt6core6t64 libkwin6; do
     [ "$got" = "$want" ] || { echo "ERROR: the builder has $name ${got:-missing}, the Qt set has $want" >&2; exit 1; }
 done
 log "Qt set: ${qt_set##*/}"
+# The Debian packages rebuilt below need the set's development packages too.
+# Debian's belong to its own Qt and don't install next to this one.
+echo "deb [trusted=yes] file:$qt_set ./" > /etc/apt/sources.list.d/wildos-qt.list
+printf 'Package: *\nPin: origin ""\nPin-Priority: 1002\n' > /etc/apt/preferences.d/wildos-qt
+echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/90wildos-qt
 if [ "$INCREMENTAL" = 1 ]; then
     inc_build_packages
 else
