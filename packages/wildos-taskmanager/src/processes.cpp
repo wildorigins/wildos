@@ -27,11 +27,11 @@ namespace
 {
 const QStringList attributes = {
     QStringLiteral("pid"), QStringLiteral("parentPid"), QStringLiteral("uid"), QStringLiteral("name"), QStringLiteral("command"),
-    QStringLiteral("usage"), QStringLiteral("memory"), QStringLiteral("ioCharactersActuallyReadRate"), QStringLiteral("ioCharactersActuallyWrittenRate"),
+    QStringLiteral("usage"), QStringLiteral("memory"),
     QStringLiteral("netInbound"), QStringLiteral("netOutbound"), QStringLiteral("numThreads"), QStringLiteral("status"), QStringLiteral("niceLevel"),
     QStringLiteral("startTime"),
 };
-enum Column { Pid, ParentPid, Uid, Name, Command, Usage, Memory, ReadRate, WriteRate, NetIn, NetOut, Threads, Status, Nice, StartTime };
+enum Column { Pid, ParentPid, Uid, Name, Command, Usage, Memory, NetIn, NetOut, Threads, Status, Nice, StartTime };
 
 // Plain names for the parts of the desktop and the system a person sees in
 // the list, by process name. Anything not here shows its process name, as
@@ -479,8 +479,50 @@ Processes::AppInfo Processes::appForProgram(const Proc &p)
     return m_programs.value(program, m_programs.value(p.name));
 }
 
+// Disk use of every process this account may look at, in bytes a second.
+// KSysGuard's process model has columns for it but never fills them in.
+void Processes::sampleDisk()
+{
+    const double seconds = m_diskClock.isValid() ? m_diskClock.elapsed() / 1000.0 : 0;
+    // Asked again straight away (a search, a new sort order), a rate over
+    // that short a time would mean nothing.
+    if (m_diskClock.isValid() && seconds < 0.4) {
+        return;
+    }
+    m_diskClock.restart();
+    QHash<qint64, quint64> now;
+    QHash<qint64, double> rates;
+    const QStringList entries = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &entry : entries) {
+        bool number = false;
+        const qint64 pid = entry.toLongLong(&number);
+        if (!number) {
+            continue;
+        }
+        QFile file(QStringLiteral("/proc/%1/io").arg(pid));
+        if (!file.open(QIODevice::ReadOnly)) {
+            continue;
+        }
+        quint64 bytes = 0;
+        const QList<QByteArray> lines = file.readAll().split('\n');
+        for (const QByteArray &line : lines) {
+            if (line.startsWith("read_bytes: ") || line.startsWith("write_bytes: ")) {
+                bytes += line.mid(line.indexOf(' ') + 1).toULongLong();
+            }
+        }
+        now.insert(pid, bytes);
+        const auto before = m_diskBytes.constFind(pid);
+        if (seconds > 0 && before != m_diskBytes.cend() && bytes > *before) {
+            rates.insert(pid, (bytes - *before) / seconds);
+        }
+    }
+    m_diskBytes = now;
+    m_diskRates = rates;
+}
+
 void Processes::refresh()
 {
+    sampleDisk();
     const int rows = m_source->rowCount();
     QList<Proc> procs;
     procs.reserve(rows);
@@ -502,7 +544,7 @@ void Processes::refresh()
         p.command = value(r, Command).toString();
         p.cpu = value(r, Usage).toDouble() / m_cpuCount;
         p.memory = value(r, Memory).toLongLong() * 1024;
-        p.disk = value(r, ReadRate).toLongLong() + value(r, WriteRate).toLongLong();
+        p.disk = qint64(m_diskRates.value(p.pid));
         p.network = value(r, NetIn).toLongLong() + value(r, NetOut).toLongLong();
         p.threads = value(r, Threads).toInt();
         p.status = value(r, Status).toString();
@@ -1183,8 +1225,11 @@ QVariantList Processes::topDisk(int count) const
     QList<QPair<double, QVariantMap>> rows;
     QHash<const Item *, double> use;
     for (const Item &item : m_items) {
-        if (item.disk > 0) {
-            use.insert(&item, double(item.disk));
+        // An app's own figure is for every drive together, so it is never
+        // shown as more than the accounts' apps did on this one.
+        const double own = m_userDisk < 0 ? double(item.disk) : qMin(double(item.disk), m_userDisk);
+        if (own > 0) {
+            use.insert(&item, own);
         }
         for (qint64 pid : item.pids) {
             byPid.insert(pid, &item);
@@ -1201,7 +1246,8 @@ QVariantList Processes::topDisk(int count) const
             }
         }
         if (owner) {
-            use[owner] += it.value();
+            // The service's figure already holds its own processes'.
+            use[owner] = qMax(use.value(owner), it.value());
             continue;
         }
         // Gone again already, or nothing the list shows: its unit's name.

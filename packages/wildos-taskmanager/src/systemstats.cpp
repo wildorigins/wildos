@@ -927,7 +927,16 @@ void SystemStats::sampleServiceDisk(double seconds)
     const double total = disk->readRate + disk->writeRate;
     const double rest = total - grouped;
     const bool kernel = !m_groupBytes.isEmpty() && !groups.isEmpty() && rest > 1e6 && rest > total / 4;
-    Processes::instance()->setServiceDisk(use, kernel ? rest : 0);
+    // What an app writes reaches the disk a moment later, so the most of the
+    // last few looks counts.
+    const QString accounts = QStringLiteral("user.slice");
+    double user = -1;
+    if (now.contains(accounts) && m_groupBytes.contains(accounts)) {
+        m_userDisk.prepend((now.value(accounts) - qMin(now.value(accounts), m_groupBytes.value(accounts))) / seconds);
+        m_userDisk.resize(qMin<qsizetype>(m_userDisk.size(), 5));
+        user = *std::max_element(m_userDisk.cbegin(), m_userDisk.cend());
+    }
+    Processes::instance()->setServiceDisk(use, kernel ? rest : 0, user);
     m_groupBytes = now;
 }
 

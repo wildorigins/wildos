@@ -171,6 +171,7 @@ private:
     QList<Disk> m_disks;
     // Bytes each control group had read and written at the last look.
     QHash<QString, quint64> m_groupBytes;
+    QList<double> m_userDisk;
     QByteArray m_disksSeen;
 
     // Network

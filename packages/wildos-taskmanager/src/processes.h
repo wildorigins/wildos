@@ -3,6 +3,7 @@
 #include "winmode.h"
 
 #include <QAbstractListModel>
+#include <QElapsedTimer>
 #include <QHash>
 #include <QQmlEngine>
 #include <QSet>
@@ -136,12 +137,14 @@ public:
     void setGpuVram(const QHash<QString, QHash<qint64, qint64>> &vram) { m_gpuVram = vram; }
 
     // Disk use of the system's services in bytes a second, by control group
-    // ("/system.slice/cron.service"), and what the kernel does by itself.
+    // ("/system.slice/cron.service"), what the kernel does by itself, and the
+    // most the accounts' apps did lately, below 0 when that is not known.
     // Their processes' own figures are only for root to read.
-    void setServiceDisk(const QHash<QString, double> &services, double kernel)
+    void setServiceDisk(const QHash<QString, double> &services, double kernel, double user)
     {
         m_serviceDisk = services;
         m_kernelDisk = kernel;
+        m_userDisk = user;
     }
 
 Q_SIGNALS:
@@ -223,6 +226,7 @@ private:
     explicit Processes(QObject *parent = nullptr);
     QVariantList topDisk(int count) const;
     void refresh();
+    void sampleDisk();
     void rebuild();
     void applyRows(const QList<Row> &rows);
     QString cgroupOf(qint64 pid, qint64 startTime);
@@ -251,6 +255,10 @@ private:
     // work; later cards are "gpu1", "gpu2", ...
     QHash<QString, double> m_serviceDisk;
     double m_kernelDisk = 0;
+    double m_userDisk = -1;
+    QHash<qint64, quint64> m_diskBytes;
+    QHash<qint64, double> m_diskRates;
+    QElapsedTimer m_diskClock;
     QHash<QString, QHash<qint64, double>> m_gpu;
     // Per-card DRM fd holders: "gpu"/"gpu1"/... -> the pids holding it open.
     QHash<QString, QSet<qint64>> m_gpuHolders;
