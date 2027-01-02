@@ -1,3 +1,12 @@
+wildos-branding (0.1.411) trixie; urgency=medium
+
+  * Lists in quick settings scroll smoothly by whole rows, one row per wheel
+    notch, with a mouse or a touchpad.
+  * A Wi-Fi scan keeps the network at the top of the list in place instead of
+    jumping back to the start.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 16:58:00 +0000
+
 wildos-branding (0.1.410) trixie; urgency=medium
 
   * Quick settings show the charge of a wireless mouse, keyboard, headset or

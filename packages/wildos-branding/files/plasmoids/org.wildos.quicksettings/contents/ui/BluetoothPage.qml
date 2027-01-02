@@ -64,6 +64,12 @@ FocusScope {
                 model: page.bluetooth ? page.bluetooth.devices : null
                 boundsBehavior: Flickable.StopAtBounds
                 T.ScrollBar.vertical: UI.ScrollBar {}
+
+                SmoothWheel {
+                    view: list
+                    rowHeight: 52 + list.spacing
+                }
+
                 footer: nearbyRows
 
                 delegate: ListRow {

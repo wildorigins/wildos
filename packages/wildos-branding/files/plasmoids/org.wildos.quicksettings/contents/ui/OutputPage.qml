@@ -51,6 +51,11 @@ FocusScope {
                 boundsBehavior: Flickable.StopAtBounds
                 T.ScrollBar.vertical: UI.ScrollBar {}
 
+                SmoothWheel {
+                    view: list
+                    rowHeight: 52 + list.spacing
+                }
+
                 delegate: ListRow {
                     id: row
 

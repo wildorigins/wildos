@@ -17,4 +17,7 @@ QtObject {
     readonly property int footerHeight: 56
     // Plasma's popup frame is drawn with a 22 px corner.
     readonly property int frameRadius: 22
+    // The flyout is small, so one notch moves one row instead of the
+    // desktop's three.
+    readonly property int wheelRows: 1
 }

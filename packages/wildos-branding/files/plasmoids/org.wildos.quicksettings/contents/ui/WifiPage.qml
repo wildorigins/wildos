@@ -64,6 +64,90 @@ FocusScope {
         header.backButton.forceActiveFocus(Qt.TabFocusReason);
     }
 
+    // A scan inserts, removes and re-sorts networks under the open list.
+    // Qt Quick's ListView jumps to the top on a layout change, so keep the
+    // network at the top of the view at the same offset across the change.
+    property var wheelAnchor: null
+    property bool wheelAnchorPending: false
+
+    function keyAt(row: int): string {
+        return page.network ? page.network.rowValue(page.network.wifiModel, row, "ItemUniqueName") : "";
+    }
+
+    function captureAnchor(): void {
+        if (!page.visible || page.wheelAnchorPending || !page.network || list.count === 0 || !list.visible) {
+            return;
+        }
+        let first = -1;
+        let top = 0;
+        for (let i = 0; i < list.count; ++i) {
+            const item = list.itemAtIndex(i);
+            if (!item || !item.visible) {
+                continue;
+            }
+            if (item.y + item.height > list.contentY + 0.5 && (first < 0 || item.y < top)) {
+                first = i;
+                top = item.y;
+            }
+        }
+        if (first < 0) {
+            return;
+        }
+        page.wheelAnchor = {
+            key: page.keyAt(first),
+            index: first,
+            offset: list.contentY - top,
+            y: list.contentY
+        };
+        page.wheelAnchorPending = true;
+    }
+
+    function scheduleAnchorRestore(): void {
+        if (page.wheelAnchorPending) {
+            anchorTimer.restart();
+        }
+    }
+
+    function restoreAnchor(): void {
+        const anchor = page.wheelAnchor;
+        page.wheelAnchor = null;
+        page.wheelAnchorPending = false;
+        if (!anchor || list.count === 0) {
+            return;
+        }
+        let at = -1;
+        for (let i = 0; i < list.count; ++i) {
+            if (page.keyAt(i) === anchor.key) {
+                at = i;
+                break;
+            }
+        }
+        if (at < 0) {
+            at = Math.min(anchor.index, list.count - 1);
+        }
+        list.positionViewAtIndex(at, ListView.Beginning);
+        const y = Math.max(0, Math.min(list.contentHeight - list.height, list.contentY + anchor.offset));
+        wheel.restoreAt(y, anchor.y);
+    }
+
+    Timer {
+        id: anchorTimer
+        interval: 0
+        onTriggered: page.restoreAnchor()
+    }
+
+    Connections {
+        target: page.network ? page.network.wifiModel : null
+        function onLayoutAboutToBeChanged() { page.captureAnchor(); }
+        function onRowsAboutToBeInserted() { page.captureAnchor(); }
+        function onRowsAboutToBeRemoved() { page.captureAnchor(); }
+        function onModelAboutToBeReset() { page.captureAnchor(); }
+        function onLayoutChanged() { page.scheduleAnchorRestore(); }
+        function onRowsInserted() { page.scheduleAnchorRestore(); }
+        function onRowsRemoved() { page.scheduleAnchorRestore(); }
+        function onModelReset() { page.scheduleAnchorRestore(); }
+    }
+
     // NetworkManager only lists what it has seen lately, so look again every
     // ten seconds while the page is open, as the stock applet does.
     Timer {
@@ -190,6 +274,12 @@ FocusScope {
                 boundsBehavior: Flickable.StopAtBounds
                 keyNavigationEnabled: false
                 T.ScrollBar.vertical: UI.ScrollBar {}
+
+                SmoothWheel {
+                    id: wheel
+                    view: list
+                    rowHeight: 52 + list.spacing
+                }
 
                 delegate: ListRow {
                     id: row
