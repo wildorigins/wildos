@@ -128,6 +128,10 @@
             <translation>Αναμονή για το κλείσιμο ενός προγράμματος</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Εγκατάσταση ενημερώσεων. Μη σβήσετε τον υπολογιστή</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Αυτό διαρκεί περισσότερο από το συνηθισμένο</translation>
         </message>

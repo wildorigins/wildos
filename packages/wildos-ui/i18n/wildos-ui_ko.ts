@@ -128,6 +128,10 @@
             <translation>프로그램이 닫히기를 기다리는 중</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>업데이트를 설치하는 중입니다. PC를 끄지 마세요</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>평소보다 오래 걸리고 있습니다</translation>
         </message>

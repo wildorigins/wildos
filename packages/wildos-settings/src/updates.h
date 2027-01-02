@@ -173,6 +173,12 @@ private:
     void installFailed(PackageKit::Transaction::Error error, const QString &details);
     void repairThenInstall();
     void installPackages(const QStringList &ids);
+    // Splits ids into what installs now and what waits for the next restart
+    // or shutdown (updates-at-restart), and starts with the first.
+    void installSplit(const QStringList &ids);
+    // Downloads m_later, then has it kept for the restart.
+    void keepForRestart();
+    void installed();
     static QString errorText(PackageKit::Transaction::Error error, bool installing);
     void startInstall();
     void refreshThenInstall();
@@ -209,6 +215,10 @@ private:
     // when the check for what a removal takes cannot run: passed along then,
     // PackageKit keeps them, and refuses rather than removes.
     QStringList m_removals;
+    // Updates this install only downloads, for the next restart.
+    QStringList m_later;
+    bool m_downloading = false;
+    bool m_keptAgain = false;
     QVariantList m_apps;
     bool m_appsBusy = false;
     bool m_appsFetchNext = false;

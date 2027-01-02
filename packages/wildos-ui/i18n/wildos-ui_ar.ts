@@ -128,6 +128,10 @@
             <translation>في انتظار إغلاق أحد البرامج</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>جارٍ تثبيت التحديثات. لا تطفئ الكمبيوتر</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>يستغرق هذا وقتًا أطول من المعتاد</translation>
         </message>

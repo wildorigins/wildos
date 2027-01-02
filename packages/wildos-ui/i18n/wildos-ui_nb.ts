@@ -128,6 +128,10 @@
             <translation>Venter på at et program skal lukkes</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Installerer oppdateringer. Ikke slå av PC-en</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Dette tar lengre tid enn vanlig</translation>
         </message>

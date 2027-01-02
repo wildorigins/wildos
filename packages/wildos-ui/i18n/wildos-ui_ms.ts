@@ -128,6 +128,10 @@
             <translation>Menunggu program ditutup</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Memasang kemas kini. Biarkan PC terus hidup</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Ini mengambil masa lebih lama daripada biasa</translation>
         </message>

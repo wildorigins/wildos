@@ -1,3 +1,12 @@
+wildos-branding (0.1.407) trixie; urgency=medium
+
+  * The shutdown screen says when updates are installing, and to keep the PC on.
+  * The Updates icon no longer counts updates that are downloaded and waiting
+    for the restart.
+  * Alt+F4 offers Restart and Shut down without updating for those as well.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:25:00 +0000
+
 wildos-branding (0.1.406) trixie; urgency=medium
 
   * The notifications close up evenly to the end after Clear all, at any screen

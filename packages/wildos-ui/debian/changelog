@@ -1,3 +1,9 @@
+wildos-ui (0.1.153) trixie; urgency=medium
+
+  * The shutdown screen can say that updates are installing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:25:00 +0000
+
 wildos-ui (0.1.152) trixie; urgency=medium
 
   * Taskbar and Start icons whose drawing is an odd number of pixels wide are

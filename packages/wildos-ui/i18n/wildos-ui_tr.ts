@@ -128,6 +128,10 @@
             <translation>Bir programın kapanması bekleniyor</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Güncellemeler yükleniyor. Bilgisayarı kapatmayın</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Bu, normalden uzun sürüyor</translation>
         </message>

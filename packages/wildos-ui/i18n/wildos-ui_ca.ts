@@ -128,6 +128,10 @@
             <translation>S'està esperant que es tanqui un programa</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>S'estan instal·lant actualitzacions. No apagueu l'ordinador</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Això triga més del normal</translation>
         </message>

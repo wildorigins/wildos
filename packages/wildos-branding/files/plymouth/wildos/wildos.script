@@ -575,6 +575,7 @@ fun load_ending() {
         global.ending_images["menu"] = ending_words("ending-menu.png");
     }
     global.ending_images["program"] = ending_words("ending-program.png");
+    global.ending_images["updating"] = ending_words("ending-updating.png");
     global.ending_images["slow"] = ending_words("ending-slow.png");
     global.ending_line.SetImage(global.ending_images[global.ending]);
     if (global.reason != "")
@@ -629,7 +630,7 @@ fun ending_message(what) {
             return;
         global.ending = what;
         global.ending_line.SetImage(global.ending_images[what]);
-    } else if (global.ending != "" && (what == "program" || what == "slow")) {
+    } else if (global.ending != "" && (what == "program" || what == "slow" || what == "updating")) {
         if (global.reason == "")
             global.reason_at = global.t;
         global.reason = what;

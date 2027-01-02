@@ -1,0 +1,23 @@
+// Settings > Updates keeps an update it has just downloaded for the next
+// restart. Starting this one service is all it allows: it takes nothing from
+// whoever asks, and only keeps the list of signed updates PackageKit wrote.
+// PackageKit lets the person at the PC do the same without a password
+// (trigger-offline-update).
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+            action.lookup("unit") == "wildos-updates-record.service" && action.lookup("verb") == "start" &&
+            subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
+
+// Restart without updating and Shut down without updating: whoever may
+// restart the PC may leave an update out of it.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+            action.lookup("unit") == "wildos-updates-skip.service" &&
+            ["start", "stop", "restart"].indexOf(action.lookup("verb")) >= 0 &&
+            subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
