@@ -1,3 +1,10 @@
+wildos-settings (0.1.422) trixie; urgency=medium
+
+  * The power mode in Settings follows a change made with the laptop's own key,
+    in quick settings or by battery saver.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:32:00 +0000
+
 wildos-settings (0.1.421) trixie; urgency=medium
 
   * An install that was cut off, by a crash or the power going, is finished by

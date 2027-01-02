@@ -24,6 +24,8 @@ namespace
 {
 // As wide as a picture is drawn in the note, in points on the page.
 constexpr int maxPictureWidth = 480;
+// One made larger by hand may fill an A4 or Letter page between its margins.
+constexpr int maxGivenWidth = 600;
 
 void fillPrintable(QTextDocument &out, const QString &markdown, const QString &dir)
 {
@@ -58,7 +60,7 @@ void fillPrintable(QTextDocument &out, const QString &markdown, const QString &d
             QTextImageFormat format = fragment.charFormat().toImageFormat();
             const QSize size = QImageReader(out.baseUrl().resolved(QUrl(format.name())).toLocalFile()).size();
             const int given = MarkdownState::pictureWidth(format.stringProperty(QTextFormat::ImageAltText));
-            const int width = std::min(given > 0 ? given : size.width(), maxPictureWidth);
+            const int width = given > 0 ? std::min(given, maxGivenWidth) : std::min(size.width(), maxPictureWidth);
             if (size.height() > 0 && width != size.width()) {
                 format.setWidth(width);
                 format.setHeight(double(width) * size.height() / size.width());
