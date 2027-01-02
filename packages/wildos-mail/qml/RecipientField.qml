@@ -193,7 +193,7 @@ FocusScope {
             focus: true
             // Only as wide as what is typed once there are people, so it
             // doesn't take a line of its own.
-            width: Math.min(flow.width, field.people.length > 0 ? Math.max(24, contentWidth + 16) : flow.width)
+            width: Math.min(flow.width, Math.max(field.people.length > 0 ? 24 : 200, contentWidth + 16))
             height: 26
             verticalAlignment: TextInput.AlignVCenter
             color: UI.Style.ink
@@ -217,8 +217,6 @@ FocusScope {
 
             Text {
                 visible: input.text.length === 0 && field.people.length === 0
-                width: parent.width
-                elide: Text.ElideRight
                 anchors.verticalCenter: parent.verticalCenter
                 text: field.placeholder
                 color: UI.Style.inkPlaceholder

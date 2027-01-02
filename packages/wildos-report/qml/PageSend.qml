@@ -104,14 +104,9 @@ Item {
                         }
                     }
                 }
-                GridLayout {
-                    id: searchRow
+                RowLayout {
                     Layout.fillWidth: true
-                    // The link goes under the words where it would squeeze them.
-                    readonly property bool narrow: width < searchLink.implicitWidth + 34 + 260 * UI.Style.textScale
-                    columns: narrow ? 2 : 4
-                    columnSpacing: 10
-                    rowSpacing: 6
+                    spacing: 10
 
                     ReportIcon {
                         name: "info"
@@ -128,15 +123,11 @@ Item {
                         color: UI.Style.inkMuted
                     }
                     UI.LinkButton {
-                        id: searchLink
-                        Layout.column: searchRow.narrow ? 1 : 2
-                        Layout.row: searchRow.narrow ? 1 : 0
                         text: qsTr("Search issues")
                         size: 13
                         onClicked: Report.searchIssues()
                     }
                     Item {
-                        visible: !searchRow.narrow
                         Layout.fillWidth: true
                     }
                 }

@@ -26,13 +26,9 @@ UI.Card {
         id: colours
     }
 
-    GridLayout {
+    RowLayout {
         width: parent.width
-        // The buttons go under the words in a narrow window.
-        readonly property bool narrow: width < actionRow.implicitWidth + 74 + 260 * UI.Style.textScale
-        columns: narrow ? 2 : 3
-        columnSpacing: 18
-        rowSpacing: 12
+        spacing: 18
 
         Rectangle {
             Layout.preferredWidth: 56
@@ -94,8 +90,6 @@ UI.Card {
 
         Row {
             id: actionRow
-            Layout.column: parent.narrow ? 1 : 2
-            Layout.row: parent.narrow ? 1 : 0
             Layout.alignment: Qt.AlignVCenter
             visible: children.length > 0
             spacing: 8

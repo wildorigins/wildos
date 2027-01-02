@@ -139,7 +139,6 @@ Item {
                 text: qsTr("You're always told when a backup doesn't finish.")
 
                 UI.CheckBox {
-                    Layout.fillWidth: true
                     Layout.topMargin: 4
                     text: qsTr("Also tell me when a backup finishes")
                     checked: Settings.notifyFinished

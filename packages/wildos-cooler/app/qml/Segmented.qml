@@ -59,7 +59,7 @@ Rectangle {
                 readonly property bool current: control.currentIndex === index
 
                 implicitWidth: label.implicitWidth + 24
-                implicitHeight: Math.max(26, Math.ceil(label.implicitHeight) + 4)
+                implicitHeight: 26
                 hoverEnabled: true
                 focusPolicy: Qt.NoFocus
                 Accessible.role: Accessible.PageTab

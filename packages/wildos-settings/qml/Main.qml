@@ -565,7 +565,6 @@ UI.AppWindow {
         z: 2
         nav: nav
         search: search
-        titleHeight: header.height
         currentId: window.currentId
         maximised: window.maximised
     }
@@ -861,27 +860,19 @@ UI.AppWindow {
             id: header
             x: Metrics.contentLeft + navPane.buttonRoom
             y: 8
-            // Thai and Japanese letters need more height than Latin ones.
-            height: Math.max(34, UI.Style.px(28) + 6, tallest)
-            readonly property real tallest: {
-                let most = 0;
-                for (let i = dropped; i < crumbs.count; ++i) {
-                    most = Math.max(most, Math.ceil(crumbs.itemAt(i)?.textHeight ?? 0));
-                }
-                return most;
-            }
-            readonly property real room: content.width - x - Metrics.contentRight
+            height: Math.max(34, UI.Style.px(28) + 6)
             spacing: 10
 
             // A trail too long for the window loses its first steps, as
             // Windows Settings does; the page itself always stays.
             readonly property int dropped: {
+                const room = content.width - header.x - Metrics.contentRight;
                 const n = crumbs.count;
                 const widths = [];
                 let total = 0;
                 for (let i = 0; i < n; ++i) {
                     const item = crumbs.itemAt(i);
-                    widths.push(item ? item.naturalWidth : 0);
+                    widths.push(item ? item.implicitWidth : 0);
                     total += widths[i] + (i > 0 ? spacing : 0);
                 }
                 let d = 0;
@@ -905,9 +896,6 @@ UI.AppWindow {
                     required property var modelData
                     required property int index
                     readonly property bool last: index === crumbs.count - 1
-                    readonly property real textHeight: crumbText.implicitHeight
-                    // The full length of the title, which decides what is dropped.
-                    readonly property real naturalWidth: crumbText.implicitWidth + (last ? 0 : 28)
                     visible: index >= header.dropped
                     spacing: 10
                     anchors.verticalCenter: parent.verticalCenter
@@ -915,7 +903,7 @@ UI.AppWindow {
                     T.AbstractButton {
                         id: crumbButton
                         anchors.verticalCenter: parent.verticalCenter
-                        width: crumb.last ? Math.min(crumbText.implicitWidth, header.room) : crumbText.implicitWidth
+                        width: crumbText.implicitWidth
                         height: header.height
                         padding: 0
                         enabled: !crumb.last

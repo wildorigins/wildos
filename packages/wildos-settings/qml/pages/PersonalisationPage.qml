@@ -13,12 +13,9 @@ PageScroll {
 
     Component.onCompleted: System.readDesktopWidgets()
 
-    // The words go under the picture when they would be squeezed beside it.
-    GridLayout {
+    RowLayout {
         Layout.fillWidth: true
-        columns: width >= 320 + 20 + 240 ? 2 : 1
-        columnSpacing: 20
-        rowSpacing: 16
+        spacing: 20
 
         DesktopPreview {
             Layout.preferredWidth: 320

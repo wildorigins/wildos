@@ -8,7 +8,6 @@
 #include "security.h"
 #include "session.h"
 #include "signinnotice.h"
-#include "speakers.h"
 #include "verifier.h"
 
 #include <QCommandLineParser>
@@ -346,9 +345,6 @@ int main(int argc, char *argv[])
         agent->start();
         prompts->watch();
         devices->watch();
-        (new Speakers(QDBusConnection::systemBus(), QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos/last-speaker"),
-                      QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-speaker-called"), &app))
-            ->watch();
         // Late enough for the desktop to be there to show it.
         QTimer::singleShot(8000, &app, [&engine, &app] {
             new SignInNotice(&app);

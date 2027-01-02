@@ -96,9 +96,7 @@ T.AbstractButton {
             anchors.right: button.left
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            // The name needs the room more in a narrow window.
-            visible: parent.width > 380 * UI.Style.textScale
-            width: visible ? 110 * UI.Style.textScale : 0
+            width: 110
             text: row.app ? row.app.updatedText : ""
             size: 13
             color: Metrics.inkTertiary

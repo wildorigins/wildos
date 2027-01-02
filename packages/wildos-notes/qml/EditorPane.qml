@@ -115,22 +115,19 @@ Item {
                 color: UI.Style.borderSubtle
             }
 
-            // Scrolls sideways in a window too narrow for every button, and
-            // never runs under the save state.
-            Flickable {
+            // Clipped rather than run under the save state when the window
+            // is narrow.
+            Item {
                 anchors.left: parent.left
                 anchors.leftMargin: 14
                 anchors.right: rightTools.left
                 anchors.rightMargin: 8
                 height: parent.height
-                contentWidth: tools.width
-                interactive: contentWidth > width
-                clip: interactive
-                boundsBehavior: Flickable.StopAtBounds
+                clip: tools.width > width
 
                 Row {
                     id: tools
-                    y: Math.round((46 - height) / 2)
+                    anchors.verticalCenter: parent.verticalCenter
                     spacing: 2
                     enabled: pane.doc.open && !pane.doc.readOnly
 

@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>取代一個分割區</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>以 %1 取代一個分割區。</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 和 Windows 程式需要 %2。請分配更多空間給 %1，或在「您的設定」中關閉 Windows 程式。</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>%1 及其中的所有檔案都會被清除。</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>%1 及其中 %2 的檔案都會被清除。</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 本身和 Windows 程式使用 %2，您的檔案使用 %3。</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>選擇分割區以及每個分割區的用途。適合有經驗的使用者。</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>請先複製要保留的內容。</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>要分配多少空間給 %1？</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>正在使用中。請在「檔案」中將它退出，然後重新啟動安裝程式。</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>它是某個更大的磁碟區的一部分。</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>保留 %1 並加入 %2</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>變更「這部電腦」中列出的 Windows 設定後才能使用。</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>這個磁碟上的其他內容不會被清除。</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>最小，%1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>這個磁碟上的系統從它啟動。</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>以下分割區無法取代</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>這是一個 %1 的磁碟，上面有其他系統。</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>這種較舊的磁碟 (MBR) 沒有位置容納 %1 需要的額外分割區。</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>太小。%1 需要 %2。</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>使用整個磁碟</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>%1 要取代哪個分割區？</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>由您選擇分割區。該分割區會被清除，由 %1 取代，其他分割區保持不變。</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -680,14 +630,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>如果您不再使用 Windows，這是最佳選擇。磁碟上的所有內容都會被清除，因此請先將檔案複製到 USB 磁碟機或線上儲存空間。Wild OS 會使用整個磁碟。</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>取代一個分割區</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>如果您已經為 Wild OS 建立了分割區，或想用它取代另一個系統，這是最佳選擇。您選擇一個分割區，只有該分割區會被清除。Wild OS 需要的一切都放在其中。</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2282,11 +2224,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>與另一個系統並存，該系統會縮小到 %1</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>取代 %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

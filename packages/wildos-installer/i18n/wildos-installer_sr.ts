@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>Замени партицију</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>Замењује партицију системом %1.</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>За %1 и Windows програме потребно је %2. Дајте систему %1 више места или искључите Windows програме у кораку „Ваше подешавање“.</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>Брише се %1 са свим датотекама.</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>Брише се %1 са датотекама (%2).</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 добија %2 за себе и Windows програме, а %3 за ваше датотеке.</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Изаберите партиције и чему свака служи. За искусне кориснике.</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>Прво копирајте све што желите да задржите.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Колико места треба да добије %1?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>Тренутно се користи. Избаците је у Датотекама, па поново покрените инсталацију.</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>Део је већег волумена.</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Задржи %1 и додај %2</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Није доступно док се не промене подешавања система Windows наведена у кораку „Овај рачунар“.</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>Ништа друго на овом диску се не брише.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Најмање, %1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>Системи на овом диску покрећу се са ње.</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>Ове не могу да се замене</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>Ово је диск од %1 и на њему су други системи.</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>На овој старијој врсти диска (MBR) нема места за додатне партиције које су потребне за %1.</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>Премала. За %1 је потребно %2.</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>Користи цео диск</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>Коју партицију %1 треба да замени?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>Ви бирате партицију. Она се брише, %1 долази на њено место, а остале остају.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -684,14 +634,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Најбоље ако вам Windows више не треба. Све на диску се брише, зато прво копирајте своје датотеке на USB диск или у складиште на мрежи. Wild OS добија цео диск.</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>Замени партицију</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>Најбоље ако сте већ направили партицију за Wild OS или га желите уместо другог система. Изаберете једну партицију и само се она брише. Све што је потребно за Wild OS иде у њу.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2290,11 +2232,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Поред другог система, који се смањује на %1</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>Уместо: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

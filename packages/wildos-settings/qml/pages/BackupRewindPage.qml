@@ -212,12 +212,9 @@ PageScroll {
                     Layout.fillWidth: true
                     text: reachRow.title
                     font.weight: UI.Style.weightSemiBold
-                    wrapMode: Text.Wrap
-                    elide: Text.ElideNone
                 }
 
                 UI.Label {
-                    Layout.maximumWidth: reachColumn.width * 0.55
                     text: reachRow.reachText
                     color: UI.Style.accentText
                 }

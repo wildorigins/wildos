@@ -12,13 +12,11 @@ Item {
     property string title: qsTr("Need the Windows app itself?")
 
     Layout.fillWidth: true
-    // The button goes under the words where it would squeeze them.
-    readonly property bool stacked: width < action.width + 104 + 240 * UI.Style.textScale
-    implicitHeight: Math.max(56, texts.implicitHeight) + (stacked ? action.height + 12 : 0) + 32
+    implicitHeight: Math.max(56, texts.implicitHeight) + 32
 
     Rectangle {
         id: tile
-        y: texts.y + Math.round((texts.height - height) / 2)
+        anchors.verticalCenter: parent.verticalCenter
         width: 56
         height: 56
         radius: 13
@@ -40,9 +38,9 @@ Item {
         id: texts
         anchors.left: tile.right
         anchors.leftMargin: 16
-        anchors.right: row.stacked ? parent.right : action.left
-        anchors.rightMargin: row.stacked ? 0 : 16
-        y: Math.round((parent.height - height - (row.stacked ? action.height + 12 : 0)) / 2)
+        anchors.right: action.left
+        anchors.rightMargin: 16
+        anchors.verticalCenter: parent.verticalCenter
         spacing: 3
 
         UI.Label {
@@ -67,8 +65,8 @@ Item {
 
     PillButton {
         id: action
-        x: row.stacked ? texts.x : parent.width - width
-        y: row.stacked ? texts.y + texts.height + 12 : Math.round((parent.height - height) / 2)
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
         text: qsTr("Windows app settings")
         onClicked: Catalog.openSettings("windowsapps")
     }

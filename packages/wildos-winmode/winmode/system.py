@@ -237,6 +237,12 @@ REBOOT_KEYS = (r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Au
                r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending")
 # log_boot_times: a minute after a cold start, once it has settled.
 BOOT_TIMES_AFTER = 60
+# A start that never reached Windows (StuckStart): how long nothing may
+# happen, how often to look, and what a Windows that loaded always exceeds.
+STUCK_AFTER = 40
+STUCK_LOOK_EVERY = 5
+STUCK_OTHER_CPUS = 5
+STUCK_WRITTEN = 2 ** 20
 # Seconds Remote Desktop gets to answer: a Windows starting from off, and one
 # already running.
 RDP_COLD = 240
@@ -467,6 +473,43 @@ MEMORY_ANNOUNCE_KIB = 256 * 1024
 # connects (guest_upkeep), in this order, each by the $version line inside it.
 UPKEEP_SCRIPTS = ("prompts", "speed", "gpu-driver", "opengl", "tune", "guide")
 TUNE_DIR = r"C:\Program Files\Wild OS"
+
+
+class StuckStart(RuntimeError):
+    """Windows never began to load."""
+
+
+class StartWatch:
+    """Notices a start that hangs before Windows loads. On a busy PC the
+    virtual PC's firmware can miss a processor's answer when it wakes the
+    others, and it then waits for it for ever: the first processor runs flat
+    out, the others never work, and the drives go quiet. Windows mode only
+    sees a virtual PC that is running.
+
+    Switching off is only safe while Windows hasn't loaded, so every sign has
+    to hold for STUCK_AFTER seconds, and next to nothing may have been
+    written since it was switched on."""
+
+    def __init__(self, domain):
+        self.domain = domain
+        self.looked = self.since = None
+        self.first = None
+
+    def stuck(self):
+        now = time.monotonic()
+        if self.looked is not None and now - self.looked < STUCK_LOOK_EVERY:
+            return False
+        self.looked = now
+        p = virsh.start_progress(self.domain)
+        if (not p or len(p["cpus"]) < 2 or not p["read"] or p["written"] > STUCK_WRITTEN
+                or max(p["cpus"][1:]) > STUCK_OTHER_CPUS):
+            self.first = None
+            return False
+        if self.first is None or (p["read"], p["written"]) != (self.first["read"], self.first["written"]):
+            self.first, self.since = p, now
+            return False
+        quiet = now - self.since
+        return quiet >= STUCK_AFTER and p["cpus"][0] - self.first["cpus"][0] > quiet / 4
 
 
 class Service:
@@ -2102,6 +2145,22 @@ class Service:
             self.wakes.discard(token)
 
     def _wake(self, background, progress, where):
+        try:
+            return self._wake_once(background, progress, where)
+        except StuckStart:
+            log("Windows never began to load: switching the virtual PC off and starting it once more")
+            # The hook gives the person's own partition back before this
+            # returns; the next start takes it again.
+            virsh.run("destroy", self.domain, check=False, timeout=60)
+        try:
+            return self._wake_once(background, progress, where)
+        except StuckStart:
+            # Left on, it would hold its memory and a whole processor.
+            log("Windows never began to load the second time either: switching the virtual PC off")
+            virsh.run("destroy", self.domain, check=False, timeout=60)
+            raise
+
+    def _wake_once(self, background, progress, where):
         """Gets the guest running and ready for a RemoteApp connection:
         resume, restore or boot, then the clock, the guest agent and
         Remote Desktop (brief 5.6, Resume). In the background (started ahead
@@ -2187,9 +2246,16 @@ class Service:
         resumed = time.monotonic() - t0
         if st != "running":
             where[0] = "guest_agent"
-            if not qga.wait(self.domain, 30 if st != "shut off" else 240,
-                            stopped=lambda: virsh.state(self.domain) in ("shut off", "saved")):
-                raise RuntimeError("Windows didn't respond after starting")
+            watch = StartWatch(self.domain) if st == "shut off" else None
+            stuck = []
+
+            def stopped():
+                if watch and watch.stuck():
+                    stuck.append(True)
+                    return True
+                return virsh.state(self.domain) in ("shut off", "saved")
+            if not qga.wait(self.domain, 30 if st != "shut off" else 240, stopped=stopped):
+                raise (StuckStart if stuck else RuntimeError)("Windows didn't respond after starting")
             stages["guest_agent"] = round(time.monotonic() - t0, 2)
             if self.state.pop("finishing_updates", None):
                 self.save_state()

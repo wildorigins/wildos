@@ -79,23 +79,17 @@ PageScroll {
         }
     }
 
-    GridLayout {
-        id: finder
+    RowLayout {
         Layout.fillWidth: true
-        columns: width >= 320 + sortBox.implicitWidth + 32 + 100 * UI.Style.textScale ? 3 : 1
-        columnSpacing: 16
-        rowSpacing: 10
+        spacing: 16
 
         UI.SearchField {
-            Layout.preferredWidth: finder.columns === 1 ? -1 : 320
-            Layout.fillWidth: finder.columns === 1
+            Layout.preferredWidth: 320
             placeholderText: qsTr("Search apps")
             onTextChanged: apps.filter = text
         }
 
         UI.ComboBox {
-            id: sortBox
-            Layout.maximumWidth: finder.width
             Accessible.name: qsTr("Sort by")
             model: page.sorts
             currentIndex: Math.max(0, page.sorts.findIndex(s => s.value === apps.sort))
@@ -106,7 +100,7 @@ PageScroll {
             Layout.fillWidth: true
             text: apps.count === 1 ? qsTr("1 app") : qsTr("%1 apps").arg(apps.count)
             color: UI.Style.inkMuted
-            horizontalAlignment: finder.columns === 1 ? Text.AlignLeft : Text.AlignRight
+            horizontalAlignment: Text.AlignRight
         }
     }
 

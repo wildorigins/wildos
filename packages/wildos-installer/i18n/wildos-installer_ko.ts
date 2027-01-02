@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>파티션 바꾸기</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>파티션 하나를 %1로 바꿉니다.</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 및 Windows 프로그램에는 %2가 필요합니다. %1에 공간을 더 주거나 "내 설정"에서 Windows 프로그램을 끄세요.</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>%1 및 그 안의 모든 파일이 지워집니다.</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>%1 및 그 안의 파일 %2가 지워집니다.</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 및 Windows 프로그램에 %2, 내 파일에 %3가 할당됩니다.</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>파티션과 각 파티션의 용도를 선택합니다. 숙련된 사용자용입니다.</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>보관할 내용은 먼저 복사하세요.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1에 공간을 얼마나 할당하시겠습니까?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>지금 사용 중입니다. 파일에서 꺼낸 다음 설치 프로그램을 다시 시작하세요.</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>더 큰 볼륨의 일부입니다.</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>%1를 유지하고 %2 추가</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>"이 PC"에 표시된 Windows 설정을 변경할 때까지 사용할 수 없습니다.</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>이 디스크의 다른 내용은 지워지지 않습니다.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>최소, %1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>이 디스크의 시스템이 여기에서 시작됩니다.</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>바꿀 수 없는 파티션</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>이 디스크는 %1 디스크이며 다른 시스템이 있습니다.</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>이 오래된 방식의 디스크(MBR)에는 %1에 필요한 추가 파티션을 둘 자리가 없습니다.</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>너무 작습니다. %1에는 %2가 필요합니다.</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>디스크 전체 사용</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>%1을(를) 어느 파티션 대신 설치할까요?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>파티션을 선택하면 그 파티션이 지워지고 그 자리에 %1이(가) 설치됩니다. 나머지는 그대로 남습니다.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -680,14 +630,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>더 이상 Windows를 사용하지 않는 경우에 가장 좋습니다. 디스크의 모든 내용이 지워지므로 먼저 파일을 USB 드라이브나 온라인 저장소에 복사하세요. Wild OS가 디스크 전체를 사용합니다.</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>파티션 바꾸기</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>Wild OS용 파티션을 이미 만들어 두었거나 다른 시스템 대신 설치하려는 경우에 가장 좋습니다. 파티션 하나를 선택하면 그 파티션만 지워집니다. Wild OS에 필요한 것은 모두 그 안에 들어갑니다.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2282,11 +2224,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>다른 시스템과 나란히 설치, 그 시스템은 %1(으)로 축소</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>%1 대체</translation>
         </message>
         <message>
             <source>In place of Windows</source>

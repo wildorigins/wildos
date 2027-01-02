@@ -13,14 +13,13 @@ T.Dialog {
 
     property string iconName: "history"
     property int dialogWidth: 560
-    default property alias body: bodyColumn.body
+    default property alias body: bodyColumn.data
     property alias buttons: buttonRow.data
 
     parent: T.Overlay.overlay
     anchors.centerIn: parent
-    width: UI.Style.centred(Math.min(dialogWidth, parent ? parent.width - 48 : dialogWidth), parent?.width)
-    implicitHeight: UI.Style.centred(implicitContentHeight + topPadding + bottomPadding, parent?.height)
-    height: Math.min(implicitHeight, parent ? UI.Style.centred(parent.height - 33, parent.height) : implicitHeight)
+    width: Math.min(dialogWidth, parent ? parent.width - 48 : dialogWidth)
+    implicitHeight: implicitContentHeight + topPadding + bottomPadding
     modal: true
     focus: true
     padding: 0
@@ -79,11 +78,11 @@ T.Dialog {
             }
         }
 
-        UI.DialogScroll {
+        ColumnLayout {
             id: bodyColumn
-            // The dialog has no padding of its own to reach into.
-            Layout.leftMargin: 0
-            Layout.rightMargin: 0
+            Layout.fillWidth: true
+            Layout.leftMargin: 24
+            Layout.rightMargin: 24
             Layout.topMargin: 12
             Layout.bottomMargin: 20
             spacing: 14
@@ -91,7 +90,7 @@ T.Dialog {
 
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(60, buttonRow.implicitHeight + 24)
+            Layout.preferredHeight: 60
             bottomLeftRadius: 12
             bottomRightRadius: 12
             color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.03) : Qt.rgba(0, 0, 0, 0.03)
@@ -103,13 +102,12 @@ T.Dialog {
                 color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(0, 0, 0, 0.07)
             }
 
-            UI.DialogButtons {
+            RowLayout {
                 id: buttonRow
-                room: control.width - 48
-                width: stacked ? room : implicitWidth
                 anchors.right: parent.right
                 anchors.rightMargin: 24
-                y: Math.round((parent.height - height) / 2)
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 8
             }
         }
     }

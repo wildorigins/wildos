@@ -14,8 +14,6 @@ Item {
 
     // Processes gives endLabel in English, which this page compares;
     // listed here for the translations and shown with qsTr().
-    // Room for "1,023 MB" at the chosen text size.
-    readonly property int numberWidth: Math.round(92 * UI.Style.textScale)
     readonly property var endLabels: [QT_TR_NOOP("Restart"), QT_TR_NOOP("End task")]
 
     property string selectedKey: ""
@@ -24,8 +22,8 @@ Item {
     readonly property bool canEnd: selected.key !== undefined && selected.canEnd === true
     // A narrow window (half a small screen) drops Status, then Disk and
     // Network, before the names get too short to read.
-    readonly property int statusWidth: width - 120 - 4 * page.numberWidth >= 200 ? 120 : 0
-    readonly property int numberColumns: width - statusWidth - 4 * page.numberWidth >= 180 ? 4 : 2
+    readonly property int statusWidth: width - 120 - 4 * 92 >= 200 ? 120 : 0
+    readonly property int numberColumns: width - statusWidth - 4 * 92 >= 180 ? 4 : 2
     readonly property alias endButton: endButton
 
     signal message(string text)
@@ -126,7 +124,7 @@ Item {
         height: 53
 
         ColumnHeader {
-            width: parent.width - page.statusWidth - page.numberColumns * page.numberWidth
+            width: parent.width - page.statusWidth - page.numberColumns * 92
             height: parent.height - 1
             label: qsTr("Name")
             alignRight: false
@@ -180,7 +178,7 @@ Item {
 
                 ColumnHeader {
                     required property var modelData
-                    width: page.numberWidth
+                    width: 92
                     height: parent.height - 1
                     label: modelData.label
                     total: SystemStats.revision >= 0 ? modelData.total() : ""

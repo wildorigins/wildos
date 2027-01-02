@@ -28,9 +28,8 @@ Rectangle {
 
     Label {
         id: label
-        anchors.horizontalCenter: parent.horizontalCenter
-        // Above the heavier bottom edge, on a whole pixel.
-        y: Math.floor((parent.height - 1 - height) / 2)
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: -0.5
         text: chip.text
         size: 11
         font.weight: Style.weightMedium

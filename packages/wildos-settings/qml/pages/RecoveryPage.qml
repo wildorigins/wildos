@@ -54,18 +54,14 @@ PageScroll {
         border.width: 1
         border.color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(0, 0, 0, 0.07)
 
-        GridLayout {
+        RowLayout {
             id: heroRow
-            // The button goes under the words in a narrow window.
-            readonly property bool narrow: page.width < 560 * UI.Style.textScale
-            columns: narrow ? 2 : 3
-            columnSpacing: 18
-            rowSpacing: 12
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             anchors.leftMargin: 18
             anchors.rightMargin: 18
+            spacing: 18
 
             Rectangle {
                 Layout.preferredWidth: 52
@@ -107,11 +103,6 @@ PageScroll {
             }
 
             UI.Button {
-                Layout.column: heroRow.narrow ? 1 : 2
-                Layout.row: heroRow.narrow ? 1 : 0
-                Layout.fillWidth: true
-                Layout.maximumWidth: implicitWidth
-                wrapLabel: true
                 visible: Recovery.available
                 iconName: "plus"
                 text: Recovery.busy && Recovery.busyText === qsTranslate("Recovery", "Making a restore point") ? qsTr("Making a restore point") : qsTr("Create a restore point")

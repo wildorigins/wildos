@@ -32,8 +32,7 @@ Item {
         spacing: 14
 
         UI.Label {
-            Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(44, implicitHeight)
+            Layout.preferredHeight: 44
             text: qsTr("Port forwarding")
             size: 26
             font.weight: UI.Style.weightBold

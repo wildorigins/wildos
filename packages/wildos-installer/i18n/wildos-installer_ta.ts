@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>ஒரு பகிர்வை நீக்கி நிறுவு</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>ஒரு பகிர்வை நீக்கி, அதன் இடத்தில் %1 ஐ நிறுவும்.</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 மற்றும் Windows நிரல்களுக்கு %2 தேவை. %1 க்கு கூடுதல் இடம் கொடுக்கவும், அல்லது “உங்கள் அமைவு” படியில் Windows நிரல்களை முடக்கவும்.</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>%1 மற்றும் அதிலுள்ள எல்லா கோப்புகளும் அழிக்கப்படும்.</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>%1 மற்றும் அதிலுள்ள %2 கோப்புகள் அழிக்கப்படும்.</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 தனக்கும் Windows நிரல்களுக்கும் %2, உங்கள் கோப்புகளுக்கு %3 பெறும்.</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>பகிர்வுகளையும் ஒவ்வொன்றும் எதற்கு என்பதையும் தேர்ந்தெடுக்கவும். அனுபவமுள்ள பயனர்களுக்கானது.</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>நீங்கள் வைத்திருக்க விரும்பும் எதையும் முதலில் நகலெடுக்கவும்.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 க்கு எவ்வளவு இடம் வேண்டும்?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>இப்போது பயன்பாட்டில் உள்ளது. கோப்புகள் பயன்பாட்டில் அதை வெளியேற்றி, நிறுவியை மீண்டும் தொடங்கவும்.</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>இது ஒரு பெரிய தொகுதியின் பகுதி.</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>%1 ஐ வைத்து %2 ஐச் சேர்</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>“இந்தக் கணினி” படியில் உள்ள Windows அமைப்புகள் மாற்றப்படும் வரை கிடைக்காது.</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>இந்த வட்டில் வேறு எதுவும் அழிக்கப்படாது.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>மிகக் குறைவு, %1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>இந்த வட்டிலுள்ள கணினி அமைப்புகள் இதிலிருந்து தொடங்குகின்றன.</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>இவற்றை மாற்ற முடியாது</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>இது %1 வட்டு, இதில் வேறு இயங்குதளங்கள் உள்ளன.</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>இந்தப் பழைய வகை வட்டில் (MBR) %1 க்குத் தேவையான கூடுதல் பகிர்வுகளுக்கு இடமில்லை.</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>மிகச் சிறியது. %1 க்கு %2 தேவை.</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>முழு வட்டையும் பயன்படுத்து</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>%1 எந்தப் பகிர்வின் இடத்தைப் பிடிக்க வேண்டும்?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>பகிர்வை நீங்கள் தேர்ந்தெடுக்கிறீர்கள். அது அழிக்கப்பட்டு, %1 அதன் இடத்தில் வரும்; மற்றவை அப்படியே இருக்கும்.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -682,14 +632,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>உங்களுக்கு இனி Windows தேவையில்லை என்றால் இதுவே சிறந்தது. வட்டில் உள்ள அனைத்தும் அழிக்கப்படும், எனவே முதலில் உங்கள் கோப்புகளை ஒரு USB டிரைவுக்கு அல்லது ஆன்லைன் சேமிப்பகத்துக்கு நகலெடுக்கவும். Wild OS க்கு முழு வட்டும் கிடைக்கும்.</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>ஒரு பகிர்வை மாற்றவும்</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>Wild OS க்காக ஏற்கனவே ஒரு பகிர்வை உருவாக்கியிருந்தால் அல்லது வேறொரு அமைப்புக்குப் பதிலாக அதை விரும்பினால் சிறந்தது. நீங்கள் ஒரு பகிர்வைத் தேர்ந்தெடுக்கிறீர்கள், அது மட்டுமே அழிக்கப்படும். Wild OS க்குத் தேவையான அனைத்தும் அதற்குள் செல்லும்.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2286,11 +2228,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>மற்ற இயங்குதளத்துடன், அது %1 ஆகச் சுருங்கும்</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>%1 க்குப் பதிலாக</translation>
         </message>
         <message>
             <source>In place of Windows</source>

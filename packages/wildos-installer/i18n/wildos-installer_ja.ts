@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>パーティションを置き換える</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>1 つのパーティションを %1 に置き換えます。</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 と Windows プログラムには %2 が必要です。%1 の領域を増やすか、「使い方の設定」で Windows プログラムをオフにしてください。</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>%1 とその中のすべてのファイルが消去されます。</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>%1 とその中の %2 のファイルが消去されます。</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 と Windows プログラム用に %2、あなたのファイル用に %3 が割り当てられます。</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>パーティションとそれぞれの用途を選びます。経験のある方向けです。</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>残しておきたいものは、先にコピーしてください。</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 にどのくらい割り当てますか?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>現在使用中です。「ファイル」で取り出してから、インストーラーをもう一度起動してください。</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>より大きなボリュームの一部です。</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>%1 を残して %2 を追加</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>「この PC」に表示されている Windows の設定を変更するまで使用できません。</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>このディスクのほかの内容は消去されません。</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>最小、%1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>このディスクのシステムはここから起動します。</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>置き換えられないもの</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>これは %1 のディスクで、ほかのシステムが入っています。</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>この古い形式のディスク (MBR) には、%1 に必要な追加のパーティションを置く場所がありません。</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>小さすぎます。%1 には %2 が必要です。</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>ディスク全体を使う</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>%1 をどのパーティションと置き換えますか?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>パーティションを選ぶと、それが消去されて %1 が入ります。ほかのパーティションは残ります。</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -680,14 +630,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>もう Windows を使わない方に最適です。ディスク上のすべてが消去されるので、先にファイルを USB ドライブかオンライン ストレージにコピーしてください。Wild OS がディスク全体を使います。</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>パーティションを置き換える</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>Wild OS 用のパーティションをすでに作ってある場合や、別のシステムと置き換えたい場合に最適です。パーティションを 1 つ選ぶと、それだけが消去されます。Wild OS に必要なものはすべてその中に入ります。</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2282,11 +2224,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>もう 1 つのシステムと並べてインストール (そのシステムは %1 に縮小)</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>%1 と置き換え</translation>
         </message>
         <message>
             <source>In place of Windows</source>

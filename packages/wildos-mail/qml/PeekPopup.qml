@@ -10,9 +10,6 @@ QQC.Popup {
 
     property real panelRadius: 10
 
-    // Kept inside the window, however low or narrow it is.
-    margins: 8
-
     background: UI.BoxShadow {
         radius: popup.panelRadius
         surfaceColor: UI.Style.glassMenu

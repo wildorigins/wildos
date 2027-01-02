@@ -14,7 +14,7 @@ Panel {
     property bool answered: false
     readonly property bool retry: details.retry === true
 
-    width: UI.Style.centred(Math.min(460, parent ? parent.width - 48 : 460), parent?.width)
+    width: 460
     padding: 28
 
     function ask(id, d) {

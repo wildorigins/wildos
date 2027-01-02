@@ -128,18 +128,14 @@ PageScroll {
             border.width: 1
             border.color: UI.Style.tone(0.07)
 
-            GridLayout {
+            RowLayout {
                 id: heroRow
-                // The button goes under the words in a narrow window.
-                readonly property bool narrow: page.width < 480 * UI.Style.textScale
-                columns: narrow ? 2 : 3
-                columnSpacing: 18
-                rowSpacing: 12
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.leftMargin: 18
                 anchors.rightMargin: 18
+                spacing: 18
 
                 Rectangle {
                     Layout.preferredWidth: 46
@@ -186,8 +182,6 @@ PageScroll {
                 }
 
                 UI.Button {
-                    Layout.column: heroRow.narrow ? 1 : 2
-                    Layout.row: heroRow.narrow ? 1 : 0
                     implicitHeight: 32
                     text: qsTr("Report a problem")
                     onClicked: {
@@ -204,17 +198,14 @@ PageScroll {
         GridLayout {
             id: filters
             Layout.fillWidth: true
-            // By the page, as this can't get narrower than three columns need.
-            columns: page.width - Metrics.contentLeft - Metrics.contentRight >= filterBar.implicitWidth + periodBox.Layout.preferredWidth + 2 * columnSpacing ? 3 : 1
+            columns: width >= filterBar.implicitWidth + periodBox.Layout.preferredWidth + 2 * columnSpacing ? 3 : 1
             columnSpacing: 12
             rowSpacing: 10
 
             // Scrolls sideways in a window too narrow for it.
             Flickable {
-                Layout.fillWidth: true
-                Layout.maximumWidth: filterBar.implicitWidth
+                Layout.fillWidth: filters.columns === 1
                 Layout.preferredWidth: filterBar.implicitWidth
-                Layout.minimumWidth: 0
                 implicitHeight: filterBar.implicitHeight
                 contentWidth: filterBar.implicitWidth
                 interactive: contentWidth > width

@@ -1091,7 +1091,6 @@ PageScroll {
                 }
 
                 UI.Label {
-                    visible: captionRow.width > 130 * UI.Style.textScale
                     text: qsTr("%1 px").arg(card.size)
                     size: 12.5
                     color: UI.Style.inkAlpha(0.68, 0.52)

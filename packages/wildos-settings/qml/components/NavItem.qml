@@ -67,7 +67,6 @@ T.AbstractButton {
             UI.Label {
                 id: label
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(implicitWidth, item.width - x - 12 - (item.badge ? 19 : 0))
                 text: item.text
                 color: item.down ? UI.Style.inkPressed : UI.Style.ink
             }

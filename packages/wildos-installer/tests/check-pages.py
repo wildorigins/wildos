@@ -36,7 +36,7 @@ ENGLISH_ANYWAY = ('2-terms-full', '1-language', '1-language-search', '9-failed',
 class Installer:
     def __init__(self, language):
         self.path = '/tmp/probe.sock'
-        env = {**os.environ, 'QT_QPA_GENERIC_PLUGINS': 'wildosprobe' + (',wildoslayout' if os.environ.get('WILDOS_LAYOUT') else ''), 'WILDOS_PROBE': self.path,
+        env = {**os.environ, 'QT_QPA_GENERIC_PLUGINS': 'wildosprobe', 'WILDOS_PROBE': self.path,
                'LANG': (language if '_' in language else 'en_GB') + '.UTF-8', 'QT_QUICK_BACKEND': 'software',
                'QT_QPA_PLATFORM': 'xcb', 'LC_ALL': ''}
         self.log = open('/tmp/calamares.log', 'w')
@@ -57,22 +57,6 @@ class Installer:
             if 'value' in self.ask(do='eval', page='calamares-navigation', js='ViewManager.currentStepIndex'):
                 break
         time.sleep(4)
-
-        # tools/check-layout.py asks for its own, stricter look as well.
-        self.layout = None
-        if os.environ.get('WILDOS_LAYOUT'):
-            one = socket.socket(socket.AF_UNIX)
-            one.connect(os.environ['WILDOS_LAYOUT'])
-            self.layout = one.makefile('rw', encoding='utf-8')
-
-    def placed(self, name, texts):
-        """Every item on screen, for tools/layout/judge.py, and the disk
-        page's own widgets, which only the probe here can read."""
-        with open(os.path.join(os.environ['WILDOS_LAYOUT_OUT'], name + '.widgets.json'), 'w', encoding='utf-8') as f:
-            json.dump([t for t in texts if t['wrong']], f, ensure_ascii=False)
-        self.layout.write(json.dumps({'do': 'dump', 'into': os.path.join(os.environ['WILDOS_LAYOUT_OUT'], name + '.items.json')}) + '\n')
-        self.layout.flush()
-        self.layout.readline()
 
     def ask(self, **request):
         self.file.write(json.dumps(request) + '\n')
@@ -111,10 +95,7 @@ def main(language, out):
         nonlocal problems
         time.sleep(1.2)
         app.ask(do='shot', file=os.path.join(out, name + '.png'))
-        texts = app.ask(do='texts')['texts']
-        if app.layout:
-            app.placed(name, texts)
-        for t in texts:
+        for t in app.ask(do='texts')['texts']:
             plain = re.sub(r'<[^>]+>', '', t['text']).strip()
             wrong = list(t['wrong'])
             if pseudo and name in ENGLISH_ANYWAY and not wrong:
@@ -194,15 +175,7 @@ def main(language, out):
             said = app.ask(do='press', name=size)
             if 'ok' in said:
                 look(f'5-disk-{size}')
-        cards = app.ask(do='choose')['ok']
-        if cards > 3:
-            app.ask(do='choose', at=2)
-            look('5-disk-replace')
-            # Under the cards, the first partition that can be picked.
-            app.ask(do='choose', at=cards)
-            look('5-disk-replace-picked')
-            tab('5-disk-replace-picked')
-        app.ask(do='choose', at=int(cards > 2))
+        app.ask(do='choose', at=int(app.ask(do='choose')['ok'] > 2))
         look('5-disk-erase')
         # As pressing Continue leaves it: the keyboard in the footer.
         app.ask(do='keys', keys='Tab')
@@ -231,10 +204,8 @@ def main(language, out):
         return
 
     # Change on the overview, and Continue back to it, with a plan made in the
-    # disk editor ("change") or one partition replaced ("replace"), which has
-    # to survive all of it.
-    only = os.environ.get('WILDOS_CHECK_ONLY')
-    if only in ('change', 'replace'):
+    # disk editor, which has to survive all of it.
+    if os.environ.get('WILDOS_CHECK_ONLY') == 'change':
         def plan():
             return app.js(nav, 'JSON.stringify([Global.value("wildosPlan"), Global.value("partitions")])')
 
@@ -246,26 +217,20 @@ def main(language, out):
         app.js(nav, 'ViewManager.next()')
         app.js('licence', 'Installer.licenceAccepted = true')
         advance(5)
-        if only == 'replace':
-            cards = app.ask(do='choose', at=2)['ok']
-            print('Continue before a partition is picked:', app.js(nav, 'String(ready)'))
-            print('partition picked:', app.ask(do='choose', at=cards))
-        else:
-            app.ask(do='choose', last=True)
-            time.sleep(1)
-            app.js(nav, 'goNext()')
-            time.sleep(1)
-            print('system on the last part:', app.ask(do='role', row=0, role='system'))
-            print(app.ask(do='rows'))
+        app.ask(do='choose', last=True)
         time.sleep(1)
-        look(f'{only}-planned')
         app.js(nav, 'goNext()')
-        expect('the plan made, Continue', 6)
+        time.sleep(1)
+        print('system on the last part:', app.ask(do='role', row=0, role='system'))
+        print(app.ask(do='rows'))
+        look('change-editor')
+        app.js(nav, 'goNext()')
+        expect('disk editor, Continue', 6)
         app.js('encryption', 'encrypt = false')
         app.js(nav, 'goNext()')
         expect('password, Continue', 7)
         before = plan()
-        if '"mode"' not in before:
+        if '"mountPoint":"/"' not in before:
             print('NO PLAN to keep:', before[:200])
         for name in ('languageStep', 'setupStep'):
             app.js('summaryq', f'goBackTo({name})')
@@ -275,15 +240,14 @@ def main(language, out):
             print('the plan is', 'kept' if plan() == before else 'LOST')
         app.js('summaryq', 'goBackTo(diskStep)')
         expect('Change diskStep', 5)
-        if only == 'change':
-            print('the editor is', 'open' if app.js(nav, 'String(Global.value("wildosEditorOpen"))') == 'true' else 'CLOSED')
-        look(f'{only}-disk')
+        print('the editor is', 'open' if app.js(nav, 'String(Global.value("wildosEditorOpen"))') == 'true' else 'CLOSED')
+        look('change-disk')
         app.js(nav, 'goNext()')
         expect('Continue', 6)
         app.js(nav, 'goNext()')
         expect('Continue', 7)
         print('the plan is', 'kept' if plan() == before else 'LOST')
-        look(f'{only}-overview')
+        look('change-overview')
         # After Back the pages are gone through one by one again.
         app.js('summaryq', 'goBackTo(setupStep)')
         app.js(nav, 'goBack()')
@@ -357,9 +321,9 @@ def main(language, out):
     app.js('encryption', 'encrypt = true')
     app.ask(do='show', page='summaryq')
     app.js('summaryq', 'onActivate()')
-    for mode, other in (('alongside', 'Windows'), ('erase', 'Windows'), ('replace', 'Windows'), ('manual', '')):
+    for mode, other in (('alongside', 'Windows'), ('erase', 'Windows'), ('manual', '')):
         app.js('summaryq', f'plan = {{mode: "{mode}", other: "{other}", disk: "Samsung SSD 990 PRO 1TB", '
-                           'diskSize: 1e12, otherSize: 4e11, wildosSize: 6e11, erase: ["Windows (C:)"], eraseNode: "/dev/nvme0n1p5", eraseSize: 4e11}')
+                           'diskSize: 1e12, otherSize: 4e11, wildosSize: 6e11, erase: ["Windows (C:)"]}')
         ends('summaryq', f'7-ready-{mode}')
     app.ask(do='show', page='show')
     app.js('show', 'onActivate()')

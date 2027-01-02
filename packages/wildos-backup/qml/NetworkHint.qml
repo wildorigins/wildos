@@ -4,11 +4,8 @@ import WildOS.Backup
 import WildOS.UI as UI
 
 // How a shared folder on a NAS or another PC gets into the list of drives.
-GridLayout {
-    // The button goes under the words where it would squeeze them.
-    columns: width < openFiles.implicitWidth + 14 + 260 * UI.Style.textScale ? 1 : 2
-    columnSpacing: 14
-    rowSpacing: 8
+RowLayout {
+    spacing: 14
 
     UI.Label {
         Layout.fillWidth: true
@@ -18,7 +15,6 @@ GridLayout {
         wrapMode: Text.Wrap
     }
     UI.Button {
-        id: openFiles
         implicitHeight: 32
         text: qsTr("Open Files")
         onClicked: Drives.openNetwork()

@@ -28,7 +28,7 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- wildos-ui (>= 0.1.156),
+ wildos-ui (>= 0.1.134),
  openssh-client,
  iproute2,
  libfreerdp3-3 (>= 3.32),

@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>একটি পার্টিশন প্রতিস্থাপন করুন</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>একটি পার্টিশনের জায়গায় %1 বসায়।</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 ও Windows প্রোগ্রামের জন্য %2 দরকার। %1-কে আরও জায়গা দিন, অথবা “আপনার সেটআপ”-এ Windows প্রোগ্রাম বন্ধ করুন।</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>%1 ও এতে থাকা সব ফাইল মুছে ফেলা হয়।</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>%1 ও এতে থাকা %2 ফাইল মুছে ফেলা হয়।</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 নিজের ও Windows প্রোগ্রামের জন্য %2 পায়, এবং আপনার ফাইলের জন্য %3।</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>পার্টিশন এবং কোনটি কীসের জন্য তা বেছে নিন। অভিজ্ঞ ব্যবহারকারীদের জন্য।</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>যা রাখতে চান তা আগে কপি করুন।</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 কতটা জায়গা পাবে?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>এখন ব্যবহার হচ্ছে। ফাইলস-এ এটি ইজেক্ট করুন, তারপর ইনস্টলার আবার চালু করুন।</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>এটি একটি বড় ভলিউমের অংশ।</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>%1 রেখে %2 যোগ করুন</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>“এই পিসি”-তে দেখানো Windows সেটিংস না বদলানো পর্যন্ত পাওয়া যাবে না।</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>এই ডিস্কের আর কিছু মোছা হয় না।</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>সবচেয়ে ছোট, %1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>এই ডিস্কের সিস্টেমগুলো এটি থেকে চালু হয়।</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>এগুলো প্রতিস্থাপন করা যায় না</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>এটি একটি %1 ডিস্ক, যাতে অন্য সিস্টেম আছে।</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>এই পুরোনো ধরনের ডিস্কে (MBR) %1-এর দরকারি বাড়তি পার্টিশনের জায়গা নেই।</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>খুব ছোট। %1-এর জন্য %2 দরকার।</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>পুরো ডিস্ক ব্যবহার করুন</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>%1 কোন পার্টিশনের জায়গা নেবে?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>পার্টিশন আপনি বাছেন। সেটি মুছে সেখানে %1 বসে, বাকিগুলো থেকে যায়।</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -682,14 +632,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Windows আর দরকার না হলে এটিই সবচেয়ে ভালো। ডিস্কের সবকিছু মুছে ফেলা হয়, তাই আগে আপনার ফাইল কোনো USB ড্রাইভ বা অনলাইন স্টোরেজে কপি করুন। Wild OS পুরো ডিস্কটি পায়।</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>একটি পার্টিশন প্রতিস্থাপন করুন</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>আগেই Wild OS-এর জন্য পার্টিশন বানিয়ে থাকলে বা অন্য সিস্টেমের জায়গায় এটি চাইলে সবচেয়ে ভালো। আপনি একটি পার্টিশন বাছেন, আর শুধু সেটিই মোছা হয়। Wild OS-এর যা যা দরকার সব তার ভেতরেই যায়।</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2286,11 +2228,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>অন্য সিস্টেমের পাশে, যা ছোট হয়ে %1 হয়</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>%1-এর জায়গায়</translation>
         </message>
         <message>
             <source>In place of Windows</source>

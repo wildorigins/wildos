@@ -250,7 +250,6 @@ Item {
                         id: wordPopup
                         x: parent.width - width
                         y: 44
-                        margins: 8
                         width: 320
                         padding: 14
                         modal: false

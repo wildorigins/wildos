@@ -582,22 +582,16 @@ PageScroll {
                     ]
                 }
 
-                GridLayout {
+                RowLayout {
                     Layout.fillWidth: true
-                    columns: page.width >= backupButton.implicitWidth + 360 ? 2 : 1
-                    columnSpacing: 10
-                    rowSpacing: 10
+                    spacing: 10
 
                     AcInfoLine {
                         text: qsTr("Nothing else about Wild OS needs this. It is only for these games.")
                     }
 
                     UI.Button {
-                        id: backupButton
-                        Layout.fillWidth: true
-                        Layout.maximumWidth: implicitWidth
-                        wrapLabel: true
-                        implicitHeight: Math.max(32, implicitContentHeight + 12)
+                        implicitHeight: 32
                         text: qsTr("Open Backup")
                         onClicked: Recovery.openBackup()
                     }

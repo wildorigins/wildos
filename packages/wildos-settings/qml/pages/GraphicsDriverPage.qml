@@ -206,9 +206,6 @@ PageScroll {
         }
 
         UI.Button {
-            Layout.fillWidth: true
-            Layout.maximumWidth: implicitWidth
-            wrapLabel: true
             visible: page.changing && !Graphics.busy
             text: page.choice === "open" ? qsTr("Go back to the open driver")
                 : page.choice === "nvidia-own" && page.installed === "nvidia-own" ? qsTr("Change to version %1").arg(page.series)

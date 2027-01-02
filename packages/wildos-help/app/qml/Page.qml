@@ -12,7 +12,7 @@ Flickable {
     property var app
     default property alias content: column.data
     property alias spacing: column.spacing
-    readonly property real margin: app && app.small ? 18 : 28
+    readonly property real margin: app && app.small ? 16 : 28
 
     contentHeight: column.implicitHeight + 44
     contentWidth: width
@@ -76,9 +76,9 @@ Flickable {
 
     Column {
         id: column
-        x: Math.max(page.margin, Math.round((page.width - width) / 2))
+        x: Math.max(page.margin, (page.width - width) / 2)
         y: 14
         // Wide enough for a table, and no wider than reads well.
-        width: Math.floor(Math.min(page.width - 2 * page.margin, UI.Style.px(820)))
+        width: Math.min(page.width - 2 * page.margin, UI.Style.px(820))
     }
 }

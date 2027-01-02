@@ -26,9 +26,6 @@ T.AbstractButton {
     // Busy photographs on the small cards: the shade runs from the left,
     // under the text, rather than up from the bottom.
     property bool shadeFromLeft: false
-    // What the words need to stay clear of the icons above them, in a longer
-    // language or larger text.
-    readonly property real needed: Math.ceil(words.implicitHeight - (iconsRight && eyebrow.length > 0 ? eyebrowLabel.height + words.spacing : 0)) + 22 + iconSize + (iconsRight ? 16 : 36)
 
     implicitHeight: 154
     hoverEnabled: true
@@ -144,7 +141,6 @@ T.AbstractButton {
         }
 
         Column {
-            id: words
             x: 24
             width: parent.width - 48
             anchors.bottom: parent.bottom
@@ -152,9 +148,7 @@ T.AbstractButton {
             spacing: 6
 
             UI.Label {
-                id: eyebrowLabel
                 visible: card.eyebrow.length > 0
-                width: Math.min(implicitWidth, parent.width - (card.iconsRight ? icons.width + 12 : 0))
                 text: card.eyebrow
                 size: 11.5
                 font.weight: UI.Style.weightBold

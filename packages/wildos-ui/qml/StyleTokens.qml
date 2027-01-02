@@ -58,14 +58,6 @@ QtObject {
         return Math.round(size * textScale);
     }
 
-    // A size for something that sits in the middle of `within`: whole, and odd
-    // or even as that is, so both edges land on a pixel. Half a pixel off,
-    // the edge and every card in a dialog came out soft.
-    function centred(size, within) {
-        const whole = Math.ceil(size - 0.01);
-        return within > 0 && (Math.round(within) - whole) % 2 !== 0 ? whole + 1 : whole;
-    }
-
     // The system font's family, Albert Sans unless another was chosen in
     // Settings > Personalisation > Fonts; every Label and field follows it
     // live.

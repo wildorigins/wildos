@@ -6,15 +6,13 @@ import WildOS.UI as UI
 // One row of the Processes table (TaskManager.dc): group headings 34px
 // ("Apps (5)", 12px weight 600), entries and their processes 36px. An
 // entry has its chevron, 18px icon and name at 12 (its processes at 34),
-// the status in 12px and four number cells, each shaded in the accent
+// the status in 12px and four 92px number cells, each shaded in the accent
 // by how much it uses.
 T.ItemDelegate {
     id: row
 
     // The statuses Processes sets, in English there so it can compare them;
     // listed here for the translations and shown with qsTr().
-    // Room for "1,023 MB" at the chosen text size.
-    readonly property int numberWidth: Math.round(92 * UI.Style.textScale)
     readonly property var statusNames: [QT_TR_NOOP("Sandboxed"), QT_TR_NOOP("Suspended"), QT_TR_NOOP("Paused"), QT_TR_NOOP("Working")]
 
     required property int index
@@ -116,7 +114,7 @@ T.ItemDelegate {
         Item {
             id: nameCell
             visible: !row.heading
-            width: parent.width - row.statusWidth - row.numberColumns * row.numberWidth
+            width: parent.width - row.statusWidth - row.numberColumns * 92
             height: parent.height
 
             T.AbstractButton {
@@ -192,7 +190,7 @@ T.ItemDelegate {
 
                 Rectangle {
                     required property var modelData
-                    width: row.numberWidth
+                    width: 92
                     height: parent.height
                     color: Colours.heatColour(Colours.heat(modelData.kind, modelData.value, row.memoryTotal))
 

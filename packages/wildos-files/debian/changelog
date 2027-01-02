@@ -1,13 +1,3 @@
-wildos-files (0.1.129) trixie; urgency=medium
-
-  * Searching the whole system disk no longer freezes Files (#1005). The
-    search went through the folders the system makes up as they are read and
-    opened what was in them, and some of that never ends.
-  * Searching a place that is not indexed is quicker: a file is only opened
-    when the search asks what is inside it or what kind it is.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:25:09 +0000
-
 wildos-files (0.1.128) trixie; urgency=medium
 
   * Home in Files is called the home page and no longer a personal folder in

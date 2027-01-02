@@ -145,9 +145,6 @@ T.AbstractButton {
     // width it had.
     function fitControls(): void {
         for (const entry of narrowed) {
-            if (entry.words) {
-                entry.control.wrapLabel = false;
-            }
             entry.control.width = entry.natural ? Qt.binding(() => entry.control.implicitWidth) : entry.width;
         }
         const kept = [];
@@ -155,12 +152,8 @@ T.AbstractButton {
             const room = Math.max(0, wrapRoom - (statusLabel.visible ? statusLabel.implicitWidth + 16 : 0));
             for (const control of trailingRow.children) {
                 if (control.width > room) {
-                    kept.push({ control: control, width: control.width, natural: control.width === control.implicitWidth, words: control.wrapLabel === false });
+                    kept.push({ control: control, width: control.width, natural: control.width === control.implicitWidth });
                     control.width = room;
-                    // A button's words go on to a second line.
-                    if (control.wrapLabel === false) {
-                        control.wrapLabel = true;
-                    }
                 }
             }
         }
@@ -204,9 +197,7 @@ T.AbstractButton {
         + (descriptionLabel.visible ? 2 + descriptionLabel.contentHeight : 0)
         + (belowFlow.visible ? 4 + belowFlow.height : 0)
         + (wrapped ? layout.rowSpacing + endRow.implicitHeight + 2 : 0)
-    // For a row that sets its own height, such as one with a field under it.
-    readonly property real neededHeight: Math.max(minHeight, layout.implicitHeight, textHeight + 20)
-    implicitHeight: neededHeight
+    implicitHeight: Math.max(minHeight, layout.implicitHeight, textHeight + 20)
     width: parent ? parent.width : implicitWidth
     padding: 0
     hoverEnabled: interactive

@@ -1891,7 +1891,7 @@ bool FolderModel::matchesSearch(const Entry &e) const
     if (m_searchHits.contains(e.url)) {
         return true;
     }
-    SearchItem item = searchItemFor(e.item, m_searchReadsContents || m_query.asksForType());
+    SearchItem item = searchItemFor(e.item);
     item.displayName = e.name;
     SearchQuery::Reader reader;
     if (!m_searchReadsContents) {

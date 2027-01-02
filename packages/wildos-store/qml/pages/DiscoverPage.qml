@@ -42,16 +42,13 @@ PageFlick {
         // In a narrow window the two smaller cards go under the big one.
         readonly property bool stacked: width < 700
         Layout.fillWidth: true
-        readonly property real smallHeight: Math.max(154, makeCard.needed, playCard.needed)
-        readonly property real bigHeight: Math.max(330, bigCard.needed, stacked ? 0 : 2 * smallHeight + 22)
-        Layout.preferredHeight: stacked ? bigHeight + 22 + 2 * smallHeight + 22 : bigHeight
+        Layout.preferredHeight: stacked ? 330 + 22 + 2 * 154 + 22 : 330
         // The board's 640 of 1136, kept in proportion on a narrower window.
         readonly property real bigWidth: stacked ? width : Math.round((width - 22) * 0.5745)
 
         HeroCard {
-            id: bigCard
             width: heroes.bigWidth
-            height: heroes.bigHeight
+            height: 330
             eyebrow: qsTr("The big swap")
             title: qsTr("Leave Windows behind.\nKeep everything you do.")
             body: qsTr("Free apps that open your Office and Photoshop files, picked by us.")
@@ -66,14 +63,13 @@ PageFlick {
 
         Column {
             x: heroes.stacked ? 0 : heroes.bigWidth + 22
-            y: heroes.stacked ? heroes.bigHeight + 22 : 0
+            y: heroes.stacked ? 330 + 22 : 0
             width: parent.width - x
             spacing: 22
 
             HeroCard {
-                id: makeCard
                 width: parent.width
-                height: heroes.stacked ? heroes.smallHeight : (heroes.bigHeight - 22) / 2
+                height: 154
                 eyebrow: qsTr("Make something")
                 title: qsTr("Paint, edit and record")
                 photo: "qrc:/qt/qml/WildOS/Store/data/photos/make-krita.jpg"
@@ -86,9 +82,8 @@ PageFlick {
             }
 
             HeroCard {
-                id: playCard
                 width: parent.width
-                height: heroes.stacked ? heroes.smallHeight : (heroes.bigHeight - 22) / 2
+                height: 154
                 eyebrow: qsTr("Play")
                 title: qsTr("Games, free and on Steam")
                 photo: "qrc:/qt/qml/WildOS/Store/data/photos/play-controller.jpg"

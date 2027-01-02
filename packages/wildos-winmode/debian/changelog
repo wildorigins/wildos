@@ -1,3 +1,10 @@
+wildos-winmode (0.3.105) trixie; urgency=medium
+
+  * A start that hangs before Windows loads is noticed: the virtual PC is switched
+    off and started once more, instead of staying on "starting" for ever.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:25:54 +0000
+
 wildos-winmode (0.3.104) trixie; urgency=medium
 
   * American spelling when the display language is American English (#997).

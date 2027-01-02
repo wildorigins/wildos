@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>Замінити розділ</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>Замінює розділ системою %1.</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Для %1 і програм Windows потрібно %2. Виділіть для %1 більше місця або вимкніть програми Windows на кроці «Ваше налаштування».</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>Буде стерто: %1 і всі файли на ньому.</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>Буде стерто: %1 і файли на ньому (%2).</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 отримає %2 для себе й програм Windows і %3 для ваших файлів.</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Виберіть розділи й призначення кожного з них. Для досвідчених користувачів.</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>Спершу скопіюйте все, що хочете зберегти.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Скільки місця виділити для %1?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>Зараз використовується. Вийміть його у «Файлах» і запустіть інсталятор знову.</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>Це частина більшого тому.</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Залишити %1 і додати %2</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Недоступно, доки не змінено параметри Windows, указані на кроці «Цей ПК».</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>Більше нічого на цьому диску не стирається.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Найменше, %1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>Системи на цьому диску запускаються з нього.</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>Ці замінити не можна</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>Це диск на %1, на ньому є інші системи.</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>На диску цього старішого типу (MBR) немає місця для додаткових розділів, потрібних %1.</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>Замалий. Для %1 потрібно %2.</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>Використати весь диск</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>Який розділ замінить %1?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>Розділ обираєте ви. Він стирається, %1 займає його місце, а решта залишаються.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -684,14 +634,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Найкраще, якщо Windows вам більше не потрібна. Усе на диску буде стерто, тому спершу скопіюйте свої файли на USB-диск або в хмарне сховище. Wild OS отримає весь диск.</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>Замінити розділ</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>Найкраще, якщо ви вже створили розділ для Wild OS або хочете встановити її замість іншої системи. Ви обираєте один розділ, і стирається лише він. Усе потрібне Wild OS розміщується всередині нього.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2290,11 +2232,6 @@ There was no output from the command.</source>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Поруч з іншою системою, яка зменшиться до %1</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>Замість: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

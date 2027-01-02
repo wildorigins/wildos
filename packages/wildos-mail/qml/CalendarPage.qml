@@ -660,8 +660,6 @@ Item {
                                 }
                                 UI.Label {
                                     Layout.leftMargin: 8
-                                    Layout.fillWidth: true
-                                    Layout.maximumWidth: Math.ceil(implicitWidth)
                                     text: window.rangeTitle
                                     size: 17
                                     font.weight: UI.Style.weightSemiBold
@@ -670,7 +668,6 @@ Item {
                                     Layout.fillWidth: true
                                 }
                                 UI.Label {
-                                    visible: main.width >= 560 * UI.Style.textScale
                                     text: qsTr("Times in %1").arg(CalendarEngine.timeZoneName)
                                     size: 12
                                     color: UI.Style.inkMuted

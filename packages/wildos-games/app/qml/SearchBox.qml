@@ -58,8 +58,6 @@ Rectangle {
 
         Txt {
             anchors.verticalCenter: parent.verticalCenter
-            width: parent.width
-            elide: Text.ElideRight
             em: box.em
             size: 1.5
             visible: input.text.length === 0 && input.preeditText.length === 0

@@ -153,13 +153,10 @@ T.Dialog {
     // than English), then as wide as that needs, up to a limit and 24px
     // clear of the window's edges. Content laid out wider than the card
     // spills over its edge (#242).
-    readonly property real contentNeed: Math.max(scroller.column.Layout.minimumWidth, buttonRow.naturalWidth)
-    width: Style.centred(Math.min(Math.max(large ? 640 : 440, Math.ceil(contentNeed) + leftPadding + rightPadding),
-        large ? 800 : 600, parent ? parent.width - 48 : 800), parent?.width)
-    implicitHeight: Style.centred(implicitContentHeight + topPadding + bottomPadding, parent?.height)
-    // Never taller than the window: what is between the title and the buttons
-    // scrolls then, so the buttons can always be reached.
-    height: Math.min(implicitHeight, parent ? Style.centred(parent.height - 33, parent.height) : implicitHeight)
+    readonly property real contentNeed: Math.max(column.Layout.minimumWidth, buttonRow.implicitWidth)
+    width: Math.min(Math.max(large ? 640 : 440, Math.ceil(contentNeed) + leftPadding + rightPadding),
+        large ? 800 : 600, parent ? parent.width - 48 : 800)
+    implicitHeight: implicitContentHeight + topPadding + bottomPadding
     modal: true
     focus: true
     padding: large ? 32 : 24
@@ -207,74 +204,67 @@ T.Dialog {
             }
         }
 
-        DialogScroll {
-            id: scroller
-            spacing: column.spacing
-            bleedLeft: control.leftPadding
-            bleedRight: control.rightPadding
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 14
 
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 14
-
-                Icon {
-                    visible: control.shownIcon.length > 0
-                    name: control.shownIcon
-                    size: control.large ? 28 : 22
-                    color: control.severity === "error" ? Style.danger : control.severity === "warning" ? Style.warning : Style.accent
-                }
-
-                Label {
-                    Layout.fillWidth: true
-                    text: control.title
-                    size: control.large ? 22 : 18
-                    font.weight: Style.weightSemiBold
-                    wrapMode: Text.Wrap
-                    elide: Text.ElideNone
-                }
+            Icon {
+                visible: control.shownIcon.length > 0
+                name: control.shownIcon
+                size: control.large ? 28 : 22
+                color: control.severity === "error" ? Style.danger : control.severity === "warning" ? Style.warning : Style.accent
             }
 
             Label {
                 Layout.fillWidth: true
-                visible: control.text.length > 0 && !control.alarming
-                text: control.text
-                size: control.large ? 14 : 13
-                color: Style.inkStatus
-                lineHeight: control.large ? 1.55 : 1.4
+                text: control.title
+                size: control.large ? 22 : 18
+                font.weight: Style.weightSemiBold
                 wrapMode: Text.Wrap
                 elide: Text.ElideNone
             }
+        }
 
-            // A warning's or an error's text can be selected with the pointer,
-            // to paste into a search or a report. Rich text only for the line
-            // spacing, which a TextEdit has no property for.
-            TextEdit {
-                id: bodyText
-                Layout.fillWidth: true
-                visible: control.text.length > 0 && control.alarming
-                text: visible ? "<div style=\"line-height: " + (control.large ? 155 : 140) + "%\">"
-                    + control.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") + "</div>" : ""
-                textFormat: TextEdit.RichText
-                readOnly: true
-                selectByMouse: true
-                activeFocusOnPress: false
-                wrapMode: TextEdit.Wrap
-                color: Style.inkStatus
-                selectionColor: Style.textSelection
-                selectedTextColor: Style.ink
-                font.family: Style.fontFamily
-                font.pixelSize: Style.px(control.large ? 14 : 13)
-                font.letterSpacing: Style.tracking(Style.px(control.large ? 14 : 13))
-                Accessible.role: Accessible.StaticText
-                Accessible.name: control.text
-            }
+        Label {
+            Layout.fillWidth: true
+            visible: control.text.length > 0 && !control.alarming
+            text: control.text
+            size: control.large ? 14 : 13
+            color: Style.inkStatus
+            lineHeight: control.large ? 1.55 : 1.4
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
+        }
 
-            ColumnLayout {
-                id: extra
-                Layout.fillWidth: true
-                visible: children.length > 0
-                spacing: 8
-            }
+        // A warning's or an error's text can be selected with the pointer,
+        // to paste into a search or a report. Rich text only for the line
+        // spacing, which a TextEdit has no property for.
+        TextEdit {
+            id: bodyText
+            Layout.fillWidth: true
+            visible: control.text.length > 0 && control.alarming
+            text: visible ? "<div style=\"line-height: " + (control.large ? 155 : 140) + "%\">"
+                + control.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") + "</div>" : ""
+            textFormat: TextEdit.RichText
+            readOnly: true
+            selectByMouse: true
+            activeFocusOnPress: false
+            wrapMode: TextEdit.Wrap
+            color: Style.inkStatus
+            selectionColor: Style.textSelection
+            selectedTextColor: Style.ink
+            font.family: Style.fontFamily
+            font.pixelSize: Style.px(control.large ? 14 : 13)
+            font.letterSpacing: Style.tracking(Style.px(control.large ? 14 : 13))
+            Accessible.role: Accessible.StaticText
+            Accessible.name: control.text
+        }
+
+        ColumnLayout {
+            id: extra
+            Layout.fillWidth: true
+            visible: children.length > 0
+            spacing: 8
         }
 
         Rectangle {
@@ -282,7 +272,7 @@ T.Dialog {
             Layout.topMargin: control.large ? 10 : 12
             Layout.leftMargin: -control.leftPadding
             Layout.rightMargin: -control.rightPadding
-            Layout.preferredHeight: Math.max(control.large ? 76 : 68, buttonRow.implicitHeight + (control.large ? 32 : 24))
+            Layout.preferredHeight: control.large ? 76 : 68
             bottomLeftRadius: Style.radiusDialog
             bottomRightRadius: Style.radiusDialog
             color: control.large ? (Style.dark ? Qt.rgba(7 / 255, 9 / 255, 13 / 255, 0.30) : Style.tone(0.04)) : "transparent"
@@ -304,13 +294,15 @@ T.Dialog {
                 spacing: 8
 
                 Item {
-                    visible: !buttonRow.stacked
                     Layout.fillWidth: true
                 }
 
-                DialogButtons {
+                // A nested layout fills by default, which would leave a lone
+                // button at the left.
+                RowLayout {
                     id: buttonRow
-                    room: control.width - control.leftPadding - control.rightPadding
+                    Layout.fillWidth: false
+                    spacing: 8
 
                     property bool ordering: false
                     // The buttons whose letters giveAccessKeys chose.

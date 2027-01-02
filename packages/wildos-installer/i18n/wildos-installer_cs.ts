@@ -64,6 +64,10 @@ The installer will quit and all changes will be lost.</source>
             <translation>Nahradit oddíl</translation>
         </message>
         <message>
+            <source>Replaces a partition with %1.</source>
+            <translation>Nahradí oddíl systémem %1.</translation>
+        </message>
+        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -113,16 +117,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 a programy pro Windows potřebují %2. Dejte systému %1 víc místa, nebo programy pro Windows vypněte v části Vaše nastavení.</translation>
         </message>
         <message>
-            <source>%1 and every file on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
-            <translation>Vymaže se %1 a všechny soubory na něm.</translation>
-        </message>
-        <message>
-            <source>%1 and the %2 of files on it are erased.</source>
-            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
-            <translation>Vymaže se %1 a %2 souborů na něm.</translation>
-        </message>
-        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 dostane %2 pro sebe a programy pro Windows a %3 pro vaše soubory.</translation>
@@ -153,10 +147,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Vyberte oddíly a k čemu který slouží. Pro zkušené uživatele.</translation>
-        </message>
-        <message>
-            <source>Copy anything you want to keep first.</source>
-            <translation>Nejdřív si zkopírujte vše, co si chcete ponechat.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -192,15 +182,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Kolik místa má %1 dostat?</translation>
         </message>
         <message>
-            <source>In use right now. Eject it in Files, then start the installer again.</source>
-            <translation>Právě se používá. Vysuňte ho v Souborech a spusťte instalátor znovu.</translation>
-        </message>
-        <message>
-            <source>It is one piece of a larger volume.</source>
-            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
-            <translation>Je součástí většího svazku.</translation>
-        </message>
-        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Ponechat %1 a přidat %2</translation>
@@ -216,10 +197,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Není k dispozici, dokud se nezmění nastavení Windows uvedená v části Tento počítač.</translation>
-        </message>
-        <message>
-            <source>Nothing else on this disk is erased.</source>
-            <translation>Nic dalšího na tomto disku se nevymaže.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -238,16 +215,6 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Nejmenší, %1</translation>
-        </message>
-        <message>
-            <source>The systems on this disk start from it.</source>
-            <extracomment>Why the EFI partition cannot be picked.</extracomment>
-            <translation>Systémy na tomto disku se z něj spouštějí.</translation>
-        </message>
-        <message>
-            <source>These can't be replaced</source>
-            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
-            <translation>Tyto nahradit nejde</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -276,25 +243,8 @@ The installer will quit and all changes will be lost.</source>
             <translation>Toto je disk (%1), na kterém jsou jiné systémy.</translation>
         </message>
         <message>
-            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
-            <translation>Na tomto starším typu disku (MBR) není místo pro další oddíly, které %1 potřebuje.</translation>
-        </message>
-        <message>
-            <source>Too small. %1 needs %2.</source>
-            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
-            <translation>Příliš malý. %1 potřebuje %2.</translation>
-        </message>
-        <message>
             <source>Use the whole disk</source>
             <translation>Použít celý disk</translation>
-        </message>
-        <message>
-            <source>Which partition should %1 replace?</source>
-            <translation>Který oddíl má %1 nahradit?</translation>
-        </message>
-        <message>
-            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
-            <translation>Oddíl vyberete vy. Vymaže se, %1 přijde na jeho místo a ostatní zůstanou.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -684,14 +634,6 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Nejlepší, pokud už Windows nepotřebujete. Všechno na disku se vymaže, takže si nejdřív zkopírujte soubory na USB disk nebo do online úložiště. Wild OS dostane celý disk.</translation>
-        </message>
-        <message>
-            <source>Replace a partition</source>
-            <translation>Nahradit oddíl</translation>
-        </message>
-        <message>
-            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
-            <translation>Nejlepší, pokud jste už pro Wild OS oddíl vytvořili nebo ho chcete místo jiného systému. Vyberete jeden oddíl a vymaže se jen ten. Všechno, co Wild OS potřebuje, se vejde do něj.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2290,11 +2232,6 @@ Příkaz neposkytl žádný výstup.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Vedle druhého systému, který se zmenší na %1</translation>
-        </message>
-        <message>
-            <source>In place of %1</source>
-            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
-            <translation>Místo: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

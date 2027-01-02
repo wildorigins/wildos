@@ -24,18 +24,15 @@ Item {
 
     implicitHeight: content.implicitHeight + 28 + 22
 
-    // The words go under the cover when they would be squeezed beside it.
-    GridLayout {
+    RowLayout {
         id: content
-        columns: head.width >= 200 + 28 * 3 + buttons.implicitWidth ? 2 : 1
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.leftMargin: 28
         anchors.rightMargin: 28
         anchors.topMargin: 28
-        columnSpacing: 28
-        rowSpacing: 18
+        spacing: 28
 
         Cover {
             Layout.preferredWidth: 200
@@ -74,7 +71,6 @@ Item {
                 color: UI.Style.inkMuted
             }
             RowLayout {
-                id: buttons
                 Layout.topMargin: 10
                 spacing: 8
 

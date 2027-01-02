@@ -1,10 +1,3 @@
-wildos-notes (0.1.32) trixie; urgency=medium
-
-  * The editor's buttons scroll sideways in a narrow window and no longer run
-    under the save state.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
-
 wildos-notes (0.1.31) trixie; urgency=medium
 
   * American spelling when the display language is American English (#997).

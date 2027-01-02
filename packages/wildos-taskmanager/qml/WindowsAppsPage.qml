@@ -12,8 +12,6 @@ import WildOS.UI as UI
 Item {
     id: page
 
-    // Room for "1,023 MB" at the chosen text size.
-    readonly property int numberWidth: Math.round(92 * UI.Style.textScale)
     property string search
     property string selectedId: ""
     property string sortColumn: Prefs.sortColumn("windowsapps", "name")
@@ -26,7 +24,7 @@ Item {
     // A narrow window drops Publisher, then Status, to keep names readable.
     readonly property bool showPublisher: width - 504 >= 200
     readonly property bool showStatus: width - (showPublisher ? 200 : 0) - 304 >= 200
-    readonly property int fixedWidth: (showPublisher ? 200 : 0) + (showStatus ? 120 : 0) + 2 * page.numberWidth
+    readonly property int fixedWidth: (showPublisher ? 200 : 0) + (showStatus ? 120 : 0) + 2 * 92
 
     function sortBy(column) {
         sortDescending = sortColumn === column ? !sortDescending : false;
@@ -86,8 +84,8 @@ Item {
             { id: "name", title: qsTr("Name"), width: 0 },
             { title: qsTr("Publisher"), width: 200, hidden: !page.showPublisher },
             { id: "running", title: qsTr("Status"), width: 120, value: app => app.running ? 0 : 1, hidden: !page.showStatus },
-            { title: qsTr("CPU"), width: page.numberWidth, right: true },
-            { title: qsTr("Memory"), width: page.numberWidth, right: true }
+            { title: qsTr("CPU"), width: 92, right: true },
+            { title: qsTr("Memory"), width: 92, right: true }
         ]
         sortColumn: page.sortColumn
         sortDescending: page.sortDescending
@@ -174,7 +172,7 @@ Item {
             }
 
             Rectangle {
-                width: page.numberWidth
+                width: 92
                 height: row.height - 1
                 color: Colours.heatColour(Colours.heat("cpu", row.modelData.cpu, 1))
 
@@ -189,7 +187,7 @@ Item {
             }
 
             Rectangle {
-                width: page.numberWidth
+                width: 92
                 height: row.height - 1
                 color: Colours.heatColour(Colours.heat("memory", row.modelData.memory, SystemStats.memoryTotal))
 

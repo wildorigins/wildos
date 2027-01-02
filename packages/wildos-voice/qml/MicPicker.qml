@@ -11,8 +11,7 @@ T.Button {
 
     readonly property bool canPick: Recorder.hasMicrophone && !Recorder.active
 
-    // By the name's own length, as its width here follows the button's.
-    implicitWidth: Math.ceil(name.implicitWidth) + 16 + 15 + 8 + (arrow.visible ? 18 : 0)
+    implicitWidth: row.implicitWidth + 16
     implicitHeight: 30
     padding: 0
     transform: UI.Press { pressed: control.pressed }
@@ -52,8 +51,6 @@ T.Button {
             }
             UI.Label {
                 anchors.verticalCenter: parent.verticalCenter
-                id: name
-                width: Math.max(0, Math.min(implicitWidth, control.width - 16 - 15 - 8 - (arrow.visible ? 18 : 0)))
                 text: Recorder.hasMicrophone ? Recorder.deviceName : qsTr("No microphone found")
                 size: 12.5
                 color: UI.Style.inkMuted

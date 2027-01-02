@@ -34,7 +34,7 @@ Rectangle {
 
     component Heading: UI.Label {
         width: parent ? parent.width : 0
-        height: sidebar.compact ? 17 : Math.ceil(implicitHeight)
+        height: sidebar.compact ? 17 : implicitHeight
         leftPadding: 18
         rightPadding: 18
         topPadding: 12

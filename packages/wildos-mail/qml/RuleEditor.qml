@@ -257,16 +257,13 @@ UI.Dialog {
             Layout.topMargin: 4
             text: qsTr("Stop running other rules on this message")
         }
-        Flow {
-            Layout.fillWidth: true
+        RowLayout {
             spacing: 8
             UI.CheckBox {
                 id: runNowBox
-                width: Math.min(implicitWidth, parent.width)
                 text: qsTr("Also run it now on mail already in Inbox")
             }
             UI.Label {
-                height: runNowBox.height
                 text: editor.matching === 1 ? qsTr("1 message matches") : qsTr("%1 messages match").arg(editor.matching)
                 size: 12
                 color: UI.Style.inkMuted

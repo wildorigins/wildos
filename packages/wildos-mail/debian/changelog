@@ -1,10 +1,3 @@
-wildos-mail (0.2.94) trixie; urgency=medium
-
-  * Calendar pop-ups stay inside a small window, and names and buttons no
-    longer run over each other in long languages.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
-
 wildos-mail (0.2.93) trixie; urgency=medium
 
   * American spelling when the display language is American English (#997).

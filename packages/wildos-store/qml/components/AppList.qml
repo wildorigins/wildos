@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import WildOS.Store
-import WildOS.UI as UI
 
 // A short list of apps in the boards' columns (three across, 34px apart,
 // filled a row at a time), for the handful on Discover, a category's top
@@ -26,7 +25,7 @@ Grid {
     }
 
     Layout.fillWidth: true
-    columns: width > 900 * UI.Style.textScale ? 3 : width > 560 * UI.Style.textScale ? 2 : 1
+    columns: width > 900 ? 3 : width > 560 ? 2 : 1
     columnSpacing: Metrics.columnGap
     rowSpacing: 0
     readonly property real cellWidth: (width - columnSpacing * (columns - 1)) / columns

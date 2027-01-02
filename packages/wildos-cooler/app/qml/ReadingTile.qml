@@ -49,7 +49,7 @@ UI.Card {
 
         Item {
             width: parent.width
-            height: Math.max(34, number.height)
+            height: 34
 
             Words {
                 id: number
@@ -64,7 +64,6 @@ UI.Card {
                 anchors.left: number.right
                 anchors.leftMargin: 5
                 anchors.baseline: number.baseline
-                width: Math.min(implicitWidth, parent.width - number.width - 5)
                 text: tile.unit
                 size: 15
                 color: UI.Style.inkMuted

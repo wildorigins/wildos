@@ -18,17 +18,6 @@ T.AbstractButton {
     property string subtitle: app ? app.tagline : ""
     readonly property var app: Catalog.app(appKey)
 
-    // A note too long to stand under the button without covering the name
-    // takes the place of the line under the name.
-    readonly property bool noteAside: note.length > 0 && width - noteSize.advanceWidth - 82 < 110 * UI.Style.textScale
-
-    TextMetrics {
-        id: noteSize
-        font.family: UI.Style.fontFamily
-        font.pixelSize: UI.Style.px(11)
-        text: row.note
-    }
-
     signal activated(string key)
 
     implicitHeight: Math.max(56, Math.ceil(texts.implicitHeight), Math.ceil(button.implicitHeight)) + 22
@@ -118,7 +107,7 @@ T.AbstractButton {
             UI.Label {
                 width: parent.width
                 visible: text.length > 0
-                text: row.noteAside ? row.note : row.subtitle
+                text: row.subtitle
                 size: 13
                 color: Metrics.inkSecondary
             }
@@ -134,7 +123,7 @@ T.AbstractButton {
                 id: button
                 anchors.verticalCenter: parent.verticalCenter
                 app: row.app
-                note: row.noteAside ? "" : row.note
+                note: row.note
             }
 
             UI.IconButton {

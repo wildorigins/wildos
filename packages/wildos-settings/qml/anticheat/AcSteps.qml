@@ -39,7 +39,7 @@ ColumnLayout {
                 spacing: 12
 
                 UI.Label {
-                    Layout.preferredWidth: Math.max(16, Math.ceil(implicitWidth))
+                    Layout.preferredWidth: 16
                     Layout.alignment: Qt.AlignTop
                     text: (line.index + 1) + "."
                     size: 13.5

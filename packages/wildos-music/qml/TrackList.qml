@@ -88,10 +88,7 @@ ListView {
         cursor = -1;
     }
 
-    // The name keeps the most room: a narrow window drops the album, then
-    // gives the artist less.
-    readonly property bool roomForAlbum: width > 560
-    readonly property real artistWidth: Math.min(200, Math.max(Math.min(110, (width - 227) * 0.4), (width - 28 - 200) * 0.22))
+    readonly property real artistWidth: Math.min(200, Math.max(110, (width - 28 - 200) * 0.22))
 
     clip: true
     focus: true
@@ -136,7 +133,7 @@ ListView {
             visible: list.showColumns
             x: 28
             width: parent.width - 56
-            showAlbum: list.showAlbum && list.roomForAlbum
+            showAlbum: list.showAlbum
             artistWidth: list.artistWidth
         }
         Item {
@@ -166,7 +163,7 @@ ListView {
             width: list.width - 28
             track: holder.modelData
             number: list.numbering === "track" ? (holder.modelData.number ?? 0) : holder.index + 1
-            showAlbum: list.showAlbum && list.roomForAlbum
+            showAlbum: list.showAlbum
             artistWidth: list.artistWidth
             selected: list.selection[holder.index] === true
             onPressed: (button, modifiers) => {

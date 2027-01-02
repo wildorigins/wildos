@@ -209,8 +209,7 @@ PageScroll {
     GridLayout {
         id: grid
         Layout.fillWidth: true
-        // Two columns while both have room for their words.
-        columns: width >= 520 * Math.min(UI.Style.textScale, 1.3) ? 2 : 1
+        columns: 2
         columnSpacing: 12
         rowSpacing: 12
 
@@ -596,7 +595,6 @@ PageScroll {
 
                 UI.Label {
                     visible: System.powerProfiles.length === 0
-                    Layout.maximumWidth: powerCard.width * 0.5
                     text: qsTr("Not available here")
                     size: 12.5
                     color: UI.Style.inkMuted

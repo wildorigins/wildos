@@ -24,14 +24,12 @@ Page {
         { id: "custom", name: qsTr("Your own"), note: qsTr("Drag the points on the chart.") }
     ]
 
-    Grid {
+    Row {
         id: tiles
         width: parent.width
         spacing: 12
         readonly property int count: page.fans ? 4 : 3
-        // Two to a line where four would leave no room for the unit.
-        columns: (width - spacing * (count - 1)) / count < 172 * UI.Style.textScale ? 2 : count
-        readonly property real each: (width - spacing * (columns - 1)) / columns
+        readonly property real each: (width - spacing * (count - 1)) / count
 
         ReadingTile {
             width: tiles.each

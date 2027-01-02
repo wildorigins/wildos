@@ -11,7 +11,6 @@
 
 #include <QPointer>
 #include <QPointF>
-#include <QTimer>
 
 namespace KWin
 {
@@ -39,12 +38,6 @@ namespace WildOS
 // this effect draws that one too. Anything above the window at that point
 // (another window, a menu, the taskbar) keeps the pointer, and neither a
 // maximised side nor the outer side of a tiled window has a band.
-//
-// It also brings back a taskbar that hides itself when the pointer rests at
-// its edge of the screen. KWin's own edge wants the pointer to keep moving
-// along the very last row of pixels. A mouse pushed against the edge does
-// that; the pointer of a virtual machine or a remote desktop, which is told
-// where to be, stops there, or a pixel short of it.
 class EdgesEffect : public KWin::Effect, public KWin::InputEventFilter
 {
     Q_OBJECT
@@ -72,15 +65,9 @@ private:
     void hold(const Hit &hit);
     void release();
 
-    KWin::Window *hiddenBarAt(const QPointF &pos) const;
-    void watchForBar(const QPointF &pos);
-
     QPointer<KWin::Window> m_window;
     Qt::Edges m_edges;
     bool m_intercepting = false;
-
-    QPointer<KWin::Window> m_hiddenBar;
-    QTimer m_restTimer;
 };
 
 }

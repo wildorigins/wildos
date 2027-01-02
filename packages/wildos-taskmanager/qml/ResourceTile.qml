@@ -73,7 +73,6 @@ T.AbstractButton {
 
             UI.Label {
                 width: parent.width
-                visible: text.length > 0
                 text: tile.subtitle
                 size: 11
                 color: UI.Style.inkMuted

@@ -78,7 +78,6 @@ T.AbstractButton {
 
             UI.Label {
                 width: parent.width
-                visible: text.length > 0
                 text: own.listLine
                 size: 12
                 color: UI.Style.inkAlpha(0.50, 0.58)
