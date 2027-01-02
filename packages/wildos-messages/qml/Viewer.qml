@@ -13,6 +13,8 @@ Rectangle {
     property string conversation
     property url source
     property bool lost: false
+    // Which opening an answer is for. Two readings of the same part are not ===.
+    property int opening: 0
 
     function show(from: var, which: var): void {
         conversation = Phone.open;
@@ -22,9 +24,10 @@ Rectangle {
         message = from;
         part = which;
         forceActiveFocus();
+        const mine = ++opening;
         if (film) {
             Phone.film(conversation, from.id, which.id, address => {
-                if (viewer.part === which) {
+                if (viewer.open && viewer.opening === mine) {
                     viewer.source = address;
                     viewer.lost = address.toString().length === 0;
                 }

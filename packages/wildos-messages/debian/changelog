@@ -1,3 +1,10 @@
+wildos-messages (0.1.17) trixie; urgency=medium
+
+  * Clicking a video or a GIF opens it again, instead of staying on
+    Getting it.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:36:32 +0000
+
 wildos-messages (0.1.16) trixie; urgency=medium
 
   * Fill in sign-in codes can't be turned on until the update is running. It
