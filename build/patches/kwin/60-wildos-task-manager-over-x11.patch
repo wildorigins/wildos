@@ -1,0 +1,39 @@
+Description: Task Manager gets in front of X11 programs that cover the screen
+ An old X11 program can put a window the window manager doesn't look after
+ over the whole screen. KWin keeps those above everything, so Task Manager
+ opened behind it and the program could not be closed.
+Bug: https://github.com/wildorigins/wildos/issues/971
+Forwarded: no
+--- a/src/activation.cpp
++++ b/src/activation.cpp
+@@ -267,6 +267,12 @@
+         disableGlobalShortcutsForClient(false);
+     }
+ 
++    for (Window *other : std::as_const(m_windows)) {
++        if (other->isUnmanaged()) {
++            other->updateLayer(); // it may make way for Task Manager
++        }
++    }
++
+     updateStackingOrder(); // e.g. fullscreens have different layer when active/not-active
+ 
+ #if KWIN_BUILD_X11
+--- a/src/window.cpp
++++ b/src/window.cpp
+@@ -562,6 +562,15 @@
+         return NormalLayer;
+     }
+     if (isUnmanaged() || isInternal()) {
++        // An X11 program that puts itself over the whole screen this way
++        // can't be left, closed or switched away from. Task Manager gets in
++        // front of it while it is the active window.
++        if (isUnmanaged() && output() && frameGeometry().contains(output()->geometryF())) {
++            const Window *active = workspace()->activeWindow();
++            if (active && active->desktopFileName() == QLatin1String("org.wildos.taskmanager")) {
++                return NormalLayer;
++            }
++        }
+         return OverlayLayer;
+     }
+     if (isLockScreen() && !waylandServer()) {

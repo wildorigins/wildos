@@ -191,12 +191,12 @@ kscreenlocker-dev 6.3.5-1+wildos2+qt612
 kwayland-dev 4:6.3.4-1+qt612
 kwayland-doc 4:6.3.4-1+qt612
 kwayland6-data 4:6.3.4-1+qt612
-kwin-common 4:6.3.6-1+deb13u1+wildos6+qt612
-kwin-data 4:6.3.6-1+deb13u1+wildos6+qt612
+kwin-common 4:6.3.6-1+deb13u1+wildos7+qt612
+kwin-data 4:6.3.6-1+deb13u1+wildos7+qt612
 kwin-decoration-oxygen 4:6.3.4-1+qt612
-kwin-dev 4:6.3.6-1+deb13u1+wildos6+qt612
-kwin-wayland 4:6.3.6-1+deb13u1+wildos6+qt612
-kwin-x11 4:6.3.6-1+deb13u1+wildos6+qt612
+kwin-dev 4:6.3.6-1+deb13u1+wildos7+qt612
+kwin-wayland 4:6.3.6-1+deb13u1+wildos7+qt612
+kwin-x11 4:6.3.6-1+deb13u1+wildos7+qt612
 kwrite 4:25.04.3-2+qt612
 labplot 2.12.0-1+qt612
 labplot-data 2.12.0-1+qt612
@@ -327,7 +327,7 @@ libkscreen-dev 4:6.3.4-1+qt612
 libkscreen-doc 4:6.3.4-1+qt612
 libkscreenlocker6 6.3.5-1+wildos2+qt612
 libkwaylandclient6 4:6.3.4-1+qt612
-libkwin6 4:6.3.6-1+deb13u1+wildos6+qt612
+libkwin6 4:6.3.6-1+deb13u1+wildos7+qt612
 libkworkspace6-6 4:6.3.6-2+wildos6+qt612
 liblayershellqtinterface-dev 6.3.4-1+qt612
 liblayershellqtinterface6 6.3.4-1+qt612
@@ -1023,7 +1023,7 @@ ure 4:26.8.3.1-0+deb13u1+wildos24+qt612
 ure-java 4:26.8.3.1-0+deb13u1+wildos24+qt612
 wayland-protocols 1.47-1~bpo13+1
 wildos-nsight-qt 1.0
-xdg-desktop-portal-kde 6.3.5-1+qt612
+xdg-desktop-portal-kde 6.3.5-1+wildos1+qt612
 xdg-desktop-portal-lxqt 1.1.0-2+qt612
 xwaylandvideobridge 0.4.0-2+qt612
 yakuake 25.04.0-1+qt612

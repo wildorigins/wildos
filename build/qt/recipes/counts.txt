@@ -5,6 +5,7 @@ fcitx5-openbangla 1
 fcitx5-varnam 1
 flatpak 1
 freerdp3 3
+gwenview 2
 kactivitymanagerd 1
 kcalc 1
 kcrash 2
@@ -19,7 +20,7 @@ kscreenlocker 2
 ktexteditor 2
 kvantum 5
 kwallet 1
-kwin 6
+kwin 7
 kxmlgui 2
 libfprint 11
 libinput 2
@@ -41,4 +42,4 @@ sddm 3
 security-misc 1
 wildos-scx-lavd 1
 xdg-desktop-portal 1
-gwenview 2
+xdg-desktop-portal-kde 1

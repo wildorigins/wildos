@@ -1,0 +1,60 @@
+Description: A see-through taskbar keeps its blur while the overview opens and closes
+ The blur effect leaves every window alone while the overview is up, so the
+ wallpaper behind a see-through taskbar turned sharp as the overview opened
+ and blurred again in one step once it had closed. The overview puts its own
+ blurred wallpaper behind the panel instead.
+Bug: https://github.com/wildorigins/wildos/issues/979
+Forwarded: no
+--- a/src/plugins/overview/qml/main.qml
++++ b/src/plugins/overview/qml/main.qml
+@@ -253,6 +253,7 @@
+             visible: false
+         }
+         FastBlur {
++            id: blurredBackground
+             anchors.fill: parent
+             source: backgroundItem
+             radius: 64
+@@ -769,16 +770,39 @@
+             windowType: KWinComponents.WindowFilterModel.Dock
+         }
+ 
+-        KWinComponents.WindowThumbnail {
+-            id: windowThumbnail
++        Item {
++            id: panel
+             visible: !model.window.hidden && opacity > 0
+-            wId: model.window.internalId
+             x: model.window.x - targetScreen.geometry.x
+             y: model.window.y - targetScreen.geometry.y
+             z: model.window.stackingOrder
+             width: model.window.width
+             height: model.window.height
+             opacity: 1 - (gridVal + overviewVal)
++
++            // The blur effect leaves windows alone while the overview is up,
++            // so a see-through panel would turn sharp as it opens and blurred
++            // again once it has closed.
++            ThresholdMask {
++                anchors.fill: parent
++                source: ShaderEffectSource {
++                    sourceItem: blurredBackground
++                    sourceRect: Qt.rect(panel.x, panel.y, panel.width, panel.height)
++                }
++                maskSource: ShaderEffectSource {
++                    sourceItem: windowThumbnail
++                }
++                // Above the floating taskbar's own soft shadow, a quarter
++                // opaque, which has nothing blurred behind it.
++                threshold: 0.35
++                spread: 0.05
++            }
++
++            KWinComponents.WindowThumbnail {
++                id: windowThumbnail
++                anchors.fill: parent
++                wId: model.window.internalId
++            }
+         }
+     }
+ 

@@ -1,0 +1,25 @@
+Description: An app that registers its shortcuts doesn't open Settings
+ The portal opened the app's page in Settings each time it registered its
+ shortcuts, which Discord does whenever it starts. Settings has no page for
+ one app's shortcuts, so its front page came up, or a question about which
+ app to open.
+Bug: https://github.com/wildorigins/wildos/issues/981
+Forwarded: no
+--- a/src/globalshortcuts.cpp
++++ b/src/globalshortcuts.cpp
+@@ -15,7 +15,6 @@
+ #include <QAction>
+ #include <QDBusMetaType>
+ #include <QDataStream>
+-#include <QDesktopServices>
+ #include <QLoggingCategory>
+ #include <QUrl>
+ 
+@@ -106,7 +105,6 @@
+         return 2;
+     }
+     session->setActions(shortcuts);
+-    QDesktopServices::openUrl(QUrl(QStringLiteral("systemsettings://kcm_keys/") + session->componentName()));
+ 
+     results = {
+         {"shortcuts", session->shortcutDescriptionsVariant()},
