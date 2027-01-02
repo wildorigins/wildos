@@ -25614,6 +25614,10 @@
             <translation>Κάτι πήγε στραβά κατά τον έλεγχο. Δοκιμάστε ξανά σε μερικά λεπτά.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Περίπου %1 για λήψη.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Το Wild OS δεν μπόρεσε να διαβάσει τη λίστα ενημερώσεων.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Ανενεργό</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Εμφάνιση στο μενού Έναρξη</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Όλες οι εφαρμογές Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 από %2 εφαρμογές Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Εγκατεστημένες εφαρμογές Windows</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Εκτελεί τις πιο απαιτητικές εφαρμογές σε πραγματικό αντίγραφο των Windows, με την άδεια χρήσης που είναι ενσωματωμένη σε αυτόν τον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Μια εφαρμογή που απενεργοποιείτε παραμένει εγκατεστημένη και εξακολουθεί να ανοίγει τα αρχεία της.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Κάτι πήγε στραβά. Δεν άλλαξε τίποτα.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Τέλος</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

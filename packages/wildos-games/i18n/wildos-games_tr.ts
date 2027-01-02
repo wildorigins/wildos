@@ -43,6 +43,10 @@
             <translation>Oyun ekle</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Adı veya programı değiştir</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows oyunları Wild OS Proton ile çalışır. Oyunun kendi dosyaları olduğu yerde kalır.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Ad</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Başka bir program seç</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Oyunun C: sürücüsüne bak</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>İptal</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Ekle</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Kaydet</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Kütüphaneden gizle</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Adı veya programı değiştir</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>%1 içinde aç</translation>
         </message>
@@ -625,6 +645,10 @@
         <message>
             <source>About Games</source>
             <translation>Games hakkında</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Kaydedildi</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

@@ -25634,6 +25634,10 @@
             <translation>Pārbaudes laikā kaut kas nogāja greizi. Mēģiniet vēlreiz pēc dažām minūtēm.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Jālejupielādē aptuveni %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS nevarēja nolasīt atjauninājumu sarakstu.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Izslēgts</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Rādīt izvēlnē Sākt</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Visas jūsu Windows lietotnes</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 no %2 Windows lietotnēm</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Instalētās Windows lietotnes</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Darbina prasīgākās lietotnes īstā Windows kopijā, izmantojot šajā datorā iebūvēto licenci</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Izslēgta lietotne paliek instalēta un joprojām atver savus failus.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Radās kļūda. Nekas netika mainīts.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Gatavs</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

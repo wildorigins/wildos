@@ -25598,6 +25598,10 @@
             <translation>確認中に問題が発生しました。数分後にもう一度お試しください。</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>ダウンロードは約 %1 です。</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS で更新プログラムの一覧を読み取れませんでした。</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>オフ</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>スタートメニューに表示</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>すべての Windows アプリ</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 個中 %1 個の Windows アプリ</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>インストール済みの Windows アプリ</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>この PC に組み込まれたライセンスを使い、最も要求の厳しいアプリを本物の Windows で実行します</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>オフにしたアプリもインストールされたままで、ファイルは引き続き開けます。</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>問題が発生しました。何も変更されていません。</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>完了</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

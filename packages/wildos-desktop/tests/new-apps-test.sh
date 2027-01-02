@@ -26,7 +26,7 @@ echo "\$last" >> "$tmp/asked"
 echo "\$last" >> "$tmp/installed"
 EOF
 chmod +x "$tmp/dpkg-query" "$tmp/apt-get"
-export PATH="$tmp:$PATH" WILDOS_AT_RESTART="$tmp/at-restart" WILDOS_REPLACED_APPS="$tmp/state/replaced" WILDOS_NEW_APPS_LIST="$tmp/list" WILDOS_NEW_APPS_GIVEN="$tmp/state/given" WILDOS_DPKG_LOGS="$tmp/dpkg.log $tmp/none"
+export PATH="$tmp:$PATH" WILDOS_REPLACED_APPS="$tmp/state/replaced" WILDOS_NEW_APPS_LIST="$tmp/list" WILDOS_NEW_APPS_GIVEN="$tmp/state/given" WILDOS_DPKG_LOGS="$tmp/dpkg.log $tmp/none"
 printf '# a comment\none\ntwo\n' > "$tmp/list"
 
 fresh() {
@@ -69,8 +69,4 @@ if wait "$job"; then echo "new-apps: shut down half way counted as done" >&2; ex
 [ $(($(date +%s) - began)) -lt 10 ] || { echo "new-apps: a shutdown waited for a download" >&2; exit 1; }
 expect "shut down while downloading" ""
 rm "$tmp/slow"; sh "$here/../files/new-apps"; expect "the next start" "one two"
-printf 'one\ntwo\n' > "$tmp/list"
-printf '#!/bin/sh\n[ "$1 $2" = "replaces one" ]\n' > "$tmp/at-restart"; chmod +x "$tmp/at-restart"
-fresh; sh "$here/../files/new-apps"; expect "one that would replace the running Qt" "two"
-printf '#!/bin/sh\nexit 1\n' > "$tmp/at-restart"; sh "$here/../files/new-apps"; expect "after the restart" "two one"
 echo "new-apps: ok"

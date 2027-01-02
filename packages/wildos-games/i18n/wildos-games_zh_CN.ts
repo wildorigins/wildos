@@ -43,6 +43,10 @@
             <translation>添加游戏</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>更改名称或程序</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows 游戏通过 Wild OS Proton 运行。游戏文件会留在原来的位置。</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>名称</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>选择其他程序</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>在它的 C: 盘中查找</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>取消</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>添加</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>在库中隐藏</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>更改名称或程序</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>在 %1 中打开</translation>
         </message>
@@ -625,6 +645,10 @@
         <message>
             <source>About Games</source>
             <translation>关于 Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>已保存</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

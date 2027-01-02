@@ -43,6 +43,10 @@
             <translation>Magdagdag ng laro</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Palitan ang pangalan o program</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Tumatakbo ang mga larong Windows gamit ang Wild OS Proton. Mananatili ang mga file ng laro kung nasaan ang mga ito.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Pangalan</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Pumili ng ibang program</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Tumingin sa C: drive nito</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Kanselahin</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Idagdag</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>I-save</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Itago sa library</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Palitan ang pangalan o program</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Buksan sa %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Tungkol sa Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Na-save</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

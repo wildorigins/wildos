@@ -43,6 +43,10 @@
             <translation>Pridėti žaidimą</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Keisti pavadinimą arba programą</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>„Windows“ žaidimai veikia su „Wild OS Proton“. Žaidimo failai lieka ten, kur yra.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Pavadinimas</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Pasirinkti kitą programą</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Ieškoti jo diske C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Atšaukti</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Pridėti</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Įrašyti</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Slėpti iš bibliotekos</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Keisti pavadinimą arba programą</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Atidaryti programoje „%1“</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>Apie „Games“</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Įrašyta</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

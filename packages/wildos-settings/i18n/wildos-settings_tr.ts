@@ -25598,6 +25598,10 @@
             <translation>Denetlenirken bir şeyler ters gitti. Birkaç dakika sonra yeniden deneyin.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>İndirilecek yaklaşık %1 var.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS güncelleştirme listesini okuyamadı.</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>Kapalı</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Başlat menüsünde göster</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Tüm Windows uygulamalarınız</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 Windows uygulamasından %1 tanesi</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Yüklü Windows uygulamaları</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>En zor uygulamaları, bu bilgisayarın içindeki lisansı kullanarak Windows'un gerçek bir kopyasında çalıştırır</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Kapattığınız uygulama yüklü kalır ve dosyalarını açmaya devam eder.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Bir şeyler ters gitti. Hiçbir şey değiştirilmedi.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Bitti</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

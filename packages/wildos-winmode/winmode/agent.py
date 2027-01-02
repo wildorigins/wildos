@@ -2550,8 +2550,9 @@ class Agent:
             "notice": setup.get("notice"),
             "licence": setup.get("licence") or {},
             "options": options,
-            "apps": [{"id": i, "name": a["name"], "icon": launchers.PREFIX + i, "open": i in open_ids, **self.app_internet(i)}
-                        for i, a in sorted(self.registry.items(), key=lambda kv: kv[1]["name"].lower())],
+            "apps": [{"id": i, "name": a["name"], "icon": launchers.PREFIX + i, "open": i in open_ids,
+                      "inStart": i not in self.hidden_apps(), **self.app_internet(i)}
+                     for i, a in sorted(self.registry.items(), key=lambda kv: kv[1]["name"].lower())],
             # Apps no longer in Windows' Start menu that stay blocked, so one
             # installed again later is still kept off the internet.
             "keptOffline": [{"id": i, "name": e.get("name", i), **self.app_internet(i)}
@@ -2596,6 +2597,12 @@ class Agent:
             # or "", and how the last one went ({activated, message}).
             "activation": {"state": self.activation or "", "result": self.activation_result},
         }
+
+    def hidden_apps(self):
+        """The ids of the apps kept out of Start. One that is uninstalled
+        keeps its place here, for when it comes back."""
+        known = self.options.get("hidden_apps")
+        return known if isinstance(known, list) else []
 
     def app_internet(self, app_id):
         """An app's internet access for Settings: allowed, or how far its
@@ -2770,7 +2777,7 @@ class Agent:
             if not isinstance(apps, list):
                 msg = "Windows mode couldn't list its apps. Try again when Windows mode is running."
             else:
-                self.registry = launchers.write_all(apps)
+                self.registry = launchers.write_all(apps, self.hidden_apps())
                 launchers.set_defaults(self.registry, bool(self.options.get("open_files")))
                 self.push_warm()
                 self.follow_internet()
@@ -3159,6 +3166,25 @@ class Agent:
             self.options["open_files"] = value in ("true", "1", "yes")
             config.write_json(config.user_config_file(), self.options)
             launchers.set_defaults(self.registry, self.options["open_files"])
+            self.changed()
+            return ""
+        if key == "inStart":
+            try:
+                wanted = json.loads(value)
+                app_id, on = wanted["app"], wanted["on"] is True
+            except (ValueError, TypeError, KeyError):
+                return "That setting isn't available."
+            app = self.registry.get(app_id)
+            if not app:
+                return "That Windows app isn't installed any more."
+            kept = [i for i in self.hidden_apps() if i != app_id] + ([] if on else [app_id])
+            try:
+                launchers.write_entry(app, on)
+                config.write_json(config.user_config_file(), dict(self.options, hidden_apps=kept))
+            except OSError:
+                return "Windows mode couldn't save that. Try again."
+            self.options["hidden_apps"] = kept
+            launchers.refresh_menus()
             self.changed()
             return ""
         if key == "whenIdle":

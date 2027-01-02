@@ -25634,6 +25634,10 @@
             <translation>Tikrinant kažkas nepavyko. Bandykite dar kartą po kelių minučių.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Atsisiųsti reikės apie %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS nepavyko nuskaityti naujinimų sąrašo.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Išjungta</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Rodyti meniu „Pradėti“</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Visos jūsų „Windows“ programos</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 iš %2 „Windows“ programų</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Įdiegtos „Windows“ programos</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Sunkiausias programas paleidžia tikroje „Windows“ kopijoje, naudodama į šį kompiuterį integruotą licenciją</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Išjungta programa lieka įdiegta ir toliau atveria savo failus.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Kažkas nepavyko. Niekas nepakeista.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Atlikta</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

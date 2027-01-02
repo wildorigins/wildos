@@ -25618,6 +25618,10 @@
             <translation>May nagkamali habang sinusuri. Subukan ulit pagkalipas ng ilang minuto.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Humigit-kumulang %1 ang ida-download.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Hindi nabasa ng Wild OS ang listahan ng mga update.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Naka-off</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Ipakita sa Start menu</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Lahat ng Windows app mo</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 sa %2 Windows app</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Mga naka-install na Windows app</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Pinapatakbo ang pinakamahihirap na app sa totoong kopya ng Windows, gamit ang lisensya na built-in sa PC na ito</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Mananatiling naka-install ang app na i-o-off mo at bubuksan pa rin nito ang mga file nito.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>May nagkamali. Walang binago.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Tapos na</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

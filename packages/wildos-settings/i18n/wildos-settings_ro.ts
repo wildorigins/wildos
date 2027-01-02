@@ -25630,6 +25630,10 @@
             <translation>Ceva nu a mers bine la verificare. Încercați din nou peste câteva minute.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Aproximativ %1 de descărcat.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS nu a putut citi lista de actualizări.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Dezactivat</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Afișează în meniul Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Toate aplicațiile Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 din %2 aplicații Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Aplicații Windows instalate</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Rulează cele mai pretențioase aplicații într-o copie reală de Windows, folosind licența încorporată în acest PC</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>O aplicație dezactivată rămâne instalată și își deschide în continuare fișierele.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Ceva nu a mers bine. Nu s-a modificat nimic.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Gata</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

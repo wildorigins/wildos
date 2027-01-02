@@ -181,7 +181,7 @@ def _escape_exec(value):
     return value.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def entry_text(app, icon_name):
+def entry_text(app, icon_name, in_start=True):
     lines = [
         "[Desktop Entry]",
         "Type=Application",
@@ -197,15 +197,30 @@ def entry_text(app, icon_name):
         # stand-in window while the app starts (brief 5.5a).
         "X-WildOS-Engine=windows-mode",
     ]
+    if not in_start:
+        # Out of Start and search only: it still opens its files, and keeps
+        # its name and icon on the taskbar.
+        lines.append("NoDisplay=true")
     if app["mime"]:
         lines.append("MimeType=" + ";".join(app["mime"]) + ";")
     return "\n".join(lines) + "\n"
 
 
-def write_all(guest_apps):
+def write_entry(app, in_start=True):
+    """One app's Start entry, with the icon it was last given."""
+    apps_dir, name = config.applications_dir(), PREFIX + app["id"]
+    icon = name if os.path.exists(os.path.join(config.icons_dir(), name + ".png")) else "wildos-windows-app"
+    path = os.path.join(apps_dir, name + ".desktop")
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        f.write(entry_text(app, icon, in_start))
+    os.replace(path + ".new", path)
+
+
+def write_all(guest_apps, hidden=()):
     """Writes a Start entry for each app wild-guest listed, removes entries
     for apps that have gone, and saves the id to program map that window
-    grouping uses. Returns the registry."""
+    grouping uses. Apps whose ids are in hidden stay out of Start. Returns
+    the registry."""
     apps_dir, icons_dir = config.applications_dir(), config.icons_dir()
     os.makedirs(apps_dir, exist_ok=True)
     os.makedirs(icons_dir, exist_ok=True)
@@ -216,20 +231,12 @@ def write_all(guest_apps):
         app = describe(raw)
         if app["id"] in registry:
             continue
-        icon_name = "wildos-windows-app"
+        # Listed without its icon, the one it had stands.
         png = icon_png(raw.get("icon"))
-        icon_path = os.path.join(icons_dir, PREFIX + app["id"] + ".png")
         if png:
-            with open(icon_path, "wb") as f:
+            with open(os.path.join(icons_dir, PREFIX + app["id"] + ".png"), "wb") as f:
                 f.write(png)
-            icon_name = PREFIX + app["id"]
-        elif os.path.exists(icon_path):
-            # Listed without its icon this time: the one it had stands.
-            icon_name = PREFIX + app["id"]
-        path = os.path.join(apps_dir, PREFIX + app["id"] + ".desktop")
-        with open(path + ".new", "w", encoding="utf-8") as f:
-            f.write(entry_text(app, icon_name))
-        os.replace(path + ".new", path)
+        write_entry(app, app["id"] not in hidden)
         registry[app["id"]] = app
     for name in os.listdir(apps_dir):
         if name.startswith(PREFIX) and name.endswith(".desktop") and name[len(PREFIX):-8] not in registry:

@@ -25630,6 +25630,10 @@
             <translation>Во время проверки что-то пошло не так. Повторите попытку через несколько минут.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Загрузить нужно около %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS не удалось прочитать список обновлений.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Откл.</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Показывать в меню «Пуск»</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Все ваши приложения Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>Приложения Windows: %1 из %2</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Установленные приложения Windows</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Запускает самые требовательные приложения в настоящей копии Windows, используя лицензию, встроенную в этот компьютер</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Отключённое приложение остаётся установленным и по-прежнему открывает свои файлы.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Что-то пошло не так. Ничего не изменено.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

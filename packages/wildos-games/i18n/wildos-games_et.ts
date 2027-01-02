@@ -43,6 +43,10 @@
             <translation>Lisa mäng</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Muuda nime või programmi</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windowsi mängud töötavad Wild OS Protoniga. Mängu failid jäävad sinna, kus need on.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nimi</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Vali teine programm</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Vaata selle C:-kettalt</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Loobu</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Lisa</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvesta</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Peida kogust</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Muuda nime või programmi</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Ava: %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Teave Gamesi kohta</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Salvestatud</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

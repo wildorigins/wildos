@@ -21,8 +21,9 @@ struct Installation {
 // The installations something was ever installed in.
 QList<Installation> installations();
 
-// {id, name, user, system}: an app with an update, by its own name, and
-// which installations it has one in. fetch asks each source for its newest
+// {id, name, user, system, size}: an app with an update, by its own name,
+// which installations it has one in, and the bytes of its new version, 0 when
+// not known. fetch asks each source for its newest
 // list, as the Store does when it opens; otherwise what Flatpak fetched
 // last is read, which costs no download, unless it is behind (six hours
 // old, or older than the last change to the apps installed). ok is false

@@ -25630,6 +25630,10 @@
             <translation>Під час перевірки щось пішло не так. Повторіть спробу за кілька хвилин.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Завантажити потрібно близько %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS не вдалося прочитати список оновлень.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Вимк.</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Показувати в меню «Пуск»</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Усі ваші програми Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>Програми Windows: %1 з %2</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Установлені програми Windows</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Запускає найвибагливіші програми в справжній копії Windows, використовуючи ліцензію, вбудовану в цей ПК</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Вимкнена програма залишається встановленою й далі відкриває свої файли.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Щось пішло не так. Нічого не змінено.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

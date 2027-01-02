@@ -126,12 +126,6 @@ class Kept(unittest.TestCase):
         self.assertFalse(os.path.exists(uar.RECORD))
         self.assertEqual(uar.split(['kwin-wayland', 'a']), {'live': ['kwin-wayland', 'a'], 'later': []})
 
-    def test_a_new_app_that_replaces_a_part(self):
-        self.plan = 'Inst libqt6new6 (6.12 Wild OS)\nInst wildos-files [1] (2 Wild OS)\nInst camera (1 Wild OS)\n'
-        self.assertEqual(uar.replaces('camera'), 1)
-        self.plan += 'Inst libqt6core6t64 [6.8.2] (6.12.1 Wild OS)\n'
-        self.assertEqual(uar.replaces('camera'), 0)
-
     def test_packagekits_list(self):
         for text in ('[update]\nprepared_ids=libqt6core6t64;6.12;amd64;wildos,wildos-ui;1;all;wildos\n',
                      'libqt6core6t64;6.12;amd64;wildos\nwildos-ui;1;all;wildos\n'):

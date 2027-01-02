@@ -43,6 +43,10 @@
             <translation>Dodaj grę</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Zmień nazwę lub program</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Gry z Windows działają z Wild OS Proton. Pliki gry zostają tam, gdzie są.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nazwa</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Wybierz inny program</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Szukaj na jej dysku C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Anuluj</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Dodaj</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Zapisz</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Ukryj w bibliotece</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Zmień nazwę lub program</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Otwórz w %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>O aplikacji Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Zapisano</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

@@ -43,6 +43,10 @@
             <translation>गेम जोडा</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>नाव किंवा प्रोग्राम बदला</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows गेम Wild OS Proton वर चालतात. गेमच्या फाइल्स आहेत तिथेच राहतात.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>नाव</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>दुसरा प्रोग्राम निवडा</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>त्याच्या C: ड्राइव्हवर पहा</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>रद्द करा</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>जोडा</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>जतन करा</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>लायब्ररीतून लपवा</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>नाव किंवा प्रोग्राम बदला</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>%1 मध्ये उघडा</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Games बद्दल</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>जतन केले</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

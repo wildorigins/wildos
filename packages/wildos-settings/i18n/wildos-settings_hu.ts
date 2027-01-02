@@ -25598,6 +25598,10 @@
             <translation>Hiba történt az ellenőrzés közben. Próbálja újra néhány perc múlva.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Körülbelül %1 letöltendő.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>A Wild OS nem tudta beolvasni a frissítések listáját.</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>Ki</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Megjelenítés a Start menüben</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Az összes windowsos alkalmazás</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 windowsos alkalmazásból %1</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Telepített Windows-alkalmazások</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>A legigényesebb alkalmazásokat a Windows valódi másolatában futtatja, a számítógépbe épített licenc használatával</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>A kikapcsolt alkalmazás telepítve marad, és továbbra is megnyitja a fájljait.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Hiba történt. Semmi nem változott.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Kész</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

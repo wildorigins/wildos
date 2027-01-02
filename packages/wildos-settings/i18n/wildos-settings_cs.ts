@@ -25630,6 +25630,10 @@
             <translation>Při kontrole se něco pokazilo. Zkuste to znovu za několik minut.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Ke stažení asi %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS nemohl přečíst seznam aktualizací.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Vypnuto</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Zobrazit v nabídce Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Všechny vaše aplikace pro Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 z %2 aplikací pro Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Nainstalované aplikace pro Windows</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Spouští nejnáročnější aplikace ve skutečné kopii Windows s využitím licence zabudované v tomto počítači</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Aplikace, kterou vypnete, zůstane nainstalovaná a dál otevírá své soubory.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Něco se nepovedlo. Nic nebylo změněno.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Hotovo</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -25598,6 +25598,10 @@
             <translation>Terjadi kesalahan saat memeriksa. Coba lagi dalam beberapa menit.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Sekitar %1 untuk diunduh.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS tidak dapat membaca daftar pembaruan.</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>Nonaktif</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Tampilkan di menu Mulai</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Semua aplikasi Windows Anda</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 dari %2 aplikasi Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Aplikasi Windows yang terinstal</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Menjalankan aplikasi tersulit di salinan Windows yang sebenarnya, menggunakan lisensi bawaan PC ini</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Aplikasi yang Anda matikan tetap terpasang dan masih membuka filenya.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Terjadi kesalahan. Tidak ada yang diubah.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Selesai</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -43,6 +43,10 @@
             <translation>Ajouter un jeu</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Changer le nom ou le programme</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Les jeux Windows fonctionnent avec Wild OS Proton. Les fichiers du jeu restent là où ils sont.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nom</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Choisir un autre programme</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Chercher sur son lecteur C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Annuler</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Ajouter</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Enregistrer</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Masquer de la bibliothèque</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Changer le nom ou le programme</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Ouvrir dans %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>À propos de Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Enregistré</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

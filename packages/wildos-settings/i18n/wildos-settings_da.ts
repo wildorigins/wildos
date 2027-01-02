@@ -25618,6 +25618,10 @@
             <translation>Noget gik galt under tjekket. Prøv igen om et par minutter.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Cirka %1 at hente.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS kunne ikke læse listen over opdateringer.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Fra</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Vis i menuen Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Alle dine Windows-apps</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 af %2 Windows-apps</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Installerede Windows-apps</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Kører de sværeste apps i en rigtig kopi af Windows ved hjælp af licensen, der er indbygget i denne pc</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>En app, du slår fra, forbliver installeret og åbner stadig sine filer.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Noget gik galt. Intet blev ændret.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Udført</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

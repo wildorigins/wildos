@@ -25630,6 +25630,10 @@
             <translation>Podczas sprawdzania coś poszło nie tak. Spróbuj ponownie za kilka minut.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Do pobrania około %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS nie mógł odczytać listy aktualizacji.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Wyłączone</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Pokaż w menu Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Wszystkie aplikacje Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 z %2 aplikacji Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Zainstalowane aplikacje systemu Windows</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Uruchamia najbardziej wymagające aplikacje w prawdziwej kopii systemu Windows, korzystając z licencji wbudowanej w ten komputer</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Wyłączona aplikacja pozostaje zainstalowana i nadal otwiera swoje pliki.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Coś poszło nie tak. Nic nie zostało zmienione.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Gotowe</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

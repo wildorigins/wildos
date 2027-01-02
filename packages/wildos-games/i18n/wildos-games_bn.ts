@@ -43,6 +43,10 @@
             <translation>একটি গেম যোগ করুন</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>নাম বা প্রোগ্রাম বদলান</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows গেম Wild OS Proton দিয়ে চলে। গেমের নিজস্ব ফাইল যেখানে আছে সেখানেই থাকে।</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>নাম</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>অন্য প্রোগ্রাম বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>এর C: ড্রাইভে দেখুন</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>বাতিল</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>সংরক্ষণ করুন</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>লাইব্রেরি থেকে লুকান</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>নাম বা প্রোগ্রাম বদলান</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>%1-এ খুলুন</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Games সম্পর্কে</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>সংরক্ষিত</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

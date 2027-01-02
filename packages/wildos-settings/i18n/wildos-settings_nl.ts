@@ -25614,6 +25614,10 @@
             <translation>Er is iets misgegaan tijdens het controleren. Probeer het over een paar minuten opnieuw.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Ongeveer %1 te downloaden.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS kon de lijst met updates niet lezen.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Uit</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Weergeven in het menu Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Al je Windows-apps</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 van %2 Windows-apps</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Geïnstalleerde Windows-apps</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Voert de lastigste apps uit in een echte kopie van Windows, met de licentie die in deze pc is ingebouwd</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Een app die je uitzet, blijft geïnstalleerd en opent nog steeds zijn bestanden.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Er ging iets mis. Er is niets gewijzigd.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Klaar</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

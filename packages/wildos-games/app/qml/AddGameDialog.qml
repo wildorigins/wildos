@@ -4,17 +4,40 @@ import QtQuick.Layouts
 import WildOS.UI as UI
 
 // A game no launcher knows about: its program is picked, then what to call it.
+// Both can be changed afterwards, as after an installer has run.
 UI.Dialog {
     id: dialog
 
     property var draft: ({})
     signal added(string name)
+    signal changed()
+    readonly property bool editing: !!draft.id
+    // Where a Windows game that was an installer put what it installed.
+    readonly property string driveC: editing ? ManualLibrary.driveC(draft.id) : ""
 
     function start() {
+        draft = {};
+        pick("");
+    }
+
+    function edit(id: string) {
+        draft = ManualLibrary.get(id);
+        if (!draft.id) {
+            return;
+        }
+        problem.text = "";
+        name.text = draft.title;
+        open();
+    }
+
+    function pick(folder: string) {
+        if (folder.length > 0) {
+            picker.currentFolder = "file://" + encodeURI(folder).replace(/#/g, "%23").replace(/\?/g, "%3F");
+        }
         picker.open();
     }
 
-    title: qsTr("Add a game")
+    title: editing ? qsTr("Change name or program") : qsTr("Add a game")
     text: qsTr("Windows games run with Wild OS Proton. The game's own files stay where they are.")
     onOpened: {
         name.forceActiveFocus();
@@ -24,8 +47,9 @@ UI.Dialog {
     function add() {
         const entry = Object.assign({}, draft, { title: name.text.trim() });
         if (ManualLibrary.saveEntry(entry).length > 0) {
+            const wasThere = editing;
             close();
-            added(entry.title);
+            wasThere ? changed() : added(entry.title);
         } else {
             problem.text = Say.engine(ManualLibrary.lastError);
         }
@@ -36,9 +60,17 @@ UI.Dialog {
         title: qsTr("Choose the game's program")
         nameFilters: [qsTr("Games") + " (*.exe *.EXE *.x86_64 *.sh *.AppImage *.desktop)", qsTr("All files") + " (*)"]
         onAccepted: {
-            dialog.draft = ManualLibrary.draftFromFile(selectedFile);
+            const chosen = ManualLibrary.draftFromFile(selectedFile);
             problem.text = Say.engine(ManualLibrary.lastError);
-            name.text = dialog.draft.title ?? "";
+            if (dialog.editing) {
+                // The same game, so it keeps its name, its saves and the time played.
+                if (chosen.executable) {
+                    dialog.draft = Object.assign({}, dialog.draft, { executable: chosen.executable, arguments: chosen.arguments, directory: chosen.directory });
+                }
+                return;
+            }
+            dialog.draft = chosen;
+            name.text = chosen.title ?? "";
             dialog.open();
         }
     }
@@ -65,6 +97,20 @@ UI.Dialog {
             color: UI.Style.inkMuted
             elide: Text.ElideMiddle
         }
+        RowLayout {
+            visible: dialog.editing
+            spacing: 8
+
+            UI.Button {
+                text: qsTr("Choose another program")
+                onClicked: dialog.pick(dialog.draft.directory ?? "")
+            }
+            UI.Button {
+                visible: dialog.driveC.length > 0
+                text: qsTr("Look on its C: drive")
+                onClicked: dialog.pick(dialog.driveC)
+            }
+        }
         UI.Label {
             id: problem
             Layout.fillWidth: true
@@ -83,7 +129,7 @@ UI.Dialog {
         UI.Button {
             id: addButton
             kind: "primary"
-            text: qsTr("Add")
+            text: dialog.editing ? qsTr("Save") : qsTr("Add")
             enabled: name.text.trim().length > 0 && !!dialog.draft.executable
             onClicked: dialog.add()
         }

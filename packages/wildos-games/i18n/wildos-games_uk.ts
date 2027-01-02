@@ -43,6 +43,10 @@
             <translation>Додати гру</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Змінити назву або програму</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Ігри для Windows працюють через Wild OS Proton. Файли гри залишаються на своєму місці.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Назва</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Вибрати іншу програму</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Шукати на диску C: цієї гри</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Скасувати</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Додати</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Зберегти</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Приховати з бібліотеки</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Змінити назву або програму</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Відкрити в %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>Про Ігри</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Збережено</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

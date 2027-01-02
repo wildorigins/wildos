@@ -43,6 +43,10 @@
             <translation>Pridať hru</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Zmeniť názov alebo program</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Hry pre Windows bežia s Wild OS Proton. Súbory hry zostanú tam, kde sú.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Názov</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Vybrať iný program</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Pozrieť na jej disku C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Zrušiť</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Pridať</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Uložiť</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Skryť z knižnice</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Zmeniť názov alebo program</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Otvoriť v aplikácii %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>O aplikácii Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Uložené</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

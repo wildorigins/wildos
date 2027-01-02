@@ -1206,9 +1206,65 @@ void Updates::readApps(bool fetch)
         if (ok && apps != m_apps && m_state != QLatin1String("installing")) {
             m_apps = apps;
             Q_EMIT updatesChanged();
+            Q_EMIT downloadSizeChanged();
         }
         settle();
     });
+}
+
+// The list shows as soon as it is read, and the size joins it about a second
+// later.
+void Updates::readSize()
+{
+    const int run = ++m_sizeRun;
+    m_packageBytes = -1;
+    Q_EMIT downloadSizeChanged();
+    if (m_updates.isEmpty()) {
+        return;
+    }
+    QStringList names;
+    for (const QString &id : std::as_const(m_pending)) {
+        const QString arch = Transaction::packageArch(id);
+        names << (arch.isEmpty() || arch == QLatin1String("all") ? Transaction::packageName(id) : Transaction::packageName(id) + QLatin1Char(':') + arch);
+    }
+    auto *process = new QProcess(this);
+    connect(process, &QProcess::errorOccurred, process, [process](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            process->deleteLater();
+        }
+    });
+    connect(process, &QProcess::finished, this, [this, process, run](int code, QProcess::ExitStatus status) {
+        process->deleteLater();
+        bool ok = false;
+        const qint64 bytes = process->readAllStandardOutput().trimmed().toLongLong(&ok);
+        if (run == m_sizeRun && ok && status == QProcess::NormalExit && code == 0) {
+            m_packageBytes = bytes;
+            Q_EMIT downloadSizeChanged();
+        }
+    });
+    process->start(QStringLiteral("/usr/libexec/wildos/updates-size"), names);
+}
+
+QString Updates::downloadSize() const
+{
+    if (m_packageBytes < 0 && !m_updates.isEmpty()) {
+        return {};
+    }
+    // An app counts whole, though Flatpak only fetches the parts that changed,
+    // and a runtime that comes along with it isn't counted.
+    qint64 bytes = m_updates.isEmpty() ? 0 : m_packageBytes;
+    for (const QVariant &app : m_apps) {
+        const qint64 size = app.toMap().value(QStringLiteral("size")).toLongLong();
+        if (size <= 0) {
+            return {};
+        }
+        bytes += size;
+    }
+    if (bytes == 0) {
+        return {};
+    }
+    const QString size = QLocale().formattedDataSize(bytes, bytes < 10'000'000 ? 1 : bytes < 1'000'000'000 ? 0 : 1, QLocale::DataSizeSIFormat);
+    return tr("About %1 to download.").arg(size);
 }
 
 // The answer once both the system's list and the apps are in.
@@ -1311,6 +1367,7 @@ void Updates::readUpdates(bool quiet)
             }
         }
         wantNotes();
+        readSize();
         Q_EMIT updatesChanged();
         if (quiet) {
             if (count() == 0 && m_state == QLatin1String("error")) {

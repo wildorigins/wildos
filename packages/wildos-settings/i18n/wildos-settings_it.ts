@@ -25614,6 +25614,10 @@
             <translation>Qualcosa è andato storto durante il controllo. Riprova tra qualche minuto.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Circa %1 da scaricare.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS non è riuscito a leggere l'elenco degli aggiornamenti.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Disattivato</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Mostra nel menu Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Tutte le tue app di Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 app di Windows su %2</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>App di Windows installate</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Esegue le app più esigenti in una vera copia di Windows, usando la licenza integrata in questo PC</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Un'app che disattivi resta installata e apre ancora i suoi file.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Qualcosa è andato storto. Non è stato modificato nulla.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Fine</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

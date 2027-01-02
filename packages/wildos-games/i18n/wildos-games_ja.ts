@@ -43,6 +43,10 @@
             <translation>ゲームを追加</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>名前またはプログラムを変更</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows のゲームは Wild OS Proton で動きます。ゲームのファイルは今の場所に残ります。</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>名前</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>別のプログラムを選択</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>ゲームの C: ドライブから探す</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>キャンセル</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>追加</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>ライブラリで非表示</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>名前またはプログラムを変更</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>%1 で開く</translation>
         </message>
@@ -625,6 +645,10 @@
         <message>
             <source>About Games</source>
             <translation>Games について</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>保存済み</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

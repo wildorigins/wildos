@@ -43,6 +43,10 @@
             <translation>เพิ่มเกม</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>เปลี่ยนชื่อหรือโปรแกรม</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>เกม Windows ทำงานด้วย Wild OS Proton ไฟล์ของเกมจะอยู่ที่เดิม</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>ชื่อ</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>เลือกโปรแกรมอื่น</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>ดูในไดรฟ์ C: ของเกม</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>ยกเลิก</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>เพิ่ม</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>บันทึก</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>ซ่อนจากคลัง</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>เปลี่ยนชื่อหรือโปรแกรม</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>เปิดใน %1</translation>
         </message>
@@ -625,6 +645,10 @@
         <message>
             <source>About Games</source>
             <translation>เกี่ยวกับ Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>บันทึกแล้ว</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

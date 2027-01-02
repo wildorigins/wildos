@@ -22,6 +22,8 @@ public:
   QString lastError() const { return m_error; }
   Q_INVOKABLE QVariantMap draftFromFile(const QUrl& file);
   Q_INVOKABLE QVariantMap get(const QString& id) const;
+  // The folder that is a Windows game's own C: drive, or nothing before it has one.
+  Q_INVOKABLE QString driveC(const QString& id) const;
   Q_INVOKABLE QString saveEntry(const QVariantMap& draft);
   Q_INVOKABLE bool removeEntry(const QString& id);
   Q_INVOKABLE void toggleFavorite(int row);

@@ -25598,6 +25598,10 @@
             <translation>확인하는 중에 문제가 생겼습니다. 몇 분 후에 다시 시도하세요.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>다운로드할 용량은 약 %1입니다.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS에서 업데이트 목록을 읽지 못했습니다.</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>꺼짐</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>시작 메뉴에 표시</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>모든 Windows 앱</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>Windows 앱 %2개 중 %1개</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>설치된 Windows 앱</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>이 PC에 내장된 라이선스를 사용하여 가장 까다로운 앱을 실제 Windows 사본에서 실행합니다</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>끈 앱은 설치된 상태로 남아 있으며 계속 파일을 엽니다.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>문제가 발생했습니다. 변경된 내용은 없습니다.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>완료</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

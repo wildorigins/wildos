@@ -25618,6 +25618,10 @@
             <translation>சரிபார்க்கும்போது ஏதோ தவறு நடந்தது. சில நிமிடங்களில் மீண்டும் முயலவும்.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>பதிவிறக்க வேண்டியது சுமார் %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS ஆல் புதுப்பிப்புகளின் பட்டியலைப் படிக்க முடியவில்லை.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>முடக்கத்தில்</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>தொடக்க மெனுவில் காட்டு</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>உங்கள் எல்லா Windows செயலிகளும்</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 இல் %1 Windows செயலிகள்</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>நிறுவப்பட்ட Windows பயன்பாடுகள்</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>மிகவும் கடினமான பயன்பாடுகளை, இந்தக் கணினியில் உள்ளமைந்த உரிமத்தைப் பயன்படுத்தி, Windows இன் உண்மையான நகலில் இயக்கும்</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>நீங்கள் அணைக்கும் செயலி நிறுவப்பட்டே இருக்கும், அதன் கோப்புகளைத் தொடர்ந்து திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>ஏதோ தவறாகிவிட்டது. எதுவும் மாற்றப்படவில்லை.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>முடிந்தது</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

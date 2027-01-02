@@ -25650,6 +25650,10 @@
             <translation>Med preverjanjem je šlo nekaj narobe. Poskusite znova čez nekaj minut.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Za prenos približno %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS ni mogel prebrati seznama posodobitev.</translation>
         </message>
@@ -26238,6 +26242,18 @@
             <translation>Izklopljeno</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Pokaži v meniju Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Vse vaše aplikacije Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 od %2 aplikacij Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Nameščene aplikacije za Windows</translation>
         </message>
@@ -26276,6 +26292,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Najzahtevnejše aplikacije izvaja v pravi kopiji sistema Windows z licenco, vgrajeno v ta računalnik</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Izklopljena aplikacija ostane nameščena in še vedno odpira svoje datoteke.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Nekaj je šlo narobe. Nič ni bilo spremenjeno.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Končano</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

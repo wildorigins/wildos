@@ -25598,6 +25598,10 @@
             <translation>检查时出错。请几分钟后重试。</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>约需下载 %1。</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS 无法读取更新列表。</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>关</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>在“开始”菜单中显示</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>您的所有 Windows 应用</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 个 Windows 应用中的 %1 个</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>已安装的 Windows 应用</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>在真实的 Windows 副本中运行要求最高的应用，使用此电脑内置的许可证</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>关闭后，应用仍保持安装，并且仍会打开其文件。</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>出现问题。未做任何更改。</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>完成</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -43,6 +43,10 @@
             <translation>Thêm trò chơi</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Đổi tên hoặc chương trình</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Trò chơi Windows chạy bằng Wild OS Proton. Tệp của trò chơi vẫn ở nguyên chỗ cũ.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Tên</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Chọn chương trình khác</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Xem trong ổ C: của trò chơi</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Hủy</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Thêm</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lưu</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Ẩn khỏi thư viện</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Đổi tên hoặc chương trình</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Mở trong %1</translation>
         </message>
@@ -625,6 +645,10 @@
         <message>
             <source>About Games</source>
             <translation>Giới thiệu về Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Đã lưu</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

@@ -154,18 +154,34 @@ QProcess *startFlatpak(QObject *context, const QStringList &args)
     auto process = new QProcess(context);
     process->setStandardInputFile(QProcess::nullDevice());
     process->setStandardErrorFile(QProcess::nullDevice());
+    if (args.first() == QLatin1String("remote-ls")) {
+        // bytesOf reads its sizes.
+        QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
+        environment.insert(QStringLiteral("LC_ALL"), QStringLiteral("C.UTF-8"));
+        environment.remove(QStringLiteral("LANGUAGE"));
+        process->setProcessEnvironment(environment);
+    }
     process->start(QStringLiteral("flatpak"), args);
     return process;
 }
 
-// The apps with an update in one installation, fetched again first when
+// "685.2 MB", as flatpak prints a size in English, in bytes. 0 when it isn't one.
+qint64 bytesOf(const QString &text)
+{
+    static const QHash<QString, double> units{{QStringLiteral("byte"), 1}, {QStringLiteral("bytes"), 1}, {QStringLiteral("kB"), 1e3},
+                                              {QStringLiteral("MB"), 1e6}, {QStringLiteral("GB"), 1e9}};
+    const QStringList parts = text.simplified().replace(QChar::Nbsp, QLatin1Char(' ')).split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    return parts.size() == 2 ? qint64(parts.first().toDouble() * units.value(parts.last())) : 0;
+}
+
+// The apps with an update in one installation, and what each downloads, fetched again first when
 // what was fetched last is behind. Each source is asked on
 // its own, as one whose list was never fetched (the Flathub source
 // Kicksecure adds for everyone, say) makes a single remote-ls fail for all
 // of them. A source that cannot be reached while fetching still counts what
 // was fetched from it before.
 void listInstallation(QObject *context, const FlatpakUpdates::Installation &installation, bool fetch,
-                      const std::function<void(bool, const QSet<QString> &)> &done)
+                      const std::function<void(bool, const QHash<QString, qint64> &)> &done)
 {
     fetch = fetch || listsBehind(installation);
     QProcess *remotes = startFlatpak(context, {QStringLiteral("remotes"), installation.option, QStringLiteral("--columns=name")});
@@ -182,13 +198,13 @@ void listInstallation(QObject *context, const FlatpakUpdates::Installation &inst
         }
         struct Pending {
             qsizetype left = 0;
-            QSet<QString> apps;
+            QHash<QString, qint64> apps;
         };
         auto pending = std::make_shared<Pending>();
         pending->left = names.size();
         const QList<QRegularExpression> masks = flatpakMasks(installation.folder + QStringLiteral("/repo"));
         const QStringList base{QStringLiteral("remote-ls"), installation.option, QStringLiteral("--updates"), QStringLiteral("--app"),
-                               QStringLiteral("--columns=ref,commit")};
+                               QStringLiteral("--columns=ref,commit,download-size")};
         const QString folder = installation.folder;
         auto take = [pending, masks, folder, done](const QStringList &lines) {
             for (const QString &line : lines) {
@@ -202,7 +218,7 @@ void listInstallation(QObject *context, const FlatpakUpdates::Installation &inst
                 if (id.isEmpty() || masked || (!commit.isEmpty() && deployedAltId(folder, ref).startsWith(commit))) {
                     continue;
                 }
-                pending->apps.insert(id);
+                pending->apps.insert(id, bytesOf(line.section(QLatin1Char('\t'), 2, 2)));
             }
             if (--pending->left == 0) {
                 done(true, pending->apps);
@@ -251,8 +267,8 @@ void appNames(QObject *context, const FlatpakUpdates::Installation &installation
 }
 
 struct Found {
-    QSet<QString> user;
-    QSet<QString> system;
+    QHash<QString, qint64> user;
+    QHash<QString, qint64> system;
     QHash<QString, QString> names;
 };
 
@@ -261,13 +277,15 @@ void listFrom(QObject *context, const QList<FlatpakUpdates::Installation> &left,
 {
     if (left.isEmpty()) {
         QVariantList apps;
-        const QSet<QString> all = found->user | found->system;
+        QSet<QString> all(found->user.keyBegin(), found->user.keyEnd());
+        all.unite(QSet<QString>(found->system.keyBegin(), found->system.keyEnd()));
         for (const QString &id : all) {
             apps.append(QVariantMap{
                 {QStringLiteral("id"), id},
                 {QStringLiteral("name"), found->names.value(id, id)},
                 {QStringLiteral("user"), found->user.contains(id)},
                 {QStringLiteral("system"), found->system.contains(id)},
+                {QStringLiteral("size"), found->user.value(id) + found->system.value(id)},
             });
         }
         std::sort(apps.begin(), apps.end(), [](const QVariant &a, const QVariant &b) {
@@ -278,7 +296,7 @@ void listFrom(QObject *context, const QList<FlatpakUpdates::Installation> &left,
     }
     const FlatpakUpdates::Installation here = left.first();
     const QList<FlatpakUpdates::Installation> rest = left.mid(1);
-    listInstallation(context, here, fetch, [context, here, rest, fetch, found, done](bool ok, const QSet<QString> &apps) {
+    listInstallation(context, here, fetch, [context, here, rest, fetch, found, done](bool ok, const QHash<QString, qint64> &apps) {
         if (!ok) {
             done(false, {});
             return;

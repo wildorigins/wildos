@@ -43,6 +43,10 @@
             <translation>Προσθήκη παιχνιδιού</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Αλλαγή ονόματος ή προγράμματος</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Τα παιχνίδια Windows τρέχουν με το Wild OS Proton. Τα αρχεία του παιχνιδιού μένουν εκεί που είναι.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Όνομα</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Επιλογή άλλου προγράμματος</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Αναζήτηση στη μονάδα C: του</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Άκυρο</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Προσθήκη</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Αποθήκευση</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Απόκρυψη από τη βιβλιοθήκη</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Αλλαγή ονόματος ή προγράμματος</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Άνοιγμα στο %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Πληροφορίες για το Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Αποθηκευμένο</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

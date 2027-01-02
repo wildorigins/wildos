@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as T
 import QtQuick.Layouts
 import WildOS.Settings
 import WildOS.UI as UI
@@ -12,6 +13,8 @@ PageScroll {
 
     property var removing: null
     readonly property var windowsModeApps: WindowsMode.state === "ready" ? (WindowsMode.status.apps || []).concat(WindowsMode.status.keptOffline || []) : []
+
+    property string startProblem
 
     UI.Label {
         Layout.fillWidth: true
@@ -53,6 +56,17 @@ PageScroll {
                 description: qsTr("The internet, and the folders and devices you share with Windows mode")
                 chevron: true
                 onClicked: Navigator.openSetting("windowsmode", "Folders Windows apps can see")
+            }
+
+            UI.SettingRow {
+                readonly property var apps: WindowsMode.status.apps || []
+                readonly property int hiddenCount: apps.filter(a => a.inStart === false).length
+                visible: WindowsMode.state === "ready" && apps.length > 0
+                title: qsTr("Show in Start menu")
+                description: hiddenCount === 0 ? qsTr("All your Windows apps")
+                    : qsTr("%1 of %2 Windows apps").arg(apps.length - hiddenCount).arg(apps.length)
+                chevron: true
+                onClicked: startDialog.open()
             }
         }
     }
@@ -160,6 +174,78 @@ PageScroll {
                 }
             }
         }
+    }
+
+    UI.Dialog {
+        id: startDialog
+        title: qsTr("Show in Start menu")
+        text: qsTr("An app you turn off stays installed and still opens its files.")
+        onOpened: page.startProblem = ""
+
+        ListView {
+            id: startList
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.min(contentHeight, 400)
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            // A count, so a switch doesn't send the list back to the top.
+            model: startDialog.visible ? (WindowsMode.status.apps || []).length : 0
+            T.ScrollBar.vertical: UI.ScrollBar {}
+
+            delegate: UI.SettingRow {
+                id: startRow
+                required property int index
+                readonly property var app: (WindowsMode.status.apps || [])[index] || ({})
+                width: startList.width
+                iconTile: true
+                iconName: "windowsapps"
+                themeIcon: app.icon || ""
+                title: app.name || ""
+
+                UI.Toggle {
+                    id: startToggle
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: startRow.app.inStart !== false
+                    Accessible.name: startRow.title
+                    onToggled: {
+                        const failed = WindowsMode.setOption("inStart", JSON.stringify({ app: startRow.app.id, on: checked })).length > 0;
+                        page.startProblem = failed ? qsTr("Something went wrong. Nothing was changed.") : "";
+                        if (failed) {
+                            follow();
+                        }
+                    }
+
+                    function follow() {
+                        checked = Qt.binding(() => startRow.app.inStart !== false);
+                    }
+
+                    // The switch shows what the service has, not only what was asked.
+                    Connections {
+                        target: WindowsMode
+                        function onStatusChanged() {
+                            startToggle.follow();
+                        }
+                    }
+                }
+            }
+        }
+
+        UI.Label {
+            Layout.fillWidth: true
+            visible: text.length > 0
+            text: page.startProblem
+            color: UI.Style.warning
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
+        }
+
+        buttons: [
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Done")
+                onClicked: startDialog.close()
+            }
+        ]
     }
 
     UI.Dialog {

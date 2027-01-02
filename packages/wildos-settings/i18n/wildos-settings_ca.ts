@@ -25618,6 +25618,10 @@
             <translation>Alguna cosa ha anat malament durant la comprovació. Torna-ho a provar d'aquí a uns minuts.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Uns %1 per baixar.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS no ha pogut llegir la llista d'actualitzacions.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Desactivat</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Mostra al menú Inicia</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Totes les teves aplicacions de Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 de %2 aplicacions de Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Aplicacions del Windows instal·lades</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Executa les aplicacions més exigents en una còpia real del Windows, amb la llicència integrada en aquest PC</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Una aplicació que desactivis continua instal·lada i encara obre els seus fitxers.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Alguna cosa ha anat malament. No s'ha canviat res.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Fet</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

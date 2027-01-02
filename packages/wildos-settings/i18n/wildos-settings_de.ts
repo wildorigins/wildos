@@ -25614,6 +25614,10 @@
             <translation>Bei der Prüfung ist etwas schiefgelaufen. Versuchen Sie es in einigen Minuten erneut.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Etwa %1 herunterzuladen.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS konnte die Update-Liste nicht lesen.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Aus</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Im Startmenü anzeigen</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Alle Ihre Windows-Apps</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 von %2 Windows-Apps</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Installierte Windows-Apps</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Führt die anspruchsvollsten Apps in einer echten Kopie von Windows aus, mit der in diesen PC eingebauten Lizenz</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Eine ausgeschaltete App bleibt installiert und öffnet weiterhin ihre Dateien.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Etwas ist schiefgelaufen. Es wurde nichts geändert.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Fertig</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

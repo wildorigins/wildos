@@ -43,6 +43,10 @@
             <translation>Adăugați un joc</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Schimbă numele sau programul</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Jocurile Windows rulează cu Wild OS Proton. Fișierele jocului rămân unde sunt.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nume</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Alege alt program</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Caută pe unitatea C: a jocului</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Anulare</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Adăugare</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvare</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Ascundere din bibliotecă</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Schimbă numele sau programul</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Deschidere în %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>Despre Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Salvat</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

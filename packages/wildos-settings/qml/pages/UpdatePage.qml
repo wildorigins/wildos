@@ -351,7 +351,8 @@ PageScroll {
                 return (Updates.progress > 0 ? qsTr("%1% done.").arg(Updates.progress) : qsTr("Getting ready."))
                     + (Updates.detail.length > 0 ? " " + qsTr("Now: %1.").arg(Updates.detail) : "");
             case "available":
-                return (Updates.securityCount > 0 ? qsTr("Install them now to stay protected.") + " " : "") + page.version + " " + page.lastChecked;
+                return (Updates.securityCount > 0 ? qsTr("Install them now to stay protected.") + " " : "")
+                    + (Updates.downloadSize.length > 0 ? Updates.downloadSize + " " : "") + page.version + " " + page.lastChecked;
             case "installed":
             case "uptodate":
                 if (unchecked && !Updates.restartNeeded) {

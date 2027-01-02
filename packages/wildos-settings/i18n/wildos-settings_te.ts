@@ -25618,6 +25618,10 @@
             <translation>తనిఖీ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది. కొన్ని నిమిషాల్లో మళ్లీ ప్రయత్నించండి.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>డౌన్‌లోడ్ చేయాల్సింది సుమారు %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS నవీకరణల జాబితాను చదవలేకపోయింది.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>ఆఫ్</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>స్టార్ట్ మెనూలో చూపించు</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>మీ Windows యాప్‌లన్నీ</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2లో %1 Windows యాప్‌లు</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>ఇన్‌స్టాల్ చేసిన Windows యాప్‌లు</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>అత్యంత కష్టమైన యాప్‌లను Windows నిజమైన కాపీలో నడుపుతుంది, ఈ PCలో అంతర్నిర్మితంగా ఉన్న లైసెన్స్‌ను ఉపయోగిస్తుంది</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>మీరు ఆఫ్ చేసిన యాప్ ఇన్‌స్టాల్ అయ్యే ఉంటుంది, దాని ఫైళ్లను తెరుస్తూనే ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>ఏదో తప్పు జరిగింది. ఏదీ మార్చబడలేదు.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>పూర్తయింది</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

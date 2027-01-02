@@ -25602,6 +25602,10 @@
             <translation>Sesuatu tidak kena semasa menyemak. Cuba lagi dalam beberapa minit.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Kira-kira %1 untuk dimuat turun.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS tidak dapat membaca senarai kemas kini.</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>Mati</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Tunjukkan dalam menu Mula</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Semua aplikasi Windows anda</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 daripada %2 aplikasi Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Apl Windows yang dipasang</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Menjalankan apl yang paling sukar dalam salinan Windows sebenar, menggunakan lesen terbina dalam PC ini</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Aplikasi yang anda matikan kekal dipasang dan masih membuka failnya.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Sesuatu tidak kena. Tiada apa-apa diubah.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Selesai</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

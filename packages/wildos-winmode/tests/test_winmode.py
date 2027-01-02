@@ -157,6 +157,24 @@ class Launchers(unittest.TestCase):
         self.assertIn("X-WildOS-Engine=windows-mode\n", text)
         self.assertNotIn("X-WildOS-WindowsMode", text)
 
+    def test_an_app_kept_out_of_start_stays_out(self):
+        with tempfile.TemporaryDirectory() as home, unittest.mock.patch.dict(os.environ, {"XDG_DATA_HOME": home}), \
+                unittest.mock.patch.object(launchers, "refresh_menus"):
+            guest = [{"name": "Notepad", "target": r"C:\Windows\notepad.exe"}, {"name": "Excel", "target": r"C:\X\EXCEL.EXE"}]
+            shown = lambda i: "NoDisplay=true" not in open(os.path.join(config.applications_dir(), launchers.PREFIX + i + ".desktop")).read()
+            registry = launchers.write_all(guest)
+            self.assertTrue(shown("notepad") and shown("excel"))
+            launchers.write_entry(registry["excel"], False)
+            self.assertFalse(shown("excel"))
+            # Windows' list read again, as after each install.
+            registry = launchers.write_all(guest, ["excel", "gone"])
+            self.assertTrue(shown("notepad"))
+            self.assertFalse(shown("excel"))
+            text = open(os.path.join(config.applications_dir(), launchers.PREFIX + "excel.desktop")).read()
+            self.assertIn("MimeType=", text)
+            launchers.write_entry(registry["excel"], True)
+            self.assertTrue(shown("excel"))
+
     def test_windows_map_to_apps_by_program(self):
         reg = {"word": {"target": r"C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"},
                "invoice": {"target": r"C:\Program Files\IM\im.exe"}}

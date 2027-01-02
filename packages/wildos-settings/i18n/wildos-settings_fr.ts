@@ -25614,6 +25614,10 @@
             <translation>Un problème est survenu pendant la recherche. Réessayez dans quelques minutes.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Environ %1 à télécharger.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS n'a pas pu lire la liste des mises à jour.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Désactivé</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Afficher dans le menu Démarrer</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Toutes vos applications Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 applications Windows sur %2</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Applications Windows installées</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Exécute les applications les plus exigeantes dans une vraie copie de Windows, avec la licence intégrée à ce PC</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Une application désactivée reste installée et ouvre toujours ses fichiers.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Un problème est survenu. Rien n'a été modifié.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Terminé</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

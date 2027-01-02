@@ -43,6 +43,10 @@
             <translation>Pievienot spēli</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Mainīt nosaukumu vai programmu</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows spēles darbojas ar Wild OS Proton. Spēles faili paliek savā vietā.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nosaukums</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Izvēlēties citu programmu</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Skatīt tās C: diskā</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Atcelt</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Pievienot</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Saglabāt</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Paslēpt no bibliotēkas</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Mainīt nosaukumu vai programmu</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Atvērt programmā %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>Par Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Saglabāts</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

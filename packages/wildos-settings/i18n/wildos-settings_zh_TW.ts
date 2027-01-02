@@ -25598,6 +25598,10 @@
             <translation>檢查時發生問題。請在幾分鐘後再試一次。</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>約需下載 %1。</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS 無法讀取更新清單。</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>關</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>在「開始」功能表中顯示</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>您的所有 Windows 應用程式</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 個 Windows 應用程式中的 %1 個</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>已安裝的 Windows 應用程式</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>使用這部電腦內建的授權，在真正的 Windows 複本中執行最難相容的應用程式</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>關閉後，應用程式仍保持安裝，並且仍會開啟其檔案。</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>發生錯誤。沒有變更任何內容。</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>完成</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

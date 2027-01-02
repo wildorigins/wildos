@@ -25618,6 +25618,10 @@
             <translation>Нещо се обърка при проверката. Опитайте отново след няколко минути.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Около %1 за изтегляне.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS не можа да прочете списъка с актуализации.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Изкл.</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Показване в менюто „Старт“</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Всички ваши приложения за Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 от %2 приложения за Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Инсталирани приложения за Windows</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Изпълнява най-трудните приложения в истинско копие на Windows, като използва лиценза, вграден в този компютър</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Изключеното приложение остава инсталирано и продължава да отваря файловете си.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Нещо се обърка. Нищо не е променено.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

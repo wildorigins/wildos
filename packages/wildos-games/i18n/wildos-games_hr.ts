@@ -43,6 +43,10 @@
             <translation>Dodaj igru</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Promijeni naziv ili program</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Igre za Windows rade uz Wild OS Proton. Datoteke igre ostaju gdje jesu.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Naziv</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Odaberi drugi program</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Pogledaj na njezinu disku C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Odustani</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Dodaj</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Spremi</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Sakrij iz biblioteke</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Promijeni naziv ili program</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Otvori u %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>O aplikaciji Igre</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Spremljeno</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

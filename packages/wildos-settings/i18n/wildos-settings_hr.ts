@@ -25634,6 +25634,10 @@
             <translation>Nešto je pošlo po zlu tijekom provjere. Pokušajte ponovno za nekoliko minuta.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Za preuzimanje oko %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS nije mogao pročitati popis ažuriranja.</translation>
         </message>
@@ -26222,6 +26226,18 @@
             <translation>Isključeno</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Prikaži u izborniku Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Sve vaše Windows aplikacije</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 od %2 Windows aplikacija</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Instalirane Windows aplikacije</translation>
         </message>
@@ -26260,6 +26276,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Najzahtjevnije aplikacije izvodi u pravoj kopiji sustava Windows, koristeći licencu ugrađenu u ovo računalo</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Aplikacija koju isključite ostaje instalirana i dalje otvara svoje datoteke.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Nešto je pošlo po zlu. Ništa nije promijenjeno.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Gotovo</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

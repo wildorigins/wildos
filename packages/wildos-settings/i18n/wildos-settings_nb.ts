@@ -25618,6 +25618,10 @@
             <translation>Noe gikk galt under sjekken. Prøv på nytt om noen minutter.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Omtrent %1 å laste ned.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS kunne ikke lese listen over oppdateringer.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Av</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Vis i Start-menyen</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Alle Windows-appene dine</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 av %2 Windows-apper</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Installerte Windows-apper</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Kjører de vanskeligste appene i en ekte kopi av Windows, med lisensen som er innebygd i denne PC-en</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>En app du slår av, forblir installert og åpner fortsatt filene sine.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Noe gikk galt. Ingenting ble endret.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Ferdig</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

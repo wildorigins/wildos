@@ -25614,6 +25614,10 @@
             <translation>Något gick fel under kontrollen. Försök igen om några minuter.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Ungefär %1 att ladda ner.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS kunde inte läsa listan över uppdateringar.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Av</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Visa i Start-menyn</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Alla dina Windows-appar</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 av %2 Windows-appar</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Installerade Windows-appar</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Kör de svåraste apparna i en riktig kopia av Windows, med licensen som är inbyggd i den här datorn</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>En app du stänger av förblir installerad och öppnar fortfarande sina filer.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Något gick fel. Inget har ändrats.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Klar</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

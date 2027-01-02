@@ -25618,6 +25618,10 @@
             <translation>Kontrollimisel läks midagi valesti. Proovi mõne minuti pärast uuesti.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Alla laadida on umbes %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS ei saanud värskenduste loendit lugeda.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Väljas</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Näita menüüs Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Kõik sinu Windowsi rakendused</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 Windowsi rakendust %2-st</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Installitud Windowsi rakendused</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Käitab keerulisimad rakendused päris Windowsi koopias, kasutades selle arvutiga kaasas olevat litsentsi</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Väljalülitatud rakendus jääb paigaldatuks ja avab oma faile edasi.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Midagi läks valesti. Midagi ei muudetud.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Valmis</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

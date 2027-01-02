@@ -43,6 +43,10 @@
             <translation>गेम जोड़ें</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>नाम या प्रोग्राम बदलें</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows गेम Wild OS Proton से चलते हैं। गेम की अपनी फ़ाइलें जहाँ हैं वहीं रहती हैं।</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>नाम</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>कोई दूसरा प्रोग्राम चुनें</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>इसकी C: ड्राइव में देखें</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>रद्द करें</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>जोड़ें</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>सहेजें</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>लाइब्रेरी से छिपाएँ</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>नाम या प्रोग्राम बदलें</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>%1 में खोलें</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Games के बारे में</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>सहेजा गया</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

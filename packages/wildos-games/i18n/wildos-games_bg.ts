@@ -43,6 +43,10 @@
             <translation>Добавяне на игра</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Промяна на името или програмата</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Игрите за Windows работят с Wild OS Proton. Файловете на играта остават там, където са.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Име</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Избор на друга програма</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Търсене в устройството ѝ C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Отказ</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Добавяне</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Запазване</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Скриване от библиотеката</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Промяна на името или програмата</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Отваряне в %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>За Игри</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Запазено</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

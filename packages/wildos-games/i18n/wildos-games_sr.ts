@@ -43,6 +43,10 @@
             <translation>Додај игру</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Промени назив или програм</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Игре за Windows раде уз Wild OS Proton. Датотеке игре остају где јесу.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Име</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Изабери други програм</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Погледај на њеном диску C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Откажи</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Додај</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сачувај</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Сакриј из библиотеке</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Промени назив или програм</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Отвори у %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>О апликацији Игре</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Сачувано</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

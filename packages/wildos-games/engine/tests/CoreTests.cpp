@@ -2200,6 +2200,15 @@ void CoreTests::bulkOrganizationIsAtomicAndPreservesSelection() {
     QCOMPARE(manual.saveEntry(edited), id); // Rebuilds the source model and reorders the proxy.
     QCOMPARE(filter.selectionCount(), 1);
     QVERIFY(filter.isSelected(filter.indexOf("Manual", "", id)));
+    const QString other = temp.filePath("other-native.sh");
+    writeFile(other, "#!/bin/sh\nexit 0\n");
+    QVERIFY(QFile::setPermissions(other, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+    edited = manual.get(id);
+    edited.insert("executable", other);
+    QCOMPARE(manual.saveEntry(edited), id); // Another program, the same game.
+    QCOMPARE(manual.get(id).value("executable").toString(), other);
+    QCOMPARE(manual.count(), 1);
+    QVERIFY(manual.driveC(id).isEmpty()); // Not a Windows game, so it has none.
     QVERIFY(manual.removeEntry(id));
     QVERIFY(!filter.applyBulkChanges({{"favorite", true}}));
     QCOMPARE(filter.selectionCount(), 1); // Missing identities never turn into edits to a different row.

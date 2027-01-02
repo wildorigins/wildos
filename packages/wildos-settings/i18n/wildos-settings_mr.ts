@@ -25618,6 +25618,10 @@
             <translation>तपासताना काहीतरी चुकले. काही मिनिटांनी पुन्हा प्रयत्न करा.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>सुमारे %1 डाउनलोड करायचे आहे.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS अपडेट्सची यादी वाचू शकले नाही.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>बंद</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>स्टार्ट मेनूमध्ये दाखवा</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>तुमचे सर्व Windows ॲप</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%2 पैकी %1 Windows ॲप</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>इंस्टॉल केलेली Windows ॲप्स</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>सर्वात अवघड ॲप्स Windows च्या खऱ्या प्रतीमध्ये चालवते, या PC मध्ये अंगभूत असलेला परवाना वापरून</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>तुम्ही बंद केलेले ॲप इंस्टॉल राहते आणि त्याच्या फाइल उघडत राहते.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>काहीतरी चुकले. काहीही बदललेले नाही.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>पूर्ण झाले</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

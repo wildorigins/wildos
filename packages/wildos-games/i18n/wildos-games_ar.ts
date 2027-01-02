@@ -43,6 +43,10 @@
             <translation>إضافة لعبة</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>تغيير الاسم أو البرنامج</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>تعمل ألعاب Windows باستخدام Wild OS Proton. تبقى ملفات اللعبة في مكانها.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>الاسم</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>اختيار برنامج آخر</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>البحث في محرك الأقراص C: الخاص بها</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>إلغاء الأمر</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>إضافة</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>حفظ</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>إخفاء من المكتبة</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>تغيير الاسم أو البرنامج</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>فتح في %1</translation>
         </message>
@@ -630,6 +650,10 @@
         <message>
             <source>About Games</source>
             <translation>حول Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>تم الحفظ</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

@@ -1058,6 +1058,7 @@ UI.AppWindow {
             uninstallDialog.name = game.title;
             uninstallDialog.open();
         }
+        onEditChosen: addDialog.edit(game.appId)
         onRemoveChosen: {
             removeDialog.appId = game.appId;
             removeDialog.name = game.title;
@@ -1068,6 +1069,7 @@ UI.AppWindow {
     AddGameDialog {
         id: addDialog
         onClosed: rest.forceActiveFocus()
+        onChanged: window.showToast(qsTr("Saved"))
         onAdded: name => window.showToast(qsTr("%1 is in your library").arg(name))
     }
 

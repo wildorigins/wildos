@@ -25678,6 +25678,10 @@
             <translation>حدث خطأ أثناء التحقق. حاول مرة أخرى بعد بضع دقائق.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>حوالي %1 للتنزيل.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>تعذر على Wild OS قراءة قائمة التحديثات.</translation>
         </message>
@@ -26270,6 +26274,18 @@
             <translation>إيقاف</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>الإظهار في قائمة ابدأ</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>كل تطبيقات Windows لديك</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 من %2 من تطبيقات Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>تطبيقات Windows المثبّتة</translation>
         </message>
@@ -26308,6 +26324,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>يشغّل أصعب التطبيقات في نسخة حقيقية من Windows، باستخدام الترخيص المدمج في هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>التطبيق الذي توقفه يبقى مثبتًا ويستمر في فتح ملفاته.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>حدث خطأ. لم يتغير شيء.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>تم</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

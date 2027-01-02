@@ -35,6 +35,9 @@ class Updates : public QObject
     Q_PROPERTY(QVariantList apps READ apps NOTIFY updatesChanged)
     // Everything Install would install: system updates and apps.
     Q_PROPERTY(int count READ count NOTIFY updatesChanged)
+    // What is still to download for them all, in words, such as "About 240 MB".
+    // Empty until it is known, and when nothing is left to download.
+    Q_PROPERTY(QString downloadSize READ downloadSize NOTIFY downloadSizeChanged)
     Q_PROPERTY(QDateTime lastChecked READ lastChecked NOTIFY lastCheckedChanged)
     // Newest first: {when, kind (update, install, remove or apps, a Flatpak
     // app update), succeeded, packages, versions (package to version),
@@ -105,6 +108,7 @@ public:
     int securityCount() const;
     QVariantList apps() const { return m_apps; }
     int count() const { return int(m_updates.size() + m_apps.size()); }
+    QString downloadSize() const;
     QDateTime lastChecked() const { return m_lastChecked; }
     QVariantList history() const { return m_history; }
     int progress() const { return m_progress; }
@@ -154,6 +158,7 @@ public:
 Q_SIGNALS:
     void stateChanged();
     void updatesChanged();
+    void downloadSizeChanged();
     void lastCheckedChanged();
     void historyChanged();
     void progressChanged();
@@ -189,6 +194,7 @@ private:
     bool onlyOthersFailed(const QString &details);
     void readUpdates(bool quiet);
     void readApps(bool fetch);
+    void readSize();
     void settle();
     void installApps();
     void installNextApps();
@@ -220,6 +226,9 @@ private:
     bool m_downloading = false;
     bool m_keptAgain = false;
     QVariantList m_apps;
+    // Bytes for m_updates, or -1 while that isn't known.
+    qint64 m_packageBytes = -1;
+    int m_sizeRun = 0;
     bool m_appsBusy = false;
     bool m_appsFetchNext = false;
     // The system's list has been read since the check or read began, so

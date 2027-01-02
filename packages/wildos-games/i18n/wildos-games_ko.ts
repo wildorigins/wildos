@@ -43,6 +43,10 @@
             <translation>게임 추가</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>이름 또는 프로그램 변경</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows 게임은 Wild OS Proton으로 실행됩니다. 게임 파일은 지금 위치에 그대로 있습니다.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>이름</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>다른 프로그램 선택</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>게임의 C: 드라이브에서 찾기</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>취소</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>추가</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>라이브러리에서 숨기기</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>이름 또는 프로그램 변경</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>%1에서 열기</translation>
         </message>
@@ -625,6 +645,10 @@
         <message>
             <source>About Games</source>
             <translation>Games 정보</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>저장됨</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

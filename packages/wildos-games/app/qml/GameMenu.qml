@@ -24,6 +24,7 @@ UI.Menu {
     signal settingsChosen()
     signal uninstallChosen()
     signal removeChosen()
+    signal editChosen()
 
     component Row: UI.MenuItem {
         height: visible ? implicitHeight : 0
@@ -60,6 +61,13 @@ UI.Menu {
         iconName: "options"
         text: qsTr("Game settings")
         onTriggered: menu.settingsChosen()
+    }
+    Row {
+        visible: menu.manual
+        enabled: !menu.running
+        iconName: "pencil"
+        text: qsTr("Change name or program")
+        onTriggered: menu.editChosen()
     }
     Row {
         visible: !menu.manual

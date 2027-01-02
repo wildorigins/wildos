@@ -43,6 +43,10 @@
             <translation>Lägg till ett spel</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Ändra namn eller program</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows-spel körs med Wild OS Proton. Spelets egna filer stannar där de är.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Namn</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Välj ett annat program</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Titta på spelets C:-enhet</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Avbryt</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Lägg till</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Spara</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Dölj i biblioteket</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Ändra namn eller program</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Öppna i %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Om Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Sparad</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

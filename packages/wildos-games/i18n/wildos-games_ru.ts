@@ -43,6 +43,10 @@
             <translation>Добавить игру</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Изменить название или программу</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Игры для Windows работают через Wild OS Proton. Файлы игры остаются на своём месте.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Имя</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Выбрать другую программу</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Искать на диске C: этой игры</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Отмена</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Добавить</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сохранить</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Скрыть из библиотеки</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Изменить название или программу</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Открыть в %1</translation>
         </message>
@@ -627,6 +647,10 @@
         <message>
             <source>About Games</source>
             <translation>Об Играх</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Сохранено</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

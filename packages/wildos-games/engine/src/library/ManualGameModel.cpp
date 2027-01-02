@@ -215,6 +215,11 @@ QVariantMap ManualGameModel::draftFromFile(const QUrl& url) {
   return draft;
 }
 
+QString ManualGameModel::driveC(const QString& id) const {
+  const QString folder = WindowsGame::data(id) + QStringLiteral("/pfx/drive_c");
+  return !get(id).isEmpty() && QFileInfo(folder).isDir() ? folder : QString();
+}
+
 bool ManualGameModel::validateLaunch(const QString& target, const QString& id, QString* executable,
                                      QStringList* arguments, QString* directory, QString* error) {
   const auto fail = [error](const QString& message) {

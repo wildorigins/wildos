@@ -43,6 +43,10 @@
             <translation>Afegeix un joc</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Canvia el nom o el programa</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Els jocs de Windows funcionen amb Wild OS Proton. Els fitxers del joc es queden on són.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nom</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Tria un altre programa</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Mira a la seva unitat C:</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Cancel·la</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Afegeix</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Desa</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Amaga de la biblioteca</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Canvia el nom o el programa</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Obre a %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Quant a Games</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Desat</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

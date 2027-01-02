@@ -11,9 +11,6 @@ the PC: it goes in with the next restart or shutdown somebody asks for.
   updates-at-restart split PACKAGE...
                      which of these updates install now ("live") and which
                      wait ("later"), as JSON. Needs no privileges.
-  updates-at-restart replaces PACKAGE
-                     succeeds when installing this one now would replace a part
-                     the desktop is using. Needs no privileges.
   updates-at-restart record
                      keeps what PackageKit has just downloaded for Settings >
                      Updates. Runs as root from wildos-updates-record.service,
@@ -129,14 +126,6 @@ def split(names):
     return {"live": [n for n in names if n not in later], "later": [n for n in names if n in later]}
 
 
-def replaces(name):
-    if os.path.exists(LIVE):
-        return 1
-    planned = apt_get("-s", "--no-install-recommends", "install", name, capture_output=True).stdout
-    # Only an upgrade names the version that goes: "Inst name [old] (new ...".
-    return 0 if any(n.startswith(PARTS) for n in re.findall(r"^Inst (\S+) \[", planned, re.MULTILINE)) else 1
-
-
 def prepared():
     """The updates PackageKit downloaded: name:arch for each."""
     try:
@@ -171,11 +160,6 @@ OFFLINE = ("-o", "Dir::Etc::SourceList=/dev/null", "-o", "Dir::Etc::SourceParts=
            "-o", "Dir::Cache::pkgcache=", "-o", "Dir::Cache::srcpkgcache=")
 
 
-def lock_wait(seconds):
-    """For whatever installs already, rather than failing at once."""
-    return ("-o", "DPkg::Lock::Timeout=%d" % seconds)
-
-
 def removals(simulation):
     return sorted(set(re.findall(r"^Remv (\S+)", simulation, re.MULTILINE)))
 
@@ -201,7 +185,7 @@ def record_names(names):
             except OSError:
                 continue
     # apt checks what is there against its signed lists, and fetches the rest.
-    fetched = apt_get(*archives, *lock_wait(1800), "--download-only", "install", *names, capture_output=True)
+    fetched = apt_get(*archives, "--download-only", "install", *names, capture_output=True)
     if fetched.returncode or any(not os.path.exists(os.path.join(fresh, name)) for name in files):
         print("Could not download the update:", fetched.stderr.strip()[-600:], file=sys.stderr)
         shutil.rmtree(fresh, ignore_errors=True)
@@ -375,7 +359,7 @@ def install():
             had = installed()
             asked = {name.split(":")[0] for name in record["asked"]}
             auto = set(subprocess.run(["apt-mark", "showauto"], capture_output=True, text=True).stdout.split())
-            done = apt_get(*OFFLINE, *lock_wait(120), "install", *files, env=quiet, stdout=log, stderr=subprocess.STDOUT)
+            done = apt_get(*OFFLINE, "install", *files, env=quiet, stdout=log, stderr=subprocess.STDOUT)
             back = sorted(name for name in record["packages"] if name in auto or (name not in had and name not in asked))
             if back:
                 subprocess.run(["apt-mark", "auto", *back], stdout=log, stderr=subprocess.STDOUT)
@@ -401,12 +385,10 @@ def main():
     if command == "split":
         print(json.dumps(split(sys.argv[2:])))
         return 0
-    if command == "replaces" and len(sys.argv) == 3:
-        return replaces(sys.argv[2])
     commands = {"record": record, "waiting": waiting, "skip": skip, "unskip": unskip, "install": install}
     if command in commands and len(sys.argv) == 2:
         return commands[command]()
-    print("usage: updates-at-restart split PACKAGE... | replaces PACKAGE | record | waiting | skip | unskip | install", file=sys.stderr)
+    print("usage: updates-at-restart split PACKAGE... | record | waiting | skip | unskip | install", file=sys.stderr)
     return 2
 
 

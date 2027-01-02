@@ -1,0 +1,25 @@
+#!/usr/bin/python3
+"""How much the updates still have to download, in bytes.
+
+  updates-size PACKAGE...
+
+Counts what they bring with them, and leaves out what apt has already
+downloaded. Needs no privileges and no network.
+"""
+import sys
+
+import apt
+
+
+def size(names):
+    cache = apt.Cache()
+    with cache.actiongroup():
+        for name in names:
+            if name in cache and cache[name].candidate is not None:
+                package = cache[name]
+                package.mark_install(auto_fix=False, from_user=not package.is_auto_installed)
+    return cache.required_download
+
+
+if __name__ == "__main__":
+    print(int(size(sys.argv[1:])))

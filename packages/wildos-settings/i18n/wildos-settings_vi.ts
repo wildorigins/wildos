@@ -25598,6 +25598,10 @@
             <translation>Đã xảy ra sự cố khi kiểm tra. Hãy thử lại sau vài phút.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Cần tải xuống khoảng %1.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>Wild OS không đọc được danh sách bản cập nhật.</translation>
         </message>
@@ -26190,6 +26194,18 @@
             <translation>Tắt</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Hiện trong menu Start</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Tất cả ứng dụng Windows của bạn</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 trong số %2 ứng dụng Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Ứng dụng Windows đã cài</translation>
         </message>
@@ -26228,6 +26244,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Chạy các ứng dụng khó nhất trong một bản Windows thật, dùng giấy phép tích hợp sẵn trong PC này</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Ứng dụng bạn tắt vẫn được cài đặt và vẫn mở các tệp của nó.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Đã xảy ra lỗi. Chưa có gì bị thay đổi.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Xong</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

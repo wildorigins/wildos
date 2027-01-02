@@ -43,6 +43,10 @@
             <translation>Lisää peli</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Vaihda nimi tai ohjelma</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows-pelit toimivat Wild OS Protonilla. Pelin omat tiedostot pysyvät paikoillaan.</translation>
         </message>
@@ -63,12 +67,24 @@
             <translation>Nimi</translation>
         </message>
         <message>
+            <source>Choose another program</source>
+            <translation>Valitse toinen ohjelma</translation>
+        </message>
+        <message>
+            <source>Look on its C: drive</source>
+            <translation>Katso sen C:-asemalta</translation>
+        </message>
+        <message>
             <source>Cancel</source>
             <translation>Peruuta</translation>
         </message>
         <message>
             <source>Add</source>
             <translation>Lisää</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Tallenna</translation>
         </message>
     </context>
     <context>
@@ -390,6 +406,10 @@
             <translation>Piilota kirjastosta</translation>
         </message>
         <message>
+            <source>Change name or program</source>
+            <translation>Vaihda nimi tai ohjelma</translation>
+        </message>
+        <message>
             <source>Open in %1</source>
             <translation>Avaa: %1</translation>
         </message>
@@ -626,6 +646,10 @@
         <message>
             <source>About Games</source>
             <translation>Tietoja Gamesista</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Tallennettu</translation>
         </message>
         <message>
             <source>%1 is in your library</source>

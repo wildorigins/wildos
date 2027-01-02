@@ -361,7 +361,9 @@ void AppsModel::reload()
     QList<App> apps;
     QSet<QString> seen;
     const KService::List services = KApplicationTrader::query([](const KService::Ptr &service) {
-        return !service->noDisplay() && service->showOnCurrentPlatform();
+        // A Windows app kept out of Start is still installed.
+        return (!service->noDisplay() || service->property<QString>(QStringLiteral("X-WildOS-Engine")) == QLatin1String("windows-mode"))
+            && service->showOnCurrentPlatform();
     });
     for (const KService::Ptr &service : services) {
         const QString id = service->desktopEntryName();

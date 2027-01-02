@@ -25614,6 +25614,10 @@
             <translation>Ocorreu um erro durante a verificação. Tente novamente dentro de alguns minutos.</translation>
         </message>
         <message>
+            <source>About %1 to download.</source>
+            <translation>Cerca de %1 para transferir.</translation>
+        </message>
+        <message>
             <source>Wild OS could not read the list of updates.</source>
             <translation>O Wild OS não conseguiu ler a lista de atualizações.</translation>
         </message>
@@ -26206,6 +26210,18 @@
             <translation>Desativado</translation>
         </message>
         <message>
+            <source>Show in Start menu</source>
+            <translation>Mostrar no menu Iniciar</translation>
+        </message>
+        <message>
+            <source>All your Windows apps</source>
+            <translation>Todas as suas aplicações do Windows</translation>
+        </message>
+        <message>
+            <source>%1 of %2 Windows apps</source>
+            <translation>%1 de %2 aplicações do Windows</translation>
+        </message>
+        <message>
             <source>Installed Windows apps</source>
             <translation>Aplicações do Windows instaladas</translation>
         </message>
@@ -26244,6 +26260,18 @@
         <message>
             <source>Runs the hardest apps in a real copy of Windows, using the licence built into this PC</source>
             <translation>Executa as aplicações mais exigentes numa cópia real do Windows, com a licença incluída neste PC</translation>
+        </message>
+        <message>
+            <source>An app you turn off stays installed and still opens its files.</source>
+            <translation>Uma aplicação que desative continua instalada e ainda abre os seus ficheiros.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Nothing was changed.</source>
+            <translation>Algo correu mal. Nada foi alterado.</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Concluído</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
