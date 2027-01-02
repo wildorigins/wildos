@@ -513,35 +513,60 @@ private:
         QDBusMessage call = QDBusMessage::createMethodCall(LOGIN1, path, PROPERTIES, u"Get"_s);
         call << iface << prop;
         const QDBusMessage reply = m_bus.call(call, QDBus::Block, 3000);
+        m_gone = reply.type() == QDBusMessage::ErrorMessage
+            && (reply.errorName() == u"org.freedesktop.DBus.Error.UnknownObject"_s
+                || reply.errorName() == u"org.freedesktop.DBus.Error.UnknownMethod"_s);
         if (reply.type() != QDBusMessage::ReplyMessage || reply.signature() != u"v"_s)
             return std::nullopt;
         return reply.arguments().at(0).value<QDBusVariant>().variant();
     }
 
-    // The person at seat0 has their screen locked. The sign-in screen is not
-    // a lock: someone may need a keyboard to sign in.
-    bool screenLocked()
+    // The session on seat0's screen: nothing when there is none, or when
+    // logind did not say.
+    QString activeSession()
     {
         const auto active = get(u"/org/freedesktop/login1/seat/seat0"_s, u"org.freedesktop.login1.Seat"_s,
                                 u"ActiveSession"_s);
         if (!active || !active->canConvert<QDBusArgument>())
-            return false;
+            return {};
         const auto arg = active->value<QDBusArgument>();
         if (arg.currentSignature() != u"(so)"_s)
-            return false;
+            return {};
         QString id;
         QDBusObjectPath path;
         arg.beginStructure();
         arg >> id >> path;
         arg.endStructure();
-        const QString session = path.path();
-        if (session.isEmpty() || session == u"/"_s)
+        return path.path() == u"/"_s ? QString() : path.path();
+    }
+
+    // The person at seat0 has their screen locked. The sign-in screen is not
+    // a lock: someone may need a keyboard to sign in.
+    //
+    // NVIDIA's driver takes the screen away from the session as the PC goes to
+    // sleep, and the seat then has no session at all until it wakes. That is
+    // not someone signing in: the session locked before counts until it says
+    // otherwise or has ended, or a stick plugged into the sleeping PC was
+    // let in as it woke (#955).
+    bool screenLocked()
+    {
+        QString session = activeSession();
+        m_unsure = m_locked && session.isEmpty();
+        if (m_unsure)
+            session = m_session;
+        if (session.isEmpty())
             return false;
         const auto cls = get(session, u"org.freedesktop.login1.Session"_s, u"Class"_s);
-        if (!cls || cls->typeId() != QMetaType::QString || cls->toString() != u"user"_s)
+        if (!cls)
+            return m_unsure && !m_gone;
+        if (cls->typeId() != QMetaType::QString || cls->toString() != u"user"_s)
             return false;
         const auto hint = get(session, u"org.freedesktop.login1.Session"_s, u"LockedHint"_s);
-        return hint && truthy(*hint);
+        if (!hint)
+            return m_unsure && !m_gone;
+        if (truthy(*hint))
+            m_session = session;
+        return truthy(*hint);
     }
 
     void check()
@@ -596,6 +621,13 @@ private:
 
     void tick()
     {
+        // A session that ends while the seat has none changes nothing logind
+        // would tell us about.
+        if (m_unsure) {
+            check();
+            if (!m_locked)
+                return;
+        }
         const QSet<QString> keys = securityKeyHashes();
         for (const Device &d : devices().value_or(QList<Device>())) {
             if (d.target == u"allow"_s)
@@ -611,6 +643,11 @@ private:
     QDBusConnection m_bus;
     bool m_locked = false;
     bool m_started = false;
+    // The session that was locked, whether the seat has lost it for now, and
+    // whether logind no longer had what was last asked for.
+    QString m_session;
+    bool m_unsure = false;
+    bool m_gone = false;
     QSet<Identity> m_known;
     QSet<QString> m_arrived;
     QString m_restore;
