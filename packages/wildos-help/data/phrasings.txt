@@ -5283,6 +5283,28 @@ send a link to my phone
 who is calling me
 messages from my phone
 
+[apps/games#add-a-game-yourself]
+add my own game
+add a game that isn't on steam
+add a non steam game
+put an exe in games
+run a game exe
+my game isn't in the list
+game missing from the library
+add a game by hand
+play a game i downloaded
+game with no launcher
+pick the exe of my game
+add a windows game
+add an appimage game
+old game from a cd folder
+portable game
+add a drm free game
+take a game out of the list
+remove a game i added
+how do i get my game to show up
+start an exe with proton
+
 [apps/games#settings-for-one-game]
 change proton version for one game
 use a different proton for a game
