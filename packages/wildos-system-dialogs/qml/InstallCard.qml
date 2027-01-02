@@ -26,7 +26,10 @@ PromptCard {
     signal answered(string id, string text)
     signal passwordRequested(string id)
 
-    readonly property bool many: jobs.length > 1
+    // One that failed waits here to be closed, and is no longer going on.
+    readonly property var underway: jobs.filter(j => j.state !== "failed" && j.state !== "done")
+    // With none left underway, the failed ones are told one at a time.
+    readonly property bool many: jobs.length > 1 && underway.length > 0
     readonly property var job: {
         for (let i = 0; i < jobs.length; i++) {
             if (jobs[i].id === currentId) {
@@ -58,7 +61,8 @@ PromptCard {
 
     title: {
         if (many) {
-            return qsTr("Installing %n things", "", jobs.length);
+            return underway.length === 1 && (underway[0].app || "").length > 0 ? qsTr("Installing %1").arg(underway[0].app)
+                : qsTr("Installing %n things", "", underway.length);
         }
         switch (phase) {
         case "downloading": return qsTr("Downloading %1").arg(app);
@@ -232,6 +236,7 @@ PromptCard {
 
                                 InstallBar {
                                     Layout.fillWidth: true
+                                    visible: row.modelData.state !== "failed"
                                     value: card.barValue(row.modelData)
                                     waiting: row.modelData.state === "waiting-input" || row.modelData.state === "waiting-password"
                                 }
