@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDF turi turėti bent vieną puslapį.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Pridėti PDF</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Perkelti anksčiau</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Perkelti vėliau</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Ištrinti</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Anuliuoti</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Tvarkyti puslapius</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Įrašyti kaip</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>%1 puslapis</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Vilkite puslapius, kad juos perkeltumėte. Laikykite Ctrl, kad pasirinktumėte kelis.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF nepavyko įrašyti. Galbūt diskas pilnas.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 nėra skaitomas PDF arba yra pažeistas.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 turi slaptažodį, todėl jo puslapių pridėti negalima.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1 kūrėjas neleido keisti jo puslapių.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (sutvarkyta)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF nepavyko įrašyti.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Skaitytuvė negali įrašyti į tą aplanką. Pabandykite įrašyti kitur, pavyzdžiui, į „Dokumentai“.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -419,10 +341,6 @@
             <translation>Pavadinimas, autorius ar failo vardas</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Sujungti PDF</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Atidaryti failą</translation>
         </message>
@@ -560,10 +478,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Pirmiausia spustelėkite puslapį, kuriame norite įdėti parašą.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1 kūrėjas neleido keisti jo puslapių.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -706,10 +620,6 @@
             <translation>Pranešti apie problemą</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Tvarkyti puslapius</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Šis PDF apsaugotas slaptažodžiu</translation>
         </message>
@@ -736,14 +646,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Šio paveikslėlio nepavyko panaudoti. Išbandykite savo parašo nuotrauką ar nuskaitymą ant balto popieriaus.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Pridėti PDF</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Sujungti PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -788,14 +690,6 @@
         <message>
             <source>Don't save</source>
             <translation>Neįrašyti</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Uždaryti neįrašius puslapių?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Jūsų sutvarkyti puslapiai dar niekur neįrašyti.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1294,10 +1188,6 @@
         <message>
             <source>Page %1</source>
             <translation>%1 puslapis</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Tvarkyti puslapius</translation>
         </message>
     </context>
 </TS>

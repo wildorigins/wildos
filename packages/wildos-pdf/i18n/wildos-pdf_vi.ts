@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDF cần có ít nhất một trang.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Thêm PDF</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Chuyển lên trước</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Chuyển ra sau</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Xóa</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Hoàn tác</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Sắp xếp trang</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Hủy</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Lưu thành</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Trang %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Kéo các trang để di chuyển. Giữ Ctrl để chọn nhiều trang.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>Không thể ghi PDF. Có thể ổ đĩa đã đầy.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 không phải là PDF có thể đọc được, hoặc đã bị hỏng.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 có mật khẩu nên không thể thêm các trang của tệp này.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Người tạo %1 đã đặt để không thể thay đổi các trang.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (đã sắp xếp)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>Không thể ghi PDF.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Trình đọc không ghi được vào thư mục đó. Hãy thử lưu vào nơi khác, chẳng hạn Tài liệu.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -417,10 +339,6 @@
             <translation>Tên sách, tác giả hoặc tên tệp</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Gộp PDF</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Mở tệp</translation>
         </message>
@@ -554,10 +472,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Hãy bấm vào một trang để đặt chữ ký trước.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Người tạo %1 đã đặt để không thể thay đổi các trang.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -700,10 +614,6 @@
             <translation>Báo cáo sự cố</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Sắp xếp trang</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>PDF này có mật khẩu</translation>
         </message>
@@ -730,14 +640,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Không thể dùng ảnh đó. Hãy thử ảnh chụp hoặc bản quét chữ ký của bạn trên giấy trắng.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Thêm PDF</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Gộp PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -782,14 +684,6 @@
         <message>
             <source>Don't save</source>
             <translation>Không lưu</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Đóng mà không lưu các trang?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Các trang bạn đã sắp xếp chưa được lưu ở đâu cả.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1284,10 +1178,6 @@
         <message>
             <source>Page %1</source>
             <translation>Trang %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Sắp xếp trang</translation>
         </message>
     </context>
 </TS>

@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>Een pdf heeft minstens één pagina nodig.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Pdf's toevoegen</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Eerder plaatsen</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Later plaatsen</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Verwijderen</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Ongedaan maken</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Pagina's ordenen</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuleren</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Opslaan als</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Pagina %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Sleep pagina's om ze te verplaatsen. Houd Ctrl ingedrukt om er meer te kiezen.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>De pdf kon niet worden geschreven. De schijf is mogelijk vol.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 is geen pdf die kan worden gelezen, of is beschadigd.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 heeft een wachtwoord, dus de pagina's kunnen niet worden toegevoegd.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>De maker van %1 heeft ingesteld dat de pagina's niet kunnen worden gewijzigd.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (geordend)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>De pdf kon niet worden geschreven.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Lezer kan niet naar die map schrijven. Probeer het ergens anders op te slaan, zoals in Documenten.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -418,10 +340,6 @@
             <translation>Titel, schrijver of bestandsnaam</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Pdf's samenvoegen</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Een bestand openen</translation>
         </message>
@@ -557,10 +475,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Klik eerst op een pagina om je handtekening te plaatsen.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>De maker van %1 heeft ingesteld dat de pagina's niet kunnen worden gewijzigd.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -703,10 +617,6 @@
             <translation>Probleem melden</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Pagina's ordenen</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Deze pdf heeft een wachtwoord</translation>
         </message>
@@ -733,14 +643,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Die afbeelding kon niet worden gebruikt. Probeer een foto of scan van je handtekening op wit papier.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Pdf's toevoegen</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Pdf's samenvoegen</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -785,14 +687,6 @@
         <message>
             <source>Don't save</source>
             <translation>Niet opslaan</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Sluiten zonder de pagina's op te slaan?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>De pagina's zoals je ze hebt geordend zijn nog nergens opgeslagen.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1289,10 +1183,6 @@
         <message>
             <source>Page %1</source>
             <translation>Pagina %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Pagina's ordenen</translation>
         </message>
     </context>
 </TS>

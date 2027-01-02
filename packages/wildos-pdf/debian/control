@@ -42,7 +42,6 @@ Depends:
  fonts-liberation,
  fonts-atkinson-hyperlegible,
  ghostscript,
- qpdf,
  libgxps-utils,
  speech-dispatcher,
 Recommends:

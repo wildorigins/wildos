@@ -165,7 +165,7 @@ Item {
             visible: !bar.inBin
             iconName: "rename"
             tip: qsTr("Rename (F2)")
-            enabled: bar.selected > 0 && bar.folder.writable && !bar.inComputer && !bar.inGallery
+            enabled: bar.selected === 1 && bar.folder.writable && !bar.inComputer && !bar.inGallery
             onClicked: bar.view.rename()
         }
         CommandIcon {

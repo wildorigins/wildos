@@ -46,7 +46,6 @@ qt_add_qml_module(wildos-pdf
         src/makepdf.cpp src/makepdf.h
         src/pagesource.cpp src/pagesource.h
         src/document.cpp src/document.h
-        src/arranger.cpp src/arranger.h
         src/darkpage.cpp src/darkpage.h
         src/printdialog.cpp src/printdialog.h
         src/history.cpp src/history.h

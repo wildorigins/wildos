@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDF에는 페이지가 하나 이상 있어야 합니다.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDF 추가</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>앞으로 이동</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>뒤로 이동</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>삭제</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>실행 취소</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>페이지 정렬</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>취소</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>다른 이름으로 저장</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>%1페이지</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>페이지를 끌어서 옮기세요. 여러 개를 선택하려면 Ctrl 키를 누르고 있으세요.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF를 쓸 수 없습니다. 디스크가 가득 찼을 수 있습니다.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1은(는) 읽을 수 있는 PDF가 아니거나 손상되었습니다.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1에 암호가 있어서 페이지를 추가할 수 없습니다.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1을(를) 만든 사람이 페이지를 바꿀 수 없게 설정했습니다.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1(정렬됨)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF를 쓸 수 없습니다.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>리더가 그 폴더에 기록할 수 없습니다. 문서 폴더처럼 다른 곳에 저장해 보세요.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -417,10 +339,6 @@
             <translation>제목, 작가 또는 파일 이름</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>PDF 병합</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>파일 열기</translation>
         </message>
@@ -554,10 +472,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>먼저 페이지를 클릭하여 서명을 놓을 위치를 지정하세요.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1을(를) 만든 사람이 페이지를 바꿀 수 없게 설정했습니다.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -700,10 +614,6 @@
             <translation>문제 보고</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>페이지 정렬</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>이 PDF에는 암호가 설정되어 있습니다</translation>
         </message>
@@ -730,14 +640,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>이 사진은 사용할 수 없습니다. 흰 종이에 쓴 서명을 촬영하거나 스캔한 이미지를 사용해 보세요.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDF 추가</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>PDF 병합</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -782,14 +684,6 @@
         <message>
             <source>Don't save</source>
             <translation>저장 안 함</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>페이지를 저장하지 않고 닫을까요?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>정렬한 페이지가 아직 어디에도 저장되지 않았습니다.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1284,10 +1178,6 @@
         <message>
             <source>Page %1</source>
             <translation>%1페이지</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>페이지 정렬</translation>
         </message>
     </context>
 </TS>

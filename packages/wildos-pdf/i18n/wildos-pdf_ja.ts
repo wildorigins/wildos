@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDF には少なくとも 1 ページが必要です。</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDF を追加</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>前へ移動</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>後ろへ移動</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>削除</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>元に戻す</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>ページを整理</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>名前を付けて保存</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>%1 ページ</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>ページをドラッグして移動します。複数選ぶには Ctrl を押したままにします。</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF を書き込めませんでした。ディスクの空き領域が足りない可能性があります。</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 は読み取れる PDF ではないか、破損しています。</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 にはパスワードがあるため、ページを追加できません。</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1 の作成者が、ページを変更できないように設定しています。</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (整理済み)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF を書き込めませんでした。</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>リーダーはそのフォルダーに書き込めません。ドキュメントなど、別の場所に保存してください。</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -417,10 +339,6 @@
             <translation>タイトル、作者、ファイル名</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>PDF を結合</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>ファイルを開く</translation>
         </message>
@@ -554,10 +472,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>最初にページをクリックして、署名を配置する場所を指定してください。</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1 の作成者が、ページを変更できないように設定しています。</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -700,10 +614,6 @@
             <translation>問題の報告</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>ページを整理</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>この PDF にはパスワードが設定されています</translation>
         </message>
@@ -730,14 +640,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>その画像は使用できませんでした。白い紙に書いた署名の写真またはスキャンを試してください。</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDF を追加</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>PDF を結合</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -782,14 +684,6 @@
         <message>
             <source>Don't save</source>
             <translation>保存しない</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>ページを保存せずに閉じますか？</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>整理したページはまだどこにも保存されていません。</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1284,10 +1178,6 @@
         <message>
             <source>Page %1</source>
             <translation>%1 ページ</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>ページを整理</translation>
         </message>
     </context>
 </TS>

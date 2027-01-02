@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hr">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDF mora imati barem jednu stranicu.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Dodaj PDF-ove</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Pomakni ranije</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Pomakni kasnije</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Izbriši</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Poništi</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Rasporedi stranice</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Odustani</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Spremi kao</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Stranica %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Povucite stranice da biste ih premjestili. Držite Ctrl za odabir više njih.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF nije bilo moguće zapisati. Disk je možda pun.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 nije PDF koji se može pročitati ili je oštećen.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 ima lozinku pa se njegove stranice ne mogu dodati.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Autor datoteke %1 onemogućio je promjenu njezinih stranica.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (raspoređeno)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF nije bilo moguće zapisati.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Čitač ne može zapisivati u tu mapu. Spremite drugdje, na primjer u Dokumente.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -419,10 +341,6 @@
             <translation>Naslov, pisac ili naziv datoteke</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Spoji PDF-ove</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Otvori datoteku</translation>
         </message>
@@ -560,10 +478,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Prvo kliknite na stranicu da postavite potpis.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Autor datoteke %1 onemogućio je promjenu njezinih stranica.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -706,10 +620,6 @@
             <translation>Prijavi problem</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Rasporedi stranice</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Ovaj PDF ima zaporku</translation>
         </message>
@@ -736,14 +646,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Tu sliku nije moguće upotrijebiti. Pokušajte s fotografijom ili skenom potpisa na bijelom papiru.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Dodaj PDF-ove</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Spoji PDF-ove</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -788,14 +690,6 @@
         <message>
             <source>Don't save</source>
             <translation>Ne spremaj</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Zatvoriti bez spremanja stranica?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Stranice kako ste ih rasporedili još nisu nigdje spremljene.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1294,10 +1188,6 @@
         <message>
             <source>Page %1</source>
             <translation>Stranica %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Rasporedi stranice</translation>
         </message>
     </context>
 </TS>

@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>Един PDF трябва да има поне една страница.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Добавяне на PDF файлове</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Преместване по-напред</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Преместване по-назад</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Изтриване</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Отмяна</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Подреждане на страниците</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отказ</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Запазване като</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Страница %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Плъзнете страниците, за да ги преместите. Задръжте Ctrl, за да изберете няколко.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF файлът не можа да бъде записан. Възможно е дискът да е пълен.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 не е PDF, който може да бъде прочетен, или е повреден.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 има парола, затова страниците му не могат да се добавят.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Създателят на %1 не позволява промяна на страниците му.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (подреден)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF файлът не можа да бъде записан.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Четец не може да записва в тази папка. Запазете го другаде, например в „Документи“.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -418,10 +340,6 @@
             <translation>Заглавие, автор или име на файл</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Обединяване на PDF файлове</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Отваряне на файл</translation>
         </message>
@@ -557,10 +475,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Първо щракнете върху страница, за да поставите подписа си.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Създателят на %1 не позволява промяна на страниците му.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -703,10 +617,6 @@
             <translation>Подаване на сигнал за проблем</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Подреждане на страниците</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Този PDF има парола</translation>
         </message>
@@ -733,14 +643,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Това изображение не можа да се използва. Опитайте със снимка или сканиране на подписа си на бял лист.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Добавяне на PDF файлове</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Обединяване на PDF файлове</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -785,14 +687,6 @@
         <message>
             <source>Don't save</source>
             <translation>Не запазвай</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Затваряне без запазване на страниците?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Страниците, както ги подредихте, още не са запазени никъде.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1289,10 +1183,6 @@
         <message>
             <source>Page %1</source>
             <translation>Страница %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Подреждане на страниците</translation>
         </message>
     </context>
 </TS>

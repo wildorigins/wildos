@@ -1234,28 +1234,6 @@ bool PdfDocument::save()
     return saveAs(QUrl::fromLocalFile(m_path));
 }
 
-bool PdfDocument::canArrange() const
-{
-    QMutexLocker locker(&m_lock);
-    return m_doc && !m_doc->isLocked() && (m_doc->okToAssemble() || m_doc->okToChange());
-}
-
-bool PdfDocument::handOver(const QString &to, QByteArray &password)
-{
-    QMutexLocker locker(&m_lock);
-    if (!m_doc || m_doc->isLocked()) {
-        return false;
-    }
-    password = m_password;
-    return !m_modified && !m_made ? QFile::link(m_path, to) : writeTo(to);
-}
-
-QString PdfDocument::openWritten(const QString &path)
-{
-    const QString error = load(path);
-    return error == QLatin1String("locked") ? QString() : error;
-}
-
 bool PdfDocument::saveAs(const QUrl &url)
 {
     const QString target = url.toLocalFile();

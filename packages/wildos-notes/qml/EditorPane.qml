@@ -456,7 +456,6 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: 6
                     flickable: scroller
-                    pictureRoom: scroller.width - 2 * page.x
                     baseDir: pane.doc.noteDir
                     readOnly: pane.doc.readOnly
                     placeholderText: qsTr("Start writing. Notes saves as you type.")

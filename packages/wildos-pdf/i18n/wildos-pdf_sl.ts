@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sl">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDF mora imeti vsaj eno stran.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Dodaj PDF-je</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Premakni prej</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Premakni pozneje</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Izbriši</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Razveljavi</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Razporedi strani</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Prekliči</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Shrani kot</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Stran %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Povlecite strani, da jih premaknete. Držite Ctrl, da jih izberete več.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF-ja ni bilo mogoče zapisati. Disk je morda poln.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 ni berljiv PDF ali pa je poškodovan.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 ima geslo, zato njegovih strani ni mogoče dodati.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Avtor datoteke %1 je onemogočil spreminjanje njenih strani.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (razporejeno)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF-ja ni bilo mogoče zapisati.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Bralnik ne more pisati v to mapo. Shranite drugam, na primer med Dokumente.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -420,10 +342,6 @@
             <translation>Naslov, avtor ali ime datoteke</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Združi PDF-je</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Odpri datoteko</translation>
         </message>
@@ -563,10 +481,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Najprej kliknite stran, na katero želite postaviti podpis.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Avtor datoteke %1 je onemogočil spreminjanje njenih strani.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -709,10 +623,6 @@
             <translation>Prijavi težavo</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Razporedi strani</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Ta PDF je zaščiten z geslom</translation>
         </message>
@@ -739,14 +649,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Te slike ni bilo mogoče uporabiti. Poskusite s fotografijo ali skeniranim podpisom na belem papirju.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Dodaj PDF-je</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Združi PDF-je</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -791,14 +693,6 @@
         <message>
             <source>Don't save</source>
             <translation>Ne shrani</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Želite zapreti brez shranjevanja strani?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Strani, kot ste jih razporedili, še niso nikjer shranjene.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1299,10 +1193,6 @@
         <message>
             <source>Page %1</source>
             <translation>Stran %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Razporedi strani</translation>
         </message>
     </context>
 </TS>

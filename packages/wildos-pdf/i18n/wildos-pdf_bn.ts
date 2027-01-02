@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bn">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>একটি PDF-এ অন্তত একটি পৃষ্ঠা থাকতে হবে।</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDF যোগ করুন</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>আগে সরান</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>পরে সরান</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>মুছুন</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>পূর্বাবস্থায় ফিরুন</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>পৃষ্ঠা সাজান</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>বাতিল</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>এভাবে সংরক্ষণ করুন</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>পৃষ্ঠা %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>সরাতে পৃষ্ঠা টেনে আনুন। একাধিক বাছতে Ctrl চেপে রাখুন।</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF লেখা যায়নি। ডিস্ক ভরে যেতে পারে।</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 পড়ার মতো PDF নয়, অথবা এটি নষ্ট হয়ে গেছে।</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1-এ পাসওয়ার্ড আছে, তাই এর পৃষ্ঠা যোগ করা যাবে না।</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1 যিনি তৈরি করেছেন তিনি এর পৃষ্ঠা বদলানো বন্ধ রেখেছেন।</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (সাজানো)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF লেখা যায়নি।</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>রিডার ওই ফোল্ডারে লিখতে পারে না। অন্য কোথাও, যেমন ডকুমেন্টে, সংরক্ষণ করে দেখুন।</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -418,10 +340,6 @@
             <translation>শিরোনাম, লেখক বা ফাইলের নাম</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>PDF একত্র করুন</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>ফাইল খুলুন</translation>
         </message>
@@ -557,10 +475,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>প্রথমে আপনার স্বাক্ষর বসাতে পৃষ্ঠার ওপর ক্লিক করুন।</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1 যিনি তৈরি করেছেন তিনি এর পৃষ্ঠা বদলানো বন্ধ রেখেছেন।</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -703,10 +617,6 @@
             <translation>সমস্যা জানান</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>পৃষ্ঠা সাজান</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>এই PDF-এ পাসওয়ার্ড আছে</translation>
         </message>
@@ -733,14 +643,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>ওই ছবিটি ব্যবহার করা যায়নি। সাদা কাগজে আপনার স্বাক্ষরের একটি ছবি বা স্ক্যান চেষ্টা করুন।</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDF যোগ করুন</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>PDF একত্র করুন</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -785,14 +687,6 @@
         <message>
             <source>Don't save</source>
             <translation>সংরক্ষণ করবেন না</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>পৃষ্ঠাগুলো সংরক্ষণ না করেই বন্ধ করবেন?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>আপনার সাজানো পৃষ্ঠাগুলো এখনও কোথাও সংরক্ষিত হয়নি।</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1289,10 +1183,6 @@
         <message>
             <source>Page %1</source>
             <translation>পৃষ্ঠা %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>পৃষ্ঠা সাজান</translation>
         </message>
     </context>
 </TS>

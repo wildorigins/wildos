@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>Un PDF are nevoie de cel puțin o pagină.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Adăugare PDF-uri</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Mutare mai devreme</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Mutare mai târziu</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Șterge</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Anulare</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Aranjare pagini</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Anulare</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Salvare ca</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Pagina %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Trage paginile pentru a le muta. Ține apăsat Ctrl pentru a alege mai multe.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDF-ul nu a putut fi scris. Este posibil ca discul să fie plin.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 nu este un PDF care poate fi citit sau este deteriorat.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 are parolă, așa că paginile sale nu pot fi adăugate.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Cine a creat %1 a blocat modificarea paginilor sale.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (aranjat)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDF-ul nu a putut fi scris.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Cititor nu poate scrie în acel folder. Încercați să salvați în alt loc, de exemplu în Documente.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -419,10 +341,6 @@
             <translation>Titlu, autor sau nume de fișier</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Îmbinare PDF-uri</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Deschidere fișier</translation>
         </message>
@@ -560,10 +478,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Faceți clic pe o pagină pentru a plasa mai întâi semnătura.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Cine a creat %1 a blocat modificarea paginilor sale.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -706,10 +620,6 @@
             <translation>Raportați o problemă</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Aranjare pagini</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Acest PDF are parolă</translation>
         </message>
@@ -736,14 +646,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Imaginea nu a putut fi folosită. Încercați o fotografie sau o scanare a semnăturii pe hârtie albă.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Adăugare PDF-uri</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Îmbinare PDF-uri</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -788,14 +690,6 @@
         <message>
             <source>Don't save</source>
             <translation>Nu salva</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Închizi fără a salva paginile?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Paginile așa cum le-ai aranjat nu sunt încă salvate nicăieri.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1294,10 +1188,6 @@
         <message>
             <source>Page %1</source>
             <translation>Pagina %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Aranjare pagini</translation>
         </message>
     </context>
 </TS>

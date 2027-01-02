@@ -160,6 +160,11 @@ OFFLINE = ("-o", "Dir::Etc::SourceList=/dev/null", "-o", "Dir::Etc::SourceParts=
            "-o", "Dir::Cache::pkgcache=", "-o", "Dir::Cache::srcpkgcache=")
 
 
+def lock_wait(seconds):
+    """For whatever installs already, rather than failing at once."""
+    return ("-o", "DPkg::Lock::Timeout=%d" % seconds)
+
+
 def removals(simulation):
     return sorted(set(re.findall(r"^Remv (\S+)", simulation, re.MULTILINE)))
 
@@ -185,7 +190,7 @@ def record_names(names):
             except OSError:
                 continue
     # apt checks what is there against its signed lists, and fetches the rest.
-    fetched = apt_get(*archives, "--download-only", "install", *names, capture_output=True)
+    fetched = apt_get(*archives, *lock_wait(1800), "--download-only", "install", *names, capture_output=True)
     if fetched.returncode or any(not os.path.exists(os.path.join(fresh, name)) for name in files):
         print("Could not download the update:", fetched.stderr.strip()[-600:], file=sys.stderr)
         shutil.rmtree(fresh, ignore_errors=True)
@@ -359,7 +364,7 @@ def install():
             had = installed()
             asked = {name.split(":")[0] for name in record["asked"]}
             auto = set(subprocess.run(["apt-mark", "showauto"], capture_output=True, text=True).stdout.split())
-            done = apt_get(*OFFLINE, "install", *files, env=quiet, stdout=log, stderr=subprocess.STDOUT)
+            done = apt_get(*OFFLINE, *lock_wait(120), "install", *files, env=quiet, stdout=log, stderr=subprocess.STDOUT)
             back = sorted(name for name in record["packages"] if name in auto or (name not in had and name not in asked))
             if back:
                 subprocess.run(["apt-mark", "auto", *back], stdout=log, stderr=subprocess.STDOUT)

@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>Ένα PDF χρειάζεται τουλάχιστον μία σελίδα.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Προσθήκη PDF</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Μετακίνηση νωρίτερα</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Μετακίνηση αργότερα</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Διαγραφή</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Αναίρεση</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Τακτοποίηση σελίδων</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Άκυρο</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Αποθήκευση ως</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Σελίδα %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Σύρετε τις σελίδες για να τις μετακινήσετε. Κρατήστε πατημένο το Ctrl για να επιλέξετε πολλές.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>Δεν ήταν δυνατή η εγγραφή του PDF. Ο δίσκος μπορεί να είναι γεμάτος.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>Το %1 δεν είναι PDF που μπορεί να διαβαστεί ή έχει υποστεί βλάβη.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>Το %1 έχει κωδικό πρόσβασης, οπότε οι σελίδες του δεν μπορούν να προστεθούν.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Ο δημιουργός του %1 δεν επιτρέπει αλλαγές στις σελίδες του.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (τακτοποιημένο)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>Δεν ήταν δυνατή η εγγραφή του PDF.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Ο Αναγνώστης δεν μπορεί να γράψει σε αυτόν τον φάκελο. Δοκιμάστε να το αποθηκεύσετε αλλού, όπως στα Έγγραφα.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -418,10 +340,6 @@
             <translation>Τίτλος, συγγραφέας ή όνομα αρχείου</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Συγχώνευση PDF</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Άνοιγμα αρχείου</translation>
         </message>
@@ -557,10 +475,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Κάντε πρώτα κλικ σε μια σελίδα για να τοποθετήσετε την υπογραφή σας.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Ο δημιουργός του %1 δεν επιτρέπει αλλαγές στις σελίδες του.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -703,10 +617,6 @@
             <translation>Αναφορά προβλήματος</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Τακτοποίηση σελίδων</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Αυτό το PDF έχει κωδικό πρόσβασης</translation>
         </message>
@@ -733,14 +643,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Δεν ήταν δυνατή η χρήση αυτής της εικόνας. Δοκιμάστε μια φωτογραφία ή σάρωση της υπογραφής σας σε λευκό χαρτί.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Προσθήκη PDF</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Συγχώνευση PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -785,14 +687,6 @@
         <message>
             <source>Don't save</source>
             <translation>Να μην αποθηκευτεί</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Κλείσιμο χωρίς αποθήκευση των σελίδων;</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Οι σελίδες όπως τις τακτοποιήσατε δεν έχουν αποθηκευτεί ακόμη πουθενά.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1289,10 +1183,6 @@
         <message>
             <source>Page %1</source>
             <translation>Σελίδα %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Τακτοποίηση σελίδων</translation>
         </message>
     </context>
 </TS>

@@ -135,7 +135,6 @@ Item {
         const hooks = {
             rename: row => {
                 if (model === root.folder && content.item) {
-                    root.renaming = [];
                     content.item.startRename(row);
                 }
             },
@@ -433,7 +432,7 @@ Item {
     }
 
     function rename() {
-        if (!folder || folder.selectedCount < 1 || !folder.writable || folder.kind !== "folder") {
+        if (!folder || folder.selectedCount !== 1 || !folder.writable || folder.kind !== "folder") {
             return;
         }
         let row = folder.currentIndex;
@@ -441,22 +440,7 @@ Item {
             row = folder.rowForUrl(selection()[0]);
         }
         if (row >= 0 && content.item) {
-            renaming = selection();
             content.item.startRename(row);
-        }
-    }
-
-    // What the name being typed is for. Clicking on another item ends the
-    // rename after that item has taken the selection.
-    property var renaming: []
-
-    function commitRename(url, fileName, isDir, text) {
-        const urls = renaming;
-        renaming = [];
-        if (urls.length > 1) {
-            FileOps.renameMany(urls, url, fileName, isDir, text);
-        } else {
-            FileOps.rename(url, fileName, isDir, text);
         }
     }
 
@@ -1103,7 +1087,7 @@ Item {
         const quick = [
             { icon: "cut", tip: qsTr("Cut (Ctrl+X)"), enabled: f.writable || f.kind === "gallery", run: () => root.cut() },
             { icon: "copy", tip: qsTr("Copy (Ctrl+C)"), run: () => root.copy() },
-            { icon: "rename", tip: qsTr("Rename (F2)"), enabled: f.writable, run: () => root.rename() },
+            { icon: "rename", tip: qsTr("Rename (F2)"), enabled: one && f.writable, run: () => root.rename() },
             { icon: "share", tip: qsTr("Share"), enabled: !f.selectionHasFolders(), run: () => root.openShareMenuAt(item, x, y) },
             { icon: "delete", tip: qsTr("Delete (Delete)"), enabled: f.writable || f.kind === "gallery", run: () => root.remove(false) }
         ];

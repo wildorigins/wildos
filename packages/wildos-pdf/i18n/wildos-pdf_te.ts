@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="te">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>PDFకి కనీసం ఒక పేజీ ఉండాలి.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDFలను జోడించు</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>ముందుకు తరలించు</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>తర్వాతకు తరలించు</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>తొలగించు</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>చర్యరద్దు</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>పేజీలను అమర్చు</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>రద్దు చేయి</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>ఇలా సేవ్ చేయి</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>పేజీ %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>పేజీలను తరలించడానికి లాగండి. చాలా ఎంచుకోవడానికి Ctrl నొక్కి ఉంచండి.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>PDFని రాయడం సాధ్యం కాలేదు. డిస్క్ నిండి ఉండవచ్చు.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 చదవగలిగే PDF కాదు, లేదా అది పాడైంది.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1కు పాస్‌వర్డ్ ఉంది, కాబట్టి దాని పేజీలను జోడించలేరు.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1ను తయారు చేసినవారు దాని పేజీలను మార్చకుండా సెట్ చేశారు.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (అమర్చినది)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>PDFని రాయడం సాధ్యం కాలేదు.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>రీడర్ ఆ ఫోల్డర్‌లో రాయలేదు. పత్రాలు వంటి మరో చోట సేవ్ చేసి చూడండి.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -418,10 +340,6 @@
             <translation>శీర్షిక, రచయిత లేదా ఫైల్ పేరు</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>PDFలను విలీనం చేయి</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>ఫైల్‌ను తెరువు</translation>
         </message>
@@ -557,10 +475,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>ముందుగా మీ సంతకాన్ని ఉంచడానికి పేజీపై క్లిక్ చేయండి.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>%1ను తయారు చేసినవారు దాని పేజీలను మార్చకుండా సెట్ చేశారు.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -703,10 +617,6 @@
             <translation>సమస్యను నివేదించండి</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>పేజీలను అమర్చు</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>ఈ PDFకి పాస్‌వర్డ్ ఉంది</translation>
         </message>
@@ -733,14 +643,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>ఆ చిత్రాన్ని ఉపయోగించలేకపోయాం. తెల్ల కాగితంపై మీ సంతకం ఫోటో లేదా స్కాన్‌ను ప్రయత్నించండి.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>PDFలను జోడించు</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>PDFలను విలీనం చేయి</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -785,14 +687,6 @@
         <message>
             <source>Don't save</source>
             <translation>సేవ్ చేయవద్దు</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>పేజీలను సేవ్ చేయకుండా మూసివేయాలా?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>మీరు అమర్చిన పేజీలు ఇంకా ఎక్కడా సేవ్ కాలేదు.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1289,10 +1183,6 @@
         <message>
             <source>Page %1</source>
             <translation>పేజీ %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>పేజీలను అమర్చు</translation>
         </message>
     </context>
 </TS>

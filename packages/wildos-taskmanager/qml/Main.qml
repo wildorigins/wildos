@@ -45,10 +45,8 @@ UI.AppWindow {
 
     // Under 900px the page list folds to its icons, as Windows' Task
     // Manager does, so the window fits half a small screen. The menu
-    // button opens it over the page. In a wider window the same button folds
-    // and unfolds it, and it stays that way next time.
-    readonly property bool tooNarrow: width < 900
-    readonly property bool navCompact: tooNarrow || Prefs.navFolded
+    // button opens it over the page.
+    readonly property bool navCompact: width < 900
     property bool navOpen: false
     onNavCompactChanged: navOpen = false
 
@@ -222,25 +220,20 @@ UI.AppWindow {
 
             UI.IconButton {
                 id: menuButton
+                visible: window.navCompact
                 x: 10
                 y: 12
                 width: 40
                 height: 38
                 iconName: "list"
-                tip: pane.expanded ? qsTr("Close navigation") : qsTr("Open navigation")
-                onClicked: {
-                    if (window.tooNarrow) {
-                        window.navOpen = !window.navOpen;
-                    } else {
-                        Prefs.navFolded = !Prefs.navFolded;
-                    }
-                }
+                tip: window.navOpen ? qsTr("Close navigation") : qsTr("Open navigation")
+                onClicked: window.navOpen = !window.navOpen
             }
 
             Column {
                 id: nav
                 x: 10
-                y: menuButton.y + menuButton.height + 6
+                y: window.navCompact ? menuButton.y + menuButton.height + 6 : 12
                 width: parent.width - 20
                 spacing: 2
 

@@ -2,84 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pl">
     <context>
-        <name>ArrangeView</name>
-        <message>
-            <source>A PDF needs at least one page.</source>
-            <translation>Plik PDF musi mieć co najmniej jedną stronę.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Dodaj pliki PDF</translation>
-        </message>
-        <message>
-            <source>Move earlier</source>
-            <translation>Przenieś wcześniej</translation>
-        </message>
-        <message>
-            <source>Move later</source>
-            <translation>Przenieś później</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Usuń</translation>
-        </message>
-        <message>
-            <source>Undo</source>
-            <translation>Cofnij</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Rozmieść strony</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Anuluj</translation>
-        </message>
-        <message>
-            <source>Save as</source>
-            <translation>Zapisz jako</translation>
-        </message>
-        <message>
-            <source>Page %1</source>
-            <translation>Strona %1</translation>
-        </message>
-        <message>
-            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
-            <translation>Przeciągnij strony, aby je przenieść. Przytrzymaj Ctrl, aby wybrać kilka.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Arranger</name>
-        <message>
-            <source>The PDF couldn't be written. The disk may be full.</source>
-            <translation>Nie można zapisać pliku PDF. Dysk może być pełny.</translation>
-        </message>
-        <message>
-            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
-            <translation>%1 nie jest plikiem PDF, który można odczytać, albo jest uszkodzony.</translation>
-        </message>
-        <message>
-            <source>%1 has a password, so its pages can't be added.</source>
-            <translation>%1 ma hasło, więc nie można dodać jego stron.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Autor pliku %1 zablokował zmianę jego stron.</translation>
-        </message>
-        <message>
-            <source>%1 (arranged)</source>
-            <translation>%1 (rozmieszczone)</translation>
-        </message>
-        <message>
-            <source>The PDF couldn't be written.</source>
-            <translation>Nie można zapisać pliku PDF.</translation>
-        </message>
-        <message>
-            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
-            <translation>Czytnik nie może zapisać w tym folderze. Spróbuj zapisać gdzie indziej, na przykład w Dokumentach.</translation>
-        </message>
-    </context>
-    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -419,10 +341,6 @@
             <translation>Tytuł, autor lub nazwa pliku</translation>
         </message>
         <message>
-            <source>Merge PDFs</source>
-            <translation>Scal pliki PDF</translation>
-        </message>
-        <message>
             <source>Open a file</source>
             <translation>Otwórz plik</translation>
         </message>
@@ -560,10 +478,6 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Najpierw kliknij stronę, aby umieścić podpis.</translation>
-        </message>
-        <message>
-            <source>Whoever made %1 has set it so its pages can't be changed.</source>
-            <translation>Autor pliku %1 zablokował zmianę jego stron.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -706,10 +620,6 @@
             <translation>Zgłoś problem</translation>
         </message>
         <message>
-            <source>Arrange pages</source>
-            <translation>Rozmieść strony</translation>
-        </message>
-        <message>
             <source>This PDF has a password</source>
             <translation>Ten plik PDF jest chroniony hasłem</translation>
         </message>
@@ -736,14 +646,6 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Nie można użyć tego obrazu. Spróbuj użyć zdjęcia lub skanu swojego podpisu na białym papierze.</translation>
-        </message>
-        <message>
-            <source>Add PDFs</source>
-            <translation>Dodaj pliki PDF</translation>
-        </message>
-        <message>
-            <source>Merge PDFs</source>
-            <translation>Scal pliki PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -788,14 +690,6 @@
         <message>
             <source>Don't save</source>
             <translation>Nie zapisuj</translation>
-        </message>
-        <message>
-            <source>Close without saving the pages?</source>
-            <translation>Zamknąć bez zapisywania stron?</translation>
-        </message>
-        <message>
-            <source>The pages as you arranged them aren't saved anywhere yet.</source>
-            <translation>Strony w ułożonej przez Ciebie kolejności nie są jeszcze nigdzie zapisane.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1294,10 +1188,6 @@
         <message>
             <source>Page %1</source>
             <translation>Strona %1</translation>
-        </message>
-        <message>
-            <source>Arrange pages</source>
-            <translation>Rozmieść strony</translation>
         </message>
     </context>
 </TS>

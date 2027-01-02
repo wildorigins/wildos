@@ -48,8 +48,6 @@ class PdfDocument : public QObject, public ReadingSource
     Q_PROPERTY(bool canPrint READ canPrint NOTIFY loadedChanged)
     // It can be saved as a PDF: it is one, or was made into one to be shown.
     Q_PROPERTY(bool canSave READ canSave NOTIFY loadedChanged)
-    // Its pages can be put in another order, taken out and added to.
-    Q_PROPERTY(bool canArrange READ canArrange NOTIFY loadedChanged)
     Q_PROPERTY(bool hasForm READ hasForm NOTIFY loadedChanged)
     Q_PROPERTY(bool modified READ modified NOTIFY modifiedChanged)
     Q_PROPERTY(bool canUndo READ canUndo NOTIFY modifiedChanged)
@@ -73,7 +71,6 @@ public:
     bool canFill() const;
     bool canPrint() const;
     bool canSave() const;
-    bool canArrange() const;
     bool hasForm() const;
     bool modified() const;
     bool canUndo() const;
@@ -95,10 +92,6 @@ public:
     // A PDF made from another kind of file, shown as that file and never
     // written over it.
     QString openMade(const QString &pdf, const QString &from);
-    // For Arranger: the PDF as it is now at `to`, and what opens it.
-    bool handOver(const QString &to, QByteArray &password);
-    // Opens what Arranger wrote. "" or why not.
-    QString openWritten(const QString &path);
     // Back to nothing open.
     void close();
     Q_INVOKABLE bool unlock(const QString &password);
