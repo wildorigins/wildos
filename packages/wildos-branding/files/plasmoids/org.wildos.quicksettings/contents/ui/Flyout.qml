@@ -1198,6 +1198,8 @@ FocusScope {
 
             UI.Menu {
                 id: powerMenu
+                // "Best power efficiency" and its translations in full.
+                minimumWidth: 260
                 entries: (flyout.power ? flyout.power.powerModes : []).map(mode => ({
                     text: flyout.modeLabel(mode),
                     radio: true,

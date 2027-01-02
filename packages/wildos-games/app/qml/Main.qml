@@ -793,6 +793,12 @@ UI.AppWindow {
                         text: qsTr("Choose sources")
                         onClicked: settings.open()
                     }
+
+                    HeroButton {
+                        em: window.em
+                        text: qsTr("Add a game")
+                        onClicked: addDialog.start()
+                    }
                 }
             }
         }
