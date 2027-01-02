@@ -4,8 +4,10 @@ import WildOS.UI as UI
 import org.wildos.overlays
 
 // While recording: a small bar at the top of the screen in use with the time
-// so far and Stop, in the Capture toolbar's glass. Print Screen, Win+Shift+R
-// or Win+Shift+S again also stops it.
+// so far, how loud the sound going into it is, and Stop, in the Capture
+// toolbar's glass. Print Screen, Win+Shift+R or Win+Shift+S again also stops
+// it. Hidden in Options, it only shows once the filming is over, if putting
+// the video together takes a moment.
 Window {
     id: bar
 
@@ -15,7 +17,7 @@ Window {
     height: 46
     color: "transparent"
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
-    visible: recorder.recording
+    visible: recorder.recording && (!CaptureApp.barHidden || (recorder.finishing && !recorder.filming))
     title: qsTr("Recording")
 
     // On the screen in use, given while the window is hidden: a layer
@@ -50,6 +52,60 @@ Window {
         window: bar
         radius: UI.Style.radiusMd
         shadowColor: UI.Style.shadowWindow
+    }
+
+    // A sound's icon and four bars that fill as it gets louder.
+    component Level: Item {
+        id: level
+        property string iconName
+        property int value: -1
+        property string tip
+        readonly property bool off: value < 0
+
+        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+        implicitWidth: levelRow.implicitWidth
+        implicitHeight: 24
+        Accessible.role: Accessible.Indicator
+        Accessible.name: tip
+
+        Row {
+            id: levelRow
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+
+            CaptureIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                name: level.iconName
+                size: 15
+                color: level.off ? UI.Style.inkSubtle : UI.Style.iconInk
+            }
+            Row {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !level.off
+                spacing: 2
+
+                Repeater {
+                    model: 4
+                    Rectangle {
+                        required property int index
+                        anchors.bottom: parent.bottom
+                        width: 3
+                        height: 5 + index * 3
+                        radius: 1
+                        color: index < level.value ? UI.Style.success : UI.Style.divider
+                    }
+                }
+            }
+        }
+
+        HoverHandler {
+            id: over
+        }
+        UI.Tooltip {
+            ownWindow: true
+            text: level.tip
+            visible: over.hovered
+        }
     }
 
     function clock(seconds: int): string {
@@ -97,6 +153,21 @@ Window {
                 text: bar.recorder.finishing ? qsTr("Saving")
                     : bar.recorder.limit > 0 ? qsTr("%1 of %2").arg(bar.clock(bar.recorder.seconds)).arg(bar.clock(bar.recorder.limit))
                     : bar.clock(bar.recorder.seconds)
+            }
+
+            Level {
+                visible: !bar.recorder.finishing && value >= 0
+                iconName: "sound"
+                value: bar.recorder.systemLevel
+                tip: bar.recorder.systemSilent ? qsTr("Sound from this PC: silent") : qsTr("Sound from this PC: on")
+            }
+            // Shown when it is off as well: a voice that isn't being recorded
+            // is found out too late.
+            Level {
+                visible: !bar.recorder.finishing
+                iconName: value >= 0 ? "mic" : "mic-off"
+                value: bar.recorder.microphoneLevel
+                tip: value < 0 ? qsTr("Microphone: off") : bar.recorder.microphoneSilent ? qsTr("Microphone: silent") : qsTr("Microphone: on")
             }
 
             UI.Button {

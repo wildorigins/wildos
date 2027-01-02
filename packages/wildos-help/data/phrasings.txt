@@ -7801,6 +7801,13 @@ hide private details in a screenshot
 thick black marker for screenshots
 paste a screenshot into a document
 open the editor straight after a screenshot
+copy text from a picture
+get the words out of a screenshot
+ocr
+turn an image into text
+copy an error message i cant select
+powertoys text extractor
+read text in another language from a screenshot
 
 [apps/capture#record-the-screen]
 record my screen
@@ -7823,6 +7830,13 @@ save what happens on screen as mp4
 record full screen
 can i record a region
 show someone a bug with a video
+hide the recording bar
+stop recording with the keyboard
+recording bar shows up in my video
+pick which microphone records
+record my voice with the screen
+is my microphone working while i record
+sound level while recording
 
 [apps/capture#scan]
 scan a letter

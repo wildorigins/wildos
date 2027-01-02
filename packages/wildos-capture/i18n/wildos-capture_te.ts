@@ -24,8 +24,32 @@
             <translation>దీన్ని చిత్రాలు › Screenshotsలో సేవ్ చేయడం సాధ్యం కాలేదు, కాబట్టి త్వరగా ఎక్కడైనా అతికించండి.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>టెక్స్ట్‌ను కాపీ చేయి</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>షేర్ చేయి</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>టెక్స్ట్‌ను చదవడం సాధ్యం కాలేదు</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>మళ్లీ ప్రయత్నించండి లేదా కొత్త స్క్రీన్‌షాట్ తీయండి.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>టెక్స్ట్ ఏదీ కనుగొనబడలేదు</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>అది వేరే భాషలో ఉంటే, చిత్రాన్ని ఎడిటర్‌లో తెరిచి "టెక్స్ట్‌ను కాపీ చేయి" పక్కన ఆ భాషను జోడించండి.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>టెక్స్ట్ కాపీ అయింది</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>క్రాప్</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>టెక్స్ట్‌ను చదువుతోంది</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>టెక్స్ట్‌ను చదవడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>టెక్స్ట్ కాపీ అయింది</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>టెక్స్ట్ ఏదీ కనుగొనబడలేదు</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>"టెక్స్ట్‌ను కాపీ చేయి" ఇప్పుడు %1 చదవగలదు</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>%1 జోడించడం సాధ్యం కాలేదు. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1 డౌన్‌లోడ్ అవుతోంది</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>కాపీ చేయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>క్యాప్చర్</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>టెక్స్ట్‌ను కాపీ చేయి</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>చర్యరద్దు (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>సేవ్ చేయి</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>చదవగల భాషలు</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>భాషను జోడించు</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>ప్రాంతాన్ని ఎంచుకోవడానికి లాగండి · తరలించడానికి Space · %1 Enter · రద్దు చేయడానికి Esc</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>రికార్డింగ్ బార్ దాచబడింది. ఆపడానికి %1 నొక్కండి.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>ఆపడానికి షార్ట్‌కట్ సెట్ చేయలేదు కాబట్టి రికార్డింగ్ బార్ కనిపిస్తుంది.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>సేవ్ అవుతోంది</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>ఈ పీసీ నుండి ధ్వని: ధ్వని లేదు</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>ఈ పీసీ నుండి ధ్వని: ఆన్</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>మైక్రోఫోన్: ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>మైక్రోఫోన్: ధ్వని లేదు</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>మైక్రోఫోన్: ఆన్</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>ఫ్రీఫామ్</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>మైక్రోఫోన్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (కనెక్ట్ కాలేదు)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>మైక్రోఫోన్ కనుగొనబడలేదు</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>ఆటోమేటిక్ (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>ఎంపికలు</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>పాయింటర్‌ను చూపించు</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>రికార్డ్ చేస్తున్నప్పుడు</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>రికార్డింగ్ బార్‌ను దాచు</translation>
         </message>
         <message>
             <source>Report a problem</source>

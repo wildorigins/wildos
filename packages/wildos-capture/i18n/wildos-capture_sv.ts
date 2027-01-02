@@ -24,8 +24,32 @@
             <translation>Den kunde inte sparas i Bilder › Screenshots, så klistra in den någonstans snart.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopiera text</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Dela</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Det gick inte att läsa texten</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Försök igen eller ta en ny skärmbild.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Ingen text hittades</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Om den är på ett annat språk öppnar du bilden i redigeraren och lägger till språket bredvid ”Kopiera text”.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Texten har kopierats</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Beskär</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Läser texten</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Det gick inte att läsa texten. Försök igen.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Texten har kopierats</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Ingen text hittades</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>”Kopiera text” kan nu läsa %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Det gick inte att lägga till %1. Kontrollera anslutningen och försök igen.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Hämtar %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Det gick inte att kopiera den. Försök igen.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopiera text</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Ångra (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Spara</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Språk som kan läsas</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Lägg till ett språk</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Dra för att välja ett område · Blanksteg för att flytta det · Retur för att %1 · Esc för att avbryta</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Inspelningsfältet är dolt. Tryck på %1 för att stoppa.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Inspelningsfältet visas eftersom inget kortkommando har valts för att stoppa.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Sparar</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Ljud från den här datorn: inget ljud</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Ljud från den här datorn: på</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofon: av</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofon: inget ljud</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofon: på</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Fri form</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Välj en mikrofon</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (inte ansluten)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Ingen mikrofon hittades</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automatiskt (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Alternativ</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Visa pekaren</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Under inspelning</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Dölj inspelningsfältet</translation>
         </message>
         <message>
             <source>Report a problem</source>

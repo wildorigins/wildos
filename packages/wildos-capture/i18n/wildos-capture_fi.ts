@@ -24,8 +24,32 @@
             <translation>Sitä ei voitu tallentaa kansioon Kuvat › Screenshots, joten liitä se pian johonkin.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopioi teksti</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Jaa</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Tekstiä ei voitu lukea</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Yritä uudelleen tai ota uusi kuvakaappaus.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Tekstiä ei löytynyt</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Jos se on toisella kielellä, avaa kuva muokkaimessa ja lisää kieli kohdan ”Kopioi teksti” vierestä.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Teksti kopioitu</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Rajaa</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Luetaan tekstiä</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Tekstiä ei voitu lukea. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Teksti kopioitu</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Tekstiä ei löytynyt</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>”Kopioi teksti” osaa nyt lukea kieltä %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Kieltä %1 ei voitu lisätä. Tarkista yhteys ja yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Ladataan: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Kopiointi ei onnistunut. Yritä uudelleen.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopioi teksti</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Kumoa (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Tallenna</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Kielet, joita se osaa lukea</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Lisää kieli</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Valitse alue vetämällä · Välilyönti siirtää sitä · Enter: %1 · Esc peruuttaa</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Tallennuspalkki on piilotettu. Lopeta painamalla %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Tallennuspalkki näytetään, koska lopettamiselle ei ole määritetty pikanäppäintä.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Tallennetaan</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Tämän tietokoneen ääni: ei ääntä</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Tämän tietokoneen ääni: päällä</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofoni: pois</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofoni: ei ääntä</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofoni: päällä</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Vapaamuotoinen</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Valitse mikrofoni</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (ei yhdistetty)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Mikrofonia ei löytynyt</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automaattinen (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Asetukset</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Näytä osoitin</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Tallennuksen aikana</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Piilota tallennuspalkki</translation>
         </message>
         <message>
             <source>Report a problem</source>

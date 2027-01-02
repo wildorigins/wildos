@@ -24,8 +24,32 @@
             <translation>Не вдалося зберегти в Зображення › Screenshots, тому швидко вставте його кудись.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Копіювати текст</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Поділитися</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Не вдалося прочитати текст</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Спробуйте ще раз або зробіть новий знімок екрана.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Текст не знайдено</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Якщо він іншою мовою, відкрийте зображення в редакторі й додайте мову поруч із кнопкою «Копіювати текст».</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Текст скопійовано</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Обрізання</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Читання тексту</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Не вдалося прочитати текст. Спробуйте ще раз.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Текст скопійовано</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Текст не знайдено</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>«Копіювати текст» тепер підтримує мову: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Не вдалося додати мову: %1. Перевірте з'єднання та спробуйте ще раз.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Завантаження: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Не вдалося скопіювати. Повторіть спробу.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Копіювати текст</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Скасувати (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Зберегти</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Мови, які можна прочитати</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Додати мову</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Перетягніть, щоб вибрати ділянку · Пробіл, щоб перемістити її · Enter, щоб %1 · Esc, щоб скасувати</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Панель запису приховано. Щоб зупинити, натисніть %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Панель запису буде видно, оскільки не задано комбінацію клавіш для зупинки.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Збереження</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Звук цього комп'ютера: немає звуку</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Звук цього комп'ютера: увімк.</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Мікрофон: вимк.</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Мікрофон: немає звуку</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Мікрофон: увімк.</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Довільна форма</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Вибрати мікрофон</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (не підключено)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Мікрофон не знайдено</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Автоматично (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Параметри</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Показувати вказівник</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Під час запису</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Приховати панель запису</translation>
         </message>
         <message>
             <source>Report a problem</source>

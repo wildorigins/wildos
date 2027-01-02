@@ -24,8 +24,32 @@
             <translation>ไม่สามารถบันทึกใน รูปภาพ › Screenshots ได้ ดังนั้นให้วางไว้ที่ไหนสักแห่งโดยเร็ว</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>คัดลอกข้อความ</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>แชร์</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>อ่านข้อความไม่ได้</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>ลองอีกครั้ง หรือจับภาพหน้าจอใหม่</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>ไม่พบข้อความ</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>หากเป็นภาษาอื่น ให้เปิดภาพในตัวแก้ไขแล้วเพิ่มภาษาข้าง "คัดลอกข้อความ"</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>คัดลอกข้อความแล้ว</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>ครอบตัด</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>กำลังอ่านข้อความ</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>อ่านข้อความไม่ได้ ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>คัดลอกข้อความแล้ว</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>ไม่พบข้อความ</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>"คัดลอกข้อความ" อ่าน%1ได้แล้ว</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>เพิ่ม%1ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>กำลังดาวน์โหลด%1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>ไม่สามารถคัดลอกได้ ลองอีกครั้ง</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>คัดลอกข้อความ</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>เลิกทำ (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>บันทึก</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>ภาษาที่อ่านได้</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>เพิ่มภาษา</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>ลากเพื่อเลือกพื้นที่ · Space เพื่อย้าย · Enter เพื่อ%1 · Esc เพื่อยกเลิก</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>แถบบันทึกซ่อนอยู่ กด %1 เพื่อหยุด</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>แถบบันทึกจะแสดงขึ้น เพราะไม่ได้ตั้งปุ่มลัดสำหรับหยุด</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>กำลังบันทึกไฟล์</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>เสียงจากพีซีเครื่องนี้: ไม่มีเสียง</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>เสียงจากพีซีเครื่องนี้: เปิด</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>ไมโครโฟน: ปิด</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>ไมโครโฟน: ไม่มีเสียง</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>ไมโครโฟน: เปิด</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>รูปทรงอิสระ</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>เลือกไมโครโฟน</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (ไม่ได้เชื่อมต่อ)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>ไม่พบไมโครโฟน</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>อัตโนมัติ (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>ตัวเลือก</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>แสดงตัวชี้</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>ขณะบันทึก</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>ซ่อนแถบบันทึก</translation>
         </message>
         <message>
             <source>Report a problem</source>

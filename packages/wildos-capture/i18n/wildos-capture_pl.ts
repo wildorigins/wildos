@@ -24,8 +24,32 @@
             <translation>Nie można było zapisać w: Obrazy › Screenshots, więc wklej go gdzieś wkrótce.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopiuj tekst</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Udostępnij</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Nie udało się odczytać tekstu</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Spróbuj ponownie lub zrób nowy zrzut ekranu.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nie znaleziono tekstu</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Jeśli jest w innym języku, otwórz obraz w edytorze i dodaj język obok przycisku „Kopiuj tekst”.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Skopiowano tekst</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Przytnij</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Odczytywanie tekstu</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Nie udało się odczytać tekstu. Spróbuj ponownie.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Skopiowano tekst</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nie znaleziono tekstu</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>„Kopiuj tekst” obsługuje teraz język: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Nie udało się dodać języka: %1. Sprawdź połączenie i spróbuj ponownie.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Pobieranie: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Nie można skopiować. Spróbuj ponownie.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Przechwyć</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopiuj tekst</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Cofnij (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Zapisz</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Odczytywane języki</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Dodaj język</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Przeciągnij, aby wybrać obszar · Spacja, aby go przenieść · Enter, aby %1 · Esc, aby anulować</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Pasek nagrywania jest ukryty. Naciśnij %1, aby zatrzymać.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Pasek nagrywania będzie widoczny, ponieważ nie ustawiono skrótu do zatrzymywania.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Zapisywanie</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Dźwięk z tego komputera: brak dźwięku</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Dźwięk z tego komputera: włączony</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofon: wyłączony</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofon: brak dźwięku</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofon: włączony</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Dowolny kształt</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Wybierz mikrofon</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (niepodłączony)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Nie znaleziono mikrofonu</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automatycznie (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Opcje</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Pokaż wskaźnik</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Podczas nagrywania</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Ukryj pasek nagrywania</translation>
         </message>
         <message>
             <source>Report a problem</source>

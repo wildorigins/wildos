@@ -24,8 +24,32 @@
             <translation>ピクチャ › Screenshots に保存できませんでした。すぐにどこかに貼り付けてください。</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>テキストをコピー</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>共有</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>テキストを読み取れませんでした</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>もう一度試すか、新しいスクリーンショットを撮ってください。</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>テキストが見つかりません</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>別の言語の場合は、エディターで画像を開き、「テキストをコピー」の横で言語を追加してください。</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>テキストをコピーしました</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>トリミング</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>テキストを読み取り中</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>テキストを読み取れませんでした。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>テキストをコピーしました</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>テキストが見つかりません</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>「テキストをコピー」で%1を読み取れるようになりました</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>%1を追加できませんでした。接続を確認して、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1をダウンロード中</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>コピーできませんでした。もう一度お試しください。</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>テキストをコピー</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>元に戻す (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>保存</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>読み取れる言語</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>言語を追加</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>ドラッグで領域を選択 · Space キーで移動 · Enter キーで%1 · Esc キーでキャンセル</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>録画バーは非表示です。停止するには %1 を押します。</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>停止用のショートカットが設定されていないため、録画バーが表示されます。</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>保存しています</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>この PC の音：音なし</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>この PC の音：オン</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>マイク：オフ</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>マイク：音なし</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>マイク：オン</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>フリーフォーム</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>マイクを選択</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1（未接続）</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>マイクが見つかりません</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>自動（%1）</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>オプション</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>ポインターを表示</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>録画中</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>録画バーを隠す</translation>
         </message>
         <message>
             <source>Report a problem</source>

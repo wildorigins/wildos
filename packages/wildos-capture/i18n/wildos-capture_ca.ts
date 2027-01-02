@@ -24,8 +24,32 @@
             <translation>No s'ha pogut desar a Imatges › Screenshots, així que enganxa-la en algun lloc aviat.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Copia el text</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Comparteix</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>No s'ha pogut llegir el text</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Torneu-ho a provar o feu una captura nova.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>No s'ha trobat cap text</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Si és en un altre idioma, obriu la imatge a l'editor i afegiu l'idioma al costat de «Copia el text».</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>S'ha copiat el text</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Escapça</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>S'està llegint el text</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>No s'ha pogut llegir el text. Torneu-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>S'ha copiat el text</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>No s'ha trobat cap text</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>«Copia el text» ja pot llegir %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>No s'ha pogut afegir %1. Comproveu la connexió i torneu-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>S'està baixant %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>No s'ha pogut copiar. Torna-ho a provar.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Captura</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Copia el text</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Desfés (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Desa</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Idiomes que pot llegir</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Afegeix un idioma</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Arrossega per triar una àrea · Espai per moure-la · Retorn per %1 · Esc per cancel·lar</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>La barra d'enregistrament està amagada. Premeu %1 per aturar.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>La barra d'enregistrament es mostrarà, perquè no hi ha cap drecera per aturar.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>S'està desant</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>So d'aquest ordinador: sense so</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>So d'aquest ordinador: activat</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Micròfon: desactivat</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Micròfon: sense so</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Micròfon: activat</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Forma lliure</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Tria un micròfon</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (no connectat)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>No s'ha trobat cap micròfon</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automàtic (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Opcions</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Mostra el punter</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Durant l'enregistrament</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Amaga la barra d'enregistrament</translation>
         </message>
         <message>
             <source>Report a problem</source>

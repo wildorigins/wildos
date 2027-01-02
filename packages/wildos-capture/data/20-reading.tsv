@@ -1,0 +1,46 @@
+# What Capture's Copy text needs to read each display language, fetched by
+# system-language once an account uses it (see 10-spelling.tsv): language,
+# packages, and the package they are only for. English comes with Capture.
+ar	tesseract-ocr-ara	wildos-capture
+bg	tesseract-ocr-bul	wildos-capture
+bn	tesseract-ocr-ben	wildos-capture
+ca	tesseract-ocr-cat	wildos-capture
+cs	tesseract-ocr-ces	wildos-capture
+da	tesseract-ocr-dan	wildos-capture
+de	tesseract-ocr-deu	wildos-capture
+el	tesseract-ocr-ell	wildos-capture
+es	tesseract-ocr-spa	wildos-capture
+et	tesseract-ocr-est	wildos-capture
+fi	tesseract-ocr-fin	wildos-capture
+fil	tesseract-ocr-fil	wildos-capture
+fr	tesseract-ocr-fra	wildos-capture
+hi	tesseract-ocr-hin	wildos-capture
+hr	tesseract-ocr-hrv	wildos-capture
+hu	tesseract-ocr-hun	wildos-capture
+id	tesseract-ocr-ind	wildos-capture
+it	tesseract-ocr-ita	wildos-capture
+ja	tesseract-ocr-jpn	wildos-capture
+ko	tesseract-ocr-kor	wildos-capture
+lt	tesseract-ocr-lit	wildos-capture
+lv	tesseract-ocr-lav	wildos-capture
+mr	tesseract-ocr-mar	wildos-capture
+ms	tesseract-ocr-msa	wildos-capture
+nb	tesseract-ocr-nor	wildos-capture
+nl	tesseract-ocr-nld	wildos-capture
+pl	tesseract-ocr-pol	wildos-capture
+pt	tesseract-ocr-por	wildos-capture
+pt_BR	tesseract-ocr-por	wildos-capture
+ro	tesseract-ocr-ron	wildos-capture
+ru	tesseract-ocr-rus	wildos-capture
+sk	tesseract-ocr-slk	wildos-capture
+sl	tesseract-ocr-slv	wildos-capture
+sr	tesseract-ocr-srp tesseract-ocr-srp-latn	wildos-capture
+sv	tesseract-ocr-swe	wildos-capture
+ta	tesseract-ocr-tam	wildos-capture
+te	tesseract-ocr-tel	wildos-capture
+th	tesseract-ocr-tha	wildos-capture
+tr	tesseract-ocr-tur	wildos-capture
+uk	tesseract-ocr-ukr	wildos-capture
+vi	tesseract-ocr-vie	wildos-capture
+zh_CN	tesseract-ocr-chi-sim	wildos-capture
+zh_TW	tesseract-ocr-chi-tra	wildos-capture

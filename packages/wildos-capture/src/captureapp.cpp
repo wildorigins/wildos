@@ -7,6 +7,7 @@
 #include "userscreen.h"
 
 #include <KConfigGroup>
+#include <KGlobalAccel>
 #include <KNotification>
 #include <KSharedConfig>
 #include <KSystemClipboard>
@@ -59,6 +60,13 @@ void putOnClipboard(const QImage &image)
     image.save(&buffer, "PNG");
     mime->setData(QStringLiteral("image/png"), png);
     mime->setImageData(image);
+    KSystemClipboard::instance()->setMimeData(mime, QClipboard::Clipboard);
+}
+
+void putOnClipboard(const QString &text)
+{
+    auto *mime = new QMimeData;
+    mime->setText(text);
     KSystemClipboard::instance()->setMimeData(mime, QClipboard::Clipboard);
 }
 
@@ -123,6 +131,8 @@ CaptureApp::CaptureApp(QObject *parent)
     , m_recorder(new Recorder(this))
     , m_sharer(new Sharer(this))
     , m_scanner(new Scanner(this))
+    , m_audioInputs(new AudioInputs(this))
+    , m_textReader(new TextReader(this))
 {
     const KConfigGroup config = settings();
     m_delay = config.readEntry("Delay", 0);
@@ -135,7 +145,10 @@ CaptureApp::CaptureApp(QObject *parent)
     m_includePointer = config.readEntry("IncludePointer", false);
     m_systemAudio = config.readEntry("SystemAudio", true);
     m_microphone = config.readEntry("Microphone", false);
-    m_recorder->setAudio(m_systemAudio, m_microphone);
+    m_microphoneDevice = config.readEntry("MicrophoneDevice", QString());
+    m_microphoneName = config.readEntry("MicrophoneName", QString());
+    m_hideBar = config.readEntry("HideRecordingBar", false);
+    applyAudio();
     loadInstantEffect();
 
     connect(m_grabber, &Grabber::windowsArrived, this, [this](const QJsonArray &windows) {
@@ -186,10 +199,14 @@ CaptureApp::CaptureApp(QObject *parent)
         setMessage(message);
     });
 
+    connect(m_audioInputs, &AudioInputs::changed, this, &CaptureApp::applyAudio);
+    connect(m_textReader, &TextReader::idle, this, &CaptureApp::quitWhenIdle);
+
     m_idleTimer.setSingleShot(true);
     m_idleTimer.setInterval(800);
     connect(&m_idleTimer, &QTimer::timeout, this, [this] {
-        if (m_selecting || m_countdown > 0 || m_recorder->recording() || m_openWindows > 0 || m_scanner->scanning() || m_scanner->busy()) {
+        if (m_selecting || m_countdown > 0 || m_recorder->recording() || m_openWindows > 0 || m_scanner->scanning() || m_scanner->busy()
+            || m_textReader->busy()) {
             return;
         }
         for (const auto &notification : std::as_const(m_notifications)) {
@@ -322,7 +339,7 @@ void CaptureApp::setSystemAudio(bool on)
         return;
     }
     m_systemAudio = on;
-    m_recorder->setAudio(m_systemAudio, m_microphone);
+    applyAudio();
     settings().writeEntry("SystemAudio", on);
     settings().sync();
     Q_EMIT optionsChanged();
@@ -334,10 +351,69 @@ void CaptureApp::setMicrophone(bool on)
         return;
     }
     m_microphone = on;
-    m_recorder->setAudio(m_systemAudio, m_microphone);
+    applyAudio();
     settings().writeEntry("Microphone", on);
     settings().sync();
     Q_EMIT optionsChanged();
+}
+
+void CaptureApp::chooseMicrophone(const QString &device, const QString &name)
+{
+    m_microphoneDevice = device;
+    m_microphoneName = name;
+    m_microphone = true;
+    applyAudio();
+    KConfigGroup config = settings();
+    config.writeEntry("Microphone", true);
+    config.writeEntry("MicrophoneDevice", device);
+    config.writeEntry("MicrophoneName", name);
+    config.sync();
+    Q_EMIT optionsChanged();
+}
+
+void CaptureApp::applyAudio()
+{
+    m_recorder->setAudio(m_systemAudio, m_microphone, m_audioInputs->target(m_microphoneDevice));
+}
+
+void CaptureApp::setHideBar(bool on)
+{
+    if (m_hideBar == on) {
+        return;
+    }
+    m_hideBar = on;
+    settings().writeEntry("HideRecordingBar", on);
+    settings().sync();
+    if (on) {
+        readStopKeys();
+    }
+    Q_EMIT optionsChanged();
+}
+
+// Record the screen's shortcut ends a recording as well as starting one, and
+// so does the screenshot one. Read when it is about to be shown, as Settings >
+// Keyboard can change it.
+void CaptureApp::readStopKeys()
+{
+    QString keys;
+    for (const QString &action : {QStringLiteral("Record"), QStringLiteral("_launch")}) {
+        const QList<QKeySequence> set = KGlobalAccel::self()->globalShortcut(QStringLiteral("org.wildos.screenshot.desktop"), action);
+        for (const QKeySequence &sequence : set) {
+            if (!sequence.isEmpty()) {
+                keys = sequence.toString(QKeySequence::NativeText);
+                break;
+            }
+        }
+        if (!keys.isEmpty()) {
+            break;
+        }
+    }
+    keys.replace(QLatin1String("Meta"), QLatin1String("Windows"));
+    keys.replace(QLatin1Char('+'), QLatin1String(" + "));
+    if (keys != m_stopKeys) {
+        m_stopKeys = keys;
+        Q_EMIT optionsChanged();
+    }
 }
 
 void CaptureApp::setMessage(const QString &message)
@@ -449,6 +525,9 @@ void CaptureApp::freeze()
     if (const bool openEditor = settings().readEntry("OpenEditor", false); openEditor != m_openEditor) {
         m_openEditor = openEditor;
         Q_EMIT optionsChanged();
+    }
+    if (m_hideBar) {
+        readStopKeys();
     }
     const auto images = m_grabber->grabScreens(m_includePointer);
     if (images.isEmpty()) {
@@ -592,6 +671,7 @@ void CaptureApp::cancel()
 // the picture. Without one it happens at once.
 void CaptureApp::after(std::function<void()> action)
 {
+    m_recorder->setMetering(!barHidden());
     m_fromScan = false;
     m_selecting = false;
     Q_EMIT selectingChanged();
@@ -852,6 +932,15 @@ void CaptureApp::notifyCaptured(const QImage &image, const QString &path, bool s
             Q_EMIT editRequested(preview, QString(), path, saved);
             notification->close();
         });
+        // From the file, so a notification left in the list doesn't keep the
+        // whole picture in memory.
+        auto *words = notification->addAction(tr("Copy text"));
+        connect(words, &KNotificationAction::activated, this, [this, preview, scale = image.devicePixelRatio(), notification] {
+            m_textReader->read(QImage(preview.toLocalFile()), scale, [this](bool ok, const QString &text) {
+                notifyText(ok, text);
+            });
+            notification->close();
+        });
     }
     if (saved) {
         auto *folder = notification->addAction(tr("Show in folder"));
@@ -868,6 +957,49 @@ void CaptureApp::notifyCaptured(const QImage &image, const QString &path, bool s
     connect(notification, &KNotification::closed, this, &CaptureApp::quitWhenIdle);
     m_notifications.append(notification);
     notification->sendEvent();
+}
+
+// How Copy text went, chosen on the notification.
+void CaptureApp::notifyText(bool ok, const QString &text)
+{
+    if (!ok) {
+        notifyFailure(tr("The text couldn't be read"), tr("Try again, or take a new screenshot."));
+        return;
+    }
+    if (text.isEmpty()) {
+        notifyFailure(tr("No text found"), tr("If it's in another language, open the picture in the editor and add the language next to Copy text."));
+        return;
+    }
+    putOnClipboard(text);
+    auto *notification = new KNotification(QStringLiteral("textcopied"));
+    notification->setComponentName(QStringLiteral("wildos-screenshot"));
+    notification->setTitle(tr("Text copied"));
+    QString start = text.simplified();
+    if (start.size() > 160) {
+        start = start.left(160).trimmed() + QChar(0x2026);
+    }
+    notification->setText(start.toHtmlEscaped());
+    notification->setIconName(QStringLiteral("wildos-capture"));
+    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.screenshot"));
+    connect(notification, &KNotification::closed, this, &CaptureApp::quitWhenIdle);
+    m_notifications.append(notification);
+    notification->sendEvent();
+}
+
+int CaptureApp::copyText(const QVariant &image, const QRectF &crop, qreal scale)
+{
+    const int request = ++m_textRequests;
+    const QImage picture = cropped(image, crop);
+    m_textReader->read(picture, scale, [this, request](bool ok, const QString &text) {
+        if (!text.isEmpty()) {
+            putOnClipboard(text);
+        }
+        // Queued, so the editor has the number before the answer.
+        QMetaObject::invokeMethod(this, [this, request, ok, length = int(text.size())] {
+            Q_EMIT textRead(request, ok, length);
+        }, Qt::QueuedConnection);
+    });
+    return request;
 }
 
 void CaptureApp::endRecordReturn(const QString &suffix, const QString &text)

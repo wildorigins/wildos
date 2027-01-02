@@ -24,8 +24,32 @@
             <translation>படங்கள் › Screenshots இல் சேமிக்க முடியவில்லை, அதனால் அதை விரைவில் எங்காவது ஒட்டவும்.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>உரையை நகலெடு</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>பகிர்</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>உரையைப் படிக்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>மீண்டும் முயலவும் அல்லது புதிய திரைப்பிடிப்பை எடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>உரை எதுவும் கிடைக்கவில்லை</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>அது வேறு மொழியில் இருந்தால், படத்தை எடிட்டரில் திறந்து "உரையை நகலெடு" அருகில் அந்த மொழியைச் சேர்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>உரை நகலெடுக்கப்பட்டது</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>செதுக்கு</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>உரையைப் படிக்கிறது</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>உரையைப் படிக்க முடியவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>உரை நகலெடுக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>உரை எதுவும் கிடைக்கவில்லை</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>"உரையை நகலெடு" இப்போது %1 மொழியைப் படிக்கும்</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>%1 மொழியைச் சேர்க்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1 பதிவிறக்கப்படுகிறது</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>நகலெடுக்க முடியவில்லை. மீண்டும் முயலவும்.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>உரையை நகலெடு</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>செயல்தவிர் (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>சேமி</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>படிக்கக்கூடிய மொழிகள்</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>மொழியைச் சேர்</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>பகுதியைத் தேர்ந்தெடுக்க இழுக்கவும் · நகர்த்த Space · %1 Enter · ரத்துசெய்ய Esc</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>பதிவுப் பட்டி மறைக்கப்பட்டுள்ளது. நிறுத்த %1 அழுத்தவும்.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>நிறுத்துவதற்குக் குறுக்குவழி எதுவும் அமைக்கப்படாததால் பதிவுப் பட்டி காட்டப்படும்.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>சேமிக்கிறது</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>இந்த கணினியின் ஒலி: ஒலி இல்லை</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>இந்த கணினியின் ஒலி: இயக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>மைக்ரோஃபோன்: முடக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>மைக்ரோஃபோன்: ஒலி இல்லை</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>மைக்ரோஃபோன்: இயக்கத்தில்</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>தன்னிச்சை வடிவம்</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>மைக்ரோஃபோனைத் தேர்வுசெய்</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (இணைக்கப்படவில்லை)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>மைக்ரோஃபோன் எதுவும் கிடைக்கவில்லை</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>தானியங்கி (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>விருப்பங்கள்</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>சுட்டியைக் காட்டு</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>பதிவுசெய்யும்போது</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>பதிவுப் பட்டியை மறை</translation>
         </message>
         <message>
             <source>Report a problem</source>

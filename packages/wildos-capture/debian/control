@@ -17,6 +17,8 @@ Build-Depends:
  libkf6notifications-dev,
  libkf6dbusaddons-dev,
  libkf6config-dev,
+ libkf6globalaccel-dev,
+ libpackagekitqt6-dev,
  libkf6purpose-dev,
  libkpipewire-dev,
  libsane-dev,
@@ -46,6 +48,8 @@ Depends:
  libkf6purpose-bin,
  pipewire-bin,
  ffmpeg,
+ packagekit,
+ tesseract-ocr,
 Breaks: wildos-overlays (<< 0.1.1), wildos-pdf (<< 0.1.4)
 Replaces: wildos-overlays (<< 0.1.1)
 Description: Wild OS Capture: screenshots, screen recording and scanning
@@ -59,7 +63,8 @@ Description: Wild OS Capture: screenshots, screen recording and scanning
  arrow, box, text, blur and crop in five colours. Recordings go to
  Videos/Screen recordings.
  KWin takes the pictures and PipeWire carries the recordings, with the
- sound from the PC and, if chosen, the microphone.
+ sound from the PC and, if chosen, a microphone.
+ Tesseract reads the text in a screenshot, on the PC itself.
  .
  The Scan tab scans paper from a network scanner (eSCL and WSD, through
  sane-airscan) or a USB one (SANE), from the glass or the feeder, and

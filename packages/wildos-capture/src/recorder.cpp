@@ -1,5 +1,7 @@
 #include "recorder.h"
 
+#include "soundlevel.h"
+
 #include "qwayland-zkde-screencast-unstable-v1.h"
 
 #include <KPipeWire/PipeWireRecord>
@@ -73,9 +75,17 @@ Recorder::Recorder(QObject *parent)
     if (QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
         m_casting = std::make_unique<Screencasting>();
     }
+    // The clock and the levels change together, once a second. The bar showing
+    // them is on the screen being recorded, where every change is a frame to
+    // draw and compress: levels four times a second nearly tripled the cost of
+    // recording a still screen.
     m_tick.setInterval(500);
     connect(&m_tick, &QTimer::timeout, this, [this] {
-        Q_EMIT secondsChanged();
+        if (seconds() != m_shownSeconds) {
+            m_shownSeconds = seconds();
+            readLevels();
+            Q_EMIT secondsChanged();
+        }
         if (m_limit > 0 && seconds() >= m_limit) {
             stop();
         }
@@ -93,10 +103,32 @@ Recorder::~Recorder()
     }
 }
 
-void Recorder::setAudio(bool system, bool microphone)
+void Recorder::setAudio(bool system, bool microphone, const QString &device)
 {
     m_systemAudio = system;
     m_microphone = microphone;
+    m_device = device;
+}
+
+void Recorder::readLevels()
+{
+    if (!m_metering) {
+        return;
+    }
+    bool changed = false;
+    for (Meter &meter : m_meters) {
+        if (!meter.level) {
+            continue;
+        }
+        const int now = meter.level->read();
+        const int quiet = now > 0 ? 0 : std::min(meter.quiet + 1, QuietTicks);
+        changed = changed || now != meter.shown || (quiet >= QuietTicks) != (meter.quiet >= QuietTicks);
+        meter.shown = now;
+        meter.quiet = quiet;
+    }
+    if (changed) {
+        Q_EMIT levelsChanged();
+    }
 }
 
 void Recorder::startAudio()
@@ -104,24 +136,34 @@ void Recorder::startAudio()
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
     QDir().mkpath(folder);
     const QString stem = folder + QStringLiteral("/recording-") + QString::number(QCoreApplication::applicationPid());
-    auto start = [this](const QString &file, const QString &properties) {
+    const auto start = [this](Sound sound, const QString &file, const QString &properties, const QString &target) {
         auto *process = new QProcess(this);
         process->setProcessChannelMode(QProcess::ForwardedChannels);
-        process->start(QStringLiteral("pw-record"),
-                       {QStringLiteral("-P"), properties, QStringLiteral("--rate"), QStringLiteral("48000"), QStringLiteral("--channels"),
-                        QStringLiteral("2"), file});
+        QStringList arguments{QStringLiteral("-P"), properties, QStringLiteral("--rate"), QStringLiteral("48000"), QStringLiteral("--channels"),
+                              QStringLiteral("2")};
+        // A microphone that isn't plugged in now is no reason for silence:
+        // WirePlumber then gives the usual one.
+        if (!target.isEmpty()) {
+            arguments << QStringLiteral("--target") << target;
+        }
+        process->start(QStringLiteral("pw-record"), arguments << file);
         m_audio.append(process);
         m_audioFiles.append(file);
+        if (m_metering) {
+            m_meters[sound] = {std::make_unique<SoundLevel>(file), 0, 0};
+        }
     };
+    m_meters = {};
     // Shown in the volume mixer's recording list under this name.
     if (m_systemAudio) {
-        start(stem + QStringLiteral("-system.wav"),
-              QStringLiteral("{ stream.capture.sink=true node.name=wildos-capture-system node.description=\"Screen recording\" }"));
+        start(System, stem + QStringLiteral("-system.wav"),
+              QStringLiteral("{ stream.capture.sink=true node.name=wildos-capture-system node.description=\"Screen recording\" }"), {});
     }
     if (m_microphone) {
-        start(stem + QStringLiteral("-microphone.wav"),
-              QStringLiteral("{ node.name=wildos-capture-microphone node.description=\"Screen recording\" }"));
+        start(Microphone, stem + QStringLiteral("-microphone.wav"),
+              QStringLiteral("{ node.name=wildos-capture-microphone node.description=\"Screen recording\" }"), m_device);
     }
+    Q_EMIT levelsChanged();
 }
 
 void Recorder::stopAudio()
@@ -237,13 +279,15 @@ void Recorder::attach(ScreencastStream *stream)
             disconnect(m_record, nullptr, this, nullptr);
             m_record->deleteLater();
             m_record = nullptr;
-            addAudio();
+            Q_EMIT recordingChanged();
+            putTogether();
         });
         // The video's clock starts at KWin's first frame, which it sends
         // as soon as KPipeWire connects, so the sound starts with it.
         startAudio();
         m_record->start();
         m_elapsed.start();
+        m_shownSeconds = 0;
         m_tick.start();
         Q_EMIT secondsChanged();
     });
@@ -264,6 +308,7 @@ void Recorder::stop()
         return;
     }
     m_tick.stop();
+    m_length = m_elapsed.isValid() ? m_elapsed.elapsed() : 0;
     m_elapsed.invalidate();
     if (!m_record) {
         dropStream();
@@ -280,7 +325,7 @@ void Recorder::stop()
     m_record->stop();
 }
 
-void Recorder::addAudio()
+void Recorder::putTogether()
 {
     QStringList inputs;
     for (int i = 0; i < m_audio.size(); ++i) {
@@ -292,7 +337,7 @@ void Recorder::addAudio()
     }
     qDeleteAll(m_audio);
     m_audio.clear();
-    if (inputs.isEmpty() || QFileInfo(m_path).size() == 0) {
+    if (QFileInfo(m_path).size() == 0) {
         done();
         return;
     }
@@ -309,13 +354,14 @@ void Recorder::addAudio()
         // normalize=0 keeps each at its own level instead of halving both.
         arguments << QStringLiteral("-filter_complex") << QStringLiteral("[1:a][2:a]amix=inputs=2:duration=longest:normalize=0[a]")
                   << QStringLiteral("-map") << QStringLiteral("[a]");
-    } else {
+    } else if (inputs.size() == 1) {
         arguments << QStringLiteral("-map") << QStringLiteral("1:a");
     }
-    // The video is copied as it is. No -shortest: KWin sends no frames while
-    // nothing on screen changes, so the video can end before the sound does
-    // and players hold its last frame.
-    arguments << QStringLiteral("-c:v") << QStringLiteral("copy");
+    // The video is copied as it is. KWin sends no frames while nothing on
+    // screen changes, so its last one is told to last until Stop: with the
+    // recording bar hidden, ten seconds of a still page came out as none.
+    arguments << QStringLiteral("-c:v") << QStringLiteral("copy") << QStringLiteral("-bsf:v")
+              << QStringLiteral("setts=duration=if(eq(NEXT_PTS\\,NOPTS)\\,max(DURATION\\,%1/TB-PTS)\\,DURATION)").arg(m_length / 1000.0, 0, 'f', 3);
     if (webm) {
         arguments << QStringLiteral("-c:a") << QStringLiteral("libopus") << QStringLiteral("-b:a") << QStringLiteral("160k") << QStringLiteral("-f")
                   << QStringLiteral("webm");
@@ -334,7 +380,7 @@ void Recorder::addAudio()
             QFile::rename(joined, m_path);
         } else {
             // The video without sound is better than nothing.
-            qWarning("Screen recording: ffmpeg could not add the sound (exit %d)", code);
+            qWarning("Screen recording: ffmpeg could not finish the video (exit %d), so it has no sound", code);
             QFile::remove(joined);
         }
         done();

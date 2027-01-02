@@ -24,8 +24,32 @@
             <translation>To neizdevās saglabāt mapē Attēli › Screenshots, tāpēc drīz ielīmējiet to kaut kur.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopēt tekstu</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Kopīgot</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Tekstu neizdevās nolasīt</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Mēģiniet vēlreiz vai uzņemiet jaunu ekrānuzņēmumu.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Teksts nav atrasts</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Ja tas ir citā valodā, atveriet attēlu redaktorā un pievienojiet valodu blakus “Kopēt tekstu”.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Teksts nokopēts</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Apgriezt</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Notiek teksta lasīšana</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Tekstu neizdevās nolasīt. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Teksts nokopēts</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Teksts nav atrasts</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>“Kopēt tekstu” tagad var lasīt šo valodu: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Neizdevās pievienot: %1. Pārbaudiet savienojumu un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Notiek lejupielāde: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Neizdevās nokopēt. Mēģiniet vēlreiz.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopēt tekstu</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Atsaukt (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Saglabāt</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Valodas, kuras var lasīt</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Pievienot valodu</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Velciet, lai izvēlētos apgabalu · Atstarpe, lai to pārvietotu · Enter, lai %1 · Esc, lai atceltu</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Ierakstīšanas josla ir paslēpta. Lai apturētu, nospiediet %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Ierakstīšanas josla tiks rādīta, jo apturēšanai nav iestatīts īsinājumtaustiņš.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Notiek saglabāšana</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Šī datora skaņa: nav skaņas</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Šī datora skaņa: ieslēgts</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofons: izslēgts</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofons: nav skaņas</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofons: ieslēgts</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Brīva forma</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Izvēlēties mikrofonu</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (nav savienots)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Mikrofons nav atrasts</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automātiski (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Opcijas</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Rādīt rādītāju</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Ierakstīšanas laikā</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Paslēpt ierakstīšanas joslu</translation>
         </message>
         <message>
             <source>Report a problem</source>

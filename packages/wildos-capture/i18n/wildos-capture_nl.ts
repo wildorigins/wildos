@@ -24,8 +24,32 @@
             <translation>Opslaan in Afbeeldingen › Screenshots lukte niet, dus plak het snel ergens.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Tekst kopiëren</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Delen</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>De tekst kon niet worden gelezen</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Probeer het opnieuw of maak een nieuwe schermafbeelding.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Geen tekst gevonden</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Is de tekst in een andere taal, open de afbeelding dan in de editor en voeg de taal toe naast 'Tekst kopiëren'.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Tekst gekopieerd</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Bijsnijden</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>De tekst wordt gelezen</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>De tekst kon niet worden gelezen. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Tekst gekopieerd</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Geen tekst gevonden</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>'Tekst kopiëren' kan nu %1 lezen</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>%1 kon niet worden toegevoegd. Controleer je verbinding en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1 wordt gedownload</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Kopiëren is niet gelukt. Probeer het opnieuw.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Vastleggen</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Tekst kopiëren</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Ongedaan maken (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Opslaan</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Talen die kunnen worden gelezen</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Een taal toevoegen</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Sleep om een gebied te kiezen · Spatie om het te verplaatsen · Enter om %1 · Esc om te annuleren</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>De opnamebalk is verborgen. Druk op %1 om te stoppen.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>De opnamebalk wordt getoond, omdat er geen sneltoets is ingesteld om te stoppen.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Opslaan</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Geluid van deze pc: geen geluid</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Geluid van deze pc: aan</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Microfoon: uit</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Microfoon: geen geluid</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Microfoon: aan</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Vrije vorm</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Een microfoon kiezen</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (niet verbonden)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Geen microfoon gevonden</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automatisch (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Opties</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>De aanwijzer weergeven</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Tijdens het opnemen</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>De opnamebalk verbergen</translation>
         </message>
         <message>
             <source>Report a problem</source>

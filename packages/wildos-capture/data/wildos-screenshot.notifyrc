@@ -51,6 +51,11 @@ Name=Screenshot taken
 Comment=A screenshot was copied and saved
 Action=Popup
 
+[Event/textcopied]
+Name=Text copied
+Comment=The text in a screenshot was read and copied
+Action=Popup
+
 [Event/recorded]
 Name=Screen recording saved
 Comment=A screen recording finished and was saved

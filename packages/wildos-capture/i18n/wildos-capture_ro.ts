@@ -24,8 +24,32 @@
             <translation>Nu a putut fi salvată în Imagini › Screenshots, așa că lipiți-o undeva cât de curând.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Copiază textul</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Partajare</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Textul nu a putut fi citit</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Încercați din nou sau faceți o captură de ecran nouă.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nu a fost găsit niciun text</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Dacă este în altă limbă, deschideți imaginea în editor și adăugați limba lângă „Copiază textul”.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Text copiat</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Decupare imagine</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Se citește textul</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Textul nu a putut fi citit. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Text copiat</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nu a fost găsit niciun text</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>„Copiază textul” poate citi acum %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Nu s-a putut adăuga %1. Verificați conexiunea și încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Se descarcă %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Nu s-a putut copia. Încercați din nou.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Captură</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Copiază textul</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Anulare (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Salvare</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Limbi pe care le poate citi</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Adaugă o limbă</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Trageți pentru a alege o zonă · Spațiu pentru a o muta · Enter pentru a %1 · Esc pentru anulare</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Bara de înregistrare este ascunsă. Apăsați %1 pentru a opri.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Bara de înregistrare va fi afișată, deoarece nu este setată nicio comandă rapidă pentru oprire.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Se salvează</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Sunetul de pe acest PC: fără sunet</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Sunetul de pe acest PC: pornit</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Microfon: oprit</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Microfon: fără sunet</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Microfon: pornit</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Formă liberă</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Alege un microfon</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (neconectat)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Nu a fost găsit niciun microfon</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automat (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Opțiuni</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Afișează indicatorul</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>În timpul înregistrării</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Ascunde bara de înregistrare</translation>
         </message>
         <message>
             <source>Report a problem</source>

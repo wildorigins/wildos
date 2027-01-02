@@ -24,8 +24,32 @@
             <translation>Shranjevanje v Slike › Screenshots ni uspelo, zato ga kmalu prilepite kam.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopiraj besedilo</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Skupna raba</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Besedila ni bilo mogoče prebrati</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Poskusite znova ali naredite nov posnetek zaslona.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Besedila ni bilo mogoče najti</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Če je v drugem jeziku, odprite sliko v urejevalniku in dodajte jezik poleg gumba »Kopiraj besedilo«.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Besedilo je kopirano</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Obreži</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Branje besedila</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Besedila ni bilo mogoče prebrati. Poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Besedilo je kopirano</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Besedila ni bilo mogoče najti</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>»Kopiraj besedilo« zdaj bere jezik: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Jezika ni bilo mogoče dodati: %1. Preverite povezavo in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Prenašanje: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Kopiranje ni uspelo. Poskusite znova.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopiraj besedilo</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Razveljavi (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Shrani</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Jeziki, ki jih lahko prebere</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Dodaj jezik</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Povlecite za izbiro območja · preslednica za premik · Enter za %1 · Esc za preklic</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Vrstica za snemanje je skrita. Za ustavitev pritisnite %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Vrstica za snemanje bo prikazana, ker ni nastavljene bližnjice za ustavitev.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Shranjevanje</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Zvok iz tega računalnika: ni zvoka</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Zvok iz tega računalnika: vklopljeno</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofon: izklopljeno</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofon: ni zvoka</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofon: vklopljeno</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Prosta oblika</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Izberi mikrofon</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (ni povezano)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Mikrofon ni najden</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Samodejno (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Možnosti</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Pokaži kazalec</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Med snemanjem</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Skrij vrstico za snemanje</translation>
         </message>
         <message>
             <source>Report a problem</source>

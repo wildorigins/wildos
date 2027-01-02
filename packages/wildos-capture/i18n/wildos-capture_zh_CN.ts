@@ -24,8 +24,32 @@
             <translation>无法保存到“图片 › Screenshots”，请尽快将其粘贴到其他位置。</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>复制文字</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>共享</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>无法读取文字</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>请重试，或重新截屏。</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>未找到文字</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>如果是其他语言，请在编辑器中打开图片，并在“复制文字”旁添加该语言。</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>文字已复制</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>裁剪</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>正在读取文字</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>无法读取文字。请重试。</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>文字已复制</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>未找到文字</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>“复制文字”现在可以读取%1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>无法添加%1。请检查网络连接，然后重试。</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>正在下载%1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>无法复制。请重试。</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>复制文字</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>撤消（Ctrl+Z）</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>保存</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>可读取的语言</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>添加语言</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>拖动以选择区域 · 按空格键移动 · 按 Enter %1 · 按 Esc 取消</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>录制栏已隐藏。按 %1 停止。</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>由于未设置停止录制的快捷键，录制栏将会显示。</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>正在保存</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>此电脑的声音：没有声音</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>此电脑的声音：开</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>麦克风：关</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>麦克风：没有声音</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>麦克风：开</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>自由形状</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>选择麦克风</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1（未连接）</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>未找到麦克风</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>自动（%1）</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>选项</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>显示指针</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>录制时</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>隐藏录制栏</translation>
         </message>
         <message>
             <source>Report a problem</source>

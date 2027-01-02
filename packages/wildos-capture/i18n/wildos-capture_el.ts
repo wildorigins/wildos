@@ -24,8 +24,32 @@
             <translation>Δεν ήταν δυνατή η αποθήκευση στο Εικόνες › Screenshots, επομένως επικολλήστε το κάπου σύντομα.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Αντιγραφή κειμένου</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Κοινή χρήση</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Δεν ήταν δυνατή η ανάγνωση του κειμένου</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Δοκιμάστε ξανά ή τραβήξτε νέο στιγμιότυπο οθόνης.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Δεν βρέθηκε κείμενο</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Αν είναι σε άλλη γλώσσα, ανοίξτε την εικόνα στο πρόγραμμα επεξεργασίας και προσθέστε τη γλώσσα δίπλα στο «Αντιγραφή κειμένου».</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Το κείμενο αντιγράφηκε</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Περικοπή</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Ανάγνωση του κειμένου</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Δεν ήταν δυνατή η ανάγνωση του κειμένου. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Το κείμενο αντιγράφηκε</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Δεν βρέθηκε κείμενο</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>Η «Αντιγραφή κειμένου» μπορεί πλέον να διαβάσει: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Δεν ήταν δυνατή η προσθήκη: %1. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Λήψη: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Δεν ήταν δυνατή η αντιγραφή. Δοκιμάστε ξανά.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Αντιγραφή κειμένου</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Αναίρεση (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Αποθήκευση</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Γλώσσες που μπορεί να διαβάσει</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Προσθήκη γλώσσας</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Σύρετε για επιλογή περιοχής · Space για μετακίνηση · Enter για %1 · Esc για ακύρωση</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Η γραμμή εγγραφής είναι κρυφή. Πατήστε %1 για διακοπή.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Η γραμμή εγγραφής θα εμφανίζεται, επειδή δεν έχει οριστεί συντόμευση για διακοπή.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Αποθήκευση</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Ήχος από αυτόν τον υπολογιστή: κανένας ήχος</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Ήχος από αυτόν τον υπολογιστή: ενεργό</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Μικρόφωνο: ανενεργό</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Μικρόφωνο: κανένας ήχος</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Μικρόφωνο: ενεργό</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Ελεύθερη μορφή</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Επιλογή μικροφώνου</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (δεν είναι συνδεδεμένο)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Δεν βρέθηκε μικρόφωνο</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Αυτόματο (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Επιλογές</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Εμφάνιση του δείκτη</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Κατά την εγγραφή</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Απόκρυψη της γραμμής εγγραφής</translation>
         </message>
         <message>
             <source>Report a problem</source>

@@ -24,8 +24,32 @@
             <translation>इसे चित्र › Screenshots में सहेजा नहीं जा सका, इसलिए इसे जल्दी कहीं चिपका लें।</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>टेक्स्ट कॉपी करें</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>साझा करें</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>टेक्स्ट पढ़ा नहीं जा सका</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>फिर से कोशिश करें या नया स्क्रीनशॉट लें।</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>कोई टेक्स्ट नहीं मिला</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>अगर यह किसी और भाषा में है, तो तस्वीर को एडिटर में खोलें और "टेक्स्ट कॉपी करें" के बगल में भाषा जोड़ें।</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>टेक्स्ट कॉपी हो गया</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>क्रॉप करें</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>टेक्स्ट पढ़ा जा रहा है</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>टेक्स्ट पढ़ा नहीं जा सका। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>टेक्स्ट कॉपी हो गया</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>कोई टेक्स्ट नहीं मिला</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>"टेक्स्ट कॉपी करें" अब %1 पढ़ सकता है</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>%1 को जोड़ा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1 डाउनलोड हो रही है</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>कॉपी नहीं हो सका। दोबारा कोशिश करें।</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>टेक्स्ट कॉपी करें</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>पूर्ववत करें (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>सहेजें</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>पढ़ी जा सकने वाली भाषाएँ</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>भाषा जोड़ें</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>क्षेत्र चुनने के लिए खींचें · उसे हिलाने के लिए Space · %1 करने के लिए Enter · रद्द करने के लिए Esc</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>रिकॉर्डिंग बार छिपा है। रोकने के लिए %1 दबाएँ।</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>रिकॉर्डिंग बार दिखेगा, क्योंकि रोकने के लिए कोई शॉर्टकट सेट नहीं है।</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>सहेजा जा रहा है</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>इस पीसी की आवाज़: कोई आवाज़ नहीं</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>इस पीसी की आवाज़: चालू</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>माइक्रोफ़ोन: बंद</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>माइक्रोफ़ोन: कोई आवाज़ नहीं</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>माइक्रोफ़ोन: चालू</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>फ़्रीफ़ॉर्म</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>माइक्रोफ़ोन चुनें</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (कनेक्ट नहीं है)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>कोई माइक्रोफ़ोन नहीं मिला</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>स्वचालित (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>विकल्प</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>पॉइंटर दिखाएँ</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>रिकॉर्डिंग के दौरान</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>रिकॉर्डिंग बार छिपाएँ</translation>
         </message>
         <message>
             <source>Report a problem</source>

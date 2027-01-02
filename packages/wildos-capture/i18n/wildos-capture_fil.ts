@@ -24,8 +24,32 @@
             <translation>Hindi ito na-save sa Mga Larawan › Screenshots, kaya i-paste ito sa kung saan agad.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopyahin ang text</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Ibahagi</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Hindi mabasa ang text</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Subukan ulit, o kumuha ng bagong screenshot.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Walang nakitang text</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Kung nasa ibang wika ito, buksan ang larawan sa editor at idagdag ang wika sa tabi ng "Kopyahin ang text".</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Nakopya ang text</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>I-crop</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Binabasa ang text</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Hindi mabasa ang text. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Nakopya ang text</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Walang nakitang text</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>Nakakabasa na ng %1 ang "Kopyahin ang text"</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Hindi maidagdag ang %1. Tingnan ang koneksyon mo at subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Kinukuha ang %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Hindi ito makopya. Subukan ulit.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopyahin ang text</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>I-undo (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>I-save</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Mga wikang nababasa nito</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Magdagdag ng wika</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Mag-drag para pumili ng lugar · Space para ilipat ito · Enter para %1 · Esc para kanselahin</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Nakatago ang recording bar. Pindutin ang %1 para huminto.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Lalabas ang recording bar dahil walang nakatakdang shortcut para huminto.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Nagse-save</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Tunog mula sa PC na ito: walang tunog</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Tunog mula sa PC na ito: naka-on</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikropono: naka-off</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikropono: walang tunog</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikropono: naka-on</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Freeform</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Pumili ng mikropono</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (hindi nakakonekta)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Walang nakitang microphone</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Awtomatiko (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Mga opsyon</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Ipakita ang pointer</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Habang nagre-record</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Itago ang recording bar</translation>
         </message>
         <message>
             <source>Report a problem</source>

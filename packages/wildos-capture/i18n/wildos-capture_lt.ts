@@ -24,8 +24,32 @@
             <translation>Nepavyko įrašyti į Paveikslėliai › Screenshots, todėl netrukus kur nors ją įklijuokite.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopijuoti tekstą</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Bendrinti</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Nepavyko perskaityti teksto</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Bandykite dar kartą arba padarykite naują ekrano kopiją.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Teksto nerasta</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Jei jis kita kalba, atidarykite paveikslėlį rengyklėje ir pridėkite kalbą šalia „Kopijuoti tekstą“.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Tekstas nukopijuotas</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Apkarpyti</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Skaitomas tekstas</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Nepavyko perskaityti teksto. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Tekstas nukopijuotas</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Teksto nerasta</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>„Kopijuoti tekstą“ dabar gali skaityti šią kalbą: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Nepavyko pridėti: %1. Patikrinkite ryšį ir bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Atsisiunčiama: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Nepavyko nukopijuoti. Bandykite dar kartą.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopijuoti tekstą</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Anuliuoti (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Įrašyti</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Kalbos, kurias gali skaityti</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Pridėti kalbą</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Vilkite, kad pasirinktumėte sritį · tarpas, kad ją perkeltumėte · Enter, kad %1 · Esc, kad atšauktumėte</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Įrašymo juosta paslėpta. Norėdami sustabdyti, paspauskite %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Įrašymo juosta bus rodoma, nes nenustatytas spartusis klavišas sustabdyti.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Įrašoma į failą</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Šio kompiuterio garsas: nėra garso</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Šio kompiuterio garsas: įjungta</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofonas: išjungta</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofonas: nėra garso</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofonas: įjungta</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Laisva forma</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Pasirinkti mikrofoną</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (neprijungta)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Mikrofono nerasta</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automatinis (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Parinktys</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Rodyti žymeklį</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Įrašant</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Slėpti įrašymo juostą</translation>
         </message>
         <message>
             <source>Report a problem</source>

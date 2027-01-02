@@ -24,8 +24,32 @@
             <translation>Nem sikerült menteni ide: Képek › Screenshots, ezért hamarosan illessze be valahová.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Szöveg másolása</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Megosztás</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>A szöveget nem sikerült beolvasni</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Próbálja újra, vagy készítsen új képernyőképet.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nem található szöveg</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Ha más nyelvű, nyissa meg a képet a szerkesztőben, és adja hozzá a nyelvet a „Szöveg másolása” mellett.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Szöveg másolva</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Körülvágás</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Szöveg beolvasása</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>A szöveget nem sikerült beolvasni. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Szöveg másolva</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nem található szöveg</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>A „Szöveg másolása” már ezt a nyelvet is olvassa: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Nem sikerült hozzáadni: %1. Ellenőrizze a kapcsolatot, és próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Letöltés: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Nem sikerült másolni. Próbálja újra.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Rögzítés</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Szöveg másolása</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Visszavonás (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Mentés</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Olvasható nyelvek</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Nyelv hozzáadása</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Húzza a terület kijelöléséhez · Szóköz: mozgatás · Enter: %1 · Esc: mégse</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>A felvételi sáv el van rejtve. Leállítás: %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>A felvételi sáv látható lesz, mert nincs beállítva billentyűparancs a leállításhoz.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Mentés</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>A gép hangja: nincs hang</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>A gép hangja: be</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofon: ki</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofon: nincs hang</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofon: be</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Szabad forma</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Mikrofon kiválasztása</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (nincs csatlakoztatva)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Nem található mikrofon</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automatikus (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Beállítások</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Mutató megjelenítése</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Felvétel közben</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Felvételi sáv elrejtése</translation>
         </message>
         <message>
             <source>Report a problem</source>

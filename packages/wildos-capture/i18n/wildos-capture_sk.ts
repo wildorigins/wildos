@@ -24,8 +24,32 @@
             <translation>Nepodarilo sa ju uložiť do umiestnenia Obrázky › Screenshots, preto ju čoskoro niekam vložte.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopírovať text</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Zdieľať</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Text sa nepodarilo prečítať</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Skúste to znova alebo urobte novú snímku obrazovky.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nenašiel sa žiadny text</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Ak je v inom jazyku, otvorte obrázok v editore a pridajte jazyk vedľa tlačidla „Kopírovať text“.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Text bol skopírovaný</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Orezať</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Číta sa text</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Text sa nepodarilo prečítať. Skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Text bol skopírovaný</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Nenašiel sa žiadny text</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>„Kopírovať text“ už dokáže čítať jazyk %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Jazyk %1 sa nepodarilo pridať. Skontrolujte pripojenie a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Sťahuje sa %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Nepodarilo sa skopírovať. Skúste to znova.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopírovať text</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Späť (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Uložiť</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Jazyky, ktoré dokáže čítať</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Pridať jazyk</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Potiahnutím vyberte oblasť · Medzerník ju presunie · Enter: %1 · Esc ruší</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Lišta nahrávania je skrytá. Nahrávanie zastavíte stlačením %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Lišta nahrávania sa zobrazí, pretože na zastavenie nie je nastavená žiadna skratka.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Ukladá sa</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Zvuk z tohto počítača: žiadny zvuk</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Zvuk z tohto počítača: zapnutý</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofón: vypnutý</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofón: žiadny zvuk</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofón: zapnutý</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Voľnou rukou</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Vybrať mikrofón</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (nepripojené)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Nenašiel sa žiadny mikrofón</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automaticky (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Možnosti</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Zobraziť ukazovateľ</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Počas nahrávania</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Skryť lištu nahrávania</translation>
         </message>
         <message>
             <source>Report a problem</source>

@@ -24,8 +24,32 @@
             <translation>Det kunne ikke lagres i Bilder › Screenshots, så lim det inn et sted snart.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopier tekst</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Del</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Teksten kunne ikke leses</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Prøv igjen, eller ta et nytt skjermbilde.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Fant ingen tekst</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Hvis den er på et annet språk, åpner du bildet i redigeringsprogrammet og legger til språket ved siden av «Kopier tekst».</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Teksten er kopiert</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Beskjær</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Leser teksten</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Teksten kunne ikke leses. Prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Teksten er kopiert</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Fant ingen tekst</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>«Kopier tekst» kan nå lese %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Kunne ikke legge til %1. Sjekk tilkoblingen og prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Laster ned %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Kunne ikke kopiere det. Prøv igjen.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Kopier tekst</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Angre (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Lagre</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Språk den kan lese</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Legg til et språk</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Dra for å velge et område · Mellomrom for å flytte det · Enter for å %1 · Esc for å avbryte</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Opptakslinjen er skjult. Trykk på %1 for å stoppe.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Opptakslinjen vises, fordi ingen snarvei er valgt for å stoppe.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Lagrer</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Lyd fra denne PC-en: ingen lyd</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Lyd fra denne PC-en: på</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Mikrofon: av</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Mikrofon: ingen lyd</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Mikrofon: på</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Fri form</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Velg en mikrofon</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (ikke tilkoblet)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Fant ingen mikrofon</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Automatisk (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Alternativer</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Vis pekeren</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Under opptak</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Skjul opptakslinjen</translation>
         </message>
         <message>
             <source>Report a problem</source>

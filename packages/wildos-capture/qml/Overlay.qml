@@ -672,17 +672,33 @@ Window {
             visible: overlay.primary && overlay.dragKind.length === 0
             anchors.horizontalCenter: parent.horizontalCenter
             y: toolbar.y + toolbar.height + 6
-            width: hintLabel.implicitWidth + 24
-            height: hintLabel.implicitHeight + 12
+            width: hints.implicitWidth + 24
+            height: hints.implicitHeight + 12
             radius: UI.Style.radiusSm
             color: UI.Style.glassOnWallpaper
 
-            UI.Label {
-                id: hintLabel
+            Column {
+                id: hints
                 anchors.centerIn: parent
-                size: 12
-                color: UI.Style.inkOnWallpaperMuted
-                text: surface.hint
+                spacing: 4
+
+                UI.Label {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    size: 12
+                    color: UI.Style.inkOnWallpaperMuted
+                    text: surface.hint
+                }
+                // How to end a recording with its bar hidden, said before
+                // it starts.
+                UI.Label {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: CaptureApp.recordMode && CaptureApp.hideBar && !CaptureApp.returning
+                    size: 13
+                    font.weight: UI.Style.weightSemiBold
+                    color: UI.Style.inkOnWallpaper
+                    text: CaptureApp.barHidden ? qsTr("The recording bar is hidden. Press %1 to stop.").arg(CaptureApp.stopKeys)
+                        : qsTr("The recording bar will show, as no shortcut is set to stop with.")
+                }
             }
         }
     }

@@ -24,8 +24,32 @@
             <translation>사진 › Screenshots에 저장할 수 없었습니다. 곧 다른 곳에 붙여넣으세요.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>텍스트 복사</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>공유</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>텍스트를 읽을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>다시 시도하거나 스크린샷을 새로 찍으세요.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>텍스트를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>다른 언어인 경우 편집기에서 사진을 열고 "텍스트 복사" 옆에서 언어를 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>텍스트가 복사됨</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>자르기</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>텍스트 읽는 중</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>텍스트를 읽을 수 없습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>텍스트가 복사됨</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>텍스트를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>이제 "텍스트 복사"에서 읽을 수 있는 언어: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>추가할 수 없습니다: %1. 연결을 확인하고 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1 다운로드 중</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>복사할 수 없었습니다. 다시 시도하세요.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>텍스트 복사</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>실행 취소(Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>저장</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>읽을 수 있는 언어</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>언어 추가</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>끌어서 영역 선택 · 이동하려면 Space 키 · Enter 키를 누르면 %1 · 취소하려면 Esc 키</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>녹화 막대가 숨겨져 있습니다. 중지하려면 %1 키를 누르세요.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>중지 단축키가 설정되지 않아 녹화 막대가 표시됩니다.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>저장 중</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>이 PC의 소리: 소리 없음</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>이 PC의 소리: 켬</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>마이크: 끔</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>마이크: 소리 없음</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>마이크: 켬</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>자유형</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>마이크 선택</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (연결되지 않음)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>마이크를 찾을 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>자동 (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>옵션</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>포인터 표시</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>녹화하는 동안</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>녹화 막대 숨기기</translation>
         </message>
         <message>
             <source>Report a problem</source>

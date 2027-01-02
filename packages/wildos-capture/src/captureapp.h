@@ -13,9 +13,11 @@
 
 #include <functional>
 
+#include "audioinputs.h"
 #include "recorder.h"
 #include "scanner.h"
 #include "sharer.h"
+#include "textreader.h"
 
 class FrozenImages;
 class Grabber;
@@ -65,6 +67,18 @@ class CaptureApp : public QObject
     Q_PROPERTY(bool includePointer READ includePointer WRITE setIncludePointer NOTIFY optionsChanged)
     Q_PROPERTY(bool systemAudio READ systemAudio WRITE setSystemAudio NOTIFY optionsChanged)
     Q_PROPERTY(bool microphone READ microphone WRITE setMicrophone NOTIFY optionsChanged)
+    // The microphone chosen here: its PipeWire name, empty for the one
+    // Settings > Sound has, and what it was called when it was chosen, for
+    // when it isn't plugged in.
+    Q_PROPERTY(QString microphoneDevice READ microphoneDevice NOTIFY optionsChanged)
+    Q_PROPERTY(QString microphoneName READ microphoneName NOTIFY optionsChanged)
+    Q_PROPERTY(AudioInputs *audioInputs READ audioInputs CONSTANT)
+    Q_PROPERTY(TextReader *textReader READ textReader CONSTANT)
+    // Options > Hide the recording bar, and the keys that stop a recording.
+    // With none set the bar stays, as nothing on screen would end it.
+    Q_PROPERTY(bool hideBar READ hideBar WRITE setHideBar NOTIFY optionsChanged)
+    Q_PROPERTY(QString stopKeys READ stopKeys NOTIFY optionsChanged)
+    Q_PROPERTY(bool barHidden READ barHidden NOTIFY optionsChanged)
 
 public:
     explicit CaptureApp(QObject *parent = nullptr);
@@ -102,6 +116,17 @@ public:
     void setSystemAudio(bool on);
     bool microphone() const { return m_microphone; }
     void setMicrophone(bool on);
+    QString microphoneDevice() const { return m_microphoneDevice; }
+    QString microphoneName() const { return m_microphoneName; }
+    // Choosing one turns the microphone on.
+    Q_INVOKABLE void chooseMicrophone(const QString &device, const QString &name);
+    AudioInputs *audioInputs() const { return m_audioInputs; }
+    TextReader *textReader() const { return m_textReader; }
+    bool hideBar() const { return m_hideBar; }
+    void setHideBar(bool on);
+    QString stopKeys() const { return m_stopKeys; }
+    // Never for another app's recording, which the person didn't set up.
+    bool barHidden() const { return m_hideBar && !m_stopKeys.isEmpty() && m_recordReturn.isEmpty(); }
 
     // From the command line, or a second launch: --record, --scan,
     // --full-screen, --mode <name>, --edit <file>, --to <file>,
@@ -134,6 +159,9 @@ public:
     // Save as: asks where, starting from where the picture is saved now.
     // Empty when the dialog was cancelled.
     Q_INVOKABLE QString chooseSavePath(const QString &current);
+    // Reads the text in the editor's picture and copies it; textRead answers
+    // with the number given back here.
+    Q_INVOKABLE int copyText(const QVariant &image, const QRectF &crop, qreal scale);
     Q_INVOKABLE void openEditorFor(const QUrl &file);
     Q_INVOKABLE void openShare(const QUrl &file);
     Q_INVOKABLE void openFile(const QUrl &file);
@@ -148,6 +176,8 @@ public:
     Q_INVOKABLE void windowClosed();
 
 Q_SIGNALS:
+    // `length` is how much text was copied.
+    void textRead(int request, bool ok, int length);
     void selectingChanged();
     void primaryScreenChanged();
     void modeChanged();
@@ -181,6 +211,9 @@ private:
     // Tells the app waiting on --record-to how it ended: `.done` holds the
     // video's file name, `.failed` why there is none, `.cancelled` nothing.
     void endRecordReturn(const QString &suffix, const QString &text);
+    void notifyText(bool ok, const QString &text);
+    void readStopKeys();
+    void applyAudio();
     void setMessage(const QString &message);
     QString nextPath() const;
     void quitWhenIdle();
@@ -192,6 +225,9 @@ private:
     Recorder *m_recorder;
     Sharer *m_sharer;
     Scanner *m_scanner;
+    AudioInputs *m_audioInputs;
+    TextReader *m_textReader;
+    int m_textRequests = 0;
     bool m_scanOpen = false;
     // The toolbar came from the Scan window's Screenshot or Record.
     bool m_fromScan = false;
@@ -209,6 +245,10 @@ private:
     bool m_includePointer = false;
     bool m_systemAudio = true;
     bool m_microphone = false;
+    QString m_microphoneDevice;
+    QString m_microphoneName;
+    bool m_hideBar = false;
+    QString m_stopKeys;
     QString m_pickedScreen;
     QRectF m_pickedArea;
     QVariantMap m_pickedWindow;

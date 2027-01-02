@@ -24,8 +24,32 @@
             <translation>Không thể lưu vào Ảnh › Screenshots, vì vậy hãy dán ở đâu đó sớm.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Sao chép văn bản</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Chia sẻ</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Không đọc được văn bản</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Hãy thử lại hoặc chụp ảnh màn hình mới.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Không tìm thấy văn bản</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Nếu văn bản bằng ngôn ngữ khác, hãy mở ảnh trong trình chỉnh sửa và thêm ngôn ngữ đó bên cạnh "Sao chép văn bản".</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Đã sao chép văn bản</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Cắt</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Đang đọc văn bản</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Không đọc được văn bản. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Đã sao chép văn bản</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Không tìm thấy văn bản</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>"Sao chép văn bản" giờ có thể đọc %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Không thể thêm %1. Hãy kiểm tra kết nối rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Đang tải %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Không thể sao chép. Hãy thử lại.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Sao chép văn bản</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Hoàn tác (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Lưu</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Ngôn ngữ có thể đọc</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Thêm ngôn ngữ</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Kéo để chọn vùng · Dấu cách để di chuyển · Enter để %1 · Esc để hủy</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Thanh ghi hình đang ẩn. Nhấn %1 để dừng.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Thanh ghi hình sẽ hiện vì chưa đặt phím tắt để dừng.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Đang lưu</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Âm thanh từ máy tính này: không có âm thanh</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Âm thanh từ máy tính này: bật</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Micrô: tắt</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Micrô: không có âm thanh</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Micrô: bật</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Tự do</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Chọn micrô</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (chưa kết nối)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Không tìm thấy micrô</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Tự động (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Tùy chọn</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Hiện con trỏ</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Trong khi ghi hình</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Ẩn thanh ghi hình</translation>
         </message>
         <message>
             <source>Report a problem</source>

@@ -24,8 +24,32 @@
             <translation>ছবি › Screenshots-এ সংরক্ষণ করা যায়নি, তাই শিগগিরই এটি কোথাও পেস্ট করুন।</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>লেখা কপি করুন</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>শেয়ার করুন</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>লেখাটি পড়া যায়নি</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>আবার চেষ্টা করুন, অথবা নতুন স্ক্রিনশট নিন।</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>কোনো লেখা পাওয়া যায়নি</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>এটি অন্য ভাষায় হলে ছবিটি এডিটরে খুলুন এবং "লেখা কপি করুন"-এর পাশে ভাষাটি যোগ করুন।</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>লেখা কপি হয়েছে</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>ক্রপ</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>লেখা পড়া হচ্ছে</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>লেখাটি পড়া যায়নি। আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>লেখা কপি হয়েছে</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>কোনো লেখা পাওয়া যায়নি</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>"লেখা কপি করুন" এখন %1 পড়তে পারে</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>%1 যোগ করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>%1 আনা হচ্ছে</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>কপি করা যায়নি। আবার চেষ্টা করুন।</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>লেখা কপি করুন</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>পূর্বাবস্থায় ফিরুন (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>যেসব ভাষা পড়তে পারে</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>ভাষা যোগ করুন</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>এলাকা বেছে নিতে টানুন · সরাতে Space · %1 করতে Enter · বাতিল করতে Esc</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>রেকর্ডিং বার লুকানো আছে। থামাতে %1 চাপুন।</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>রেকর্ডিং বার দেখা যাবে, কারণ থামানোর কোনো শর্টকাট সেট করা নেই।</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>সংরক্ষণ হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>এই পিসির শব্দ: কোনো শব্দ নেই</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>এই পিসির শব্দ: চালু</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>মাইক্রোফোন: বন্ধ</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>মাইক্রোফোন: কোনো শব্দ নেই</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>মাইক্রোফোন: চালু</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>ফ্রিফর্ম</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>মাইক্রোফোন বেছে নিন</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (সংযুক্ত নেই)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>কোনো মাইক্রোফোন পাওয়া যায়নি</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>স্বয়ংক্রিয় (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>বিকল্প</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>পয়েন্টার দেখান</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>রেকর্ড করার সময়</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>রেকর্ডিং বার লুকান</translation>
         </message>
         <message>
             <source>Report a problem</source>

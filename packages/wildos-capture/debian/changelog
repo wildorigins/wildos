@@ -1,3 +1,17 @@
+wildos-capture (0.1.41) trixie; urgency=medium
+
+  * Copy text, on a screenshot's notification and in the editor, copies the
+    words out of the picture. They are read on the PC itself, and more
+    languages can be added from the editor.
+  * The recording bar can be hidden, in Options. The toolbar says which keys
+    stop the recording before it starts.
+  * The recording bar shows how loud the PC's sound and the microphone are,
+    and the microphone to record can be chosen on the toolbar.
+  * A recording of a screen where nothing changes lasts as long as it was
+    recorded for.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:30:00 +0000
+
 wildos-capture (0.1.40) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

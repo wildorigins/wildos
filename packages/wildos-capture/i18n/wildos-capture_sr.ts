@@ -24,8 +24,32 @@
             <translation>Није могао да се сачува у Слике › Screenshots, па га убрзо налепите негде.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Копирај текст</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Подели</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Није могуће прочитати текст</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Покушајте поново или направите нови снимак екрана.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Није пронађен текст</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Ако је на другом језику, отворите слику у уређивачу и додајте језик поред дугмета „Копирај текст“.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Текст је копиран</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Опсеци</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Читање текста</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Није могуће прочитати текст. Покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Текст је копиран</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Није пронађен текст</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>„Копирај текст“ сада може да чита језик: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Није могуће додати језик: %1. Проверите везу и покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Преузимање: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Није могло да се копира. Покушајте поново.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Копирај текст</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Опозови (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Сачувај</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Језици које може да чита</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Додај језик</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Превуците да изаберете област · Space да је померите · Enter за %1 · Esc за отказивање</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Трака за снимање је скривена. Притисните %1 да зауставите.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Трака за снимање ће бити приказана јер није подешена пречица за заустављање.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Чување</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Звук са овог рачунара: нема звука</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Звук са овог рачунара: укључено</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Микрофон: искључено</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Микрофон: нема звука</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Микрофон: укључено</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Слободан облик</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Изабери микрофон</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (није повезано)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Није пронађен микрофон</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Аутоматски (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Опције</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Прикажи показивач</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Током снимања</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Сакриј траку за снимање</translation>
         </message>
         <message>
             <source>Report a problem</source>

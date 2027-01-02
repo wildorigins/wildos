@@ -15,6 +15,10 @@ Item {
     implicitWidth: row.implicitWidth + 14
     implicitHeight: 46
 
+    // Asked before the list is opened, so it opens with them in it.
+    readonly property bool listening: CaptureApp.selecting && CaptureApp.recordMode
+    onListeningChanged: if (listening) CaptureApp.audioInputs.refresh()
+
     readonly property var delays: [0, 3, 5, 10]
     function delayName(seconds: int): string {
         return seconds === 0 ? qsTr("No delay") : qsTr("%1 seconds").arg(seconds);
@@ -183,6 +187,59 @@ Item {
             Accessible.checkable: true
             Accessible.checked: CaptureApp.microphone
             onClicked: CaptureApp.microphone = !CaptureApp.microphone
+
+            TapHandler {
+                acceptedButtons: Qt.RightButton
+                onTapped: microphones.open()
+            }
+        }
+        ToolButton {
+            id: microphones
+            anchors.verticalCenter: parent.verticalCenter
+            visible: CaptureApp.recordMode
+            width: 18
+            height: 32
+            focusPolicy: Qt.NoFocus
+            iconName: "chevron-down"
+            iconSize: 10
+            tip: microphoneMenu.visible ? "" : qsTr("Choose a microphone")
+            Accessible.name: qsTr("Choose a microphone")
+            active: microphoneMenu.visible
+            onClicked: open()
+
+            function open(): void {
+                CaptureApp.audioInputs.refresh();
+                microphoneMenu.popup(microphones, 0, microphones.height + 6);
+            }
+
+            UI.Menu {
+                id: microphoneMenu
+                minimumWidth: 240
+                entries: {
+                    const inputs = CaptureApp.audioInputs;
+                    const chosen = CaptureApp.microphoneDevice;
+                    const rows = inputs.list.map(input => ({
+                        text: input.name,
+                        radio: true,
+                        checked: chosen === input.id,
+                        run: () => CaptureApp.chooseMicrophone(input.id, input.name)
+                    }));
+                    // Unplugged, it stays chosen for when it is back.
+                    if (chosen.length > 0 && !inputs.list.some(input => input.id === chosen)) {
+                        rows.push({ text: qsTr("%1 (not connected)").arg(CaptureApp.microphoneName), radio: true, checked: true, run: () => {} });
+                    }
+                    if (inputs.usual.length === 0) {
+                        return [{ text: qsTr("No microphone found"), enabled: false }].concat(rows);
+                    }
+                    return [{
+                        text: qsTr("Automatic (%1)").arg(inputs.usual),
+                        radio: true,
+                        checked: chosen.length === 0,
+                        run: () => CaptureApp.chooseMicrophone("", "")
+                    }, { separator: true }].concat(rows);
+                }
+                onClosed: if (bar.keyTarget) bar.keyTarget.forceActiveFocus()
+            }
         }
 
         Divider {}
@@ -217,7 +274,8 @@ Item {
             height: 32
             focusPolicy: Qt.NoFocus
             iconName: "options"
-            tip: qsTr("Options")
+            tip: optionsMenu.visible ? "" : qsTr("Options")
+            Accessible.name: qsTr("Options")
             active: optionsMenu.visible
             onClicked: optionsMenu.popup(optionsButton, 0, optionsButton.height + 6)
 
@@ -231,6 +289,9 @@ Item {
                     { separator: true },
                     { text: qsTr("Save screenshots to Pictures › Screenshots"), checked: CaptureApp.autoSave, run: () => CaptureApp.autoSave = !CaptureApp.autoSave },
                     { text: qsTr("Show the pointer"), checked: CaptureApp.includePointer, run: () => CaptureApp.includePointer = !CaptureApp.includePointer },
+                    { separator: true },
+                    { header: qsTr("While recording") },
+                    { text: qsTr("Hide the recording bar"), checked: CaptureApp.hideBar, run: () => CaptureApp.hideBar = !CaptureApp.hideBar },
                     { separator: true },
                     // The overlay covers the whole screen and would hide Report a problem.
                     { text: qsTr("Report a problem"), run: () => {

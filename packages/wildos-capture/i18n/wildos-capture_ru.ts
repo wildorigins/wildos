@@ -24,8 +24,32 @@
             <translation>Не удалось сохранить в «Изображения › Screenshots», поэтому скоро вставьте его куда-нибудь.</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Скопировать текст</translation>
+        </message>
+        <message>
             <source>Share</source>
             <translation>Поделиться</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read</source>
+            <translation>Не удалось прочитать текст</translation>
+        </message>
+        <message>
+            <source>Try again, or take a new screenshot.</source>
+            <translation>Попробуйте ещё раз или сделайте новый снимок экрана.</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Текст не найден</translation>
+        </message>
+        <message>
+            <source>If it's in another language, open the picture in the editor and add the language next to Copy text.</source>
+            <translation>Если он на другом языке, откройте изображение в редакторе и добавьте язык рядом с кнопкой «Скопировать текст».</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Текст скопирован</translation>
         </message>
         <message>
             <source>Screen recording saved</source>
@@ -162,6 +186,34 @@
             <translation>Обрезка</translation>
         </message>
         <message>
+            <source>Reading the text</source>
+            <translation>Чтение текста</translation>
+        </message>
+        <message>
+            <source>The text couldn't be read. Try again.</source>
+            <translation>Не удалось прочитать текст. Попробуйте ещё раз.</translation>
+        </message>
+        <message>
+            <source>Text copied</source>
+            <translation>Текст скопирован</translation>
+        </message>
+        <message>
+            <source>No text found</source>
+            <translation>Текст не найден</translation>
+        </message>
+        <message>
+            <source>Copy text can read %1 now</source>
+            <translation>«Скопировать текст» теперь поддерживает язык: %1</translation>
+        </message>
+        <message>
+            <source>Couldn't add %1. Check your connection and try again.</source>
+            <translation>Не удалось добавить язык: %1. Проверьте подключение и попробуйте ещё раз.</translation>
+        </message>
+        <message>
+            <source>Getting %1</source>
+            <translation>Загрузка: %1</translation>
+        </message>
+        <message>
             <source>Couldn't copy it. Try again.</source>
             <translation>Не удалось скопировать. Повторите попытку.</translation>
         </message>
@@ -190,6 +242,10 @@
             <translation>Capture</translation>
         </message>
         <message>
+            <source>Copy text</source>
+            <translation>Скопировать текст</translation>
+        </message>
+        <message>
             <source>Undo (Ctrl+Z)</source>
             <translation>Отменить (Ctrl+Z)</translation>
         </message>
@@ -208,6 +264,14 @@
         <message>
             <source>Save</source>
             <translation>Сохранить</translation>
+        </message>
+        <message>
+            <source>Languages it can read</source>
+            <translation>Распознаваемые языки</translation>
+        </message>
+        <message>
+            <source>Add a language</source>
+            <translation>Добавить язык</translation>
         </message>
         <message>
             <source>Text to add</source>
@@ -311,6 +375,14 @@
             <source>Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel</source>
             <translation>Перетащите, чтобы выбрать область · Пробел, чтобы переместить её · Enter, чтобы %1 · Esc для отмены</translation>
         </message>
+        <message>
+            <source>The recording bar is hidden. Press %1 to stop.</source>
+            <translation>Панель записи скрыта. Чтобы остановить, нажмите %1.</translation>
+        </message>
+        <message>
+            <source>The recording bar will show, as no shortcut is set to stop with.</source>
+            <translation>Панель записи будет видна, так как не задано сочетание клавиш для остановки.</translation>
+        </message>
     </context>
     <context>
         <name>Recorder</name>
@@ -336,6 +408,26 @@
         <message>
             <source>Saving</source>
             <translation>Сохранение</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: silent</source>
+            <translation>Звук этого компьютера: нет звука</translation>
+        </message>
+        <message>
+            <source>Sound from this PC: on</source>
+            <translation>Звук этого компьютера: вкл.</translation>
+        </message>
+        <message>
+            <source>Microphone: off</source>
+            <translation>Микрофон: выкл.</translation>
+        </message>
+        <message>
+            <source>Microphone: silent</source>
+            <translation>Микрофон: нет звука</translation>
+        </message>
+        <message>
+            <source>Microphone: on</source>
+            <translation>Микрофон: вкл.</translation>
         </message>
         <message>
             <source>Stop</source>
@@ -824,6 +916,22 @@
             <translation>Произвольная форма</translation>
         </message>
         <message>
+            <source>Choose a microphone</source>
+            <translation>Выбрать микрофон</translation>
+        </message>
+        <message>
+            <source>%1 (not connected)</source>
+            <translation>%1 (не подключён)</translation>
+        </message>
+        <message>
+            <source>No microphone found</source>
+            <translation>Микрофон не найден</translation>
+        </message>
+        <message>
+            <source>Automatic (%1)</source>
+            <translation>Автоматически (%1)</translation>
+        </message>
+        <message>
             <source>Options</source>
             <translation>Параметры</translation>
         </message>
@@ -834,6 +942,14 @@
         <message>
             <source>Show the pointer</source>
             <translation>Показывать указатель</translation>
+        </message>
+        <message>
+            <source>While recording</source>
+            <translation>Во время записи</translation>
+        </message>
+        <message>
+            <source>Hide the recording bar</source>
+            <translation>Скрыть панель записи</translation>
         </message>
         <message>
             <source>Report a problem</source>

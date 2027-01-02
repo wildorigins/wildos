@@ -115,7 +115,7 @@ UI.AppWindow {
     title: shownName
     width: Math.round(Math.min(Math.max(900, imageWidth / unit + 200), Screen.desktopAvailableWidth - 80))
     height: Math.round(Math.min(Math.max(560, imageHeight / unit + 266), Screen.desktopAvailableHeight - 80))
-    minimumWidth: 880
+    minimumWidth: 900
     minimumHeight: 480
 
     function commit(newItems: var, newCrop: var): void {
@@ -283,6 +283,45 @@ UI.AppWindow {
         finishText();
         paper.grabToImage(result => then(result.image), Qt.size(paper.width, paper.height));
     }
+    // The number of the reading under way, or -1.
+    property int reading: -1
+    function copyText(): void {
+        if (reading >= 0) {
+            return;
+        }
+        reading = 0;
+        status = qsTr("Reading the text");
+        render(image => {
+            // A scan has the pixels already; a screenshot has the screen's.
+            reading = CaptureApp.copyText(image, cropArgument(), scanPage ? 3 : Math.max(1, Screen.devicePixelRatio));
+        });
+    }
+    Connections {
+        target: CaptureApp
+        function onTextRead(request, ok, length) {
+            if (request !== win.reading) {
+                return;
+            }
+            win.reading = -1;
+            win.status = !ok ? qsTr("The text couldn't be read. Try again.") : length > 0 ? qsTr("Text copied") : qsTr("No text found");
+        }
+    }
+    Connections {
+        target: CaptureApp.textReader
+        enabled: win.addedHere
+        function onAdded(name, state) {
+            win.addedHere = false;
+            win.status = state === "added" ? qsTr("Copy text can read %1 now").arg(name)
+                : state === "failed" ? qsTr("Couldn't add %1. Check your connection and try again.").arg(name) : "";
+        }
+    }
+    property bool addedHere: false
+    function addLanguage(code: string, name: string): void {
+        addedHere = true;
+        status = qsTr("Getting %1").arg(name);
+        CaptureApp.textReader.add(code);
+    }
+
     function copy(): void {
         render(image => {
             status = CaptureApp.copyImage(image, cropArgument()) ? qsTr("Copied to the clipboard") : qsTr("Couldn't copy it. Try again.");
@@ -378,6 +417,7 @@ UI.AppWindow {
     Shortcut { sequences: [StandardKey.ZoomOut]; onActivated: win.zoomTo(win.zoom / 1.25) }
     Shortcut { sequence: "Ctrl+0"; onActivated: win.zoomTo(1) }
     Shortcut { sequences: [StandardKey.Copy]; enabled: !win.typing; onActivated: win.copy() }
+    Shortcut { sequence: "Ctrl+Shift+C"; enabled: !win.typing; onActivated: win.copyText() }
     Shortcut { sequences: [StandardKey.Delete, "Backspace"]; enabled: !win.typing && win.selectedIndex >= 0; onActivated: win.removeSelected() }
     Shortcut { sequences: [StandardKey.Close]; onActivated: win.close() }
     Shortcut {
@@ -468,6 +508,11 @@ UI.AppWindow {
                 text: qsTr("Copy")
             }
             TextMetrics {
+                id: readWord
+                font: copyWord.font
+                text: qsTr("Copy text")
+            }
+            TextMetrics {
                 id: shareWord
                 font: copyWord.font
                 text: qsTr("Share")
@@ -491,8 +536,8 @@ UI.AppWindow {
                 // Share and then Save show their icon alone, so nothing runs
                 // off the end.
                 readonly property real saveWidth: saveWord.advanceWidth + 55
-                readonly property bool narrow: width < tools.implicitWidth + copyWord.advanceWidth + shareWord.advanceWidth + 86 + saveWidth + 24
-                readonly property bool tight: width < tools.implicitWidth + 68 + saveWidth + 24
+                readonly property bool narrow: width < tools.implicitWidth + copyWord.advanceWidth + readWord.advanceWidth + shareWord.advanceWidth + 155 + saveWidth + 24
+                readonly property bool tight: width < tools.implicitWidth + 128 + saveWidth + 24
 
                 RowLayout {
                     id: tools
@@ -612,6 +657,38 @@ UI.AppWindow {
                     text: bar.narrow ? "" : copyWord.text
                     tip: bar.narrow ? copyWord.text : ""
                     onClicked: win.copy()
+                }
+                ToolButton {
+                    iconName: "read"
+                    text: bar.narrow ? "" : readWord.text
+                    tip: readWord.text + " (Ctrl+Shift+C)"
+                    enabled: win.reading < 0
+                    onClicked: win.copyText()
+                }
+                ToolButton {
+                    id: languages
+                    Layout.preferredWidth: 18
+                    Layout.preferredHeight: 32
+                    iconName: "chevron-down"
+                    iconSize: 10
+                    tip: languageMenu.visible ? "" : qsTr("Languages it can read")
+                    Accessible.name: qsTr("Languages it can read")
+                    active: languageMenu.visible
+                    onClicked: {
+                        const all = CaptureApp.textReader.languages;
+                        languageMenu.entries = [{ header: qsTr("Languages it can read") }]
+                            .concat(all.filter(l => l.here).map(l => ({ text: l.name, checked: true, run: () => {} })))
+                            .concat([{ separator: true }, {
+                                text: qsTr("Add a language"),
+                                enabled: CaptureApp.textReader.adding.length === 0,
+                                submenu: all.filter(l => !l.here).map(l => ({ text: l.name, run: () => win.addLanguage(l.code, l.name) }))
+                            }]);
+                        languageMenu.popup(languages, 0, languages.height + 6);
+                    }
+
+                    UI.Menu {
+                        id: languageMenu
+                    }
                 }
                 ToolButton {
                     iconName: "share"
