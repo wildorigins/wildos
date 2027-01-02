@@ -23,7 +23,8 @@ UI.BarIcon {
     // The button the icon sits in the middle of.
     required property Item button
 
-    readonly property int room: Math.round(Style.button * dpr)
+    // The button as it is, which on a full bar is narrower than Style.button.
+    readonly property int room: Math.round(button.width * dpr)
     readonly property real drawn: {
         const side = Math.round(Style.icon * dpr);
         return (side + (room - side) % 2) / dpr;

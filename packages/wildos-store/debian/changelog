@@ -1,3 +1,9 @@
+wildos-store (0.1.95) trixie; urgency=medium
+
+  * American spelling when the display language is American English (#997).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:32:00 +0000
+
 wildos-store (0.1.94) trixie; urgency=medium
 
   * An app whose pictures are gone from the server no longer has a large empty

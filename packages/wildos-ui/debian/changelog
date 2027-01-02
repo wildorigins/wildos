@@ -2,6 +2,7 @@ wildos-ui (0.1.155) trixie; urgency=medium
 
   * The headings inside menus show again, such as Pinned and Recent. They had
     been missing since the Qt update.
+  * American spelling when the display language is American English (#997).
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:20:00 +0000
 

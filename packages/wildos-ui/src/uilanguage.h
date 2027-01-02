@@ -54,14 +54,18 @@ inline QStringList chosen()
 }
 
 // "pt_BR.UTF-8" reads pt_BR, then pt. Empty for English, which the text
-// already is, and for a language Wild OS doesn't have.
+// already is but for American spelling, and for a language Wild OS doesn't
+// have.
 inline QStringList codes(const QStringList &languages)
 {
     QStringList list;
     for (const QString &language : languages) {
         QString code = language.section(QLatin1Char('.'), 0, 0).section(QLatin1Char('@'), 0, 0);
-        if (code.startsWith(QLatin1String("en")))
+        if (code.startsWith(QLatin1String("en"))) {
+            if (code == QLatin1String("en_US"))
+                list << code;
             break;
+        }
         list << code;
         if (code.contains(QLatin1Char('_')))
             list << code.section(QLatin1Char('_'), 0, 0);

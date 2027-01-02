@@ -4,6 +4,9 @@ wildos-branding (0.1.408) trixie; urgency=medium
     screens, and no longer leaves Do not disturb underlined (#909).
   * Tapping Space a few times to wake the lock screen no longer puts spaces in
     the password (#998).
+  * Taskbar icons stay in the middle of their buttons however many apps there
+    are. With some numbers of apps every button was a pixel narrower than its
+    icon was made for (#912).
   * The speaker on a taskbar button sits at the top of its icon, where a click
     meant for the app no longer mutes it (#832).
   * The icons by the clock keep the order chosen in Settings (#938).

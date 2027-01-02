@@ -1,3 +1,9 @@
+wildos-cooler (0.1.31) trixie; urgency=medium
+
+  * American spelling when the display language is American English (#997).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:32:00 +0000
+
 wildos-cooler (0.1.30) trixie; urgency=medium
 
   * The app has a new icon, one solid object that reads clearly on the

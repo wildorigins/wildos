@@ -120,13 +120,14 @@ PlasmoidItem {
     // The buttons are 48 px wide while they fit. When more apps are open
     // than the taskbar has room for, the panel gives this widget less than
     // it asks for, down to the narrow row, and every button narrows by the
-    // same amount to fit what it was given. A pixel or two short is the
-    // panel rounding, not a full bar. On a rail on the left or right the
-    // buttons run down it, so this is their height and the room is the
+    // same amount to fit what it was given. A few pixels short is the panel
+    // sharing out the spacers beside it, not a full bar, and the gap after
+    // the last button has room for them (#912). On a rail on the left or right
+    // the buttons run down it, so this is their height and the room is the
     // widget's height.
     readonly property int buttonWidth: {
         const room = (Style.vertical ? height : width) - Style.lead;
-        if (buttonCount === 0 || room <= 0 || room >= rowWidth(Style.button) - 2) {
+        if (buttonCount === 0 || room <= 0 || room >= rowWidth(Style.button) - Math.max(2, Style.gap)) {
             return Style.button;
         }
         const fit = Math.floor((room - (buttonCount - 1) * Style.gap) / buttonCount);
@@ -144,7 +145,7 @@ PlasmoidItem {
         if (namedButtons === 0 || room <= 0) {
             return buttonWidth;
         }
-        if (room >= rowWidth(Style.button) + barNames - 2) {
+        if (room >= rowWidth(Style.button) + barNames - Math.max(2, Style.gap)) {
             return Style.named;
         }
         const fit = Style.button + Math.floor((room - rowWidth(Style.button)) / namedButtons);

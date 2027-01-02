@@ -246,9 +246,8 @@ QVariantList Language::languages() const
     // both translated into it. KDE has about 80 languages to our 43, and the
     // others gave a desktop half in English. US English has no translation
     // because it is the language KDE is written in, so it is added by hand.
-    // Its list still falls back to UK English (see setLanguage), which keeps
-    // Wild OS's own wording, while apps with a US English translation, such
-    // as the browser, use it. A language chosen before this rule stays
+    // Its list still falls back to UK English (see setLanguage), which is what
+    // Wild OS is written in, with the American spelling from its own file. A language chosen before this rule stays
     // listed, so the box never shows a bare code.
     const QString ours = QStringLiteral("/usr/share/wildos/translations/wildos-settings_%1.qm");
     QSet<QString> codes = {fallbackLanguage, QStringLiteral("en_US")};

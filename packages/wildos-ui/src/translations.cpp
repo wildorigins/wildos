@@ -27,6 +27,14 @@ QList<QTranslator *> &loaded()
     return list;
 }
 
+// The apps are written in British English. American has a file with just the
+// words that are spelt differently (tools/american.py), and the rest of
+// English needs none.
+bool asWritten(const QString &language)
+{
+    return language.startsWith(QLatin1String("en")) && language != QLatin1String("en_US") && language != QLatin1String("en-US");
+}
+
 void install(QCoreApplication *app, const QStringList &languages)
 {
     for (QTranslator *translator : std::as_const(loaded())) {
@@ -34,7 +42,7 @@ void install(QCoreApplication *app, const QStringList &languages)
         delete translator;
     }
     loaded().clear();
-    if (languages.isEmpty() || languages.first().startsWith(QLatin1String("en")) || languages.first() == QLatin1String("C"))
+    if (languages.isEmpty() || asWritten(languages.first()) || languages.first() == QLatin1String("C"))
         return;
 
     const QString dir = QString::fromLatin1(kDir);
@@ -62,7 +70,7 @@ void install(QCoreApplication *app, const QStringList &languages)
         // apps are written in English, so one listed there ends the search.
         for (QString language : languages) {
             language.replace(QLatin1Char('-'), QLatin1Char('_'));
-            if (language.startsWith(QLatin1String("en")))
+            if (asWritten(language))
                 break;
             QString file;
             for (QString code = language; file.isEmpty() && !code.isEmpty(); code.truncate(qMax(0, code.lastIndexOf(QLatin1Char('_'))))) {
@@ -70,8 +78,11 @@ void install(QCoreApplication *app, const QStringList &languages)
                 if (QFile::exists(path))
                     file = path;
             }
-            if (file.isEmpty())
+            if (file.isEmpty()) {
+                if (language == QLatin1String("en_US"))
+                    break;
                 continue;
+            }
             auto *translator = new QTranslator(app);
             if (translator->load(file) && QCoreApplication::installTranslator(translator))
                 loaded().append(translator);
