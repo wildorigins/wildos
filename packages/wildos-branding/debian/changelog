@@ -2,6 +2,8 @@ wildos-branding (0.1.403) trixie; urgency=medium
 
   * The password box on the lock and sign-in screens ignores shortcuts with the
     Windows key instead of typing their letter (#935).
+  * Links to a settings page open in Settings without asking which app to use
+    (#981).
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:09:50 +0000
 

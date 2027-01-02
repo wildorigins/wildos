@@ -187,6 +187,7 @@ private:
     void startCountdown(bool automatic);
     bool busy(bool strict) const;
     QString busyWith(bool strict) const;
+    QString blockedBy(bool strict) const;
     bool heldUp(const QDateTime &now);
     static QString heldFile();
     bool aloneOnPc() const;

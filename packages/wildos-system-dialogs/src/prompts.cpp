@@ -1064,7 +1064,9 @@ void Prompts::lookAtRestart()
     if (checkAutoRestart(now)) {
         return;
     }
-    if (m_showing.isEmpty() && (!m_snoozedUntil.isValid() || now >= m_snoozedUntil) && !quietForUpdates(now)) {
+    // The first package that wants a restart says so while the rest are still
+    // going in (#973); the next look asks once they are done.
+    if (m_showing.isEmpty() && (!m_snoozedUntil.isValid() || now >= m_snoozedUntil) && !quietForUpdates(now) && blockedBy(false).isEmpty()) {
         showRestart();
     }
 }
@@ -1343,7 +1345,13 @@ QString Prompts::busyWith(bool strict) const
         const QString app = keepingAwake();
         return app.isEmpty() ? QStringLiteral("GameMode") : app;
     }
+    return blockedBy(strict);
+}
 
+// Who has asked logind to hold a shutdown back, as apt and PackageKit do
+// for as long as they install; strict counts sleep and idle too.
+QString Prompts::blockedBy(bool strict) const
+{
     auto list = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.login1"), QStringLiteral("/org/freedesktop/login1"),
                                                QStringLiteral("org.freedesktop.login1.Manager"), QStringLiteral("ListInhibitors"));
     const QDBusMessage reply = QDBusConnection::systemBus().call(list, QDBus::Block, 1500);

@@ -1,3 +1,11 @@
+wildos-settings (0.1.419) trixie; urgency=medium
+
+  * Discord and other apps with their own shortcuts no longer open Settings each
+    time they start (#981).
+  * A link to KDE's shortcuts page opens Keyboard shortcuts.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:12:54 +0000
+
 wildos-settings (0.1.418) trixie; urgency=medium
 
   * The Ethernet section of Network and internet is filled in again with Qt 6.12.

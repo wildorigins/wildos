@@ -428,6 +428,7 @@ const aliases = {
     // From the saved passwords notification (wildos-setup-wallet).
     "signin-wallet": "signin",
     "kcm_keyboard": "keyboard",
+    "kcm_keys": "shortcuts",
     "kcm_device_automounter": "autoplay",
     "kcm_gamecontroller": "gamecontrollers",
     "kcm_tablet": "pen",

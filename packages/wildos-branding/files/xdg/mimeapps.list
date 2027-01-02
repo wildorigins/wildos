@@ -200,6 +200,10 @@ text/x-readme=org.kde.kwrite.desktop
 # Email links open in Wild OS Mail.
 x-scheme-handler/mailto=org.wildos.mail.desktop
 
+# KDE's links to a settings page open it in Wild OS Settings. Two apps offer
+# to, and without a choice here people were asked which (#981).
+x-scheme-handler/systemsettings=org.wildos.settings-link.desktop
+
 # Folders open in Wild OS Files, links to apps in the Wild OS Store.
 inode/directory=org.wildos.files.desktop
 x-scheme-handler/appstream=org.wildos.store.desktop

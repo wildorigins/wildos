@@ -1,3 +1,10 @@
+wildos-system-dialogs (0.1.78) trixie; urgency=medium
+
+  * Restart now is offered only once every update is in, not while the rest are
+    still installing (#973).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:12:54 +0000
+
 wildos-system-dialogs (0.1.77) trixie; urgency=medium
 
   * The box that asks for your password before a change takes a pasted one,
