@@ -1,3 +1,10 @@
+wildos-branding (0.1.405) trixie; urgency=medium
+
+  * Discord no longer asks at every start which app should open systemsettings
+    (#981).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:51:00 +0000
+
 wildos-branding (0.1.404) trixie; urgency=medium
 
   * Searching puts apps whose name starts with what you typed first, before apps

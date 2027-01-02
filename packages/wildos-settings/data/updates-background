@@ -20,6 +20,11 @@ systemd; changes only the files named below.
   updates-background turn         waits while updates are being installed.
                                   Runs before apt's daily jobs, which give up
                                   and count as failed when apt is busy.
+  updates-background finish       finishes an install that was cut off, by a
+                                  crash or the power going, which otherwise
+                                  stops every later install until someone
+                                  runs dpkg by hand. Runs shortly after
+                                  start-up, and when the Store meets one.
   updates-background learn        notes once an hour whether someone is
                                   using the PC, for automatic active hours.
   updates-background restart      restarts to finish updating when "When a
@@ -65,6 +70,8 @@ HISTORY = "/usr/libexec/wildos/settings-history"
 REPAIR = "/usr/libexec/wildos/settings-update-repair"
 BLOCKERS = "/usr/libexec/wildos/settings-update-blockers"
 UPGRADE_LOG = "/var/log/unattended-upgrades/unattended-upgrades.log"
+DPKG_JOURNAL = "/var/lib/dpkg/updates"
+FINISH_TRIES = "/var/lib/wildos/finish-install"
 AWAY_STAMP = os.path.join(RUN_DIR, "away-checked")
 # Read by update-status and Settings (updates.cpp).
 CHECKED_STAMP = "/var/lib/apt/periodic/update-success-stamp"
@@ -93,6 +100,9 @@ LOCK_TRIES = 10
 APT_LOCK = "/var/lib/dpkg/lock-frontend"
 TURN_WAIT = 2 * 60 * 60
 TURN_STEP = 20
+# A package that cannot be set up fails the same way at every start-up, and
+# each try leaves a restore point.
+MOST_TRIES = 3
 
 # What only takes effect after a restart, as Settings decides for the
 # updates it installs (updates.cpp needsRestart).
@@ -409,6 +419,67 @@ def turn():
     return 0
 
 
+def unfinished():
+    """What a cut-off install left, as {package: needs a fresh copy}. Only
+    dpkg's journal left behind gives an empty name."""
+    found = {}
+    asked = subprocess.run(["dpkg-query", "-W", "-f", "${db:Status-Status} ${db:Status-Eflag} ${binary:Package}\n"],
+                           capture_output=True, text=True)
+    for line in asked.stdout.splitlines():
+        state, flag, name = line.split()
+        if flag == "reinstreq" or state in ("half-installed", "unpacked", "half-configured", "triggers-awaited", "triggers-pending"):
+            found[name] = flag == "reinstreq"
+    try:
+        if not found and any(name.isdigit() for name in os.listdir(DPKG_JOURNAL)):
+            found[""] = False
+    except OSError:
+        pass
+    return found
+
+
+def finish():
+    # An install that is still going looks the same as one cut off.
+    turn()
+    if installing():
+        return 0
+    left = unfinished()
+    if not left:
+        return 0
+    if any(left.values()) and offline():
+        print("An install was cut off, and finishing it needs the internet.")
+        return 0
+    names = " ".join(sorted(left))
+    before = read_ini(FINISH_TRIES)
+    tries = number(before.get("Finish", "Tries", fallback="0")) if before.get("Finish", "Left", fallback=None) == names else 0
+    if tries >= MOST_TRIES:
+        print("An install that was cut off could not be finished in %d tries: %s" % (tries, names))
+        return 0
+    # Counted first and put on the disk, in case finishing it is what takes
+    # the PC down.
+    write_file(FINISH_TRIES, "[Finish]\nLeft=%s\nTries=%d\n" % (names, tries + 1))
+    os.sync()
+    print("Finishing an install that was cut off: %s" % (names or "dpkg's journal"))
+    code = subprocess.run([REPAIR]).returncode
+    if code == 0:
+        os.remove(FINISH_TRIES)
+        ask_restart([name for name in sorted(left) if name.startswith(RESTART_PREFIXES)])
+    return code
+
+
+def ask_restart(names):
+    """The restart prompt (wildos-dialogs) and Settings both read this, as
+    they do Debian's own."""
+    if not names:
+        return
+    try:
+        with open(REBOOT_REQUIRED + ".pkgs", "a", encoding="utf-8") as f:
+            f.write("".join(name + "\n" for name in names))
+        if not os.path.exists(REBOOT_REQUIRED):
+            write_file(REBOOT_REQUIRED, "*** System restart required ***\n")
+    except OSError:
+        pass
+
+
 def blocked():
     try:
         done = subprocess.run([BLOCKERS], capture_output=True, text=True, timeout=120)
@@ -468,15 +539,7 @@ def install():
             subprocess.run([HISTORY, "collect"], timeout=120)
         except (OSError, subprocess.SubprocessError):
             pass
-        # The restart prompt (wildos-dialogs) and Settings both read this,
-        # as they do Debian's own.
-        try:
-            with open(REBOOT_REQUIRED + ".pkgs", "a", encoding="utf-8") as f:
-                f.write("".join(name + "\n" for name in restart))
-            if not os.path.exists(REBOOT_REQUIRED):
-                write_file(REBOOT_REQUIRED, "*** System restart required ***\n")
-        except OSError:
-            pass
+        ask_restart(restart)
     problems = re.findall(r"^\S+ \S+ (?:WARNING|ERROR) (.*)$", said, re.MULTILINE)
     if changed:
         note_install("installed", len(changed), problems[-1] if result and problems else "")
@@ -552,12 +615,14 @@ def main():
         return away()
     if command == "turn":
         return turn()
+    if command == "finish":
+        return finish()
     if command == "learn":
         learn()
         return 0
     if command == "restart":
         return restart()
-    print("usage: updates-background allowed | install | away | turn | learn | restart", file=sys.stderr)
+    print("usage: updates-background allowed | install | away | turn | finish | learn | restart", file=sys.stderr)
     return 2
 
 

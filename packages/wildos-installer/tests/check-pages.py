@@ -203,6 +203,62 @@ def main(language, out):
         app.process.terminate()
         return
 
+    # Change on the overview, and Continue back to it, with a plan made in the
+    # disk editor, which has to survive all of it.
+    if os.environ.get('WILDOS_CHECK_ONLY') == 'change':
+        def plan():
+            return app.js(nav, 'JSON.stringify([Global.value("wildosPlan"), Global.value("partitions")])')
+
+        def expect(what, at):
+            time.sleep(1)
+            now = app.js(nav, step)
+            print(f'{what}: step {now}', 'ok' if now == at else f'WRONG, expected {at}')
+
+        app.js(nav, 'ViewManager.next()')
+        app.js('licence', 'Installer.licenceAccepted = true')
+        advance(5)
+        app.ask(do='choose', last=True)
+        time.sleep(1)
+        app.js(nav, 'goNext()')
+        time.sleep(1)
+        print('system on the last part:', app.ask(do='role', row=0, role='system'))
+        print(app.ask(do='rows'))
+        look('change-editor')
+        app.js(nav, 'goNext()')
+        expect('disk editor, Continue', 6)
+        app.js('encryption', 'encrypt = false')
+        app.js(nav, 'goNext()')
+        expect('password, Continue', 7)
+        before = plan()
+        if '"mountPoint":"/"' not in before:
+            print('NO PLAN to keep:', before[:200])
+        for name in ('languageStep', 'setupStep'):
+            app.js('summaryq', f'goBackTo({name})')
+            expect(f'Change {name}', app.js('summaryq', name))
+            app.js(nav, 'goNext()')
+            expect('Continue', 7)
+            print('the plan is', 'kept' if plan() == before else 'LOST')
+        app.js('summaryq', 'goBackTo(diskStep)')
+        expect('Change diskStep', 5)
+        print('the editor is', 'open' if app.js(nav, 'String(Global.value("wildosEditorOpen"))') == 'true' else 'CLOSED')
+        look('change-disk')
+        app.js(nav, 'goNext()')
+        expect('Continue', 6)
+        app.js(nav, 'goNext()')
+        expect('Continue', 7)
+        print('the plan is', 'kept' if plan() == before else 'LOST')
+        look('change-overview')
+        # After Back the pages are gone through one by one again.
+        app.js('summaryq', 'goBackTo(setupStep)')
+        app.js(nav, 'goBack()')
+        expect('Change, then Back', 2)
+        app.js(nav, 'goNext()')
+        expect('Continue', 4)
+        app.js(nav, 'goNext()')
+        expect('Continue', 5)
+        app.process.terminate()
+        return
+
     # With WILDOS_CHECK_POOL a folder whose bios/ has a damaged package in it.
     if os.environ.get('WILDOS_CHECK_ONLY') == 'stick':
         app.js(nav, 'ViewManager.next()')

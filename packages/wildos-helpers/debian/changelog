@@ -1,3 +1,10 @@
+wildos-helpers (0.1.6) trixie; urgency=medium
+
+  * Looking for new game launchers waits until an update settles, instead of
+    running for every file it changes.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:36:40 +0000
+
 wildos-helpers (0.1.5) trixie; urgency=medium
 
   * The microphone and camera lights on the taskbar go out again when an app

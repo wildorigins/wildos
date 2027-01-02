@@ -67,8 +67,7 @@ WPage {
     function goBackTo(step) {
         if (step === setupStep)
             Installer.setupPage = "ask";
-        for (var i = 0; i < 12 && ViewManager.currentStepIndex > step; ++i)
-            ViewManager.back();
+        ViewManager.jumpTo(step);
     }
 
     // Your setup, as on the design's Ready to install: what it comes with,

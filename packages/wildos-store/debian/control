@@ -48,7 +48,7 @@ Depends:
  polkitd,
 Recommends:
 # settings-steam, which Get on Steam runs.
- wildos-settings (>= 0.1.377),
+ wildos-settings (>= 0.1.421),
  plasma-integration,
 Description: Wild OS Store
  The app store of Wild OS, laid out the way the Microsoft Store is: a home

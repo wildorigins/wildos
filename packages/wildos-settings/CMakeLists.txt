@@ -283,10 +283,11 @@ install(FILES data/wildos-advanced-session.service DESTINATION ${CMAKE_INSTALL_P
 # automatic security updates both obey.
 install(FILES data/wildos-auto-update.service data/wildos-auto-update.timer data/wildos-active-hours.service data/wildos-active-hours.timer
     data/wildos-update-restart.service data/wildos-update-restart.timer data/wildos-away-update.service
+    data/wildos-finish-install.service data/wildos-finish-install.timer
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(FILES data/updates-paused.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/apt-daily.service.d RENAME wildos-pause.conf)
 install(FILES data/updates-paused.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/apt-daily-upgrade.service.d RENAME wildos-pause.conf)
-install(FILES data/50-wildos-away-update.rules DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/rules.d)
+install(FILES data/50-wildos-away-update.rules data/50-wildos-finish-install.rules DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/rules.d)
 # Opened from About > Credits. Not under /usr/share/doc, which the ISO
 # leaves out.
 install(FILES data/fluent/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-settings/licences RENAME fluent-ui-system-icons.txt)

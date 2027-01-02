@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for an install that was cut off, once the desktop is up
+Documentation=file:///usr/libexec/wildos/updates-background
+
+[Timer]
+OnBootSec=1min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

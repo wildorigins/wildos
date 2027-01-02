@@ -200,8 +200,8 @@ text/x-readme=org.kde.kwrite.desktop
 # Email links open in Wild OS Mail.
 x-scheme-handler/mailto=org.wildos.mail.desktop
 
-# KDE's links to a settings page open it in Wild OS Settings. Two apps offer
-# to, and without a choice here people were asked which (#981).
+# KDE's links to a settings page open it in Wild OS Settings. See also the end
+# of this file.
 x-scheme-handler/systemsettings=org.wildos.settings-link.desktop
 
 # Folders open in Wild OS Files, links to apps in the Wild OS Store.
@@ -274,3 +274,9 @@ application/mspowerpoint=libreoffice-impress.desktop
 application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop
 application/vnd.oasis.opendocument.presentation-template=libreoffice-impress.desktop
 application/vnd.oasis.opendocument.presentation-flat-xml=libreoffice-impress.desktop
+
+# The desktop portal asks which app to use as soon as two offer the same link,
+# also when one is the default above. Discord makes it open a settings link at
+# every start (#981).
+[Removed Associations]
+x-scheme-handler/systemsettings=org.kde.plasma.settings.open.desktop;

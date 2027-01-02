@@ -221,6 +221,81 @@ class Install(Base):
                 self.assertEqual(self.result()['Result'], result)
 
 
+class Finish(Base):
+    """An install cut off half way is finished after the next start-up."""
+
+    def setUp(self):
+        super().setUp()
+        self.journal = os.path.join(self.dir, 'updates')
+        os.mkdir(self.journal)
+        self.states = 'installed ok wildos-demo\n'
+        self.code = 0
+        for name, value in (('DPKG_JOURNAL', self.journal), ('FINISH_TRIES', os.path.join(self.dir, 'tries')),
+                            ('REBOOT_REQUIRED', os.path.join(self.dir, 'reboot')), ('installing', lambda: False)):
+            self.patch(ub, name, value)
+
+    def run_command(self, command, **kwargs):
+        if command[0] == 'dpkg-query':
+            return mock.Mock(returncode=0, stdout=self.states)
+        if command == [ub.REPAIR]:
+            self.ran.append(command)
+            return mock.Mock(returncode=self.code)
+        return super().run_command(command, **kwargs)
+
+    def test_nothing_to_do(self):
+        self.assertEqual(ub.finish(), 0)
+        self.assertEqual(self.ran, [])
+
+    def test_every_state_left_behind(self):
+        for state in ('half-installed', 'unpacked', 'half-configured', 'triggers-awaited', 'triggers-pending'):
+            with self.subTest(state):
+                self.ran = []
+                self.states = 'installed ok a\n%s ok demo\n' % state
+                self.assertEqual(ub.finish(), 0)
+                self.assertEqual(self.ran, [[ub.REPAIR]])
+                self.assertFalse(os.path.exists(ub.FINISH_TRIES))
+        self.assertFalse(os.path.exists(ub.REBOOT_REQUIRED))
+
+    def test_only_the_journal(self):
+        self.write(os.path.join(self.journal, 'tmp.i'))
+        ub.finish()
+        self.assertEqual(self.ran, [])
+        self.write(os.path.join(self.journal, '0003'))
+        ub.finish()
+        self.assertEqual(self.ran, [[ub.REPAIR]])
+
+    def test_the_desktop_asks_for_a_restart(self):
+        self.states = 'unpacked ok libqt6core6t64:amd64\n'
+        ub.finish()
+        self.assertTrue(os.path.exists(ub.REBOOT_REQUIRED))
+
+    def test_gives_up_until_something_changes(self):
+        self.code = 1
+        self.states = 'half-configured ok demo\n'
+        for _ in range(5):
+            ub.finish()
+        self.assertEqual(len(self.ran), ub.MOST_TRIES)
+        self.states += 'unpacked ok other\n'
+        ub.finish()
+        self.assertEqual(len(self.ran), ub.MOST_TRIES + 1)
+
+    def test_a_fresh_copy_waits_for_the_internet(self):
+        self.states = 'half-installed reinstreq demo\n'
+        self.answers['State'] = 20
+        ub.finish()
+        self.assertEqual(self.ran, [])
+        self.answers['State'] = 70
+        ub.finish()
+        self.assertEqual(self.ran, [[ub.REPAIR]])
+
+    def test_an_install_still_going_is_left_alone(self):
+        self.states = 'unpacked ok demo\n'
+        self.patch(ub, 'installing', lambda: True)
+        self.patch(ub, 'TURN_WAIT', 0)
+        ub.finish()
+        self.assertEqual(self.ran, [])
+
+
 class SignedIn(unittest.TestCase):
     def ask(self, *sessions):
         def run(command, **_):

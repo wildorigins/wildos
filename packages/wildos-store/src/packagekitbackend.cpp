@@ -33,6 +33,10 @@ PackageKitBackend::PackageKitBackend(QObject *parent)
     // so installs failed with "needs the administrator password" and no
     // prompt ever appeared.
     PackageKit::Daemon::global()->setHints(QStringList{QStringLiteral("interactive=true")});
+    connect(this, &PackageKitBackend::finished, this, [this](int job) {
+        m_again.remove(job);
+        m_finishedCutOff.remove(job);
+    });
 }
 
 bool PackageKitBackend::isAvailable() const
@@ -172,6 +176,7 @@ void PackageKitBackend::watch(int job, Transaction *transaction, bool removing, 
 {
     auto error = std::make_shared<QString>();
     auto code = std::make_shared<Transaction::Error>(Transaction::ErrorUnknown);
+    auto cutOff = std::make_shared<bool>(false);
     auto total = std::make_shared<qint64>(0);
     m_running.insert(job, transaction);
     if (m_cancelSoon.remove(job)) {
@@ -213,12 +218,16 @@ void PackageKitBackend::watch(int job, Transaction *transaction, bool removing, 
         Q_EMIT progress(job, pct > 100 ? -1 : int(pct), status, {}, done, *total > 0 ? *total : -1);
     });
     connect(transaction, &Transaction::statusChanged, transaction, &Transaction::percentageChanged);
-    connect(transaction, &Transaction::errorCode, this, [error, code, removing](Transaction::Error e, const QString &details) {
+    connect(transaction, &Transaction::errorCode, this, [error, code, cutOff, removing](Transaction::Error e, const QString &details) {
         *error = errorText(e, removing, details);
+        *cutOff = details.contains(QLatin1String("dpkg --configure -a"));
         *code = e;
     });
-    connect(transaction, &Transaction::finished, this, [this, job, error, code, retry](Transaction::Exit status, uint) {
+    connect(transaction, &Transaction::finished, this, [this, job, error, code, cutOff, retry](Transaction::Exit status, uint) {
         m_running.remove(job);
+        if (*cutOff && status == Transaction::ExitFailed && finishCutOff(job)) {
+            return;
+        }
         // Only a plan apt could not work out is worth a second try: by then
         // nothing has been downloaded or changed.
         if (retry && status == Transaction::ExitFailed
@@ -259,6 +268,9 @@ void PackageKitBackend::seedInstalled(const QSet<QString> &packages)
 
 void PackageKitBackend::install(int job, const QStringList &packages)
 {
+    m_again.insert(job, [this, job, packages] {
+        install(job, packages);
+    });
     Q_EMIT progress(job, -1, QStringLiteral("prepare"), {}, -1, -1);
     whenComplete(job, [this, job, packages] {
         resolveThen(packages, Transaction::FilterNotInstalled | Transaction::FilterArch | Transaction::FilterNewest, job, [this, job, packages](const QStringList &ids) {
@@ -293,6 +305,9 @@ void PackageKitBackend::whenComplete(int job, std::function<void()> next)
             next();
             return;
         }
+        if (finishCutOff(job)) {
+            return;
+        }
         m_cancelSoon.remove(job);
         Q_EMIT finished(job, false, errorText(Transaction::ErrorUnfinishedTransaction, false));
     });
@@ -303,6 +318,34 @@ void PackageKitBackend::whenComplete(int job, std::function<void()> next)
         }
     });
     check->start(QStringLiteral("apt-get"), {QStringLiteral("-s"), QStringLiteral("check")});
+}
+
+// A PC that went down during an install refuses every later one until dpkg has
+// finished the first. wildos-finish-install.service does that after start-up;
+// this is for someone who gets here before it. It does nothing when no
+// install was cut off, and the job then fails with the reason it had.
+bool PackageKitBackend::finishCutOff(int job)
+{
+    const auto again = m_again.value(job);
+    if (!again || m_finishedCutOff.contains(job)) {
+        return false;
+    }
+    m_finishedCutOff.insert(job);
+    qCInfo(lcStore) << "an earlier install was cut off, finishing it first";
+    Q_EMIT progress(job, -1, QStringLiteral("prepare"), {}, -1, -1);
+    auto *start = new QProcess(this);
+    connect(start, &QProcess::finished, this, [start, again] {
+        start->deleteLater();
+        again();
+    });
+    connect(start, &QProcess::errorOccurred, this, [start, again](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            start->deleteLater();
+            again();
+        }
+    });
+    start->start(QStringLiteral("systemctl"), {QStringLiteral("--no-ask-password"), QStringLiteral("start"), QStringLiteral("wildos-finish-install.service")});
+    return true;
 }
 
 // Wild OS turns APT::Install-Recommends off for the whole system to keep the
@@ -379,6 +422,9 @@ QStringList PackageKitBackend::newPackageIds(const QByteArray &simulation, const
 
 void PackageKitBackend::remove(int job, const QStringList &packages)
 {
+    m_again.insert(job, [this, job, packages] {
+        remove(job, packages);
+    });
     Q_EMIT progress(job, -1, QStringLiteral("remove"), {}, -1, -1);
     resolveThen(packages, Transaction::FilterInstalled, job, [this, job](const QStringList &ids) {
         // Never take anything else with it: if another part of Wild OS
@@ -400,6 +446,9 @@ void PackageKitBackend::update(int job, const QStringList &packages)
         Q_EMIT finished(job, true, {});
         return;
     }
+    m_again.insert(job, [this, job, packages] {
+        update(job, packages);
+    });
     whenComplete(job, [this, job, ids] {
         watch(job, Daemon::updatePackages(ids), false);
     });

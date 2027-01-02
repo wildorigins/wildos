@@ -1,0 +1,17 @@
+[Unit]
+Description=Finish an install that was cut off
+Documentation=file:///usr/libexec/wildos/updates-background
+ConditionKernelCommandLine=!wildos.mode=recovery
+ConditionKernelCommandLine=!wildos.snapshot
+ConditionKernelCommandLine=!rd.live.image
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/updates-background finish
+# As apt's own service: stopping it never kills dpkg half way.
+KillMode=process
+TimeoutStopSec=900
+TimeoutStartSec=3h
+Slice=upkeep.slice
+Nice=10
+IOSchedulingClass=idle

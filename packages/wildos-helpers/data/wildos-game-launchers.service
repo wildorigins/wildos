@@ -12,6 +12,9 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
+# An update changes the watched folders many times a second. Changes made
+# during the wait are covered by this one run.
+ExecStartPre=/usr/bin/sleep 5
 ExecStart=/usr/libexec/wildos/wildos-game-launchers
 
 # Also once at sign-in, for a launcher installed for everyone from another

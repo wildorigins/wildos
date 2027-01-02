@@ -1,3 +1,10 @@
+wildos-installer (0.1.30) trixie; urgency=medium
+
+  * Change on the last page goes straight to the page you picked, and Continue
+    goes back to the overview. Partitions you planned are kept (D982).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:58:00 +0000
+
 wildos-installer (0.1.29) trixie; urgency=medium
 
   * A damaged USB stick is noticed before anything on the disk changes

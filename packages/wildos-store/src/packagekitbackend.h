@@ -75,6 +75,9 @@ private:
     // Runs next, or fails the job when an installed package is missing
     // something it needs.
     void whenComplete(int job, std::function<void()> next);
+    // Finishes an install that was cut off, then starts the job again. Once
+    // per job: false when that has been tried, and the job fails as it is.
+    bool finishCutOff(int job);
     // retry runs instead of reporting a failure apt had in working out the
     // plan, to try a smaller install.
     void watch(int job, PackageKit::Transaction *transaction, bool removing, std::function<void()> retry = {});
@@ -89,4 +92,6 @@ private:
     bool m_ready = false;
     QHash<int, QPointer<PackageKit::Transaction>> m_running;
     QSet<int> m_cancelSoon;
+    QHash<int, std::function<void()>> m_again;
+    QSet<int> m_finishedCutOff;
 };
