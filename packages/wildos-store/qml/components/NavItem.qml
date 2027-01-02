@@ -128,7 +128,7 @@ T.AbstractButton {
     }
 
     UI.Tooltip {
-        visible: item.hovered && (item.compact || label.truncated)
+        visible: item.compact && item.hovered
         text: item.text
     }
 }

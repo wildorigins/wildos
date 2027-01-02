@@ -1,3 +1,11 @@
+wildos-ui (0.1.152) trixie; urgency=medium
+
+  * Taskbar and Start icons whose drawing is an odd number of pixels wide are
+    drawn a pixel larger or smaller, so they sit exactly in the middle of their
+    button instead of a pixel to the right (#912).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:12:00 +0000
+
 wildos-ui (0.1.151) trixie; urgency=medium
 
   * Right-click menus open at the pointer again instead of in the bottom left

@@ -1,27 +1,3 @@
-wildos-help (0.1.46) trixie; urgency=medium
-
-  * The newest guides.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:15:26 +0000
-
-wildos-help (0.1.45) trixie; urgency=medium
-
-  * The newest guides.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:11:18 +0000
-
-wildos-help (0.1.44) trixie; urgency=medium
-
-  * Help finds adding a source of apps to the Store.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:15:00 +0000
-
-wildos-help (0.1.43) trixie; urgency=medium
-
-  * The newest guides.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:01:07 +0000
-
 wildos-help (0.1.42) trixie; urgency=medium
 
   * What happens when Quad9 can't be reached, and in France.

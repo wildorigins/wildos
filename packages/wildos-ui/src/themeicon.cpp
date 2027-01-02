@@ -870,13 +870,34 @@ QImage ThemeIcon::render(qreal dpr, bool *blank)
     // it is shown and drawn on whole pixels, unscaled. Drawing it a fraction
     // larger or a fraction of a pixel along resampled the finished picture
     // and softened every edge in it.
-    const int side = qMax(1, qRound(full * dpr));
-    const QImage image = renderSquare(icon, side, 1.0, !m_direct.isNull());
-    // Measured on this picture, not taken from the bounds: a small icon often
+    const int wanted = qMax(1, qRound(full * dpr));
+    const QPointF middle(width() * dpr / 2, height() * dpr / 2);
+    // Measured on each picture, not taken from the bounds: a small icon often
     // comes from another file than the large one those were measured on, with
     // its drawing in another place (#912).
-    const QPointF centre = inkCentre(image);
-    painter.drawImage(QPoint(qRound(width() * dpr / 2 - centre.x()), qRound(height() * dpr / 2 - centre.y())), image);
+    //
+    // A drawing 27 pixels wide can't be in the middle of a 48 pixel button,
+    // and was always the same pixel too far to the right. One pixel larger or
+    // smaller, it can. On large icons nobody sees it.
+    QImage image;
+    QPoint at;
+    qreal least = 0;
+    for (const int change : {0, 1, -1}) {
+        if (change != 0 && (least < 0.2 || wanted > 64 || wanted + change < 1)) {
+            break;
+        }
+        const QImage tried = renderSquare(icon, wanted + change, 1.0, !m_direct.isNull());
+        const QPointF corner = middle - inkCentre(tried);
+        const QPoint whole(qRound(corner.x()), qRound(corner.y()));
+        // Up and down matters less, as nothing beside the icon shows it.
+        const qreal off = qAbs(corner.x() - whole.x()) + qAbs(corner.y() - whole.y()) / 2;
+        if (image.isNull() || off < least - 0.1) {
+            image = tried;
+            at = whole;
+            least = off;
+        }
+    }
+    painter.drawImage(at, image);
     *blank = blankBounds || !hasInk(image);
     return frame;
 }

@@ -109,7 +109,7 @@ const QString recentClearedKey = QStringLiteral("updates/recentClearedAt");
 
 // Bump when the snapshot's layout changes; an older file is then ignored.
 constexpr quint32 snapshotMagic = 0x57534331;
-constexpr qint32 snapshotVersion = 5;
+constexpr qint32 snapshotVersion = 4;
 
 QString normalise(const QString &id)
 {
@@ -282,17 +282,6 @@ struct BuildInput {
     const QList<Curated> *curated;
     QSet<QString> hidden;
 };
-
-// Adds an app to the count of each source that has it.
-void countSources(const Record &r, QHash<QString, int> &counts, QHash<QString, int> &only)
-{
-    for (const QString &remote : r.flatRemotes) {
-        ++counts[remote];
-        if (r.flatRemotes.size() == 1 && !r.hasApt) {
-            ++only[remote];
-        }
-    }
-}
 
 // Joins both catalogues and the curated file. Runs on a pool thread; it only
 // reads the pools, which AppStream guards with its own lock.
@@ -469,7 +458,12 @@ CatalogData buildCatalog(const BuildInput &in)
             r.aptIcon = themeIcon(r.curated->icon);
         }
         indexForSearch(r);
-        countSources(r, out.remoteCounts, out.remoteOnly);
+        for (const QString &remote : std::as_const(r.flatRemotes)) {
+            ++out.remoteCounts[remote];
+            if (r.flatRemotes.size() == 1 && !r.hasApt) {
+                ++out.remoteOnly[remote];
+            }
+        }
         if (r.hasApt) {
             ++out.aptCount;
         }
@@ -1220,9 +1214,7 @@ bool Catalog::loadSnapshot()
     QHash<QString, QString> aliases;
     QStringList flatInstalled, aptInstalled;
     qint32 count = 0;
-    SourceTabs tabs;
-    in >> osIn >> flatIn >> sorted >> aliases >> flatInstalled >> aptInstalled >> tabs >> count;
-    QHash<QString, int> counts, only;
+    in >> osIn >> flatIn >> sorted >> aliases >> flatInstalled >> aptInstalled >> count;
     QHash<QString, Record> records;
     records.reserve(count);
     for (qint32 i = 0; i < count && in.status() == QDataStream::Ok; ++i) {
@@ -1231,7 +1223,6 @@ bool Catalog::loadSnapshot()
         in >> r.key >> curatedKey >> r.packages >> r.flatpakId >> r.flatpakRef >> r.flatRemotes >> r.flatRefs >> r.categories >> r.quality >> r.hasApt >> r.hasFlat >> r.aptName
             >> r.flatName >> r.aptSummary >> r.flatSummary >> r.aptIcon >> r.flatIcon >> r.searchName >> r.searchText >> r.shots;
         r.curated = curated.value(curatedKey);
-        countSources(r, counts, only);
         records.insert(r.key, r);
     }
     if (in.status() != QDataStream::Ok) {
@@ -1241,9 +1232,6 @@ bool Catalog::loadSnapshot()
     m_aliases = std::move(aliases);
     m_sorted = std::move(sorted);
     m_categories = categoriesFor(m_records, m_sorted);
-    m_remoteCounts = std::move(counts);
-    m_remoteOnly = std::move(only);
-    m_savedTabs = std::move(tabs);
     // Kept so the first rebuild knows whether Flathub's catalogue is coming.
     m_flatInputs = flatIn;
     Q_UNUSED(osIn)
@@ -1262,12 +1250,10 @@ void Catalog::saveSnapshot()
         QStringList sorted;
         QString osInputs, flatInputs;
         QStringList flatInstalled, aptInstalled;
-        SourceTabs tabs;
     };
     const QSet<QString> flat = m_flatpak->installed();
     const QSet<QString> apt = m_packagekit->installed();
-    Saved saved{m_records, m_aliases, m_sorted, m_osInputs, m_flatInputs, QStringList(flat.begin(), flat.end()), QStringList(apt.begin(), apt.end()),
-                sourceTabs()};
+    Saved saved{m_records, m_aliases, m_sorted, m_osInputs, m_flatInputs, QStringList(flat.begin(), flat.end()), QStringList(apt.begin(), apt.end())};
     QThreadPool::globalInstance()->start([saved = std::move(saved)] {
         const qint64 began = storeClock();
         QByteArray bytes;
@@ -1275,7 +1261,7 @@ void Catalog::saveSnapshot()
         out.setVersion(QDataStream::Qt_6_8);
         out << snapshotMagic << snapshotVersion << catalogLanguage();
         out << saved.osInputs << saved.flatInputs << saved.sorted << saved.aliases << saved.flatInstalled << saved.aptInstalled
-            << saved.tabs << qint32(saved.records.size());
+            << qint32(saved.records.size());
         for (const Record &r : saved.records) {
             out << r.key << (r.curated ? r.curated->key : QString()) << r.packages << r.flatpakId << r.flatpakRef << r.flatRemotes << r.flatRefs
                 << r.categories << r.quality << r.hasApt
@@ -2019,40 +2005,6 @@ QStringList Catalog::category(const QString &id, int limit) const
     const QString list = known ? id : id.startsWith(QLatin1String("game")) ? allGames : allApps;
     const QStringList &all = m_categories[list];
     return limit > 0 ? all.mid(0, limit) : all;
-}
-
-QStringList Catalog::fromSource(const QString &remote) const
-{
-    QStringList out;
-    for (const QString &key : m_sorted) {
-        const Record *r = record(key);
-        if (r && r->flatRemotes.contains(remote)) {
-            out << key;
-        }
-    }
-    return out;
-}
-
-SourceTabs Catalog::sourceTabs() const
-{
-    const FlatpakSources sources = m_flatpak->sources();
-    if (sources.isEmpty()) {
-        return m_savedTabs;
-    }
-    SourceTabs out;
-    for (const FlatpakSource &s : sources) {
-        // The catalogue reads the person's own sources only, and Flathub is
-        // what the rest of the Store shows.
-        if (s.enabled && !s.flathub && !s.system && !s.fromFile && !s.leftover && remoteAppCount(s.name) > 0) {
-            out.append({s.name, s.title.isEmpty() ? s.name : s.title});
-        }
-    }
-    QCollator collator(RegionLocale::collation());
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
-    std::stable_sort(out.begin(), out.end(), [&collator](const auto &a, const auto &b) {
-        return collator.compare(a.second, b.second) < 0;
-    });
-    return out;
 }
 
 QString curatedText(const QString &english)
