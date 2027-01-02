@@ -97,7 +97,9 @@ QString notesLanguage()
 {
     const QStringList languages = QLocale().uiLanguages();
     for (QString code : languages) {
-        code.replace(QLatin1Char('-'), QLatin1Char('_'));
+        // Since 6.12 Qt lists pt-Latn-BR first, which would shorten to pt.
+        static const QRegularExpression script(QStringLiteral("_[A-Z][a-z]{3}(?=_)"));
+        code.replace(QLatin1Char('-'), QLatin1Char('_')).remove(script);
         if (code.startsWith(QLatin1String("en"))) {
             return {};
         }

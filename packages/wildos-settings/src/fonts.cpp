@@ -38,7 +38,9 @@ QStringList wantedLanguages()
     QStringList wanted{QStringLiteral("en")};
     const QStringList ui = QLocale().uiLanguages();
     if (!ui.isEmpty()) {
-        const QString name = ui.constFirst().toLower().replace(QLatin1Char('_'), QLatin1Char('-'));
+        // Since 6.12 Qt lists zh-Hans-CN first; fontconfig knows it as zh-cn.
+        static const QRegularExpression script(QStringLiteral("-[a-z]{4}(?=-)"));
+        const QString name = ui.constFirst().toLower().replace(QLatin1Char('_'), QLatin1Char('-')).remove(script);
         wanted << name << name.section(QLatin1Char('-'), 0, 0);
     }
     wanted.removeDuplicates();

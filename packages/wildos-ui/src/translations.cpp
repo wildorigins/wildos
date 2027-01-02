@@ -14,6 +14,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
+#include <QRegularExpression>
 #include <QSet>
 #include <QTranslator>
 
@@ -32,11 +33,23 @@ QList<QTranslator *> &loaded()
 // English needs none.
 bool asWritten(const QString &language)
 {
-    return language.startsWith(QLatin1String("en")) && language != QLatin1String("en_US") && language != QLatin1String("en-US");
+    return language.startsWith(QLatin1String("en")) && language != QLatin1String("en_US");
 }
 
-void install(QCoreApplication *app, const QStringList &languages)
+// Qt lists pt-Latn-BR ahead of pt-BR since 6.12, and shortening that one
+// found European Portuguese first. No file is named after a script.
+QStringList withoutScripts(QStringList languages)
 {
+    static const QRegularExpression script(QStringLiteral("_[A-Z][a-z]{3}(?=_)"));
+    for (QString &language : languages)
+        language.replace(QLatin1Char('-'), QLatin1Char('_')).remove(script);
+    languages.removeDuplicates();
+    return languages;
+}
+
+void install(QCoreApplication *app, const QStringList &listed)
+{
+    const QStringList languages = withoutScripts(listed);
     for (QTranslator *translator : std::as_const(loaded())) {
         QCoreApplication::removeTranslator(translator);
         delete translator;
@@ -68,8 +81,7 @@ void install(QCoreApplication *app, const QStringList &languages)
     for (const QString &package : std::as_const(order)) {
         // Tries fr_CA, then fr, in the order the languages are listed. The
         // apps are written in English, so one listed there ends the search.
-        for (QString language : languages) {
-            language.replace(QLatin1Char('-'), QLatin1Char('_'));
+        for (const QString &language : languages) {
             if (asWritten(language))
                 break;
             QString file;

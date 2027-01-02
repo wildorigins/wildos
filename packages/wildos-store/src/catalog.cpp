@@ -40,6 +40,7 @@
 #include <QLocale>
 #include <QLoggingCategory>
 #include <QNetworkInformation>
+#include <QRegularExpression>
 #include <QProcess>
 #include <QSaveFile>
 #include <QSettings>
@@ -508,7 +509,9 @@ CatalogData buildCatalog(const BuildInput &in)
 QString catalogLanguage()
 {
     const QStringList languages = QLocale::system().uiLanguages();
-    return languages.isEmpty() ? QLocale::system().name() : QString(languages.first()).replace(QLatin1Char('-'), QLatin1Char('_'));
+    // AppStream's files say pt_BR, where Qt lists pt-Latn-BR first since 6.12.
+    static const QRegularExpression script(QStringLiteral("_[A-Z][a-z]{3}(?=_)"));
+    return languages.isEmpty() ? QLocale::system().name() : QString(languages.first()).replace(QLatin1Char('-'), QLatin1Char('_')).remove(script);
 }
 
 // Every file the Wild OS catalogue is read from, by path, size and time.
