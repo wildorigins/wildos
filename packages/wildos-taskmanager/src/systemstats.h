@@ -89,6 +89,10 @@ private:
         QString uuid;
         QString fsType;
         QString mount;
+        // A whole drive, and where its volumes are open. The other two are
+        // one partition each.
+        bool drive = false;
+        QStringList mounts;
         QString model;
         bool ssd = true;
         bool system = false;
@@ -114,6 +118,8 @@ private:
     void sampleNetwork(double seconds);
     void sampleGpu(double seconds);
     void findDisks();
+    void findDrives(const QHash<QString, QString> &mounts);
+    QByteArray disksNow() const;
     void findNetwork();
     void readHardware();
     void push(QList<double> &history, double value) const;
@@ -162,6 +168,7 @@ private:
     QList<double> m_memHistory;
 
     QList<Disk> m_disks;
+    QByteArray m_disksSeen;
 
     // Network
     QString m_iface;

@@ -353,10 +353,7 @@ PageFlick {
         // The strip runs on to the window's edge, as the board's does.
         Layout.rightMargin: -Metrics.sidePadding
         Layout.preferredHeight: 262
-        // Nor does the strip itself stay, empty, when all of them are gone.
-        property var gone: ({})
-        visible: count > 0 && Object.keys(gone).length < count
-        onModelChanged: gone = ({})
+        visible: count > 0
         orientation: ListView.Horizontal
         spacing: 18
         clip: true
@@ -376,11 +373,6 @@ PageFlick {
             visible: !failed
             // A picture the server no longer has takes no room at all.
             readonly property bool failed: shotImage.status === Image.Error
-            onFailedChanged: {
-                if (failed) {
-                    shots.gone = Object.assign({}, shots.gone, { [index]: true });
-                }
-            }
             hoverEnabled: true
             focusPolicy: Qt.TabFocus
             Accessible.role: Accessible.Button

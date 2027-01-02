@@ -23,6 +23,7 @@
 #include <QThread>
 
 #include <cmath>
+#include <utility>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 #include <unistd.h>
@@ -131,6 +132,50 @@ QHash<QString, QString> udevProperties(const QString &sysName)
         }
     }
     return props;
+}
+
+// Where each block device is open, by its kernel name. Only devices are looked
+// at, so a network drive that has gone away can't hold this up.
+QHash<QString, QString> openVolumes()
+{
+    QHash<QString, QString> out;
+    for (const QByteArray &line : readFile(QStringLiteral("/proc/self/mounts")).split('\n')) {
+        const QList<QByteArray> cols = line.split(' ');
+        if (cols.size() < 2 || !cols.at(0).startsWith("/dev/")) {
+            continue;
+        }
+        QByteArray at = cols.at(1);
+        at.replace("\\040", " ").replace("\\011", "\t").replace("\\012", "\n").replace("\\134", "\\");
+        const QString name = QFileInfo(QString::fromUtf8(cols.at(0))).canonicalFilePath().section(QLatin1Char('/'), -1);
+        if (!name.isEmpty() && !out.contains(name)) {
+            out.insert(name, QString::fromUtf8(at));
+        }
+    }
+    return out;
+}
+
+QStringList blockNames(const QString &path)
+{
+    return QDir(path).entryList(QDir::Dirs | QDir::System | QDir::NoDotAndDotDot);
+}
+
+// A drive a person could hold: not a loop, memory, encrypted or joined-up
+// device, nor the hidden parts some drives list beside themselves.
+bool isDrive(const QString &name)
+{
+    static const QRegularExpression hidden(QStringLiteral("^(sr|fd|nbd)\\d|^mmcblk\\d+(boot|rpmb|gp)|^nvme\\d+c\\d+n"));
+    if (hidden.match(name).hasMatch()) {
+        return false;
+    }
+    // An NVMe drive with more than one path to it is listed as virtual.
+    return name.startsWith(QLatin1String("nvme")) || !QFileInfo(QStringLiteral("/sys/block/") + name).canonicalFilePath().contains(QLatin1String("/devices/virtual/"));
+}
+
+// The drive a partition is on, or the device itself when it isn't divided up.
+QString driveOf(const QString &name)
+{
+    const QString sys = QStringLiteral("/sys/class/block/") + name;
+    return QFileInfo::exists(sys + QStringLiteral("/partition")) ? QFileInfo(sys).canonicalFilePath().section(QLatin1Char('/'), -2, -2) : name;
 }
 
 QList<int> cpuList(const QString &text)
@@ -402,10 +447,9 @@ void SystemStats::findDisks()
     // instead (/dev/mapper/... resolves to its dm-N).
     const QString rootFrom = QString::fromUtf8(QStorageInfo::root().device());
     const QString rootSource = rootFrom.startsWith(QLatin1String("/dev/")) ? QFileInfo(rootFrom).canonicalFilePath().section(QLatin1Char('/'), -1) : QString();
-    QHash<QString, QString> mounts;
-    for (const QStorageInfo &volume : QStorageInfo::mountedVolumes()) {
-        mounts.insert(QString::fromUtf8(volume.device()), volume.rootPath());
-    }
+    const QHash<QString, QString> mounts = openVolumes();
+    const QList<Disk> before = std::exchange(m_disks, {});
+    m_disksSeen = disksNow();
     Disk system;
     Disk windows;
     const auto blocks = QDir(QStringLiteral("/sys/class/block")).entryList(QDir::Dirs | QDir::System | QDir::NoDotAndDotDot);
@@ -417,24 +461,27 @@ void SystemStats::findDisks()
         const QHash<QString, QString> props = udevProperties(name);
         Disk d;
         d.device = name;
-        d.parent = QFileInfo::exists(sys + QStringLiteral("/partition")) ? QFileInfo(sys).canonicalFilePath().section(QLatin1Char('/'), -2, -2) : name;
+        d.parent = driveOf(name);
         d.uuid = props.value(QStringLiteral("ID_FS_UUID"));
         d.fsType = props.value(QStringLiteral("ID_FS_TYPE"));
         d.model = props.value(QStringLiteral("ID_MODEL")).replace(QLatin1Char('_'), QLatin1Char(' '));
         d.size = readLine(sys + QStringLiteral("/size")).toLongLong() * 512;
         d.ssd = readLine(QStringLiteral("/sys/block/") + d.parent + QStringLiteral("/queue/rotational")) != QLatin1String("1");
-        d.mount = mounts.value(QStringLiteral("/dev/") + name);
+        d.mount = mounts.value(name);
         const QString dev = readLine(sys + QStringLiteral("/dev"));
         // A root on LVM or encryption sits on a dm device; its slave is the
         // partition whose activity counts.
         if ((dev == rootDevice || (!rootSource.isEmpty() && name == rootSource)) && system.device.isEmpty()) {
             d.system = true;
             d.mount = QStringLiteral("/");
-            const auto slaves = QDir(sys + QStringLiteral("/slaves")).entryList(QDir::Dirs | QDir::System | QDir::NoDotAndDotDot);
-            if (!slaves.isEmpty()) {
-                const QString inner = slaves.constFirst();
+            // All the way down: LVM inside encryption is two steps.
+            QString inner = name;
+            for (QStringList below; !(below = blockNames(QStringLiteral("/sys/class/block/%1/slaves").arg(inner))).isEmpty();) {
+                inner = below.constFirst();
+            }
+            if (inner != name) {
                 d.device = inner;
-                d.parent = QFileInfo(QStringLiteral("/sys/class/block/") + inner).canonicalFilePath().section(QLatin1Char('/'), -2, -2);
+                d.parent = driveOf(inner);
                 d.ssd = readLine(QStringLiteral("/sys/block/") + d.parent + QStringLiteral("/queue/rotational")) != QLatin1String("1");
                 if (d.model.isEmpty()) {
                     d.model = udevProperties(inner).value(QStringLiteral("ID_MODEL")).replace(QLatin1Char('_'), QLatin1Char(' '));
@@ -466,6 +513,89 @@ void SystemStats::findDisks()
         }
         m_disks << windows;
     }
+    findDrives(mounts);
+    // A drive that was there before keeps its graph.
+    for (Disk &d : m_disks) {
+        for (const Disk &old : before) {
+            if (old.id == d.id && old.device == d.device) {
+                d.ticks = old.ticks;
+                d.readSectors = old.readSectors;
+                d.writeSectors = old.writeSectors;
+                d.active = old.active;
+                d.readRate = old.readRate;
+                d.writeRate = old.writeRate;
+                d.sampled = old.sampled;
+                d.history = old.history;
+            }
+        }
+    }
+}
+
+// Every drive in the PC that the Wild OS and Windows disks are not on.
+void SystemStats::findDrives(const QHash<QString, QString> &mounts)
+{
+    QSet<QString> shown;
+    for (const Disk &d : std::as_const(m_disks)) {
+        shown << d.parent;
+    }
+    for (const QString &name : blockNames(QStringLiteral("/sys/block"))) {
+        const QString sys = QStringLiteral("/sys/block/") + name;
+        Disk d;
+        d.size = readLine(sys + QStringLiteral("/size")).toLongLong() * 512;
+        // A card reader with no card in it has no size.
+        if (d.size <= 0 || shown.contains(name) || !isDrive(name)) {
+            continue;
+        }
+        d.drive = true;
+        d.device = name;
+        d.parent = name;
+        d.id = QStringLiteral("disk-") + name;
+        d.ssd = readLine(sys + QStringLiteral("/queue/rotational")) != QLatin1String("1");
+        d.model = udevProperties(name).value(QStringLiteral("ID_MODEL")).replace(QLatin1Char('_'), QLatin1Char(' '));
+        QStringList volumes{name};
+        for (const QString &part : blockNames(sys)) {
+            if (QFileInfo::exists(sys + QLatin1Char('/') + part + QStringLiteral("/partition"))) {
+                volumes << part;
+            }
+        }
+        // The biggest volume says what the drive is called and how it is
+        // formatted; the rest are mostly start-up and recovery partitions.
+        qint64 biggest = -1;
+        QString label;
+        // Grows as it goes: what is inside an encrypted or LVM volume is a
+        // device of its own.
+        for (int i = 0; i < volumes.size(); ++i) {
+            const QString volume = volumes.at(i);
+            const QString at = QStringLiteral("/sys/class/block/") + volume;
+            for (const QString &inner : blockNames(at + QStringLiteral("/holders"))) {
+                if (!volumes.contains(inner)) {
+                    volumes << inner;
+                }
+            }
+            if (mounts.contains(volume)) {
+                d.mounts << mounts.value(volume);
+            }
+            const QHash<QString, QString> props = udevProperties(volume);
+            const QString type = props.value(QStringLiteral("ID_FS_TYPE"));
+            const qint64 size = readLine(at + QStringLiteral("/size")).toLongLong();
+            if (!type.isEmpty() && size > biggest) {
+                biggest = size;
+                d.fsType = type;
+                label = props.value(QStringLiteral("ID_FS_LABEL_ENC")).replace(QLatin1String("\\x20"), QLatin1String(" "));
+            }
+        }
+        d.mount = d.mounts.value(0);
+        const QString called = !label.isEmpty() && !label.contains(QLatin1Char('\\')) ? label : !d.model.isEmpty() ? d.model : name;
+        d.title = QCoreApplication::translate("SystemStats", "Disk (Wild OS)").replace(QLatin1String("Wild OS"), called);
+        m_disks << d;
+    }
+}
+
+// Changes when a drive is plugged in or taken out, or a volume is opened or
+// closed.
+QByteArray SystemStats::disksNow() const
+{
+    return blockNames(QStringLiteral("/sys/class/block")).join(QLatin1Char(' ')).toUtf8() + readFile(QStringLiteral("/proc/self/mounts"));
 }
 
 void SystemStats::findNetwork()
@@ -654,6 +784,9 @@ void SystemStats::sampleMemory()
 
 void SystemStats::sampleDisks(double seconds)
 {
+    if (disksNow() != m_disksSeen) {
+        findDisks();
+    }
     for (Disk &d : m_disks) {
         if (!d.device.isEmpty()) {
             // Fields 3 and 7 are sectors read and written, 10 the time the
@@ -674,7 +807,17 @@ void SystemStats::sampleDisks(double seconds)
             d.sampled = true;
         }
         const QString mount = d.mount.isEmpty() ? QString() : d.mount;
-        if (!mount.isEmpty()) {
+        if (d.drive) {
+            d.used = d.mounts.isEmpty() ? -1 : 0;
+            d.free = d.used;
+            for (const QString &open : std::as_const(d.mounts)) {
+                const QStorageInfo volume(open);
+                if (volume.isValid()) {
+                    d.used += volume.bytesTotal() - volume.bytesFree();
+                    d.free += volume.bytesAvailable();
+                }
+            }
+        } else if (!mount.isEmpty()) {
             const QStorageInfo volume(mount);
             if (volume.isValid()) {
                 d.size = volume.bytesTotal();

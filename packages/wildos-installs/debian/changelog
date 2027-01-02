@@ -1,10 +1,3 @@
-wildos-installs (0.1.5) trixie; urgency=medium
-
-  * An install the Store tries again after one that was cut off no longer
-    leaves a message without a name saying it couldn't be installed.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:26:00 +0000
-
 wildos-installs (0.1.4) trixie; urgency=medium
 
   * Next in Chinese is the next step, not the next song (#916).
