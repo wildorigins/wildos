@@ -247,7 +247,20 @@ void DnsRoad::tryDirect()
             tryWeb(m_provider);
         }
     };
-    connect(socket, &QSslSocket::encrypted, this, [done] { done(true); });
+    // And as far as an answer: Quad9 opens the connection in places where it
+    // then refuses every lookup (#983). The question is for the root servers'
+    // names, with its length in front as RFC 7858 wants it.
+    connect(socket, &QSslSocket::encrypted, this, [socket] {
+        socket->write(QByteArray::fromHex("0011000001000001000000000000" "0000020001"));
+    });
+    connect(socket, &QSslSocket::readyRead, this, [socket, done] {
+        // Two bytes of length, two of the question's number, then the flags,
+        // whose last four bits are 0 when the lookup worked.
+        const QByteArray said = socket->peek(6);
+        if (said.size() == 6) {
+            done((uchar(said[4]) & 0x80) && (uchar(said[5]) & 0x0f) == 0);
+        }
+    });
     connect(socket, &QSslSocket::errorOccurred, this, [done] { done(false); });
     QTimer::singleShot(directTimeout, socket, [done] { done(false); });
     socket->connectToHostEncrypted(m_server, 853, m_serverName);

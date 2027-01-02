@@ -12059,6 +12059,7 @@ can my isp see the sites i visit
 change dns server
 use my own dns like pihole
 some network blocks secure dns
+quad9 does not work in france
 dns lookups private
 malicious site blocked by dns
 flush dns or set 8.8.8.8
