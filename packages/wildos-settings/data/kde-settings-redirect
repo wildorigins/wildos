@@ -27,13 +27,17 @@ while [ $# -gt 0 ]; do
 done
 # Also a systemsettings:// link (org.wildos.settings-link.desktop), which
 # the on-screen keyboard's Settings item opens.
-page=${page#systemsettings://}
+link=
+case $page in
+    systemsettings:*) link=1; page=${page#systemsettings:}; page=${page#//} ;;
+esac
 # An app that registers shortcuts through the desktop portal (Discord) makes
 # the portal open their page each time the app starts. Nobody asked for it, and
 # Settings has no page for one app's shortcuts, so nothing opens. The keys the
-# app asked for work without it.
-case $page in
-    kcm_keys/?*) exit 0 ;;
+# app asked for work without it. An app the portal has no name for comes as
+# kcm_keys/ with nothing after it (#981).
+case $link$page in
+    kcm_keys/?* | 1kcm_keys/*) exit 0 ;;
 esac
 page=${page%%/*}
 page=${page%.desktop}

@@ -89,6 +89,20 @@ PageScroll {
                     visible: card.hovered && card.modelData.description.length > 0
                 }
 
+                // Not in the background with the rest: the card takes every
+                // click that lands on what is behind it.
+                UI.IconButton {
+                    id: more
+                    visible: card.modelData.isMine
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    width: 24
+                    height: 24
+                    iconName: "more"
+                    tip: qsTr("Options for %1").arg(card.modelData.name)
+                    onClicked: page.openMenu(card.modelData, more, 0, height + 4)
+                }
+
                 background: Item {
                     Rectangle {
                         id: frame
@@ -142,14 +156,11 @@ PageScroll {
                             Accessible.ignored: true
                         }
 
-                        UI.IconButton {
-                            id: more
+                        // Room for the options button below.
+                        Item {
                             visible: card.modelData.isMine
                             Layout.preferredWidth: 24
                             Layout.preferredHeight: 24
-                            iconName: "more"
-                            tip: qsTr("Options for %1").arg(card.modelData.name)
-                            onClicked: page.openMenu(card.modelData, more, 0, height + 4)
                         }
                     }
                 }

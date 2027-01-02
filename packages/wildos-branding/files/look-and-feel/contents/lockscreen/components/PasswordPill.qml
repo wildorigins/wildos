@@ -29,6 +29,12 @@ FocusScope {
     // character is still the first of the password.
     property bool asleep: false
     property bool waking: false
+    // A monitor can take seconds to come on, and people tap Space again until
+    // it does. Those taps aren't the start of a password either (#998).
+    Timer {
+        id: stillWaking
+        interval: 4000
+    }
 
     // The password is readable only while the eye is held.
     readonly property bool revealing: reveal.visible && reveal.pressed
@@ -130,8 +136,9 @@ FocusScope {
             event.accepted = false;
         }
         Keys.onPressed: event => {
-            if (event.key === Qt.Key_Space && (event.isAutoRepeat ? pill.waking : pill.asleep)) {
+            if (event.key === Qt.Key_Space && (event.isAutoRepeat ? pill.waking : pill.asleep || (stillWaking.running && field.text.length === 0))) {
                 pill.waking = true;
+                stillWaking.restart();
                 event.accepted = true;
                 pill.woken();
                 return;

@@ -125,6 +125,7 @@ python3 "$SRC/tools/check-showme.py"
 
 log "Building Wild OS packages"
 cp -r "$SRC/packages/." "$WORK/pkgsrc/"
+python3 "$SRC/tools/american.py" "$WORK/pkgsrc"
 # Artwork has one master copy at the repo root; packages that ship it build
 # their sizes and formats from it.
 rm -rf "$WORK/pkgsrc/wildos-branding/branding"

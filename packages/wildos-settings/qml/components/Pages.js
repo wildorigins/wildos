@@ -384,6 +384,8 @@ const aliases = {
     "personalization": "personalisation",
     "colors": "colours",
     "wallpaper": "background",
+    "transparency": "personalisation",
+    "transparent": "personalisation",
     // Typed as one word: "singleclick", "one-click".
     "singleclick": "mouse",
     "single-click": "mouse",

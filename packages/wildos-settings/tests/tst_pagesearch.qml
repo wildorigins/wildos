@@ -29,6 +29,7 @@ TestCase {
             { tag: "hot corners", page: "multitasking" },
             { tag: "how do i change the wallpaper", page: "background" },
             { tag: "colors", page: "colours" },
+            { tag: "transparency", page: "personalisation" },
             { tag: "bluetoth", page: "bluetooth" },
         ];
     }
