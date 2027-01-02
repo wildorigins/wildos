@@ -128,10 +128,6 @@
             <translation>Esperando a que se cierre un programa</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Instalando actualizaciones. No apagues el PC</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Está tardando más de lo habitual</translation>
         </message>

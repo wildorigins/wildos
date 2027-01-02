@@ -128,10 +128,6 @@
             <translation>Odotetaan ohjelman sulkeutumista</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Asennetaan päivityksiä. Älä sammuta tietokonetta</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Tämä kestää tavallista kauemmin</translation>
         </message>

@@ -128,10 +128,6 @@
             <translation>Đang chờ một chương trình đóng</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Đang cài đặt bản cập nhật. Đừng tắt máy</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Việc này lâu hơn bình thường</translation>
         </message>

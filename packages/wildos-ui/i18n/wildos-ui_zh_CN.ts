@@ -128,10 +128,6 @@
             <translation>正在等待程序关闭</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>正在安装更新，请勿关闭电脑</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>所需时间比平常长</translation>
         </message>

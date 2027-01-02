@@ -128,10 +128,6 @@
             <translation>Várakozás egy program bezárására</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Frissítések telepítése. Ne kapcsolja ki a gépet</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Ez a szokásosnál tovább tart</translation>
         </message>

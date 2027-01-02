@@ -1,5 +1,6 @@
 #pragma once
 
+#include "renamemany.h"
 #include "shortcuts.h"
 
 #include <KIO/AskUserActionInterface>
@@ -14,6 +15,7 @@
 #include <QUrl>
 #include <QVariantMap>
 
+#include <memory>
 #include <optional>
 
 class KCoreDirLister;
@@ -151,6 +153,9 @@ public:
     // extension is kept, as on Windows.
     Q_INVOKABLE QString editableName(const QUrl &url, const QString &fileName, bool isDir) const;
     Q_INVOKABLE void rename(const QUrl &url, const QString &fileName, bool isDir, const QString &typed);
+    // Several at once: typed while edited was open in the editor, and given
+    // to every one of urls with a number after it.
+    Q_INVOKABLE void renameMany(const QList<QUrl> &urls, const QUrl &edited, const QString &fileName, bool isDir, const QString &typed);
     Q_INVOKABLE void newFolder(const QUrl &folder);
     // The New menu: Folder, Shortcut and the document types that have an
     // app to open them (see newitems.cpp).
@@ -304,6 +309,15 @@ private:
         // Bin, so Redo can put it back.
         QList<QPair<QUrl, QUrl>> binned;
     };
+    // Looks in each folder for the names there before giving out numbers.
+    struct RenameRequest;
+    void listForRename(const std::shared_ptr<RenameRequest> &request);
+    // One after another; done gets those that went through.
+    struct RenameRun;
+    using Renamed = std::function<void(const RenameMany::Renames &)>;
+    void runRenames(const RenameMany::Renames &renames, const Renamed &done);
+    void nextRename(const std::shared_ptr<RenameRun> &run);
+    void showRenamed(const RenameMany::Renames &renames);
     using Binned = std::function<void(const QList<QPair<QUrl, QUrl>> &)>;
     // A new action (fresh) clears what Redo could do; Redo itself does not.
     void remember(UndoStep::Kind kind, const QList<QPair<QUrl, QUrl>> &items, bool fresh = true);

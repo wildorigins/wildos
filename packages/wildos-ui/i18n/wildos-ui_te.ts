@@ -128,10 +128,6 @@
             <translation>ఒక ప్రోగ్రామ్ మూసుకోవడం కోసం వేచి ఉంది</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>అప్‌డేట్‌లు ఇన్‌స్టాల్ అవుతున్నాయి. PCని ఆన్‌లో ఉంచండి</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>దీనికి సాధారణం కంటే ఎక్కువ సమయం పడుతోంది</translation>
         </message>

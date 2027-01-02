@@ -128,10 +128,6 @@
             <translation>Programmi sulgumise ootel</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Uuenduste paigaldamine. Ära lülita arvutit välja</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>See võtab tavalisest kauem aega</translation>
         </message>

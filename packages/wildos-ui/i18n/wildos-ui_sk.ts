@@ -128,10 +128,6 @@
             <translation>Čaká sa na zatvorenie programu</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Inštalujú sa aktualizácie. Nevypínajte počítač</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Trvá to dlhšie ako zvyčajne</translation>
         </message>

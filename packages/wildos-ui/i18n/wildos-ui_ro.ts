@@ -128,10 +128,6 @@
             <translation>Se așteaptă închiderea unui program</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Se instalează actualizări. Nu opriți PC-ul</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Durează mai mult decât de obicei</translation>
         </message>
