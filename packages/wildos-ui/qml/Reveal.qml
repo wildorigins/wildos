@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Window
 
 // The arrival of a page, a view or a pop-up: it fades in while a spring
 // brings it the last few pixels into place. Set it as the item's transform so the slide
@@ -52,8 +53,11 @@ Translate {
     }
 
     property int side: 1
-    x: dx * side * (1 - travel.value)
-    y: dy * side * (1 - travel.value)
+    // Whole screen pixels only: letters are drawn on the screen's own pixels,
+    // so between two of them each word jumps on its own (#1011).
+    readonly property real dpr: item && item.Screen.devicePixelRatio > 0 ? item.Screen.devicePixelRatio : 1
+    x: Math.round(dx * side * (1 - travel.value) * dpr) / dpr
+    y: Math.round(dy * side * (1 - travel.value) * dpr) / dpr
 
     readonly property Spring travel: Spring {
         motion: reveal.motion

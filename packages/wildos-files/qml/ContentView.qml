@@ -73,6 +73,8 @@ FocusScope {
         // selection of its own instead of the folder's (#135). Every key goes
         // to FilesView.handleKey.
         keyNavigationEnabled: false
+        // As in DetailsView: no highlight of the list's own (#1010).
+        currentIndex: -1
         x: 14
         y: 8
         width: parent.width - 28

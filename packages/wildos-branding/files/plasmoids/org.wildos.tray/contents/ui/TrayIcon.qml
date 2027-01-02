@@ -156,6 +156,7 @@ MouseArea {
     UI.BarIcon {
         id: appIcon
         iconSize: icon.iconSize
+        ink: icon.tokens.iconInk
         fallback: ""
         source: {
             if (icon.model.status === PlasmaCore.Types.NeedsAttentionStatus) {
@@ -174,6 +175,7 @@ MouseArea {
     // then a plain app icon, rather than leave a blank space.
     UI.BarIcon {
         iconSize: icon.iconSize
+        ink: icon.tokens.iconInk
         visible: !appIcon.valid
         source: icon.model.IconName || ""
         fallback: "application-x-executable"

@@ -1,3 +1,12 @@
+wildos-branding (0.1.409) trixie; urgency=medium
+
+  * One-colour icons beside the clock follow the taskbar's colours, not the
+    apps' (#1008).
+  * Message boxes of GTK apps keep their shape when another window is in front,
+    have space between their buttons and round corners (#1012).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:52:45 +0000
+
 wildos-branding (0.1.408) trixie; urgency=medium
 
   * Clear all closes the notifications up smoothly to the end on fast

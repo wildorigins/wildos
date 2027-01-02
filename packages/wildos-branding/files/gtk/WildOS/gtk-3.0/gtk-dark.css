@@ -811,8 +811,12 @@ colorswatch#add-color-button { color: @theme_fg_color_breeze; background-color: 
 
 messagedialog .titlebar { min-height: 20px; border-style: none; background-color: transparent; box-shadow: none; }
 messagedialog .dialog-action-area button { min-height: 20px; padding: 7px 14px; }
-messagedialog.csd .dialog-action-area button { border-radius: 8px; }
+/* GTK lays these out as one linked group with nothing between them. */
+messagedialog .dialog-action-area > button { margin: 0 4px; border-style: solid; }
+messagedialog.csd .dialog-action-area > button { border-radius: 8px; }
 dialog .dialog-action-box, messagedialog .dialog-action-box { margin: 0; padding: 16px; border-top: none; background-color: @wos_card; }
+messagedialog .dialog-action-box { padding: 16px 12px; }
+.csd .dialog-action-box { border-radius: 0 0 14px 14px; }
 messagedialog .message-area, window.dialog.message .message-area { padding: 24px 24px 16px; }
 messagedialog .titlebar label.title { font-weight: 600; }
 
@@ -911,8 +915,9 @@ window:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-r
 
 /* Client-side windows: 14px corners, the 1px glass edge and the window shadow */
 
-window.csd, window.solid-csd { border-radius: 14px; }
-window.csd > .titlebar, window.csd > headerbar { border-radius: 14px 14px 0 0; }
+window.csd, window.solid-csd, dialog.csd, messagedialog.csd, assistant.csd { border-radius: 14px; }
+window.csd > .titlebar, window.csd > headerbar, dialog.csd > .titlebar, dialog.csd > headerbar,
+messagedialog.csd > .titlebar, assistant.csd > .titlebar, assistant.csd > headerbar { border-radius: 14px 14px 0 0; }
 
 decoration {
   border-radius: 14px;
@@ -920,7 +925,10 @@ decoration {
   margin: 10px;
 }
 
-decoration:backdrop { box-shadow: 0 4px 16px alpha(@wos_shadow, 0.6), 0 0 0 1px @wos_window_edge; }
+/* GTK measures the window by how far its shadow reaches, so the clear one is
+   as big as the focused one. Without it the window changed size each time it
+   lost the focus and its contents ran into each other (#1012). */
+decoration:backdrop { box-shadow: 0 4px 16px alpha(@wos_shadow, 0.6), 0 8px 28px transparent, 0 0 0 1px @wos_window_edge; }
 
 window.maximized, window.fullscreen, window.tiled, window.tiled-top, window.tiled-left, window.tiled-right, window.tiled-bottom,
 window.maximized > .titlebar, window.fullscreen > .titlebar, window.tiled > .titlebar,

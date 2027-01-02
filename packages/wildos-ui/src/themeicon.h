@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QIcon>
 #include <QImage>
 #include <QMutex>
@@ -37,6 +38,9 @@ class ThemeIcon : public QQuickItem
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged)
     Q_PROPERTY(QString fallback READ fallback WRITE setFallback NOTIFY nameChanged)
     Q_PROPERTY(QVariant source READ source WRITE setSource NOTIFY nameChanged)
+    // The colour a one-colour icon is drawn in, for a surface whose colours are
+    // not the app's own: a dark taskbar among light apps.
+    Q_PROPERTY(QColor ink READ ink WRITE setInk NOTIFY inkChanged)
     Q_PROPERTY(bool valid READ valid NOTIFY nameChanged)
     Q_PROPERTY(bool trim READ trim WRITE setTrim NOTIFY trimChanged)
     Q_PROPERTY(qreal contentScale READ contentScale WRITE setContentScale NOTIFY trimChanged)
@@ -50,6 +54,8 @@ public:
     void setFallback(const QString &fallback);
     QVariant source() const { return m_source; }
     void setSource(const QVariant &source);
+    QColor ink() const { return m_ink; }
+    void setInk(const QColor &ink);
     bool valid() const { return !m_icon.isNull(); }
     bool trim() const { return m_trim; }
     void setTrim(bool trim);
@@ -70,6 +76,7 @@ protected:
 Q_SIGNALS:
     void nameChanged();
     void trimChanged();
+    void inkChanged();
 
 private:
     void resolve();
@@ -81,6 +88,7 @@ private:
     bool onScreen() const;
     QString directFile() const;
     QImage render(qreal dpr, bool *blank);
+    void takeInk(QImage *frame) const;
     // The icon as last read from its file directly, once the loader's own
     // read came back blank.
     const QIcon &shown() const { return m_direct.isNull() ? m_icon : m_direct; }
@@ -91,6 +99,7 @@ private:
     QIcon m_icon;
     QIcon m_direct;
     QString m_key;
+    QColor m_ink;
     bool m_trim = false;
     qreal m_contentScale = 1.0;
     bool m_blank = false;

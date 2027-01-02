@@ -166,6 +166,12 @@ UI.AppWindow {
         enabled: win.folder.canGoForward && !win.collapsed
         onActivated: win.folder.forward()
     }
+    TapHandler {
+        acceptedButtons: Qt.BackButton | Qt.ForwardButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
+        enabled: !win.collapsed
+        onTapped: (point, button) => button === Qt.BackButton ? win.folder.back() : win.folder.forward()
+    }
     Shortcut {
         sequence: "Alt+Up"
         enabled: win.folder.canGoUp && !win.collapsed

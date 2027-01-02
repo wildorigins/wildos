@@ -1,3 +1,9 @@
+wildos-files (0.1.130) trixie; urgency=medium
+
+  * Files no longer closes by itself while a folder is shown as a list (#1010).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:52:45 +0000
+
 wildos-files (0.1.129) trixie; urgency=medium
 
   * Searching the whole system disk no longer freezes Files (#1005). The

@@ -755,6 +755,16 @@ void ThemeIcon::itemChange(ItemChange change, const ItemChangeData &data)
     QQuickItem::itemChange(change, data);
 }
 
+void ThemeIcon::setInk(const QColor &ink)
+{
+    if (m_ink == ink) {
+        return;
+    }
+    m_ink = ink;
+    Q_EMIT inkChanged();
+    refresh();
+}
+
 void ThemeIcon::refresh()
 {
     m_aheadSize = QSizeF();
@@ -820,6 +830,47 @@ void ThemeIcon::updatePolish()
     afterPaint(blank);
 }
 
+// The icon loader draws one-colour icons in the app's text colour, which on a
+// taskbar of the other kind can't be seen (#1008). An icon that came out in
+// that colour alone, or is a symbolic one in any single colour, takes the ink.
+void ThemeIcon::takeInk(QImage *frame) const
+{
+    if (!m_ink.isValid() || frame->isNull()) {
+        return;
+    }
+    const auto near = [](QRgb a, QRgb b) {
+        return qAbs(qRed(a) - qRed(b)) <= 12 && qAbs(qGreen(a) - qGreen(b)) <= 12 && qAbs(qBlue(a) - qBlue(b)) <= 12;
+    };
+    const QImage argb = frame->convertToFormat(QImage::Format_ARGB32);
+    const bool symbolic = m_icon.name().endsWith(QLatin1String("-symbolic")) || m_key.endsWith(QLatin1String("-symbolic")) || m_icon.isMask();
+    QRgb only = QGuiApplication::palette().color(QPalette::WindowText).rgb();
+    bool found = !symbolic;
+    bool any = false;
+    for (int y = 0; y < argb.height(); ++y) {
+        const QRgb *line = reinterpret_cast<const QRgb *>(argb.constScanLine(y));
+        for (int x = 0; x < argb.width(); ++x) {
+            // The colour of a nearly clear pixel is mostly rounding.
+            if (qAlpha(line[x]) < 128) {
+                continue;
+            }
+            if (!found) {
+                only = line[x];
+                found = true;
+            }
+            if (!near(line[x], only)) {
+                return;
+            }
+            any = true;
+        }
+    }
+    if (!any) {
+        return;
+    }
+    QPainter painter(frame);
+    painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+    painter.fillRect(frame->rect(), m_ink);
+}
+
 // The whole item, in device pixels, drawn here on the GUI thread.
 QImage ThemeIcon::render(qreal dpr, bool *blank)
 {
@@ -851,6 +902,8 @@ QImage ThemeIcon::render(qreal dpr, bool *blank)
         QPixmap device = pixmap;
         device.setDevicePixelRatio(1.0);
         painter.drawPixmap(QPoint(qRound((frame.width() - device.width()) / 2.0), qRound((frame.height() - device.height()) / 2.0)), device);
+        painter.end();
+        takeInk(&frame);
         *blank = !hasInk(device.toImage());
         return frame;
     }
@@ -898,6 +951,8 @@ QImage ThemeIcon::render(qreal dpr, bool *blank)
         }
     }
     painter.drawImage(at, image);
+    painter.end();
+    takeInk(&frame);
     *blank = blankBounds || !hasInk(image);
     return frame;
 }

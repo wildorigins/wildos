@@ -1,3 +1,10 @@
+wildos-ui (0.1.157) trixie; urgency=medium
+
+  * Names no longer shake while a list scrolls with the mouse wheel, or as a
+    page opens (#1011).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:52:45 +0000
+
 wildos-ui (0.1.156) trixie; urgency=medium
 
   * Dialogs fit small windows and large text: long ones scroll, and buttons

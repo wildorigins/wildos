@@ -13,6 +13,7 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QTest>
+#include <QTimer>
 #include <QWheelEvent>
 
 namespace
@@ -242,6 +243,33 @@ private Q_SLOTS:
 
     // A quick flick goes on after the fingers lift, whatever is drawn over
     // the page (Settings' navigation, a window's resize grips).
+    // Between two screen pixels each word is rounded by itself and the text
+    // shakes (#1011).
+    void wheelMovesWholePixels()
+    {
+        const qreal dpr = window->effectiveDevicePixelRatio();
+        int moves = 0;
+        int between = 0;
+        QTimer look;
+        look.setInterval(1);
+        qreal last = flick->property("contentY").toReal();
+        connect(&look, &QTimer::timeout, this, [&] {
+            const qreal y = flick->property("contentY").toReal();
+            if (y != last) {
+                ++moves;
+                between += std::abs(y * dpr - std::round(y * dpr)) > 0.001;
+                last = y;
+            }
+        });
+        look.start();
+        QCoreApplication::postEvent(window, new QWheelEvent(where, window->mapToGlobal(where), QPoint(), QPoint(0, -120),
+                                                            Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false));
+        frames(400);
+        QVERIFY(moves > 5);
+        QCOMPARE(between, 0);
+        QVERIFY(last > 90);
+    }
+
     void glidesOn_data()
     {
         QTest::addColumn<bool>("covered");

@@ -339,6 +339,9 @@ FocusScope {
         // selection of its own instead of the folder's (#135). Every key goes
         // to FilesView.handleKey.
         keyNavigationEnabled: false
+        // The folder keeps the current item. A row of the list's own made Qt
+        // Quick animate a highlight nobody sees, and it crashed in that (#1010).
+        currentIndex: -1
         x: 14
         y: details.home ? 0 : fixedHeader.y + fixedHeader.height + 2
         width: parent.width - 28

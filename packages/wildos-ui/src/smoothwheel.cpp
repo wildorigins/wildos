@@ -30,7 +30,6 @@
 #include <QMetaMethod>
 #include <QPointer>
 #include <QPointF>
-#include <QPropertyAnimation>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QStyleHints>
@@ -107,6 +106,17 @@ bool verticalRange(QQuickItem *flickable, qreal *top, qreal *bottom)
     *bottom = flickable->property("originY").toReal() + contentHeight + flickable->property("bottomMargin").toReal() - height;
     // Flickable.HorizontalFlick only.
     return *bottom > *top && flickable->property("flickableDirection").toInt() != 1;
+}
+
+// Moves the list by whole screen pixels. Letters are drawn on the screen's own
+// pixels, so at a part of one each word is rounded by itself and the text
+// shakes against the icons beside it (#1011). Either end is kept as it is:
+// a list has to get all the way there.
+void moveTo(QQuickItem *flickable, qreal y, qreal top, qreal bottom)
+{
+    const qreal dpr = flickable->window() ? flickable->window()->effectiveDevicePixelRatio() : 1.0;
+    const qreal whole = std::round(y * dpr) / dpr;
+    flickable->setProperty("contentY", y <= top || y >= bottom ? y : std::clamp(whole, top, bottom));
 }
 
 class SmoothWheel : public QObject
@@ -202,7 +212,7 @@ private:
             }
             const qreal wanted = start + speed * tau * (1.0 - std::exp(-t / tau));
             const qreal y = std::clamp(wanted, low, std::max(low, high));
-            target->setProperty("contentY", y);
+            moveTo(target, y, low, std::max(low, high));
             // At the end it stops there, with no bounce past it.
             if (y != wanted) {
                 animation->stop();
@@ -345,7 +355,7 @@ private:
         if (!verticalRange(flickable, &top, &bottom)) {
             return false;
         }
-        QPointer<QPropertyAnimation> &animation = m_animations[flickable];
+        QPointer<QVariantAnimation> &animation = m_animations[flickable];
         const qreal now = flickable->property("contentY").toReal();
         const bool running = animation && animation->state() == QAbstractAnimation::Running;
         const qreal from = running ? m_targets.value(flickable, now) : now;
@@ -355,11 +365,18 @@ private:
         const qreal target = std::clamp(from + step, top, bottom);
         m_targets[flickable] = target;
         if (!animation) {
-            animation = new QPropertyAnimation(flickable, "contentY", flickable);
+            animation = new QVariantAnimation(flickable);
             // Style.easeOut, cubic-bezier(.22, 1, .3, 1).
             QEasingCurve curve(QEasingCurve::BezierSpline);
             curve.addCubicBezierSegment(QPointF(0.22, 1.0), QPointF(0.3, 1.0), QPointF(1.0, 1.0));
             animation->setEasingCurve(curve);
+            connect(animation, &QVariantAnimation::valueChanged, flickable, [flickable](const QVariant &value) {
+                qreal low = 0;
+                qreal high = 0;
+                if (verticalRange(flickable, &low, &high)) {
+                    moveTo(flickable, value.toReal(), low, high);
+                }
+            });
             connect(flickable, &QObject::destroyed, this, [this, flickable] {
                 m_animations.remove(flickable);
                 m_targets.remove(flickable);
@@ -373,7 +390,7 @@ private:
         return true;
     }
 
-    QHash<QObject *, QPointer<QPropertyAnimation>> m_animations;
+    QHash<QObject *, QPointer<QVariantAnimation>> m_animations;
     QHash<QObject *, qreal> m_targets;
     QPointer<QVariantAnimation> m_glide;
     QList<QPointer<QQuickItem>> m_lists;
