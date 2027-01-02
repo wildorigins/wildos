@@ -57,6 +57,8 @@ SKIP = "/run/wildos-updates-skip"
 # Settings say, is then for the update after all.
 SKIP_SECONDS = 30 * 60
 MOST_TRIES = 2
+# Written by wildos-recovery's restore-points for the update gone back from.
+HOLD_BACK = "/etc/apt/preferences.d/wildos-hold-back"
 # A PC that runs out half way has an install cut off.
 LOW_BATTERY = 25
 
@@ -264,8 +266,22 @@ def newer(new, old):
     return old is None or subprocess.run(["dpkg", "--compare-versions", new, "gt", old]).returncode == 0
 
 
+def went_back(record):
+    """Whether the PC went back to a restore point made while this waited. The
+    record comes back with the system, but the kept files went once they were
+    installed. Someone who chose not to have the update again left a hold."""
+    if any(not os.path.exists(os.path.join(STORE, name)) for name in record["files"]):
+        return True
+    try:
+        return os.stat(HOLD_BACK).st_mtime > record["time"]
+    except OSError:
+        return False
+
+
 def still_wanted(record):
     """The files an install since then has not overtaken."""
+    if went_back(record):
+        return []
     have = installed()
     files = []
     for name in record["files"]:
@@ -375,7 +391,7 @@ def install():
             had = installed()
             asked = {name.split(":")[0] for name in record["asked"]}
             auto = set(subprocess.run(["apt-mark", "showauto"], capture_output=True, text=True).stdout.split())
-            done = apt_get(*OFFLINE, *lock_wait(120), "install", *files, env=quiet, stdout=log, stderr=subprocess.STDOUT)
+            done = apt_get(*OFFLINE, *lock_wait(600), "install", *files, env=quiet, stdout=log, stderr=subprocess.STDOUT)
             back = sorted(name for name in record["packages"] if name in auto or (name not in had and name not in asked))
             if back:
                 subprocess.run(["apt-mark", "auto", *back], stdout=log, stderr=subprocess.STDOUT)

@@ -24,7 +24,7 @@ class Kept(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.dir = folder.name
-        for name in ('RECORD', 'STORE', 'PREPARED', 'LIVE', 'REBOOT_REQUIRED', 'LAST_INSTALL', 'LOG', 'SKIP'):
+        for name in ('RECORD', 'STORE', 'PREPARED', 'LIVE', 'REBOOT_REQUIRED', 'LAST_INSTALL', 'LOG', 'SKIP', 'HOLD_BACK'):
             self.patch(name, os.path.join(self.dir, name))
         self.patch('battery_low', lambda: False)
         self.patch('going_down', lambda: True)
@@ -56,7 +56,9 @@ class Kept(unittest.TestCase):
         return mock.Mock(returncode=0 if '-s' in arguments else self.code, stdout=self.plan, stderr='')
 
     def keep(self, **more):
-        uar.write_record({'asked': ['demo'], 'files': ['demo_2_all.deb'], 'packages': {'demo': '2'}, 'remove': [], 'tries': 0, **more})
+        os.makedirs(uar.STORE, exist_ok=True)
+        open(os.path.join(uar.STORE, 'demo_2_all.deb'), 'w').close()
+        uar.write_record({'asked': ['demo'], 'files': ['demo_2_all.deb'], 'packages': {'demo': '2'}, 'remove': [], 'time': 1000, 'tries': 0, **more})
 
     def installs(self):
         return [a for a in self.apt if '-s' not in a]
@@ -114,6 +116,25 @@ class Kept(unittest.TestCase):
         self.patch('installed', lambda: {'demo': '3'})
         uar.install()
         self.assertEqual(self.apt, [])
+        self.assertFalse(os.path.exists(uar.RECORD))
+
+    def test_going_back_to_a_restore_point_drops_it(self):
+        self.keep()
+        record = json.load(open(uar.RECORD))
+        # The kept files are not part of a restore point, the record is.
+        os.rename(os.path.join(uar.STORE, record['files'][0]), os.path.join(self.dir, 'gone'))
+        uar.waiting()
+        self.assertFalse(os.path.exists(uar.RECORD))
+        self.assertFalse(os.path.exists(uar.REBOOT_REQUIRED))
+        self.assertFalse(os.path.exists(uar.LIVE))
+
+    def test_gone_back_from_and_held(self):
+        self.keep()
+        open(uar.HOLD_BACK, 'w').close()
+        os.utime(uar.HOLD_BACK, (1, 1))
+        self.assertTrue(uar.still_wanted(json.load(open(uar.RECORD))))
+        os.utime(uar.HOLD_BACK)
+        uar.install()
         self.assertFalse(os.path.exists(uar.RECORD))
 
     def test_two_failures_go_back_to_installing_live(self):
