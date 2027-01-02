@@ -23,6 +23,11 @@ PageScroll {
         return mouse !== null && mouse[key] === true;
     }
 
+    DeviceBatteries {
+        Layout.fillWidth: true
+        types: ["Mouse", "KeyboardMouse"]
+    }
+
     UI.Card {
         Layout.fillWidth: true
 

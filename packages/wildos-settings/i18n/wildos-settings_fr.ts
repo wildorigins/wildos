@@ -4455,6 +4455,17 @@
         </message>
     </context>
     <context>
+        <name>DeviceBatteries</name>
+        <message>
+            <source>Battery %1%, charging</source>
+            <translation>Batterie à %1 %, en charge</translation>
+        </message>
+        <message>
+            <source>Battery %1%</source>
+            <translation>Batterie à %1 %</translation>
+        </message>
+    </context>
+    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5136,6 +5147,10 @@
         <message>
             <source>Check again</source>
             <translation>Vérifier à nouveau</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batterie</translation>
         </message>
         <message>
             <source>Needs attention</source>
