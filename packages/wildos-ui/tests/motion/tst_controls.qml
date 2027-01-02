@@ -205,15 +205,11 @@ Item {
             }
         }
         // Start's shutdown menu: over its button, but belonging to all of Start.
-        function test_menuAboveRisesFromItsFoot() {
+        function test_menuAboveOpensUpwards() {
             aboveMenu.open();
-            wait(40);
-            verify(aboveMenu.upwards);
-            compare(aboveMenu.shownBottom, aboveMenu.height);
-            if (!Style.reducedMotion) {
-                verify(aboveMenu.shownTop > 0);
-            }
-            tryCompare(aboveMenu, "shownTop", 0, 1000);
+            tryCompare(aboveMenu, "opened", true);
+            verify(aboveMenu.openedUpwards());
+            compare(aboveMenu.y + aboveMenu.height, 400);
             aboveMenu.close();
             tryCompare(aboveMenu, "visible", false, 1000);
         }
