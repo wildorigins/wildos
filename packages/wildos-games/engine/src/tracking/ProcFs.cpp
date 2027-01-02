@@ -94,14 +94,17 @@ QVector<ProcessSnapshot> listProcesses(bool includeScopes) {
                              .parentPid = parentPid};
     // Wine programs keep their prefix even without scopes: it is what tells one
     // launcher's games apart when they all run under the same loader.
-    if (includeScopes || isWindowsProgram(arguments.first())) {
+    const bool scopes = includeScopes || isWindowsProgram(arguments.first());
+    // A Flatpak's programs have names and paths of their sandbox's own, and only its id says
+    // which game they are. Every sandbox has this file at its root.
+    if (scopes || QFile::exists(base + QStringLiteral("/root/.flatpak-info"))) {
       QFile environment(base + QStringLiteral("/environ"));
       if (environment.open(QIODevice::ReadOnly)) {
         // Retain only these two scope identifiers. Never log or expose the environment.
         for (const QByteArray& field : environment.read(1024 * 1024).split('\0')) {
-          if (field.startsWith("WINEPREFIX=")) snapshot.winePrefix = QString::fromLocal8Bit(field.mid(11));
+          if (scopes && field.startsWith("WINEPREFIX=")) snapshot.winePrefix = QString::fromLocal8Bit(field.mid(11));
           if (field.startsWith("FLATPAK_ID=")) snapshot.flatpakAppId = QString::fromLocal8Bit(field.mid(11));
-          if (field.startsWith("SteamAppId="))
+          if (scopes && field.startsWith("SteamAppId="))
             snapshot.steamAppId = QString::fromLocal8Bit(field.mid(11));
         }
       }

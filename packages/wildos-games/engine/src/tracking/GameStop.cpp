@@ -401,6 +401,18 @@ Plan plan(const GameIdentity& game, const QVector<ProcessSnapshot>& processes,
     }
     prefixes.append(cleaned);
   }
+  // 3. A Flatpak app added by hand is one game's own, so its name inside the sandbox is the
+  //    identity. What Games started is only Flatpak's wrapper, and is unknown once Games has
+  //    been closed and opened again.
+  if (game.source == QLatin1String("Manual") && game.flatpak && !game.flatpakAppId.isEmpty()) {
+    for (const ProcessSnapshot& process : processes) {
+      if (process.flatpakAppId == game.flatpakAppId && !isProtected(process)) {
+        addProcessTarget(process, Confidence::Exact,
+                         QStringLiteral("Running in this game's Flatpak (%1).").arg(game.flatpakAppId));
+      }
+    }
+  }
+
   // 4. Emulator sessions: the profile data that already drives playtime
   //    tracking names the process, and the content path names the game.
   if (!game.emulator.isEmpty() || !game.gamePaths.isEmpty()) {

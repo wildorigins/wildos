@@ -499,6 +499,13 @@ private Q_SLOTS:
         process.exePath = QStringLiteral("/app/bin/game");
         process.flatpakAppId = QStringLiteral("net.game.Kart");
         QCOMPARE(LauncherInstalls::matchProcesses({process}, {record}).size(), 1);
+        ProcessSnapshot other = process;
+        other.pid = 7002;
+        other.flatpakAppId = QStringLiteral("org.game.Chess");
+        const GameStop::Plan plan = GameStop::plan(GameStopService::identityFor(game), {process, other}, {}, {});
+        QCOMPARE(plan.targets.size(), 1);
+        QCOMPARE(plan.targets.first().kind, GameStop::TargetKind::FlatpakApp);
+        QCOMPARE(plan.targets.first().appId, QStringLiteral("net.game.Kart"));
         process.flatpakAppId = QStringLiteral("org.game.Chess");
         QVERIFY(LauncherInstalls::matchProcesses({process}, {record}).isEmpty());
     }
