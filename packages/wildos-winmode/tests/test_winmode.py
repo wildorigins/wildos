@@ -95,8 +95,9 @@ class Lifecycle(unittest.TestCase):
         gb = 1024 ** 3
         self.assertIsNone(life.reconsider_paused("automatic", False, 4 * gb, 16 * gb, paused_seconds=long - 1))
         self.assertEqual(life.reconsider_paused("automatic", False, 4 * gb, 16 * gb, paused_seconds=long), lifecycle.SAVE)
-        # Memory aplenty: a long break still comes back from memory.
-        self.assertIsNone(life.reconsider_paused("automatic", False, 40 * gb, 64 * gb, paused_seconds=long * 10))
+        # With memory aplenty too: Settings says 15 minutes, without an if.
+        self.assertIsNone(life.reconsider_paused("automatic", False, 40 * gb, 64 * gb, paused_seconds=long - 1))
+        self.assertEqual(life.reconsider_paused("automatic", False, 40 * gb, 64 * gb, paused_seconds=long), lifecycle.SAVE)
         self.assertIsNone(life.reconsider_paused("automatic", False, 8, 16, paused_seconds=None))
         self.assertIsNone(life.reconsider_paused("keep", False, 8, 16, paused_seconds=long * 10))
         life.update(1, vm_state="running")

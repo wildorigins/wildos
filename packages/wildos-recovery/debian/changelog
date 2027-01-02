@@ -1,3 +1,10 @@
+wildos-recovery (0.1.30) trixie; urgency=medium
+
+  * After going back to a restore point, or a reset, Start lists the apps
+    that are really there.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:50:00 +0000
+
 wildos-recovery (0.1.29) trixie; urgency=medium
 
   * Next in Chinese is the next step, not the next song (#916).

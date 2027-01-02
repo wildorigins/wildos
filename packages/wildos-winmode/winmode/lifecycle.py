@@ -38,14 +38,15 @@ SHUTDOWN_AFTER = 5 * 60
 MEMORY_FREE_SHARE = 0.10
 MEMORY_FREE_MIN = 1536 * 1024 * 1024
 # Plenty: enough above that floor that keeping Windows whole costs the
-# desktop nothing (system.set_trim keeps Windows' file cache then, and a
-# long pause is not ended by a save).
+# desktop nothing (system.set_trim keeps Windows' file cache then).
 MEMORY_PLENTY_MARGIN = 3 * 1024 * 1024 * 1024
 
 # How long Automatic keeps a paused guest in memory before saving it to
-# disk, unless the host has memory aplenty. Measured: a trimmed Windows saves in under 3 s and is back to Remote
-# Desktop answering in about 5 s, against under 1 s from paused, while
-# paused it holds about 2 GB of Wild OS's memory.
+# disk, however much memory the host has: Settings and setup both promise it.
+# Someone with memory to spare can choose "Keep ready in memory". Measured: a
+# trimmed Windows saves in under 3 s and is back to Remote Desktop answering
+# in about 5 s, against under 1 s from paused, while paused it holds about
+# 2 GB of Wild OS's memory, or more when it kept its file cache.
 SAVE_AFTER_PAUSED = 15 * 60
 
 
@@ -176,7 +177,6 @@ class Lifecycle:
             return None
         if idle_action(policy, on_battery, mem_available, mem_total, mem_pressure) == SAVE:
             return SAVE
-        if (paused_seconds is not None and paused_seconds >= SAVE_AFTER_PAUSED
-                and not memory_plenty(mem_available, mem_total)):
+        if paused_seconds is not None and paused_seconds >= SAVE_AFTER_PAUSED:
             return SAVE
         return None

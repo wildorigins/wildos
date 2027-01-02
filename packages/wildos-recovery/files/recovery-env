@@ -428,6 +428,7 @@ def reset_keep():
     keep = rp.system_excludes(target) + rp.CARRY + rp.ACCOUNT_FILES
     run(list(rp.RSYNC) + ["-x"] + rp.rsync_excludes(keep) + [IMAGE + "/", target + "/"])
     rp.merge_accounts(IMAGE, saved, target)
+    rp.apps_changed(target)
     # The image's kernel and its start-up files replace the old ones.
     # grub.cfg stays until update-grub has written the new one below, so a
     # failure there never leaves the PC at a GRUB prompt.

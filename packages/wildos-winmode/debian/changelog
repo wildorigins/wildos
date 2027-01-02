@@ -1,3 +1,10 @@
+wildos-winmode (0.3.102) trixie; urgency=medium
+
+  * Automatic saves a paused Windows to disk after 15 minutes however much
+    memory is free, as Settings says.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:50:00 +0000
+
 wildos-winmode (0.3.101) trixie; urgency=medium
 
   * Windows on a hard disk no longer keeps it at 100%: its small writes go

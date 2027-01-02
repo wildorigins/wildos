@@ -605,6 +605,17 @@ def carry_over(src_root, dst_root):
             os.unlink(dst)
 
 
+def apps_changed(root):
+    """Going back gives the folder of app entries the date it had then. Each
+    account's list of apps is only read again when that folder is newer than
+    the list, so a removed app stayed in Start and opened nothing, and one
+    that came back was missing."""
+    try:
+        os.utime(os.path.join(root, "usr/share/applications"))
+    except OSError as e:
+        log(f"the app list may be out of date until an app is installed: {e}")
+
+
 # ---------------------------------------------------------------- dpkg log
 
 APP_NAMES = {}
@@ -993,6 +1004,7 @@ def btrfs_go_back(store, info, top, boot_dir, current_root):
     run(["btrfs", "subvolume", "snapshot", store.data(pid), new], stdout=subprocess.DEVNULL)
     carry_over(current_root, new)
     merge_accounts(store.data(pid), current_root, new)
+    apps_changed(new)
 
     # The undo point: today's system, kept as a restore point. Both renames
     # go through the top-level mount: /.snapshots is another mount of the
@@ -1031,6 +1043,7 @@ def ext4_restore(store, info, target, boot_dir):
             shutil.copy2(src, os.path.join(tmp_current, "etc", os.path.basename(f)))
     run(list(RSYNC_EXACT) + ["-x"] + rsync_excludes(keep) + [store.data(pid) + "/", target.rstrip("/") + "/"])
     merge_accounts(store.data(pid), tmp_current, target)
+    apps_changed(target)
     shutil.rmtree(tmp_current, ignore_errors=True)
     restore_boot(store.boot(pid), boot_dir)
 
@@ -1253,6 +1266,10 @@ def refresh_menu():
     stale = os.path.exists("/boot/wildos-recovery/vmlinuz") and "wildos-recovery" not in text
     empty = not re.search(r"^\s*linux\s", text, re.M)
     flag = os.path.join(Store().dir, "refresh-menu")
+    if os.path.exists(flag):
+        # Again, as a list may have been written between going back and the
+        # restart.
+        apps_changed("/")
     if stale or empty or os.path.exists(flag):
         run(["update-grub"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if os.path.exists(flag):

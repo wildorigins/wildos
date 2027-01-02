@@ -177,5 +177,41 @@ class BesideInstalls(unittest.TestCase):
         self.assertTrue(rp.measured_recently(store))
 
 
+
+class AppList(unittest.TestCase):
+    """An account's list of apps is read again only when the folder of app
+    entries is newer than it."""
+
+    def setUp(self):
+        self.tree = Tree()
+        entry = self.tree.write("usr/share/applications/gimp.desktop", "[Desktop Entry]\n")
+        self.folder = os.path.dirname(entry)
+        self.old = time.time() - 30 * 24 * 3600
+        os.utime(self.folder, (self.old, self.old))
+
+    def test_going_back_makes_the_app_list_out_of_date(self):
+        before = time.time() - 1
+        rp.apps_changed(self.tree.path)
+        self.assertGreaterEqual(os.stat(self.folder).st_mtime, before)
+
+    def test_both_kinds_of_disk_do_it(self):
+        store = mock.Mock(dir=self.tree.path)
+        store.data.return_value = self.tree.path
+        with mock.patch.multiple(rp, run=mock.DEFAULT, merge_accounts=mock.DEFAULT, restore_boot=mock.DEFAULT,
+                                 system_excludes=mock.Mock(return_value=[])):
+            rp.ext4_restore(store, {"id": 1}, self.tree.path, "/boot")
+        self.assertGreater(os.stat(self.folder).st_mtime, self.old + 3600)
+        with mock.patch.multiple(rp, run=mock.DEFAULT, carry_over=mock.DEFAULT, merge_accounts=mock.DEFAULT,
+                                 copy_boot=mock.Mock(side_effect=OSError)), mock.patch.object(rp, "apps_changed") as changed:
+            store.point_dir.return_value = os.path.join(self.tree.path, "undo")
+            with self.assertRaises(OSError):
+                rp.btrfs_go_back(store, {"id": 1}, self.tree.path, "/boot", "/")
+        changed.assert_called_once_with(os.path.join(self.tree.path, "@new"))
+
+    def test_a_system_without_the_folder_is_no_problem(self):
+        with tempfile.TemporaryDirectory() as empty:
+            rp.apps_changed(empty)
+
+
 if __name__ == "__main__":
     sys.exit(unittest.main())
