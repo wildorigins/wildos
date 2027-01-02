@@ -56,14 +56,19 @@ PageScroll {
         "performance": qsTr("Best performance")
     })
 
-    // The room under the PC strip, less the column's 4px start and the
-    // design's 28px foot.
+    // Each row is as tall as the fuller of its two cards. One height for all
+    // three left every other card with a gap in the middle (#907). A window
+    // with room to spare gives each row a little of it, never much.
     readonly property real gridRoom: page.height - 4 - hero.implicitHeight - Metrics.sectionGap - 28
-    readonly property real rowUnit: {
-        const need = Math.max(securityCard.minimumHeight / 1.25, personaliseCard.minimumHeight / 1.25,
-                              storageCard.minimumHeight, bluetoothCard.minimumHeight,
-                              windowsCard.minimumHeight, powerCard.minimumHeight);
-        return Math.floor(Math.max(need, Math.min(need * 1.3, (page.gridRoom - 2 * grid.rowSpacing) / 3.25)));
+    readonly property var rowNeeds: [
+        Math.max(personaliseCard.minimumHeight, securityCard.minimumHeight),
+        Math.max(storageCard.minimumHeight, bluetoothCard.minimumHeight),
+        Math.max(windowsCard.minimumHeight, powerCard.minimumHeight)
+    ]
+    readonly property real rowSpare: Math.max(0, Math.min(12, Math.floor((page.gridRoom - 2 * grid.rowSpacing - rowNeeds[0] - rowNeeds[1] - rowNeeds[2]) / 3)))
+
+    function rowHeight(row: int): real {
+        return rowNeeds[row] + rowSpare;
     }
 
     function create(name) {
@@ -211,7 +216,7 @@ PageScroll {
         HomeCard {
             id: personaliseCard
             Layout.fillHeight: false
-            Layout.preferredHeight: Math.round(page.rowUnit * 1.25)
+            Layout.preferredHeight: page.rowHeight(0)
             iconName: "palette"
             title: qsTr("Personalise")
             caption: qsTr("Background and accent colour")
@@ -255,14 +260,14 @@ PageScroll {
         SecurityCard {
             id: securityCard
             Layout.fillHeight: false
-            Layout.preferredHeight: Math.round(page.rowUnit * 1.25)
+            Layout.preferredHeight: page.rowHeight(0)
         }
 
         HomeCard {
             id: storageCard
             readonly property var others: page.volumes.slice(1)
             Layout.fillHeight: false
-            Layout.preferredHeight: page.rowUnit
+            Layout.preferredHeight: page.rowHeight(1)
             iconName: "drive"
             title: qsTr("Storage")
             caption: {
@@ -340,7 +345,7 @@ PageScroll {
             readonly property bool ready: bt !== null && bt.present && bt.on
             readonly property var devices: ready ? bt.devices : []
             Layout.fillHeight: false
-            Layout.preferredHeight: page.rowUnit
+            Layout.preferredHeight: page.rowHeight(1)
             iconName: "bluetooth"
             title: "Bluetooth"
             caption: bt ? bt.caption : page.summariesReady ? qsTr("Bluetooth is not available") : ""
@@ -393,7 +398,7 @@ PageScroll {
             readonly property var lastApp: page.winStatus.lastApp || null
             readonly property bool live: page.vm === "running" || page.vm === "paused"
             Layout.fillHeight: false
-            Layout.preferredHeight: page.rowUnit
+            Layout.preferredHeight: page.rowHeight(2)
             iconName: "monitor"
             title: qsTr("Windows mode")
             caption: {
@@ -502,7 +507,7 @@ PageScroll {
             readonly property bool saverOn: System.config("powerdevilrc", "LowBattery/Performance", "PowerProfile", "") === "power-saver"
             readonly property bool saverAlways: System.config("powerdevilrc", "Battery/Performance", "PowerProfile", "") === "power-saver"
             Layout.fillHeight: false
-            Layout.preferredHeight: page.rowUnit
+            Layout.preferredHeight: page.rowHeight(2)
             iconName: page.hasBattery ? (battery.pluggedIn ? "plug" : "battery") : "power"
             title: page.hasBattery ? qsTr("Battery") : qsTr("Power")
             caption: {

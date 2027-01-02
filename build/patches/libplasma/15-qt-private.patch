@@ -1,0 +1,17 @@
+Description: Builds with Qt 6.10 and newer
+ Qt's private parts have to be asked for by name since 6.10.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: not-needed
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -44,6 +44,9 @@
+ ################# now find all used packages #################
+ 
+ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED NO_MODULE COMPONENTS Quick Gui Qml Svg QuickControls2 DBus)
++if (Qt6_VERSION VERSION_GREATER_EQUAL "6.10")
++    find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS GuiPrivate QuickPrivate QmlPrivate)
++endif()
+ 
+ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED
+     COMPONENTS

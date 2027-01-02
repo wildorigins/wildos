@@ -9,4 +9,12 @@ if [ "$1" = "configure" ] && command -v flatpak >/dev/null 2>&1 &&
     flatpak remote-modify --subset= --title=Flathub flathub >/dev/null 2>&1 || true
 fi
 
+# Apps from Flathub that use GTK 3, or only its message boxes as VSCodium does,
+# read there whether the theme is dark (#984). Set once, so someone who takes
+# it away keeps it that way.
+if [ "$1" = "configure" ] && command -v flatpak >/dev/null 2>&1 &&
+        { [ -z "$2" ] || dpkg --compare-versions "$2" lt 0.1.91~; }; then
+    flatpak override --system --filesystem=xdg-config/gtk-3.0:ro >/dev/null 2>&1 || true
+fi
+
 #DEBHELPER#

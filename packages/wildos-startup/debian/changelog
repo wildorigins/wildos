@@ -1,3 +1,10 @@
+wildos-startup (0.1.9) trixie; urgency=medium
+
+  * The start-up menu fills every monitor when two of different sizes are
+    plugged in, instead of a corner of the larger one (#986).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:19:11 +0000
+
 wildos-startup (0.1.8) trixie; urgency=medium
 
   * The start-up files are swapped in only once the new ones are complete, so

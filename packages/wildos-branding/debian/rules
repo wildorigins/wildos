@@ -96,6 +96,13 @@ execute_after_dh_install:
 	python3 tools/render-boot-assets.py debian/wildos-branding/usr/share/plymouth/themes/wildos \
 		debian/wildos-branding/usr/share/wildos/boot-handoff \
 		debian/wildos-branding/usr/share/wildos/shutdown
+	# The GTK 3 theme for apps from Flathub, which only see themes that are a
+	# Flatpak extension; without it they fell back to GTK's light one (#984).
+	# Only the gtk-3.0 folder is theirs, so its icons move in with it.
+	install -d debian/wildos-branding/var/lib/flatpak/extension/org.gtk.Gtk3theme.WildOS/x86_64/3.22
+	cp -r files/gtk/WildOS/gtk-3.0/. files/gtk/WildOS/assets \
+		debian/wildos-branding/var/lib/flatpak/extension/org.gtk.Gtk3theme.WildOS/x86_64/3.22/
+	sed -i 's|\.\./assets/|assets/|g' debian/wildos-branding/var/lib/flatpak/extension/org.gtk.Gtk3theme.WildOS/x86_64/3.22/*.css
 	# The start-up menu, drawn by the same generator as the USB stick's so
 	# the two cannot drift apart. GRUB reads it from /boot: the installer
 	# leaves /boot unencrypted, and the root file system may not be.

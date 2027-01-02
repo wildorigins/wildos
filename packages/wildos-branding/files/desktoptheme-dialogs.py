@@ -25,7 +25,7 @@ EDGE_ALPHA = 0.093
 SHADOW = 40
 SHADOW_COLOUR = "rgb(10,12,16)"
 SHADOW_ALPHA = 0.30
-RINGS = 20
+STOPS = 16
 
 
 def n(v):
@@ -86,50 +86,42 @@ def shadow_alpha(d):
     return SHADOW_ALPHA * math.exp(-4.5 * t * t) * (1 - t)
 
 
+def stops(inner):
+    """The fade as gradient stops, from the popup's edge at offset inner to
+    nothing at 1. Bands of one colour each showed as steps (#980)."""
+    out = []
+    for i in range(STOPS + 1):
+        k = i / float(STOPS)
+        out.append('<stop offset="%s" stop-color="%s" stop-opacity="%s"/>' % (n(inner + (1 - inner) * k), SHADOW_COLOUR, n(shadow_alpha(SHADOW * k))))
+    return "".join(out)
+
+
 def shadow_corner(which):
     """A corner piece of the shadow: SHADOW + RADIUS square, with the popup's
     rounded corner at its inner (bottom-right) edge left clear."""
     size = SHADOW + RADIUS
-    cx = cy = SHADOW + RADIUS  # centre of the popup's corner arc
-    body = []
-    for i in range(RINGS):
-        d0 = SHADOW * i / float(RINGS)
-        d1 = SHADOW * (i + 1) / float(RINGS)
-        a = shadow_alpha((d0 + d1) / 2)
-        if a < 0.002:
-            continue
-        r_in = RADIUS + d0
-        r_out = RADIUS + d1
-        # Band between two arcs around the corner centre, closed along the
-        # piece's inner edges.
-        outer = arc_points(cx, cy, r_out, math.pi, 1.5 * math.pi)
-        inner = arc_points(cx, cy, r_in, 1.5 * math.pi, math.pi)
-        pts = outer + inner
-        body.append('<path d="%s" fill="%s" fill-opacity="%s"/>' % (poly(pts), SHADOW_COLOUR, n(a)))
-    return mirror(which, size, "".join(body))
+    gid = "fade-" + which
+    gradient = '<defs><radialGradient id="%s" gradientUnits="userSpaceOnUse" cx="%s" cy="%s" fx="%s" fy="%s" r="%s">%s</radialGradient></defs>' % (
+        gid, n(size), n(size), n(size), n(size), n(size), stops(RADIUS / float(size)))
+    pts = arc_points(size, size, size, math.pi, 1.5 * math.pi) + arc_points(size, size, RADIUS, 1.5 * math.pi, math.pi)
+    return mirror(which, size, gradient + '<path d="%s" fill="url(#%s)"/>' % (poly(pts), gid))
 
 
 def shadow_edge(side, length):
     size = SHADOW + RADIUS
-    body = []
-    for i in range(RINGS):
-        d0 = SHADOW * i / float(RINGS)
-        d1 = SHADOW * (i + 1) / float(RINGS)
-        a = shadow_alpha((d0 + d1) / 2)
-        if a < 0.002:
-            continue
-        # Distance from the popup edge, which lies SHADOW in from the outside.
-        lo, hi = SHADOW - d1, SHADOW - d0
-        if side == "top":
-            x, y, w, h = 0, lo, length, hi - lo
-        elif side == "bottom":
-            x, y, w, h = 0, size - hi, length, hi - lo
-        elif side == "left":
-            x, y, w, h = lo, 0, hi - lo, length
-        else:
-            x, y, w, h = size - hi, 0, hi - lo, length
-        body.append('<rect x="%s" y="%s" width="%s" height="%s" fill="%s" fill-opacity="%s"/>' % (n(x), n(y), n(w), n(h), SHADOW_COLOUR, n(a)))
-    return "".join(body)
+    gid = "fade-" + side
+    # From the popup's edge, which lies SHADOW in from the outside.
+    if side == "top":
+        line, box = (0, SHADOW, 0, 0), (0, 0, length, SHADOW)
+    elif side == "bottom":
+        line, box = (0, RADIUS, 0, size), (0, RADIUS, length, SHADOW)
+    elif side == "left":
+        line, box = (SHADOW, 0, 0, 0), (0, 0, SHADOW, length)
+    else:
+        line, box = (RADIUS, 0, size, 0), (RADIUS, 0, SHADOW, length)
+    gradient = '<defs><linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s">%s</linearGradient></defs>' % (
+        (gid,) + tuple(n(v) for v in line) + (stops(0),))
+    return gradient + '<rect x="%s" y="%s" width="%s" height="%s" fill="url(#%s)"/>' % (tuple(n(v) for v in box) + (gid,))
 
 
 def build():

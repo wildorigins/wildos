@@ -1,3 +1,9 @@
+wildos-settings (0.1.420) trixie; urgency=medium
+
+  * The cards on Home are only as tall as what is in them (#907).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:19:11 +0000
+
 wildos-settings (0.1.419) trixie; urgency=medium
 
   * Discord and other apps with their own shortcuts no longer open Settings each

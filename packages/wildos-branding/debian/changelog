@@ -1,3 +1,13 @@
+wildos-branding (0.1.404) trixie; urgency=medium
+
+  * Searching puts apps whose name starts with what you typed first, before apps
+    that only match a keyword (#893).
+  * Message boxes of apps from Flathub follow the dark theme (#984).
+  * The calendar and the notifications above it have the same shadow, and it
+    fades evenly instead of in steps (#980).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:19:11 +0000
+
 wildos-branding (0.1.403) trixie; urgency=medium
 
   * The password box on the lock and sign-in screens ignores shortcuts with the

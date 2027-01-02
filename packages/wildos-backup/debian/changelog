@@ -1,3 +1,11 @@
+wildos-backup (0.1.32) trixie; urgency=medium
+
+  * Open on a backup notification opens Backup (#928).
+  * A backup that starts just after signing in waits for the keyring instead of
+    saying the password is missing (#928).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:19:45 +0000
+
 wildos-backup (0.1.31) trixie; urgency=medium
 
   * A backup under Recent backups opens in Restore files.

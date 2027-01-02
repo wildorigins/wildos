@@ -313,7 +313,7 @@ FocusScope {
         items.push(...pages.filter(p => p.leads));
         const firstFile = found.findIndex(i => i.kind !== "apps");
         const apps = firstFile < 0 ? found.length : firstFile;
-        items.push(...found.slice(0, apps), ...pages.filter(p => p.titled && !p.leads), ...found.slice(apps));
+        items.push(...Helpers.namedFirst(launcher.query, found.slice(0, apps)), ...pages.filter(p => p.titled && !p.leads), ...found.slice(apps));
         if ((filter === "all" || filter === "apps") && Helpers.captureLeads(launcher.query)) {
             const at = items.findIndex(i => i.capture);
             const capture = at >= 0 ? items.splice(at, 1)[0]

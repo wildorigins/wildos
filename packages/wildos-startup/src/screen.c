@@ -16,6 +16,11 @@
  * and a graphics driver is there, the manager sets the screen's own mode
  * through the driver instead and draws into a buffer of that size.
  *
+ * Two monitors of different sizes share one /dev/fb0, which then reports the
+ * smaller one's size: on the larger the menu filled only a corner (#986). The
+ * manager sets every screen itself there too, each with a buffer of its own.
+ * The menu is drawn at the largest one's size and scaled to the others.
+ *
  * A monitor goes dark for a second or more when its mode has just changed,
  * while it finds the new picture, and the countdown must not run down
  * unseen (#348). The screen says when its picture can be counted on to show
@@ -45,6 +50,16 @@
  * nearer three. Built-in panels show it at once. */
 #define SETTLE 3.0
 
+#define MAX_OUTPUTS 4
+
+/* One monitor the manager lights itself. */
+struct output {
+    unsigned w, h;
+    unsigned char *map;
+    uint64_t map_size;
+    uint32_t pitch, handle, fb_id, crtc;
+};
+
 struct sm_screen {
     int fd, tty;
     unsigned w, h;
@@ -56,9 +71,8 @@ struct sm_screen {
     struct fb_fix_screeninfo fix;
     /* The graphics driver's own screen. */
     bool kms;
-    unsigned char *map;
-    uint64_t map_size;
-    uint32_t pitch, handle, fb_id;
+    struct output outputs[MAX_OUTPUTS];
+    int n_outputs;
     /* CLOCK_MONOTONIC seconds from when the picture is surely on screen. */
     double ready_at;
 };
@@ -93,7 +107,15 @@ static void tty_graphics(struct sm_screen *s)
         ioctl(s->tty, KDSETMODE, KD_GRAPHICS);
 }
 
-/* The first connected screen on this card, in its preferred mode, on a CRTC
+static bool crtc_taken(const struct sm_screen *s, uint32_t crtc)
+{
+    for (int i = 0; i < s->n_outputs; i++)
+        if (s->outputs[i].crtc == crtc)
+            return true;
+    return false;
+}
+
+/* Every connected screen on this card, in its preferred mode, each on a CRTC
  * that can drive it. Two passes for each list: count, then fetch. */
 static bool kms_setup(struct sm_screen *s, int fd)
 {
@@ -107,11 +129,10 @@ static bool kms_setup(struct sm_screen *s, int fd)
     res.crtc_id_ptr = (uintptr_t)crtcs;
     res.encoder_id_ptr = (uintptr_t)encs;
     res.count_fbs = 0;
-    bool ok = false;
     if (xioctl(fd, DRM_IOCTL_MODE_GETRESOURCES, &res))
         goto out;
 
-    for (uint32_t i = 0; i < res.count_connectors && !ok; i++) {
+    for (uint32_t i = 0; i < res.count_connectors && s->n_outputs < MAX_OUTPUTS; i++) {
         struct drm_mode_get_connector c = {.connector_id = conns[i]};
         if (xioctl(fd, DRM_IOCTL_MODE_GETCONNECTOR, &c) || c.connection != 1 || !c.count_modes)
             continue;
@@ -143,16 +164,20 @@ static bool kms_setup(struct sm_screen *s, int fd)
             struct drm_mode_get_encoder enc = {.encoder_id = cencs[e]};
             if (xioctl(fd, DRM_IOCTL_MODE_GETENCODER, &enc))
                 continue;
-            if (enc.encoder_id == c.encoder_id && enc.crtc_id) {
+            if (enc.encoder_id == c.encoder_id && enc.crtc_id && !crtc_taken(s, enc.crtc_id))
                 crtc = enc.crtc_id;
-                break;
-            }
+        }
+        for (uint32_t e = 0; e < nencs && !crtc; e++) {
+            struct drm_mode_get_encoder enc = {.encoder_id = cencs[e]};
+            if (xioctl(fd, DRM_IOCTL_MODE_GETENCODER, &enc))
+                continue;
             for (uint32_t k = 0; k < res.count_crtcs && !crtc; k++)
-                if (enc.possible_crtcs & (1u << k))
+                if (enc.possible_crtcs & (1u << k) && !crtc_taken(s, crtcs[k]))
                     crtc = crtcs[k];
         }
 
         if (crtc) {
+            bool ok = false;
             struct drm_mode_create_dumb dumb = {.width = mode->hdisplay, .height = mode->vdisplay,
                                                 .bpp = 32};
             if (!xioctl(fd, DRM_IOCTL_MODE_CREATE_DUMB, &dumb)) {
@@ -180,13 +205,14 @@ static bool kms_setup(struct sm_screen *s, int fd)
                                                 .count_connectors = 1, .mode = *mode,
                                                 .mode_valid = 1};
                     if (!xioctl(fd, DRM_IOCTL_MODE_SETCRTC, &set)) {
-                        s->map = p;
-                        s->map_size = dumb.size;
-                        s->pitch = dumb.pitch;
-                        s->handle = dumb.handle;
-                        s->fb_id = fb.fb_id;
-                        s->w = mode->hdisplay;
-                        s->h = mode->vdisplay;
+                        s->outputs[s->n_outputs++] = (struct output){
+                            .w = mode->hdisplay, .h = mode->vdisplay, .map = p,
+                            .map_size = dumb.size, .pitch = dumb.pitch,
+                            .handle = dumb.handle, .fb_id = fb.fb_id, .crtc = crtc};
+                        if (mode->hdisplay * mode->vdisplay > s->w * s->h) {
+                            s->w = mode->hdisplay;
+                            s->h = mode->vdisplay;
+                        }
                         if (!same && !built_in(c.connector_type))
                             s->ready_at = clock_now(CLOCK_MONOTONIC) + SETTLE;
                         ok = true;
@@ -209,7 +235,7 @@ out:
     free(conns);
     free(crtcs);
     free(encs);
-    return ok;
+    return s->n_outputs > 0;
 }
 
 /* A card that is a graphics driver's own (not simpledrm's copy of the
@@ -231,7 +257,8 @@ static bool kms_open(struct sm_screen *s)
                 && kms_setup(s, fd)) {
                 s->fd = fd;
                 s->kms = true;
-                fprintf(stderr, "screen: %s %ux%u, set by the manager\n", name, s->w, s->h);
+                fprintf(stderr, "screen: %s %ux%u, %d set by the manager\n", name, s->w, s->h,
+                        s->n_outputs);
                 return true;
             }
             close(fd);
@@ -246,6 +273,13 @@ static bool kms_open(struct sm_screen *s)
 static bool fb_is_firmware(const char *id)
 {
     return !strcmp(id, "EFI VGA") || !strcmp(id, "VESA VGA") || !strncmp(id, "simple", 6);
+}
+
+/* Monitors of different sizes behind one /dev/fb0: what every one of them
+ * shows is smaller than the picture, which is as wide as the widest. */
+static bool fb_is_shared(const struct fb_var_screeninfo *var)
+{
+    return var->xres_virtual > var->xres;
 }
 
 /* A graphics driver's own /dev/fb0 sets the screen's mode as it registers,
@@ -314,7 +348,7 @@ struct sm_screen *sm_screen_open(void)
     s->fd = -1;
     s->tty = -1;
     bool fb = fb_open(s);
-    if ((!fb || fb_is_firmware(s->fix.id)) && access("/dev/dri", F_OK) == 0) {
+    if ((!fb || fb_is_firmware(s->fix.id) || fb_is_shared(&s->var)) && access("/dev/dri", F_OK) == 0) {
         int fb_fd = s->fd;
         s->fd = -1;
         if (kms_open(s)) {
@@ -355,14 +389,40 @@ cairo_surface_t *sm_screen_surface(struct sm_screen *s)
     return s->surface;
 }
 
+/* The whole menu, as large as fits, in the middle. */
+static void scale_to(struct sm_screen *s, struct output *o)
+{
+    cairo_surface_t *to = cairo_image_surface_create_for_data(o->map, CAIRO_FORMAT_RGB24, (int)o->w,
+                                                              (int)o->h, (int)o->pitch);
+    double k = (double)o->w / s->w < (double)o->h / s->h ? (double)o->w / s->w : (double)o->h / s->h;
+    cairo_t *cr = cairo_create(to);
+    cairo_translate(cr, (o->w - s->w * k) / 2, (o->h - s->h * k) / 2);
+    cairo_scale(cr, k, k);
+    cairo_set_source_surface(cr, s->surface, 0, 0);
+    cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_BILINEAR);
+    cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+    cairo_rectangle(cr, 0, 0, s->w, s->h);
+    cairo_fill(cr);
+    cairo_destroy(cr);
+    cairo_surface_finish(to);
+    cairo_surface_destroy(to);
+}
+
 static void kms_present(struct sm_screen *s, const unsigned char *src, int stride)
 {
-    for (unsigned y = 0; y < s->h; y++)
-        memcpy(s->map + (size_t)y * s->pitch, src + (size_t)y * stride, (size_t)s->w * 4);
-    /* Drivers that keep a copy of the buffer are told it changed; the rest
-     * show it as it is and refuse the call. */
-    struct drm_mode_fb_dirty_cmd dirty = {.fb_id = s->fb_id};
-    xioctl(s->fd, DRM_IOCTL_MODE_DIRTYFB, &dirty);
+    for (int i = 0; i < s->n_outputs; i++) {
+        struct output *o = &s->outputs[i];
+        if (o->w == s->w && o->h == s->h) {
+            for (unsigned y = 0; y < s->h; y++)
+                memcpy(o->map + (size_t)y * o->pitch, src + (size_t)y * stride, (size_t)s->w * 4);
+        } else {
+            scale_to(s, o);
+        }
+        /* Drivers that keep a copy of the buffer are told it changed; the
+         * rest show it as it is and refuse the call. */
+        struct drm_mode_fb_dirty_cmd dirty = {.fb_id = o->fb_id};
+        xioctl(s->fd, DRM_IOCTL_MODE_DIRTYFB, &dirty);
+    }
 }
 
 void sm_screen_present(struct sm_screen *s)
@@ -412,10 +472,11 @@ void sm_screen_close(struct sm_screen *s, bool text)
 {
     cairo_surface_destroy(s->surface);
     free(s->frame);
-    if (s->kms) {
-        munmap(s->map, s->map_size);
-        xioctl(s->fd, DRM_IOCTL_MODE_RMFB, &s->fb_id);
-        struct drm_mode_destroy_dumb d = {.handle = s->handle};
+    for (int i = 0; i < s->n_outputs; i++) {
+        struct output *o = &s->outputs[i];
+        munmap(o->map, o->map_size);
+        xioctl(s->fd, DRM_IOCTL_MODE_RMFB, &o->fb_id);
+        struct drm_mode_destroy_dumb d = {.handle = o->handle};
         xioctl(s->fd, DRM_IOCTL_MODE_DESTROY_DUMB, &d);
     }
     if (s->tty >= 0) {

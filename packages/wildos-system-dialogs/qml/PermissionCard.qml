@@ -94,7 +94,9 @@ Item {
         surfaceColor: UI.Style.glassDialog
         borderWidth: 1
         borderColor: UI.Style.borderGlass
-        color: UI.Style.shadowFlyout
+        // Plain black: the screen behind is dimmed almost to black, and the
+        // theme's tinted shadow came out lighter than it, as a glow (#922).
+        color: Qt.rgba(0, 0, 0, UI.Style.shadowFlyout.a)
         verticalOffset: 30
         blur: 1.0
         blurMax: 64

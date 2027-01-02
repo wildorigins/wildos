@@ -12,6 +12,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -204,7 +205,17 @@ void Runner::begin()
         fail(QCoreApplication::translate("Runner", "There are no backups on %1 any more. Set the drive up again on the Drives page.").arg(m_driveName));
         return;
     }
-    if (!Keyring::readBlocking(&m_password, &why)) {
+    bool found = Keyring::readBlocking(&m_password, &why);
+    // Straight after signing in the keyring may not be open yet, and then it
+    // says it has no such password (#928). Nobody is waiting for this one.
+    for (int again = 0; !found && m_kind != QLatin1String("manual") && again < 4; ++again) {
+        QEventLoop pause;
+        QTimer::singleShot(15000, &pause, &QEventLoop::quit);
+        pause.exec();
+        why.clear();
+        found = Keyring::readBlocking(&m_password, &why);
+    }
+    if (!found) {
         fail(why == QLatin1String("missing")
                  ? QCoreApplication::translate("Runner", "The backup password isn't in your keyring. Type it on the Drives page to carry on.")
                  : QCoreApplication::translate("Runner", "Your keyring couldn't be opened for the backup password."));
@@ -563,7 +574,16 @@ void Runner::notify()
     }
     auto *open = n->addDefaultAction(QCoreApplication::translate("Runner", "Open Backup"));
     connect(open, &KNotificationAction::activated, this, [n] {
-        QProcess::startDetached(QCoreApplication::applicationFilePath(), {});
+        // In a unit of its own: systemd ends whatever is left in the
+        // backup's when it finishes, which closed the window as it opened.
+        QStringList run{QStringLiteral("--user"), QStringLiteral("--collect"), QStringLiteral("--quiet"), QStringLiteral("--slice=app.slice")};
+        if (!n->xdgActivationToken().isEmpty()) {
+            run << QStringLiteral("--setenv=XDG_ACTIVATION_TOKEN=") + n->xdgActivationToken();
+        }
+        run << QCoreApplication::applicationFilePath();
+        if (QProcess::execute(QStringLiteral("systemd-run"), run) != 0) {
+            QProcess::startDetached(QCoreApplication::applicationFilePath(), {});
+        }
         n->close();
     });
     connect(n, &KNotification::closed, this, [this] { QCoreApplication::exit(m_exit); });

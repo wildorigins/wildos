@@ -284,7 +284,11 @@ FocusScope {
         property UI.WindowFrame glassFrame: UI.WindowFrame {
             window: card
             radius: Metrics.frameRadius
-            shadowColor: UI.Style.shadowWindow
+            // The shadow Plasma draws round the calendar below
+            // (desktoptheme-dialogs.py), so the pair reads as one (#980).
+            shadowColor: UI.Style.contrast ? "transparent" : Qt.rgba(10 / 255, 12 / 255, 16 / 255, 0.6)
+            shadowOffset: 0
+            shadowSoftness: 16
             insetTop: flyout.barAtTop ? 0 : Math.max(0, card.height - flyout.shownHeight)
             insetBottom: flyout.barAtTop ? Math.max(0, card.height - flyout.shownHeight) : 0
         }

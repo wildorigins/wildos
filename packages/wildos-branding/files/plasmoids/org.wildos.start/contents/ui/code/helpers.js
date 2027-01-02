@@ -192,6 +192,20 @@ function namedBy(query, title) {
     return words.length > 0 && words.every(w => name.includes(" " + w));
 }
 
+// Apps in the order they were found, which puts the ones opened most first,
+// but those whose name starts with what was typed before those with a later
+// word that does, and both before apps that only know it as a keyword:
+// "gam" is Games, not Solitaire (#893).
+function namedFirst(query, apps) {
+    const typed = String(query).trim().toLowerCase();
+    const rank = app => {
+        const title = " " + app.title.toLowerCase();
+        return title.startsWith(" " + typed) ? 0 : title.includes(" " + typed) ? 1 : 2;
+    };
+    // Qt's JavaScript has no flatMap.
+    return [].concat(...[0, 1, 2].map(r => apps.filter(app => rank(app) === r)));
+}
+
 function queryWords(query) {
     const words = String(query ?? "").toLowerCase().trim().split(/\s+/).filter(w => w.length > 0);
     return words.join(" ").length < 2 ? [] : words;

@@ -1,0 +1,25 @@
+Description: Pop-ups are as wide as their contents with a fresh theme cache
+ After an update that changes the desktop theme, the calendar, the quick
+ settings and every other pop-up opened too small and cut their contents
+ off on the right until the next sign-in (#975).
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/src/plasmaquick/appletpopup.cpp
++++ b/src/plasmaquick/appletpopup.cpp
+@@ -101,6 +101,15 @@
+     connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateSize);
+     connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateMinSize);
+ 
++    // The frame's margins can arrive after the size was worked out, without
++    // a word: with a fresh theme cache they read 0 at first, and the pop-up
++    // stayed that much too small for its contents. So look again each time.
++    connect(this, &QWindow::visibleChanged, this, [this](bool visible) {
++        if (visible) {
++            Q_EMIT paddingChanged();
++        }
++    });
++
+     connect(this, &PlasmaWindow::screenChanged, this, [this](QScreen *screen) {
+         if (m_oldScreen) {
+             disconnect(m_oldScreen, &QScreen::geometryChanged, this, &AppletPopup::updateMaxSize);
