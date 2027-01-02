@@ -177,6 +177,11 @@ FocusScope {
 
         T.ScrollBar.vertical: UI.ScrollBar {}
 
+        SmoothWheel {
+            view: list
+            rowHeight: 44 + list.spacing
+        }
+
         section.property: "letter"
         section.criteria: ViewSection.FullString
         section.delegate: Item {

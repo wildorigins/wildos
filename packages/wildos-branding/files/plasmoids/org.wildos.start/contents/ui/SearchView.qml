@@ -714,6 +714,11 @@ FocusScope {
 
             T.ScrollBar.vertical: UI.ScrollBar {}
 
+            SmoothWheel {
+                view: list
+                rowHeight: 50 + list.spacing
+            }
+
             Keys.onPressed: event => {
                 switch (event.key) {
                 case Qt.Key_Up:

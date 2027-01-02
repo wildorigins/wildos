@@ -55,6 +55,11 @@ Item {
         clip: true
         T.ScrollBar.vertical: UI.ScrollBar {}
 
+        SmoothWheel {
+            view: scroller
+            rowHeight: 24
+        }
+
         Accessible.role: Accessible.Pane
         Accessible.name: pane.heading
 

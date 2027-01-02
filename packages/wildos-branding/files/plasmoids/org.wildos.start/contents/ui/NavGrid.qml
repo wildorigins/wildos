@@ -175,6 +175,11 @@ GridView {
     currentIndex: -1
     reuseItems: false
 
+    SmoothWheel {
+        view: grid
+        rowHeight: grid.cellHeight
+    }
+
     function enter(fromBelow: bool): void {
         if (shownCount === 0) {
             return;

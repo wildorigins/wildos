@@ -1173,14 +1173,18 @@ FocusScope {
         }
     }
 
-    // A row for every notch, or for 40 px of finger on a touchpad, whose
-    // small movements add up.
+    // rowsPerNotch rows for every notch; when a wheel event has only pixels,
+    // 40 px count as one notch, as before.
     WheelHandler {
         property real travelled: 0
         enabled: scene.lastFirstRow > 0 && !scene.folderOpen
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onWheel: event => {
-            const turn = event.pixelDelta.y * 3 || event.angleDelta.y;
+            const angle = event.angleDelta.y;
+            const turn = angle !== 0 ? angle : event.pixelDelta.y * 3;
+            if (turn === 0) {
+                return;
+            }
             if (travelled * turn < 0) {
                 travelled = 0;
             }
@@ -1188,7 +1192,8 @@ FocusScope {
             const notches = Math.trunc(travelled / 120);
             if (notches !== 0) {
                 travelled -= notches * 120;
-                scene.firstRow = Math.max(0, Math.min(scene.lastFirstRow, scene.firstRow - notches));
+                const rows = notches * Style.rowsPerNotch;
+                scene.firstRow = Math.max(0, Math.min(scene.lastFirstRow, scene.firstRow - rows));
             }
         }
     }
