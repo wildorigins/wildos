@@ -1389,6 +1389,11 @@ QString FileOps::uniqueName(const QUrl &folder, const QString &base, const QStri
     return name;
 }
 
+bool FileOps::samePlace(const QUrl &a, const QUrl &b) const
+{
+    return a.matches(b, QUrl::StripTrailingSlash);
+}
+
 void FileOps::newFolder(const QUrl &folder)
 {
     const QString name = uniqueName(folder, QCoreApplication::translate("FileOps", "New folder"), QString());

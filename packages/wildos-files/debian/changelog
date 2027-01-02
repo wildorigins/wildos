@@ -1,3 +1,10 @@
+wildos-files (0.1.131) trixie; urgency=medium
+
+  * A new folder or file is ready to be named, and pasted items are selected,
+    in folders whose name has letters such as ü or й too (D1021).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:22:21 +0000
+
 wildos-files (0.1.130) trixie; urgency=medium
 
   * Files no longer closes by itself while a folder is shown as a list (#1010).

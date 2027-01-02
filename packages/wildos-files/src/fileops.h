@@ -156,6 +156,10 @@ public:
     // Several at once: typed while edited was open in the editor, and given
     // to every one of urls with a number after it.
     Q_INVOKABLE void renameMany(const QList<QUrl> &urls, const QUrl &edited, const QString &fileName, bool isDir, const QString &typed);
+    // Whether two addresses are the same folder. QML turns one QUrl into
+    // text with its letters as they are and another with them as %C3%BC, so
+    // comparing their toString() fails in folders such as Müzik (D1021).
+    Q_INVOKABLE bool samePlace(const QUrl &a, const QUrl &b) const;
     Q_INVOKABLE void newFolder(const QUrl &folder);
     // The New menu: Folder, Shortcut and the document types that have an
     // app to open them (see newitems.cpp).

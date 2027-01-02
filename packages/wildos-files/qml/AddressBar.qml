@@ -268,7 +268,7 @@ FocusScope {
         target: address.folder
         function onSubfoldersListed(url, folders, problem) {
             const asked = address.waiting;
-            if (!asked || asked.url.toString() !== url.toString()) {
+            if (!asked || !FileOps.samePlace(asked.url, url)) {
                 return;
             }
             address.waiting = null;

@@ -53,7 +53,7 @@ Item {
     }
 
     function startRewind(url) {
-        if (url && url.toString().length > 0 && root.folder && url.toString() !== root.folder.url.toString()) {
+        if (url && url.toString().length > 0 && root.folder && !FileOps.samePlace(url, root.folder.url)) {
             root.folder.openUrl(url);
         }
         rewinding = true;
@@ -111,7 +111,7 @@ Item {
     Connections {
         target: Rewind
         function onVersionsChanged(url) {
-            if (!menu.visible || root.rewindMenuAt < 0 || url.toString() !== root.rewindMenuUrl.toString()) {
+            if (!menu.visible || root.rewindMenuAt < 0 || !FileOps.samePlace(url, root.rewindMenuUrl)) {
                 return;
             }
             const sub = menu.menuAt(root.rewindMenuAt);
@@ -367,7 +367,7 @@ Item {
             if (FileOps.activeWindow !== root.Window.window || !root.folder) {
                 return;
             }
-            if (root.folder.url.toString().replace(/\/$/, "") === folderUrl.toString().replace(/\/$/, "")) {
+            if (FileOps.samePlace(root.folder.url, folderUrl)) {
                 root.folder.selectWhenListed(urls, rename);
             }
         }
@@ -988,7 +988,7 @@ Item {
         if (chosen.length > 0 && chosen !== computer) {
             entries.push({ text: Settings.startPlaceName, radio: true, checked: true, run: () => {} });
         }
-        if (folder.kind === "folder" && folder.url.toString() !== chosen) {
+        if (folder.kind === "folder" && !FileOps.samePlace(folder.url, Settings.startPlace)) {
             const url = folder.url;
             const name = folder.title;
             entries.push({ text: qsTr("This folder (%1)").arg(name), radio: true, checked: false, run: () => Settings.setStartPlace(url, name) });
@@ -1582,7 +1582,7 @@ Item {
         ];
         for (const f of Gallery.folders) {
             const url = f.url;
-            entries.push({ text: f.name, radio: true, checked: chosen === url.toString(), run: () => Gallery.collection = url });
+            entries.push({ text: f.name, radio: true, checked: FileOps.samePlace(Gallery.collection, url), run: () => Gallery.collection = url });
         }
         entries.push({ separator: true });
         entries.push({ text: qsTr("Manage collection"), icon: "options", run: () => galleryDialog.open() });

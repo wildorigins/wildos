@@ -64,6 +64,95 @@ FocusScope {
         header.backButton.forceActiveFocus(Qt.TabFocusReason);
     }
 
+    // A scan inserts, removes and re-sorts networks under the open list.
+    // Qt Quick's ListView jumps to the top on a layout change, so keep the
+    // network at the top of the view at the same offset across the change.
+    // At the very top it stays there, where the strongest networks come.
+    property var anchor: null
+    property bool anchorPending: false
+
+    function keyAt(row: int): string {
+        return page.network ? page.network.rowValue(page.network.wifiModel, row, "ItemUniqueName") : "";
+    }
+
+    function captureAnchor(): void {
+        if (!page.visible || page.anchorPending || !page.network || list.count === 0 || !list.visible) {
+            return;
+        }
+        let first = -1;
+        let top = 0;
+        for (let i = 0; i < list.count; ++i) {
+            const item = list.itemAtIndex(i);
+            if (!item || !item.visible) {
+                continue;
+            }
+            if (item.y + item.height > list.contentY + 0.5 && (first < 0 || item.y < top)) {
+                first = i;
+                top = item.y;
+            }
+        }
+        if (first < 0) {
+            return;
+        }
+        page.anchor = {
+            atTop: list.contentY <= list.originY + 1,
+            key: page.keyAt(first),
+            index: first,
+            offset: list.contentY - top
+        };
+        page.anchorPending = true;
+    }
+
+    function scheduleAnchorRestore(): void {
+        if (page.anchorPending) {
+            anchorTimer.restart();
+        }
+    }
+
+    function restoreAnchor(): void {
+        const anchor = page.anchor;
+        page.anchor = null;
+        page.anchorPending = false;
+        if (!anchor || list.count === 0) {
+            return;
+        }
+        if (anchor.atTop) {
+            list.positionViewAtBeginning();
+            return;
+        }
+        let at = -1;
+        for (let i = 0; i < list.count; ++i) {
+            if (page.keyAt(i) === anchor.key) {
+                at = i;
+                break;
+            }
+        }
+        if (at < 0) {
+            at = Math.min(anchor.index, list.count - 1);
+        }
+        list.positionViewAtIndex(at, ListView.Beginning);
+        const end = Math.max(list.originY, list.originY + list.contentHeight - list.height);
+        list.contentY = Math.max(list.originY, Math.min(end, list.contentY + anchor.offset));
+    }
+
+    Timer {
+        id: anchorTimer
+        interval: 0
+        onTriggered: page.restoreAnchor()
+    }
+
+    Connections {
+        target: page.network ? page.network.wifiModel : null
+        function onLayoutAboutToBeChanged() { page.captureAnchor(); }
+        function onRowsAboutToBeInserted() { page.captureAnchor(); }
+        function onRowsAboutToBeRemoved() { page.captureAnchor(); }
+        function onModelAboutToBeReset() { page.captureAnchor(); }
+        function onLayoutChanged() { page.scheduleAnchorRestore(); }
+        function onRowsInserted() { page.scheduleAnchorRestore(); }
+        function onRowsRemoved() { page.scheduleAnchorRestore(); }
+        function onModelReset() { page.scheduleAnchorRestore(); }
+    }
+
     // NetworkManager only lists what it has seen lately, so look again every
     // ten seconds while the page is open, as the stock applet does.
     Timer {

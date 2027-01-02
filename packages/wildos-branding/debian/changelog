@@ -1,3 +1,10 @@
+wildos-branding (0.1.412) trixie; urgency=medium
+
+  * The list of Wi-Fi networks stays where you scrolled it when a new scan
+    changes it. Found and written by 6y6oH (#1024).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:22:43 +0000
+
 wildos-branding (0.1.411) trixie; urgency=medium
 
   * Start, the calendar and Quick settings scroll as far and as smoothly as
