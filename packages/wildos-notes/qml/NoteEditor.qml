@@ -18,6 +18,9 @@ Item {
     property int lastCursor: 0
     readonly property alias textEdit: edit
     readonly property alias markdown: editor
+    // How wide a picture may be dragged, where the window has more room than
+    // the text takes.
+    property real pictureRoom: 0
 
     // The text changed; the note reads it from the editor after a pause,
     // so a key press costs no more than the key.
@@ -121,7 +124,7 @@ Item {
         fontFamily: UI.Style.fontFamily
         scale: UI.Style.textScale
         maxImageWidth: Math.max(120, Math.min(480, Math.round(edit.width)))
-        imageRoom: Math.max(120, Math.round(edit.width) - 8)
+        imageRoom: Math.max(120, Math.round(Math.max(edit.width, root.pictureRoom)) - 8)
         // A highlighter pen's yellow, softer on dark.
         highlightFill: UI.Style.dark ? Qt.rgba(0.98, 0.82, 0.25, 0.32) : Qt.rgba(1, 0.86, 0.1, 0.5)
         findFill: Qt.rgba(UI.Style.warning.r, UI.Style.warning.g, UI.Style.warning.b, UI.Style.dark ? 0.2 : 0.16)
