@@ -67,6 +67,8 @@ Sources::Sources(QObject *parent)
     connect(flatpak, &FlatpakBackend::sourcesChanged, this, &Sources::changed);
     connect(flatpak, &FlatpakBackend::installedChanged, this, &Sources::changed);
     connect(catalog, &Catalog::catalogRevisionChanged, this, &Sources::changed);
+    connect(this, &Sources::changed, this, &Sources::readTabs);
+    readTabs();
     connect(flatpak, &FlatpakBackend::sourceFinished, this, [this](const QString &op, const QString &name, bool ok, const QString &error) {
         if (op == QLatin1String("add")) {
             if (name != m_name || m_previewState != QLatin1String("adding")) {
@@ -249,6 +251,18 @@ QVariantList Sources::list() const
         {QStringLiteral("installed"), -1},
     };
     return out;
+}
+
+void Sources::readTabs()
+{
+    QVariantList tabs;
+    for (const auto &[name, title] : Catalog::instance()->sourceTabs()) {
+        tabs << QVariantMap{{QStringLiteral("name"), name}, {QStringLiteral("title"), title}};
+    }
+    if (tabs != m_tabs) {
+        m_tabs = tabs;
+        Q_EMIT tabsChanged();
+    }
 }
 
 void Sources::setEnabled(const QString &key, bool enabled)

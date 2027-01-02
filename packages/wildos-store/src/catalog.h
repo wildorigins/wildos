@@ -197,6 +197,9 @@ struct CatalogData {
     int aptCount = 0;
 };
 
+// A source with a tab of its own in the sidebar: its name and its title.
+using SourceTabs = QList<QPair<QString, QString>>;
+
 // One Flatpak source's catalogue, read into its own pool so each app knows
 // which sources have it.
 struct FlatPool {
@@ -288,6 +291,8 @@ public:
     Q_INVOKABLE QStringList essentials() const;
     Q_INVOKABLE QStringList featured(const QString &list) const;
     Q_INVOKABLE QStringList category(const QString &id, int limit = -1) const;
+    // Every app a Flatpak source has, best first, for the source's own tab.
+    Q_INVOKABLE QStringList fromSource(const QString &remote) const;
     Q_INVOKABLE QStringList search(const QString &text) const;
     Q_INVOKABLE QStringList swapMatches(const QString &text) const;
     Q_INVOKABLE QStringList installedApps() const;
@@ -356,6 +361,8 @@ public:
     int remoteAppCount(const QString &remote) const { return m_remoteCounts.value(remote); }
     int remoteOnlyCount(const QString &remote) const { return m_remoteOnly.value(remote); }
     int aptAppCount() const { return m_aptCount; }
+    // The added sources that are on and have apps to show, by title.
+    SourceTabs sourceTabs() const;
     void install(const QString &key);
     // Apps installed by a helper (curated installer) rather than PackageKit,
     // and whether that helper is installing one now, which can't be
@@ -509,6 +516,8 @@ private:
     QHash<QString, int> m_remoteCounts;
     QHash<QString, int> m_remoteOnly;
     int m_aptCount = 0;
+    // The tabs the last run had, until the sources have been read.
+    SourceTabs m_savedTabs;
 
     QHash<QString, AppState> m_states;
     QHash<QString, QPointer<StoreApp>> m_apps;
