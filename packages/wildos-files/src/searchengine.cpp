@@ -118,7 +118,7 @@ bool isMadeUpFolder(const QString &path)
     });
 }
 
-SearchItem searchItemFor(const KFileItem &item, bool openFiles)
+SearchItem searchItemFor(const KFileItem &item, bool needsType)
 {
     SearchItem s;
     s.fileName = item.url().fileName();
@@ -131,10 +131,10 @@ SearchItem searchItemFor(const KFileItem &item, bool openFiles)
     s.isLink = item.isLink();
     if (s.isDir) {
         s.mime = QStringLiteral("inode/directory");
-    } else if ((openFiles && !(item.isLocalFile() && isMadeUpFolder(item.localPath()))) || item.isMimeTypeKnown()) {
-        s.mime = item.determineMimeType().name();
-    } else {
+    } else if (needsType && item.isLocalFile() && isMadeUpFolder(item.localPath())) {
         s.mime = QMimeDatabase().mimeTypeForFile(s.fileName, QMimeDatabase::MatchExtension).name();
+    } else if (needsType) {
+        s.mime = item.determineMimeType().name();
     }
     s.size = s.isDir ? 0 : qint64(item.size());
     s.modified = item.time(KFileItem::ModificationTime);
@@ -397,7 +397,7 @@ void SearchJob::startWalk()
         connect(m_scanner, &ContentScanner::drained, this, &SearchJob::checkDone);
         m_scanner->start(QThread::LowPriority);
     }
-    m_openFiles = m_contents || m_query.asksForType();
+    m_needsType = m_contents || m_query.asksForType();
     m_listing = true;
     const QString path = m_folder.isLocalFile() ? QDir::cleanPath(m_folder.toLocalFile()) : QString();
     if (path == QLatin1String("/")) {
@@ -486,7 +486,7 @@ void SearchJob::onWalkEntries(KIO::Job *, const QList<KIO::UDSEntry> &entries)
         copy.replace(KIO::UDSEntry::UDS_NAME, leaf);
         const KFileItem item(copy, url, false, false);
         const QString dir = slash < 0 ? QString(QLatin1String("")) : relative.left(slash);
-        const SearchItem info = searchItemFor(item, m_openFiles);
+        const SearchItem info = searchItemFor(item, m_needsType);
         switch (m_query.match(info, &quick)) {
         case SearchMatch::Yes:
             add(item, dir);

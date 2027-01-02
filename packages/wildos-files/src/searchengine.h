@@ -25,10 +25,9 @@ struct SearchHit {
     QString relativeDir;
 };
 
-// What a search knows about a file from its listing. With openFiles off, a
-// file whose name does not give its type away is left without one instead
-// of being opened to find out.
-SearchItem searchItemFor(const KFileItem &item, bool openFiles = true);
+// What a search knows about a file from its listing. Finding its type can
+// mean opening it, so that is only done when the search needs the type.
+SearchItem searchItemFor(const KFileItem &item, bool needsType = true);
 
 // Folders the system makes up as they are read: /proc, /sys, /dev and /run.
 // What is in them are not files anybody keeps, and reading some of them
@@ -90,7 +89,7 @@ private:
     // walked now; empty is the searched folder itself.
     QStringList m_walks;
     QString m_walk;
-    bool m_openFiles = false;
+    bool m_needsType = false;
     ContentScanner *m_scanner = nullptr;
     QHash<int, SearchHit> m_waiting;
     int m_nextId = 0;
