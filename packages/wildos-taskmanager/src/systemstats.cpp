@@ -61,6 +61,12 @@ QString bytes(double value)
     return QCoreApplication::translate("SystemStats", "%1 MB").arg(number(mb, 0));
 }
 
+// For a value that can go on to a second line: the number keeps its unit.
+QString unbroken(QString value)
+{
+    return value.replace(QLatin1Char(' '), QChar(QChar::Nbsp));
+}
+
 QString byteRate(double value)
 {
     if (value >= 1024 * 1024) {
@@ -1198,8 +1204,8 @@ QVariantList SystemStats::resources() const
             {QStringLiteral("max"), 100},
         };
     };
-    if (!m_disks.isEmpty()) {
-        out << diskTile(m_disks.constFirst());
+    for (const Disk &d : m_disks) {
+        out << diskTile(d);
     }
     if (!m_iface.isEmpty()) {
         QList<double> sum;
@@ -1218,9 +1224,6 @@ QVariantList SystemStats::resources() const
             {QStringLiteral("history"), toList(sum)},
             {QStringLiteral("max"), qMax(peak * 1.25, 125000.0)},
         };
-    }
-    for (int i = 1; i < m_disks.size(); ++i) {
-        out << diskTile(m_disks.at(i));
     }
     // One tile per card. The first keeps the id "gpu", so deep links and the
     // top bar's reading keep working; later cards are "gpu1", "gpu2", ...
@@ -1457,7 +1460,7 @@ QVariantMap SystemStats::details(const QString &id) const
         const QString na = QCoreApplication::translate("SystemStats", "Unknown");
         out[QStringLiteral("stats")] = QVariantList{
             pair(QCoreApplication::translate("SystemStats", "Utilisation"), g.usageKnown ? percent(g.usage) : na),
-            pair(QCoreApplication::translate("SystemStats", "Graphics memory"), totalVram > 0 ? QCoreApplication::translate("SystemStats", "%1 of %2").arg(bytes(usedVram), bytes(totalVram)) : QCoreApplication::translate("SystemStats", "Shared")),
+            pair(QCoreApplication::translate("SystemStats", "Graphics memory"), totalVram > 0 ? unbroken(bytes(usedVram)) + QStringLiteral(" / ") + unbroken(bytes(totalVram)) : QCoreApplication::translate("SystemStats", "Shared")),
             pair(QCoreApplication::translate("SystemStats", "Temperature"), temperature > 0 ? QCoreApplication::translate("SystemStats", "%1°C").arg(number(temperature, 0)) : na),
             pair(QCoreApplication::translate("SystemStats", "Clock speed"), clock > 0 ? QCoreApplication::translate("SystemStats", "%1 MHz").arg(number(clock, 0)) : na),
             pair(QCoreApplication::translate("SystemStats", "Power"), power > 0 ? QCoreApplication::translate("SystemStats", "%1 W").arg(number(power, 1)) : na),

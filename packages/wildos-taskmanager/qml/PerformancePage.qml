@@ -298,17 +298,21 @@ Item {
                             readonly property var modelData: page.info.stats[index] || ({})
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
+                            Layout.alignment: Qt.AlignTop
                             spacing: 2
 
                             UI.Label {
                                 width: parent.width
                                 text: modelData.label
+                                wrapMode: Text.WordWrap
+                                maximumLineCount: 2
                                 size: 11
                                 color: UI.Style.inkAlpha(0.7, 0.64)
                             }
 
-                            // Stays on one line: a value too long for its
-                            // column at 18px is set a little smaller.
+                            // A value too long for its column at 18px is set a
+                            // little smaller, and goes on to a second line if
+                            // that isn't enough.
                             TextMetrics {
                                 id: fit
                                 font.family: UI.Style.fontFamily
@@ -322,6 +326,8 @@ Item {
                                 width: parent.width
                                 text: modelData.value
                                 size: fit.advanceWidth > parent.width ? 15 : 18
+                                wrapMode: Text.WordWrap
+                                maximumLineCount: 2
                                 font.weight: UI.Style.weightMedium
                                 font.features: { "tnum": 1 }
                             }
