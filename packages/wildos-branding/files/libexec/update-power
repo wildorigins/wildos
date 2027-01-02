@@ -23,6 +23,10 @@ waiting() {
 # the restart prompt, say) leaves its own action behind; PackageKit replaces
 # both the action and the trigger.
 trigger() {
+    # Shut down without updating was picked before, and an app called it off.
+    if [ -e /run/wildos-updates-skip ]; then
+        systemctl --no-ask-password stop wildos-updates-skip.service >/dev/null 2>&1 || true
+    fi
     [ -e "$prepared" ] || return 0
     busctl --timeout=10 call org.freedesktop.PackageKit /org/freedesktop/PackageKit \
         org.freedesktop.PackageKit.Offline Trigger s "$1" >/dev/null 2>&1 || true

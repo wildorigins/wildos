@@ -78,6 +78,7 @@ const Words sentences[] = {
     {"ending-firmware", QT_TRANSLATE_NOOP("BootScreen", "Restarting to firmware settings"), ending, 17, 93, 1, false},
     {"ending-menu", QT_TRANSLATE_NOOP("BootScreen", "Restarting to the boot menu"), ending, 17, 93, 1, false},
     {"ending-program", QT_TRANSLATE_NOOP("BootScreen", "Waiting for a program to close"), reason, 13, 126, 0.72, false},
+    {"ending-updating", QT_TRANSLATE_NOOP("BootScreen", "Installing updates. Keep your PC on"), reason, 13, 126, 0.72, false},
     {"ending-slow", QT_TRANSLATE_NOOP("BootScreen", "This is taking longer than usual"), reason, 13, 126, 0.72, false},
 };
 

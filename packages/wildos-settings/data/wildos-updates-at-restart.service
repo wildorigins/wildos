@@ -1,0 +1,21 @@
+[Unit]
+Description=Install waiting updates as the PC restarts or shuts down
+Documentation=file:///usr/libexec/wildos/updates-at-restart
+# Stopped in the opposite order, so everyone is signed out and the desktop
+# has gone by the time this installs, and the disks are still there.
+Before=display-manager.service systemd-user-sessions.service
+After=local-fs.target dbus.socket systemd-udevd.service
+ConditionKernelCommandLine=!wildos.mode=recovery
+ConditionKernelCommandLine=!wildos.snapshot
+ConditionKernelCommandLine=!rd.live.image
+
+# Nothing runs at start-up, so the sign-in screen never waits for it.
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStop=/usr/libexec/wildos/updates-at-restart install
+# systemd turns the PC off after 30 minutes whatever is still going.
+TimeoutStopSec=25min
+
+[Install]
+WantedBy=multi-user.target

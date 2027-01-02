@@ -128,6 +128,10 @@
             <translation>Изчаква се затварянето на програма</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Инсталират се актуализации. Не изключвайте компютъра</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Това отнема повече време от обикновено</translation>
         </message>

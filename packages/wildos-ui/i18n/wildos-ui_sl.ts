@@ -128,6 +128,10 @@
             <translation>Čakanje, da se program zapre</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Nameščanje posodobitev. Ne izklapljajte računalnika</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>To traja dlje kot običajno</translation>
         </message>

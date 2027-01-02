@@ -128,6 +128,10 @@
             <translation>Gaida, līdz aizvērsies programma</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Instalē atjauninājumus. Neizslēdziet datoru</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Tas aizņem ilgāk nekā parasti</translation>
         </message>

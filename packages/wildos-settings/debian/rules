@@ -34,6 +34,9 @@ override_dh_installsystemd:
 	dh_installsystemd wildos-language-packs.timer
 	dh_installsystemd --no-start --no-stop-on-upgrade wildos-auto-update.service wildos-active-hours.service wildos-update-restart.service wildos-away-update.service wildos-finish-install.service
 	dh_installsystemd --no-start wildos-finish-install.timer
+	# Stopping it is what installs, so an update of this package leaves it be.
+	dh_installsystemd --no-stop-on-upgrade --no-restart-after-upgrade wildos-updates-at-restart.service
+	dh_installsystemd --no-start --no-stop-on-upgrade wildos-updates-waiting.service wildos-updates-record.service wildos-updates-skip.service
 	dh_installsystemd wildos-auto-update.timer wildos-active-hours.timer wildos-update-restart.timer
 	dh_installsystemd wildos-protection.service wildos-network.service wildos-usb-lock.service \
 		wildos-history.socket wildos-history@.service wildos-history.service wildos-history.timer \

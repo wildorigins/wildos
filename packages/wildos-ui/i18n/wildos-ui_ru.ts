@@ -128,6 +128,10 @@
             <translation>Ожидание закрытия программы</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Установка обновлений. Не выключайте компьютер</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Это занимает больше времени, чем обычно</translation>
         </message>

@@ -128,6 +128,10 @@
             <translation>Oczekiwanie na zamknięcie programu</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Instalowanie aktualizacji. Nie wyłączaj komputera</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Trwa to dłużej niż zwykle</translation>
         </message>
