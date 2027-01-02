@@ -135,6 +135,15 @@ public:
     // the use and the holders are.
     void setGpuVram(const QHash<QString, QHash<qint64, qint64>> &vram) { m_gpuVram = vram; }
 
+    // Disk use of the system's services in bytes a second, by control group
+    // ("/system.slice/cron.service"), and what the kernel does by itself.
+    // Their processes' own figures are only for root to read.
+    void setServiceDisk(const QHash<QString, double> &services, double kernel)
+    {
+        m_serviceDisk = services;
+        m_kernelDisk = kernel;
+    }
+
 Q_SIGNALS:
     void searchChanged();
     void sortChanged();
@@ -212,6 +221,7 @@ private:
     };
 
     explicit Processes(QObject *parent = nullptr);
+    QVariantList topDisk(int count) const;
     void refresh();
     void rebuild();
     void applyRows(const QList<Row> &rows);
@@ -239,6 +249,8 @@ private:
     // Per-card graphics use: "gpu"/"gpu1"/... -> pid -> percent. The first
     // card's key is "gpu" so the deep link and the old single-card view still
     // work; later cards are "gpu1", "gpu2", ...
+    QHash<QString, double> m_serviceDisk;
+    double m_kernelDisk = 0;
     QHash<QString, QHash<qint64, double>> m_gpu;
     // Per-card DRM fd holders: "gpu"/"gpu1"/... -> the pids holding it open.
     QHash<QString, QSet<qint64>> m_gpuHolders;

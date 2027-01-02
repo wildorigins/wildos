@@ -115,6 +115,7 @@ private:
     void sampleMemory();
     QVariantList memoryComposition() const;
     void sampleDisks(double seconds);
+    void sampleServiceDisk(double seconds);
     void sampleNetwork(double seconds);
     void sampleGpu(double seconds);
     void findDisks();
@@ -168,6 +169,8 @@ private:
     QList<double> m_memHistory;
 
     QList<Disk> m_disks;
+    // Bytes each control group had read and written at the last look.
+    QHash<QString, quint64> m_groupBytes;
     QByteArray m_disksSeen;
 
     // Network

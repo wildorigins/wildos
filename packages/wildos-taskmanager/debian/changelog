@@ -1,3 +1,10 @@
+wildos-taskmanager (0.1.32) trixie; urgency=medium
+
+  * Using the disk most lists the system's own services too, instead of saying
+    nothing is using a disk they keep busy.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 14:32:13 +0000
+
 wildos-taskmanager (0.1.31) trixie; urgency=medium
 
   * Columns are wide enough for their numbers with large text, and headings

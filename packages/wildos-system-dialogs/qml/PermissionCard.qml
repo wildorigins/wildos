@@ -97,8 +97,7 @@ Item {
         // Plain black: the screen behind is dimmed almost to black, and the
         // theme's tinted shadow came out lighter than it, as a glow (#922).
         color: Qt.rgba(0, 0, 0, UI.Style.shadowFlyout.a)
-        // Near enough to centred that it shows above the box too (#922).
-        verticalOffset: 12
+        verticalOffset: 30
         blur: 1.0
         blurMax: 64
     }

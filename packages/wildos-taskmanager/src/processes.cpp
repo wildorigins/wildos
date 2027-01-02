@@ -1176,8 +1176,66 @@ void Processes::openFileLocation(const QString &key)
     QProcess::startDetached(QStringLiteral("wildos-files"), {QStringLiteral("--select"), exe});
 }
 
+// The apps and the system's services that use the disk most.
+QVariantList Processes::topDisk(int count) const
+{
+    QHash<qint64, const Item *> byPid;
+    QList<QPair<double, QVariantMap>> rows;
+    QHash<const Item *, double> use;
+    for (const Item &item : m_items) {
+        if (item.disk > 0) {
+            use.insert(&item, double(item.disk));
+        }
+        for (qint64 pid : item.pids) {
+            byPid.insert(pid, &item);
+        }
+    }
+    for (auto it = m_serviceDisk.cbegin(); it != m_serviceDisk.cend(); ++it) {
+        const Item *owner = nullptr;
+        for (const Proc &p : m_procs) {
+            if (p.cgroup == it.key() || p.cgroup.startsWith(it.key() + QLatin1Char('/'))) {
+                owner = byPid.value(p.pid);
+                if (owner) {
+                    break;
+                }
+            }
+        }
+        if (owner) {
+            use[owner] += it.value();
+            continue;
+        }
+        // Gone again already, or nothing the list shows: its unit's name.
+        QString name = it.key().section(QLatin1Char('/'), -1);
+        name.truncate(name.lastIndexOf(QLatin1Char('.')));
+        rows << qMakePair(it.value(), QVariantMap{{QStringLiteral("key"), it.key()}, {QStringLiteral("name"), name}, {QStringLiteral("icon"), QStringLiteral("wildos-process")}});
+    }
+    for (auto it = use.cbegin(); it != use.cend(); ++it) {
+        rows << qMakePair(it.value(), QVariantMap{{QStringLiteral("key"), it.key()->key}, {QStringLiteral("name"), it.key()->name}, {QStringLiteral("icon"), it.key()->icon}});
+    }
+    if (m_kernelDisk > 0) {
+        rows << qMakePair(m_kernelDisk, QVariantMap{{QStringLiteral("key"), QStringLiteral("kernel")},
+                                                    {QStringLiteral("name"), QCoreApplication::translate("SystemStats", "System")},
+                                                    {QStringLiteral("icon"), QStringLiteral("wildos-process")}});
+    }
+    std::sort(rows.begin(), rows.end(), [](const auto &a, const auto &b) {
+        return a.first > b.first;
+    });
+    QVariantList out;
+    for (auto &row : rows) {
+        if (out.size() >= count || row.first <= 0) {
+            break;
+        }
+        row.second.insert(QStringLiteral("value"), row.first);
+        out << row.second;
+    }
+    return out;
+}
+
 QVariantList Processes::top(const QString &metric, int count) const
 {
+    if (metric == QLatin1String("disk")) {
+        return topDisk(count);
+    }
     QList<const Item *> items;
     for (const Item &item : m_items) {
         items << &item;
@@ -1188,9 +1246,6 @@ QVariantList Processes::top(const QString &metric, int count) const
         }
         if (metric == QLatin1String("memory")) {
             return double(item->memory);
-        }
-        if (metric == QLatin1String("disk")) {
-            return double(item->disk);
         }
         if (metric == QLatin1String("network")) {
             return double(item->network);

@@ -22,6 +22,7 @@
 #include <QStorageInfo>
 #include <QThread>
 
+#include <algorithm>
 #include <cmath>
 #include <utility>
 #include <sys/stat.h>
@@ -632,6 +633,7 @@ void SystemStats::sample()
     sampleCpu(seconds);
     sampleMemory();
     sampleDisks(seconds);
+    sampleServiceDisk(seconds);
     sampleNetwork(seconds);
     sampleGpu(seconds);
     const Processes *p = Processes::instance();
@@ -830,6 +832,103 @@ void SystemStats::sampleDisks(double seconds)
         }
         push(d.history, d.active);
     }
+}
+
+// The kernel counts a group's disk use against whole devices, and for an
+// encrypted disk against the opened one too: every number that stands for the
+// drive `device` is on.
+static QSet<QByteArray> deviceNumbers(const QString &device)
+{
+    const QString blocks = QStringLiteral("/sys/class/block/");
+    const QDir::Filters entries = QDir::Dirs | QDir::NoDotAndDotDot;
+    QSet<QString> seen;
+    QStringList open{device};
+    QSet<QByteArray> numbers;
+    while (!open.isEmpty()) {
+        const QString name = open.takeLast();
+        if (name.isEmpty() || seen.contains(name)) {
+            continue;
+        }
+        seen.insert(name);
+        const QString real = QFileInfo(blocks + name).canonicalFilePath();
+        if (QFile::exists(real + QStringLiteral("/partition"))) {
+            open << QFileInfo(real).dir().dirName();
+        } else {
+            numbers.insert(readFile(real + QStringLiteral("/dev")).trimmed());
+            for (const QString &part : QDir(real).entryList({name + QLatin1Char('*')}, entries)) {
+                open << QDir(real + QLatin1Char('/') + part + QStringLiteral("/holders")).entryList(entries);
+            }
+        }
+        open << QDir(real + QStringLiteral("/slaves")).entryList(entries);
+        open << QDir(real + QStringLiteral("/holders")).entryList(entries);
+    }
+    return numbers;
+}
+
+// Bytes a group has read and written on one of those devices: the larger
+// figure, as an encrypted disk's use is counted on both of its devices.
+static quint64 groupBytes(const QString &group, const QSet<QByteArray> &numbers)
+{
+    quint64 most = 0;
+    for (const QByteArray &line : readFile(group + QStringLiteral("/io.stat")).split('\n')) {
+        const QList<QByteArray> cols = line.split(' ');
+        if (!numbers.contains(cols.value(0))) {
+            continue;
+        }
+        quint64 bytes = 0;
+        for (const QByteArray &col : cols) {
+            if (col.startsWith("rbytes=") || col.startsWith("wbytes=")) {
+                bytes += col.mid(7).toULongLong();
+            }
+        }
+        most = qMax(most, bytes);
+    }
+    return most;
+}
+
+// What the system's own services do with the disk Wild OS runs from. Only
+// root may read another account's per-process figures, so without these a
+// disk kept busy by a service looked as if nothing was using it.
+void SystemStats::sampleServiceDisk(double seconds)
+{
+    const auto disk = std::find_if(m_disks.cbegin(), m_disks.cend(), [](const Disk &d) { return d.system; });
+    if (disk == m_disks.cend() || disk->device.isEmpty()) {
+        return;
+    }
+    const QSet<QByteArray> numbers = deviceNumbers(disk->device);
+    const QString root = QStringLiteral("/sys/fs/cgroup/");
+    QHash<QString, quint64> now;
+    const QStringList services = QDir(root + QStringLiteral("system.slice")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &unit : services) {
+        now.insert(QStringLiteral("/system.slice/") + unit, groupBytes(root + QStringLiteral("system.slice/") + unit, numbers));
+    }
+    const QStringList groups = QDir(root).entryList({QStringLiteral("*.slice"), QStringLiteral("*.scope")}, QDir::Dirs | QDir::NoDotAndDotDot);
+    for (const QString &group : groups) {
+        now.insert(group, groupBytes(root + group, numbers));
+    }
+    QHash<QString, double> use;
+    double grouped = 0;
+    for (auto it = now.cbegin(); it != now.cend(); ++it) {
+        const auto before = m_groupBytes.constFind(it.key());
+        // A service that has just started did all of it since the last look.
+        const quint64 from = before == m_groupBytes.cend() ? 0 : *before;
+        if (m_groupBytes.isEmpty() || it.value() <= from) {
+            continue;
+        }
+        const double rate = (it.value() - from) / seconds;
+        if (it.key().startsWith(QLatin1Char('/'))) {
+            use.insert(it.key(), rate);
+        } else {
+            grouped += rate;
+        }
+    }
+    // The rest is the kernel's own. The two are counted at slightly
+    // different moments, so a small difference means nothing.
+    const double total = disk->readRate + disk->writeRate;
+    const double rest = total - grouped;
+    const bool kernel = !m_groupBytes.isEmpty() && !groups.isEmpty() && rest > 1e6 && rest > total / 4;
+    Processes::instance()->setServiceDisk(use, kernel ? rest : 0);
+    m_groupBytes = now;
 }
 
 void SystemStats::sampleNetwork(double seconds)
