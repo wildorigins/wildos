@@ -844,8 +844,12 @@ PageScroll {
                     spacing: 8
 
                     UI.Button {
-                        text: qsTr("Windows desktop")
-                        onClicked: page.show(WindowsMode.openDesktop())
+                        text: WindowsMode.openingDesktop ? qsTr("Starting Windows") : qsTr("Windows desktop")
+                        enabled: !WindowsMode.openingDesktop
+                        onClicked: {
+                            page.show("");
+                            WindowsMode.openDesktop();
+                        }
                     }
 
                 }
@@ -1396,6 +1400,9 @@ PageScroll {
     Connections {
         target: WindowsMode
         function onRemoveDone(answer) {
+            page.show(answer);
+        }
+        function onDesktopDone(answer) {
             page.show(answer);
         }
     }
