@@ -71,6 +71,8 @@ while plymouth --ping 2>/dev/null; do
     if [ $(($(uptime_tenths) - began)) -ge 40 ]; then
         reason=slow
         program_open && reason=program
+        # Updates going in (updates-at-restart).
+        [ -e /run/wildos-updates-installing ] && reason=updating
         [ "$reason" = "$said" ] || say "$reason"
         said=$reason
     fi

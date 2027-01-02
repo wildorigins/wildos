@@ -128,6 +128,10 @@
             <translation>กำลังรอให้โปรแกรมปิด</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>กำลังติดตั้งการอัปเดต อย่าปิดเครื่อง</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>ใช้เวลานานกว่าปกติ</translation>
         </message>

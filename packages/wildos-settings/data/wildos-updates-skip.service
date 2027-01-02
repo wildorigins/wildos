@@ -1,0 +1,11 @@
+[Unit]
+Description=Leave waiting updates out of the next restart or shutdown
+Documentation=file:///usr/libexec/wildos/updates-at-restart
+
+# Restart without updating and Shut down without updating start it, and
+# Update and restart or shut down stops it again.
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/wildos/updates-at-restart skip
+ExecStop=/usr/libexec/wildos/updates-at-restart unskip

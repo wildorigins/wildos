@@ -128,6 +128,10 @@
             <translation>Laukiama, kol užsidarys programa</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Diegiami naujinimai. Neišjunkite kompiuterio</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Tai užtrunka ilgiau nei įprastai</translation>
         </message>

@@ -51,6 +51,8 @@ Detail), for Settings > Updates.
 """
 
 import configparser
+import importlib.machinery
+import importlib.util
 import fcntl
 import os
 import re
@@ -69,6 +71,7 @@ LAST_INSTALL = "/var/lib/wildos/updates-last-install"
 HISTORY = "/usr/libexec/wildos/settings-history"
 REPAIR = "/usr/libexec/wildos/settings-update-repair"
 BLOCKERS = "/usr/libexec/wildos/settings-update-blockers"
+AT_RESTART = "/usr/libexec/wildos/updates-at-restart"
 UPGRADE_LOG = "/var/log/unattended-upgrades/unattended-upgrades.log"
 DPKG_JOURNAL = "/var/lib/dpkg/updates"
 FINISH_TRIES = "/var/lib/wildos/finish-install"
@@ -488,6 +491,24 @@ def blocked():
     return done.returncode == 0 and done.stdout.strip() not in ("", "[]")
 
 
+def at_restart():
+    """Of the Wild OS updates waiting, those the desktop uses, which install
+    with the next restart or shutdown. Loaded rather than run, so the names
+    reach it without a limit on their number."""
+    import apt
+    import apt_pkg
+    loader = importlib.machinery.SourceFileLoader("updates_at_restart", AT_RESTART)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    waiting = (module.read_record() or {}).get("packages", {})
+    # A package on hold, as going back to a restore point leaves some, would
+    # have apt refuse the rest with it.
+    ours = [pkg for pkg in apt.Cache() if pkg.is_upgradable and pkg._pkg.selected_state != apt_pkg.SELSTATE_HOLD and any(origin.origin == "Wild OS" for origin in pkg.candidate.origins)]
+    later = module.split([pkg.name for pkg in ours])["later"]
+    fresh = [pkg.name for pkg in ours if pkg.name in later and waiting.get(pkg.shortname) != pkg.candidate.version]
+    return module, later, fresh
+
+
 def install():
     if not os.path.exists(AUTO_INSTALL) or paused():
         return 0
@@ -516,6 +537,15 @@ def install():
         lines.append("#clear Unattended-Upgrade::Allowed-Origins;")
     lines.append('Unattended-Upgrade::Origins-Pattern:: "origin=Wild OS";')
     lines.append('Unattended-Upgrade::Automatic-Reboot "false";')
+    try:
+        keeper, later, fresh = at_restart()
+    except Exception as error:
+        # Updates must go on without this.
+        print("Could not tell which updates wait for a restart: %s" % error, file=sys.stderr)
+        keeper, later, fresh = None, [], []
+    # A dot or a plus in brackets means only itself, and needs no backslash,
+    # which apt's settings would take as their own.
+    lines += ['Unattended-Upgrade::Package-Blacklist:: "^%s$";' % re.sub(r"([.+])", r"[\1]", name) for name in later]
     write_file(main_conf, "\n".join(lines) + "\n")
     write_file(os.path.join(RUN_DIR, "apt.conf"), 'Dir::Etc::main "%s";\n' % main_conf)
 
@@ -529,6 +559,7 @@ def install():
     if "Cache has broken packages" in said and not blocked() and subprocess.run([REPAIR]).returncode == 0:
         result, said = upgrade(env)
     after = versions()
+    kept = bool(fresh) and keeper.record_names(later) == 0
 
     changed = sorted(name for name, version in after.items() if before.get(name) != version)
     restart = [name for name in changed if name.startswith(RESTART_PREFIXES)]
@@ -543,6 +574,9 @@ def install():
     problems = re.findall(r"^\S+ \S+ (?:WARNING|ERROR) (.*)$", said, re.MULTILINE)
     if changed:
         note_install("installed", len(changed), problems[-1] if result and problems else "")
+    elif kept and not result:
+        # Noted once it is in.
+        print("Automatic updates: the rest waits for the next restart.")
     elif result:
         note_install("failed", 0, problems[-1] if problems else "unattended-upgrade ended with %d" % result)
     else:

@@ -128,6 +128,10 @@
             <translation>Wachten tot een programma is gesloten</translation>
         </message>
         <message>
+            <source>Installing updates. Keep your PC on</source>
+            <translation>Updates worden geïnstalleerd. Laat de pc aan</translation>
+        </message>
+        <message>
             <source>This is taking longer than usual</source>
             <translation>Dit duurt langer dan normaal</translation>
         </message>

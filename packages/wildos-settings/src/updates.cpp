@@ -162,6 +162,9 @@ QNetworkProxy aptProxy()
 // update-notifier, and PackageKit only for a few packages), so Wild OS
 // decides from what was installed: anything that only takes effect at
 // start-up or sign-in. Apps pick their update up the next time they open.
+//
+// What updates-at-restart leaves for the next restart starts with the same
+// names, so a new one here belongs there too.
 bool needsRestart(const QStringList &packageIds)
 {
     static const QStringList prefixes = {
@@ -183,6 +186,21 @@ bool needsRestart(const QStringList &packageIds)
         }
     }
     return false;
+}
+
+// The updates already downloaded for the next restart, by name. They stay on
+// PackageKit's list until they are in.
+QHash<QString, QString> waitingForRestart()
+{
+    QHash<QString, QString> waiting;
+    QFile record(QStringLiteral("/var/lib/wildos/updates-at-restart.json"));
+    if (record.open(QIODevice::ReadOnly)) {
+        const QJsonObject packages = QJsonDocument::fromJson(record.readAll()).object().value(QStringLiteral("packages")).toObject();
+        for (auto it = packages.begin(); it != packages.end(); ++it) {
+            waiting.insert(it.key(), it.value().toString());
+        }
+    }
+    return waiting;
 }
 
 QStringList hostsIn(const QString &path)
@@ -1226,7 +1244,7 @@ void Updates::readUpdates(bool quiet)
         m_packagesListed = false;
     }
     Transaction *list = Daemon::getUpdates();
-    connect(list, &Transaction::package, this, [collected, ids, removals](Transaction::Info info, const QString &packageID, const QString &summary) {
+    connect(list, &Transaction::package, this, [collected, ids, removals, waiting = waitingForRestart()](Transaction::Info info, const QString &packageID, const QString &summary) {
         // Blocked updates are held back on purpose and cannot be installed.
         if (info == Transaction::InfoBlocked) {
             return;
@@ -1236,6 +1254,9 @@ void Updates::readUpdates(bool quiet)
         // even a library a newer one replaces.
         if (info == Transaction::InfoRemove || info == Transaction::InfoObsolete) {
             removals->append(packageID);
+            return;
+        }
+        if (waiting.value(Transaction::packageName(packageID)) == Transaction::packageVersion(packageID)) {
             return;
         }
         ids->append(packageID);
@@ -1445,6 +1466,9 @@ void Updates::installNextApps()
 // those stay waiting and the rest install.
 void Updates::startInstall()
 {
+    m_later.clear();
+    m_downloading = false;
+    m_keptAgain = false;
     m_staleRetrying = false;
     setState(QStringLiteral("installing"));
     m_keptBack.clear();
@@ -1502,7 +1526,7 @@ void Updates::startInstall()
             return;
         }
         m_pending = ids;
-        installPackages(ids);
+        installSplit(ids);
     });
     connect(check, &QProcess::errorOccurred, this, [this, check](QProcess::ProcessError error) {
         if (error != QProcess::FailedToStart) {
@@ -1549,9 +1573,57 @@ void Updates::repairThenInstall()
     repair->start(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/wildos/settings-update-repair")});
 }
 
+void Updates::installSplit(const QStringList &ids)
+{
+    QStringList names;
+    for (const QString &id : ids) {
+        names << Transaction::packageName(id);
+    }
+    auto *split = new QProcess(this);
+    connect(split, &QProcess::finished, this, [this, split, ids](int code, QProcess::ExitStatus status) {
+        split->deleteLater();
+        const QJsonObject parts = QJsonDocument::fromJson(split->readAllStandardOutput()).object();
+        if (status != QProcess::NormalExit || code != 0 || !parts.contains(QStringLiteral("later"))) {
+            qWarning().noquote() << "updates-at-restart split failed:" << split->readAllStandardError().trimmed();
+            installPackages(ids);
+            return;
+        }
+        QSet<QString> later;
+        for (const QJsonValue &name : parts.value(QStringLiteral("later")).toArray()) {
+            later.insert(name.toString());
+        }
+        QStringList now;
+        for (const QString &id : ids) {
+            (later.contains(Transaction::packageName(id)) ? m_later : now) << id;
+        }
+        if (now.isEmpty()) {
+            keepForRestart();
+        } else {
+            installPackages(now);
+        }
+    });
+    connect(split, &QProcess::errorOccurred, this, [this, split, ids](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            split->deleteLater();
+            installPackages(ids);
+        }
+    });
+    split->start(QStringLiteral("/usr/libexec/wildos/updates-at-restart"), QStringList{QStringLiteral("split")} + names);
+}
+
+void Updates::keepForRestart()
+{
+    m_downloading = true;
+    installPackages(m_later);
+}
+
 void Updates::installPackages(const QStringList &ids)
 {
-    Transaction *update = Daemon::updatePackages(ids, Transaction::TransactionFlagOnlyTrusted);
+    Transaction::TransactionFlags flags = Transaction::TransactionFlagOnlyTrusted;
+    if (m_downloading) {
+        flags |= Transaction::TransactionFlagOnlyDownload;
+    }
+    Transaction *update = Daemon::updatePackages(ids, flags);
     watchProgress(update);
     connect(update, &Transaction::errorCode, this, [this](Transaction::Error error, const QString &details) {
         if (lockHeld(error)) {
@@ -1588,38 +1660,36 @@ void Updates::installPackages(const QStringList &ids)
             return;
         }
         if (status == Transaction::ExitSuccess) {
-            if (needsRestart(m_pending)) {
-                QFile marker(restartMarker());
-                if (marker.open(QIODevice::WriteOnly)) {
-                    marker.close();
-                }
-                if (!m_restartNeeded) {
-                    m_restartNeeded = true;
-                    Q_EMIT restartNeededChanged();
-                }
-            }
-            // The restart prompt says what the restart finishes installing.
-            const QString brought = needsRestart(m_pending) && m_pendingBuild > m_installedBuild ? summary(m_installedBuild, m_pendingBuild) : QString();
-            QSaveFile summaryFile(summaryMarker());
-            if (!brought.isEmpty() && summaryFile.open(QIODevice::WriteOnly)) {
-                summaryFile.write(brought.toUtf8());
-                summaryFile.commit();
-            }
-            readInstalledBuild();
-            m_updates.clear();
-            m_pending.clear();
-            m_pendingBuild = 0;
-            Q_EMIT updatesChanged();
-            if (QFileInfo::exists(QStringLiteral("/run/reboot-required")) && !m_restartNeeded) {
-                m_restartNeeded = true;
-                Q_EMIT restartNeededChanged();
-            }
-            if (!m_apps.isEmpty()) {
-                installApps();
+            if (m_downloading) {
+                m_downloading = false;
+                auto *keep = new QProcess(this);
+                keep->setProcessChannelMode(QProcess::MergedChannels);
+                connect(keep, &QProcess::finished, this, [this, keep](int code, QProcess::ExitStatus exit) {
+                    keep->deleteLater();
+                    if (exit == QProcess::NormalExit && code == 0) {
+                        m_later.clear();
+                        installed();
+                    } else if (!m_keptAgain) {
+                        // PackageKit forgets what it downloaded a few seconds
+                        // after anything was installed, which the first half
+                        // of this update just was. The files are still there.
+                        m_keptAgain = true;
+                        keepForRestart();
+                    } else {
+                        m_later.clear();
+                        installFailed(Transaction::ErrorPackageDownloadFailed, QString::fromUtf8(keep->readAll()));
+                    }
+                });
+                keep->start(QStringLiteral("systemctl"), {QStringLiteral("--no-ask-password"), QStringLiteral("start"), QStringLiteral("wildos-updates-record.service")});
                 return;
             }
-            setState(QStringLiteral("installed"));
+            if (!m_later.isEmpty()) {
+                keepForRestart();
+                return;
+            }
+            installed();
         } else {
+            m_downloading = false;
             if (m_state != QLatin1String("error")) {
                 setState(QStringLiteral("error"), status == Transaction::ExitCancelled ? tr("Installing was cancelled.")
                                                                                         : tr("The updates could not be installed."));
@@ -1629,6 +1699,41 @@ void Updates::installPackages(const QStringList &ids)
             readUpdates(true);
         }
     });
+}
+
+void Updates::installed()
+{
+    if (needsRestart(m_pending)) {
+        QFile marker(restartMarker());
+        if (marker.open(QIODevice::WriteOnly)) {
+            marker.close();
+        }
+        if (!m_restartNeeded) {
+            m_restartNeeded = true;
+            Q_EMIT restartNeededChanged();
+        }
+    }
+    // The restart prompt says what the restart finishes installing.
+    const QString brought = needsRestart(m_pending) && m_pendingBuild > m_installedBuild ? summary(m_installedBuild, m_pendingBuild) : QString();
+    QSaveFile summaryFile(summaryMarker());
+    if (!brought.isEmpty() && summaryFile.open(QIODevice::WriteOnly)) {
+        summaryFile.write(brought.toUtf8());
+        summaryFile.commit();
+    }
+    readInstalledBuild();
+    m_updates.clear();
+    m_pending.clear();
+    m_pendingBuild = 0;
+    Q_EMIT updatesChanged();
+    if (QFileInfo::exists(QStringLiteral("/run/reboot-required")) && !m_restartNeeded) {
+        m_restartNeeded = true;
+        Q_EMIT restartNeededChanged();
+    }
+    if (!m_apps.isEmpty()) {
+        installApps();
+        return;
+    }
+    setState(QStringLiteral("installed"));
 }
 
 void Updates::refreshThenInstall()

@@ -30,6 +30,7 @@
 #include <KIO/JobTracker>
 #include <KJobTrackerInterface>
 #include <KJobUiDelegate>
+#include <KIO/ListJob>
 #include <KIO/MkdirJob>
 #include <KIO/OpenUrlJob>
 #include <KIO/Paste>
@@ -1238,6 +1239,143 @@ void FileOps::rename(const QUrl &url, const QString &fileName, bool isDir, const
     watchJob(job, QCoreApplication::translate("FileOps", "rename this"));
 }
 
+struct FileOps::RenameRequest {
+    QList<QUrl> urls;
+    QUrl edited;
+    QString visible;
+    QString typed;
+    QList<QUrl> folders;
+    QHash<QUrl, RenameMany::Item> found;
+    QSet<QString> others;
+};
+
+void FileOps::renameMany(const QList<QUrl> &urls, const QUrl &edited, const QString &fileName, bool isDir, const QString &typed)
+{
+    if (urls.size() < 2) {
+        rename(edited, fileName, isDir, typed);
+        return;
+    }
+    const bool link = edited.isLocalFile() && !isDir && fileName.endsWith(QLatin1String(".desktop")) && QFileInfo(edited.toLocalFile()).isSymLink();
+    const QString visible = link ? fileName.chopped(QStringLiteral(".desktop").size()) : Format::visibleName(fileName, isDir, Settings::instance()->showExtensions());
+    const QString name = typed.trimmed();
+    if (name.isEmpty() || name == visible) {
+        return;
+    }
+    if (name.contains(QLatin1Char('/')) || name == QStringLiteral(".") || name == QStringLiteral("..")) {
+        Q_EMIT failed(QCoreApplication::translate("FileOps", "A name cannot contain / or be just dots. Try a different name."));
+        return;
+    }
+    auto request = std::make_shared<RenameRequest>();
+    request->urls = urls;
+    request->edited = edited;
+    request->visible = visible;
+    request->typed = name;
+    // Search results come from more than one folder.
+    for (const QUrl &url : urls) {
+        const QUrl folder = KIO::upUrl(url);
+        if (!request->folders.contains(folder)) {
+            request->folders.append(folder);
+        }
+    }
+    listForRename(request);
+}
+
+void FileOps::listForRename(const std::shared_ptr<RenameRequest> &request)
+{
+    if (request->folders.isEmpty()) {
+        QList<RenameMany::Item> items;
+        for (const QUrl &url : std::as_const(request->urls)) {
+            // One deleted since it was selected is left out.
+            if (const auto it = request->found.constFind(url); it != request->found.cend()) {
+                items.append(*it);
+            }
+        }
+        const auto renames = RenameMany::plan(items, request->edited, request->visible, request->typed, request->others);
+        runRenames(renames, [this](const RenameMany::Renames &done) {
+            remember(UndoStep::Rename, done);
+        });
+        return;
+    }
+    const QUrl folder = request->folders.takeFirst();
+    const QSet<QUrl> wanted(request->urls.cbegin(), request->urls.cend());
+    auto job = KIO::listDir(folder, KIO::HideProgressInfo, KIO::ListJob::ListFlag::IncludeHidden);
+    connect(job, &KIO::ListJob::entries, this, [this, request, folder, wanted](KIO::Job *, const KIO::UDSEntryList &entries) {
+        for (const KIO::UDSEntry &entry : entries) {
+            const QString name = entry.stringValue(KIO::UDSEntry::UDS_NAME);
+            const QUrl url = childUrl(folder, name);
+            if (wanted.contains(url)) {
+                request->found.insert(url, {url, name, entry.isDir()});
+            } else {
+                request->others.insert(name);
+            }
+        }
+    });
+    connect(job, &KJob::result, this, [this, job, request] {
+        if (job->error()) {
+            reportFailure(job, QCoreApplication::translate("FileOps", "rename this"));
+            return;
+        }
+        listForRename(request);
+    });
+}
+
+struct FileOps::RenameRun {
+    RenameMany::Renames asked;
+    RenameMany::Renames steps;
+    qsizetype next = 0;
+    QSet<QUrl> arrived;
+    bool reported = false;
+    Renamed done;
+};
+
+void FileOps::runRenames(const RenameMany::Renames &renames, const Renamed &done)
+{
+    auto run = std::make_shared<RenameRun>();
+    run->asked = renames;
+    run->steps = RenameMany::ordered(renames);
+    run->done = done;
+    nextRename(run);
+}
+
+void FileOps::nextRename(const std::shared_ptr<RenameRun> &run)
+{
+    if (run->next == run->steps.size()) {
+        RenameMany::Renames renamed;
+        for (const auto &rename : std::as_const(run->asked)) {
+            if (run->arrived.contains(rename.second)) {
+                renamed.append(rename);
+            }
+        }
+        showRenamed(renamed);
+        run->done(renamed);
+        return;
+    }
+    const auto step = run->steps.at(run->next++);
+    auto job = KIO::moveAs(step.first, step.second, KIO::HideProgressInfo);
+    job->setUiDelegate(delegate());
+    connect(job, &KJob::result, this, [this, job, run, step] {
+        if (!job->error()) {
+            run->arrived.insert(step.second);
+        } else if (!run->reported) {
+            // The rest would mostly fail for the same reason; once is enough.
+            run->reported = true;
+            reportFailure(job, QCoreApplication::translate("FileOps", "rename this"));
+        }
+        nextRename(run);
+    });
+}
+
+void FileOps::showRenamed(const RenameMany::Renames &renames)
+{
+    QHash<QUrl, QList<QUrl>> folders;
+    for (const auto &rename : renames) {
+        folders[KIO::upUrl(rename.second)].append(rename.second);
+    }
+    for (auto it = folders.cbegin(); it != folders.cend(); ++it) {
+        Q_EMIT created(it.key(), it.value(), false);
+    }
+}
+
 QString FileOps::uniqueName(const QUrl &folder, const QString &base, const QString &suffix) const
 {
     if (!folder.isLocalFile()) {
@@ -1329,6 +1467,14 @@ void FileOps::undo()
     switch (step.kind) {
     case UndoStep::Move:
     case UndoStep::Rename: {
+        if (step.kind == UndoStep::Rename && step.items.size() > 1) {
+            RenameMany::Renames back;
+            for (const auto &item : step.items) {
+                back.append({item.second, item.first});
+            }
+            runRenames(back, [](const RenameMany::Renames &) {});
+            break;
+        }
         // Items that kept their name go back together, one job for each
         // folder they came from; one that was renamed on the way goes back
         // under the name it had.
@@ -1444,6 +1590,12 @@ void FileOps::redo()
     switch (step.kind) {
     case UndoStep::Move:
     case UndoStep::Rename: {
+        if (step.kind == UndoStep::Rename && step.items.size() > 1) {
+            runRenames(step.items, [this](const RenameMany::Renames &done) {
+                remember(UndoStep::Rename, done, false);
+            });
+            break;
+        }
         // The same moves again, grouped by the folder they go to.
         QHash<QUrl, QList<QUrl>> together;
         for (const auto &item : step.items) {

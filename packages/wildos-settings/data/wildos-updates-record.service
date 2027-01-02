@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep a downloaded update for the next restart
+Documentation=file:///usr/libexec/wildos/updates-at-restart
+# No condition on PackageKit's list: a start systemd skips counts as done, and
+# Settings has to hear that nothing was kept.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/updates-at-restart record
+TimeoutStartSec=1h
