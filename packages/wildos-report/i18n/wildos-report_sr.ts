@@ -443,6 +443,18 @@
             <translation>Снимци екрана и видео снимци</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Нема предлога</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Додај у речник</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Игнориши</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, преко ограничења од 10 МБ на GitHub</translation>
         </message>

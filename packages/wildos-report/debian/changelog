@@ -1,3 +1,10 @@
+wildos-report (0.1.51) trixie; urgency=medium
+
+  * Misspelt words are underlined while you describe a problem, and a right
+    click suggests others (D1003). It follows Settings, Typing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:43:56 +0000
+
 wildos-report (0.1.50) trixie; urgency=medium
 
   * The steps' names stay inside their boxes in German and other long

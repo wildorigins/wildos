@@ -443,6 +443,18 @@
             <translation>Ekran görüntüleri ve videolar</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Öneri yok</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Sözlüğe ekle</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Yoksay</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, GitHub'ın 10 MB sınırını aşıyor</translation>
         </message>

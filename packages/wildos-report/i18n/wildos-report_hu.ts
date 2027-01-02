@@ -443,6 +443,18 @@
             <translation>Képernyőképek és videók</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Nincsenek javaslatok</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Hozzáadás a szótárhoz</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Mellőzés</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, meghaladja a GitHub 10 MB-os korlátját</translation>
         </message>

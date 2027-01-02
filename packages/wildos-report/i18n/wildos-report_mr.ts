@@ -443,6 +443,18 @@
             <translation>स्क्रीनशॉट आणि व्हिडिओ</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>सूचना नाहीत</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>शब्दकोशात जोडा</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>दुर्लक्ष करा</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, GitHub च्या 10 MB पेक्षा जास्त</translation>
         </message>

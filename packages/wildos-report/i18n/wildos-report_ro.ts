@@ -443,6 +443,18 @@
             <translation>Capturi de ecran și videoclipuri</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Nicio sugestie</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Adăugare în dicționar</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignorare</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, peste limita de 10 MB a GitHub</translation>
         </message>

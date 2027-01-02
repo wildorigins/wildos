@@ -443,6 +443,18 @@
             <translation>Skjermbilder og videoer</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Ingen forslag</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Legg til i ordboken</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignorer</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, over GitHubs grense på 10 MB</translation>
         </message>

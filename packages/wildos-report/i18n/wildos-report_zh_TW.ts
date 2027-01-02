@@ -443,6 +443,18 @@
             <translation>螢幕擷取畫面和影片</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>沒有建議</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>新增到字典</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>忽略</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1，超過 GitHub 的 10 MB 上限</translation>
         </message>

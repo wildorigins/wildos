@@ -443,6 +443,18 @@
             <translation>Ekrano nuotraukos ir vaizdo įrašai</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Pasiūlymų nėra</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Pridėti į žodyną</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Nepaisyti</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, viršija „GitHub“ 10 MB ribą</translation>
         </message>

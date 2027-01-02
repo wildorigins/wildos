@@ -443,6 +443,18 @@
             <translation>Ảnh chụp màn hình và video</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Không có gợi ý</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Thêm vào từ điển</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Bỏ qua</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, vượt quá 10 MB của GitHub</translation>
         </message>

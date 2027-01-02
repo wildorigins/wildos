@@ -443,6 +443,18 @@
             <translation>لقطات الشاشة ومقاطع الفيديو</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>لا توجد اقتراحات</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>إضافة إلى القاموس</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>تجاهل</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1، يتجاوز حد GitHub البالغ 10 ميغابايت</translation>
         </message>

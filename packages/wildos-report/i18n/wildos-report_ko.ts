@@ -443,6 +443,18 @@
             <translation>스크린샷 및 동영상</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>추천 없음</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>사전에 추가</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>무시</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, GitHub 한도인 10MB 초과</translation>
         </message>

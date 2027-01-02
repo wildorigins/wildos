@@ -443,6 +443,18 @@
             <translation>Tangkapan layar dan video</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Tidak ada saran</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Tambahkan ke kamus</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Abaikan</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, melebihi batas 10 MB GitHub</translation>
         </message>

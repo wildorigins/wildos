@@ -443,6 +443,18 @@
             <translation>திரைப்பிடிப்புகள் மற்றும் வீடியோக்கள்</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>பரிந்துரைகள் இல்லை</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>அகராதியில் சேர்</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>புறக்கணி</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, GitHub இன் 10 MB ஐ விட அதிகம்</translation>
         </message>

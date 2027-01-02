@@ -443,6 +443,18 @@
             <translation>Снимки экрана и видео</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Нет вариантов</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Добавить в словарь</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Пропустить</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, больше 10 МБ на GitHub</translation>
         </message>

@@ -443,6 +443,18 @@
             <translation>స్క్రీన్‌షాట్‌లు మరియు వీడియోలు</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>సూచనలు లేవు</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>నిఘంటువుకు జోడించు</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>విస్మరించు</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, GitHub యొక్క 10 MB కంటే ఎక్కువ</translation>
         </message>

@@ -443,6 +443,18 @@
             <translation>Snímky obrazovky a videá</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Žiadne návrhy</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Pridať do slovníka</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignorovať</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, nad limit GitHubu 10 MB</translation>
         </message>

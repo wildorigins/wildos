@@ -443,6 +443,18 @@
             <translation>截图和视频</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>没有建议</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>添加到词典</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>忽略</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1，超过 GitHub 的 10 MB 限制</translation>
         </message>

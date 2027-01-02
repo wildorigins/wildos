@@ -443,6 +443,18 @@
             <translation>Mga screenshot at video</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Walang mungkahi</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Idagdag sa diksyunaryo</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Huwag pansinin</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, lampas sa 10 MB ng GitHub</translation>
         </message>

@@ -443,6 +443,18 @@
             <translation>Kuvakaappaukset ja videot</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Ei ehdotuksia</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Lisää sanakirjaan</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ohita</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, yli GitHubin 10 Mt:n rajan</translation>
         </message>

@@ -14,6 +14,17 @@ Item {
     function focusDescription() {
         description.forceActiveFocus();
     }
+    // The same menu Mail has on a misspelt word.
+    function spellingEntries(found) {
+        const list = found.suggestions.map(word => ({ text: word, bold: true, run: () => spelling.replace(found.start, found.end, word) }));
+        if (list.length === 0) {
+            list.push({ text: qsTr("No suggestions"), enabled: false });
+        }
+        list.push({ separator: true },
+            { text: qsTr("Add to dictionary"), icon: "plus", run: () => spelling.learn(found.word) },
+            { text: qsTr("Ignore"), run: () => spelling.ignore(found.word) });
+        return list;
+    }
 
     Flickable {
         id: flick
@@ -184,6 +195,58 @@ Item {
                             selectedTextColor: UI.Style.ink
                             background: null
                             Accessible.name: qsTr("What went wrong?")
+
+                            // Follows Settings > Typing.
+                            SpellCheck {
+                                id: spelling
+                                document: description.textDocument
+                                cursorPosition: description.cursorPosition
+                                Component.onCompleted: reload()
+                            }
+
+                            Repeater {
+                                model: spelling.marks
+                                delegate: Squiggle {
+                                    required property var modelData
+                                    // Read so the line moves when the text is laid out again.
+                                    readonly property real laidOut: description.contentHeight + description.width
+                                    readonly property rect from: laidOut >= 0 ? description.positionToRectangle(modelData.start) : Qt.rect(0, 0, 0, 0)
+                                    readonly property rect until: laidOut >= 0 ? description.positionToRectangle(modelData.end) : Qt.rect(0, 0, 0, 0)
+                                    x: Math.min(from.x, until.x)
+                                    y: from.y + from.height - 3
+                                    width: from.y === until.y ? Math.abs(until.x - from.x) : Math.max(0, description.width - description.rightPadding - from.x)
+                                    height: 4
+                                    color: UI.Style.danger
+                                }
+                            }
+
+                            // A right click on a misspelt word. Any other
+                            // goes on to the text menu.
+                            MouseArea {
+                                anchors.fill: parent
+                                acceptedButtons: Qt.RightButton
+                                cursorShape: Qt.IBeamCursor
+                                onPressed: mouse => {
+                                    const found = spelling.wordAt(description.positionAt(mouse.x, mouse.y));
+                                    if (found.word !== undefined) {
+                                        const from = description.positionToRectangle(found.start);
+                                        const until = description.positionToRectangle(found.end);
+                                        if (mouse.y >= from.y && mouse.y <= until.y + until.height
+                                                && (from.y !== until.y || (mouse.x >= Math.min(from.x, until.x) - 2 && mouse.x <= Math.max(from.x, until.x) + 2))) {
+                                            spellingMenu.entries = page.spellingEntries(found);
+                                            spellingMenu.popup(description, mouse.x, mouse.y);
+                                            return;
+                                        }
+                                    }
+                                    mouse.accepted = false;
+                                }
+                            }
+
+                            UI.Menu {
+                                id: spellingMenu
+                                minimumWidth: 200
+                                onClosed: description.forceActiveFocus(Qt.PopupFocusReason)
+                            }
                         }
                     }
 

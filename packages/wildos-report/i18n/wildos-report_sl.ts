@@ -443,6 +443,18 @@
             <translation>Posnetki zaslona in videoposnetki</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Ni predlogov</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Dodaj v slovar</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Prezri</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, nad omejitvijo GitHuba 10 MB</translation>
         </message>

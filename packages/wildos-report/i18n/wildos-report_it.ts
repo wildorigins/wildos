@@ -443,6 +443,18 @@
             <translation>Schermate e video</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Nessun suggerimento</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Aggiungi al dizionario</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignora</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, oltre i 10 MB di GitHub</translation>
         </message>

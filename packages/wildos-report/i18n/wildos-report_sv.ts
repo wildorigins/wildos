@@ -443,6 +443,18 @@
             <translation>Skärmbilder och videor</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Inga förslag</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Lägg till i ordlistan</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignorera</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, över GitHubs gräns på 10 MB</translation>
         </message>

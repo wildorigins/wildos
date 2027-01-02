@@ -443,6 +443,18 @@
             <translation>Screenshots und Videos</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Keine Vorschläge</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Zum Wörterbuch hinzufügen</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignorieren</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, über dem GitHub-Limit von 10 MB</translation>
         </message>

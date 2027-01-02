@@ -443,6 +443,18 @@
             <translation>ภาพหน้าจอและวิดีโอ</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>ไม่มีคำแนะนำ</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>เพิ่มในพจนานุกรม</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>เพิกเฉย</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, เกิน 10 MB ของ GitHub</translation>
         </message>

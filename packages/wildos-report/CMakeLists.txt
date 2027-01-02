@@ -12,6 +12,7 @@ find_package(KF6DBusAddons REQUIRED)
 find_package(KF6Notifications REQUIRED)
 find_package(KF6Archive REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
+find_package(KF6Sonnet REQUIRED)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -37,6 +38,8 @@ qt_add_qml_module(wildos-report
         src/issuewatch.cpp src/issuewatch.h
         src/parts.cpp src/parts.h
         src/redactor.cpp src/redactor.h
+        src/spellcheck.cpp src/spellcheck.h
+        src/squiggle.h
         src/summary.cpp src/summary.h
         src/sysinfo.cpp src/sysinfo.h
         src/winmodelog.cpp src/winmodelog.h
@@ -46,7 +49,7 @@ qt_add_qml_module(wildos-report
 target_include_directories(wildos-report PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildos-report PRIVATE
     Qt6::Widgets Qt6::Gui Qt6::DBus Qt6::Concurrent Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
-    KF6::DBusAddons KF6::Notifications KF6::Archive KF6::WindowSystem
+    KF6::DBusAddons KF6::Notifications KF6::Archive KF6::WindowSystem KF6::SonnetCore
 )
 
 if(WILDOS_REPORT_TESTS)

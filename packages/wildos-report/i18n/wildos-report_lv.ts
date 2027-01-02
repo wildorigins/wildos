@@ -443,6 +443,18 @@
             <translation>Ekrānuzņēmumi un video</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Nav ieteikumu</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Pievienot vārdnīcai</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Ignorēt</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, pārsniedz GitHub 10 MB ierobežojumu</translation>
         </message>

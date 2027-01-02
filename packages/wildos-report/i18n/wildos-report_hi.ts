@@ -443,6 +443,18 @@
             <translation>स्क्रीनशॉट और वीडियो</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>कोई सुझाव नहीं</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>शब्दकोश में जोड़ें</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>अनदेखा करें</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, GitHub की 10 MB सीमा से अधिक</translation>
         </message>

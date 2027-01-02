@@ -443,6 +443,18 @@
             <translation>スクリーンショットと動画</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>候補はありません</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>辞書に追加</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>無視</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1、GitHub の上限 10 MB を超えています</translation>
         </message>

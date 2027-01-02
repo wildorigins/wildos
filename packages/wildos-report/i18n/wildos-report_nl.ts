@@ -443,6 +443,18 @@
             <translation>Schermafbeeldingen en video's</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Geen suggesties</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Toevoegen aan woordenboek</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Negeren</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, boven de 10 MB van GitHub</translation>
         </message>

@@ -443,6 +443,18 @@
             <translation>Στιγμιότυπα και βίντεο</translation>
         </message>
         <message>
+            <source>No suggestions</source>
+            <translation>Δεν υπάρχουν προτάσεις</translation>
+        </message>
+        <message>
+            <source>Add to dictionary</source>
+            <translation>Προσθήκη στο λεξικό</translation>
+        </message>
+        <message>
+            <source>Ignore</source>
+            <translation>Παράβλεψη</translation>
+        </message>
+        <message>
             <source>%1, over GitHub's 10 MB</source>
             <translation>%1, πάνω από το όριο των 10 MB του GitHub</translation>
         </message>
