@@ -1,3 +1,10 @@
+wildos-cooler (0.1.32) trixie; urgency=medium
+
+  * Readings and their units fit in long languages and with large text, and
+    Japanese and Thai words sit in the middle of their buttons.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
+
 wildos-cooler (0.1.31) trixie; urgency=medium
 
   * American spelling when the display language is American English (#997).

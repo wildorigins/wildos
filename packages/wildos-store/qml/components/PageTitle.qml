@@ -15,7 +15,7 @@ Item {
     property color subtitleColor: Metrics.inkSecondary
     default property alias actions: actionRow.data
     // Pills too wide to sit beside the title go under it instead.
-    readonly property bool stacked: actionRow.implicitWidth > 0 && textColumn.titleWidth + actionRow.implicitWidth + 32 > width
+    readonly property bool stacked: actionRow.naturalWidth > 0 && textColumn.titleWidth + actionRow.naturalWidth + 32 > width
 
     Layout.fillWidth: true
     implicitHeight: stacked ? textColumn.implicitHeight + 16 + actionRow.implicitHeight : Math.max(textColumn.implicitHeight, actionRow.implicitHeight)
@@ -23,7 +23,7 @@ Item {
     Column {
         id: textColumn
         readonly property real titleWidth: Math.max(titleLabel.implicitWidth, subtitleLabel.visible ? subtitleLabel.implicitWidth : 0)
-        width: header.stacked || actionRow.implicitWidth === 0 ? parent.width : Math.min(titleWidth, parent.width - actionRow.implicitWidth - 32)
+        width: header.stacked || actionRow.naturalWidth === 0 ? parent.width : Math.min(titleWidth, parent.width - actionRow.naturalWidth - 32)
         spacing: 4
 
         UI.Label {
@@ -48,8 +48,16 @@ Item {
         }
     }
 
-    Row {
+    Flow {
         id: actionRow
+        readonly property real naturalWidth: {
+            let sum = 0;
+            for (let i = 0; i < children.length; ++i) {
+                sum += children[i].visible && children[i].width > 0 ? children[i].width + spacing : 0;
+            }
+            return Math.ceil(Math.max(0, sum - spacing));
+        }
+        width: header.stacked ? Math.min(naturalWidth, header.width) : naturalWidth
         x: header.stacked ? 0 : header.width - width
         y: header.stacked ? textColumn.implicitHeight + 16 : textColumn.implicitHeight - height
         spacing: 8

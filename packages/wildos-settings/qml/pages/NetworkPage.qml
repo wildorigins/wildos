@@ -170,7 +170,7 @@ PageScroll {
 
                         visible: wireless
                         height: visible ? implicitHeight : 0
-                        implicitHeight: showPassword ? 62 + 56 : 62
+                        implicitHeight: Math.max(62, neededHeight) + (showPassword ? 56 : 0)
                         iconName: model.Signal > 66 ? "wifi" : model.Signal > 33 ? "wifi-mid" : "wifi-low"
                         title: model.ItemUniqueName
                         description: active && summary.address.missing && summary.address.problem.uuid === model.Uuid ? qsTr("Connected, no internet")

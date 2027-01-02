@@ -156,6 +156,7 @@ UI.AppWindow {
         buttons.buttonHeight: 46
 
         Row {
+            id: titleRow
             x: -2
             height: parent.height
             spacing: 12
@@ -169,6 +170,8 @@ UI.AppWindow {
 
             UI.Label {
                 anchors.verticalCenter: parent.verticalCenter
+                // The search box needs the room more in a narrow window.
+                visible: !searchField.visible || titleBar.width - implicitWidth > 330 * UI.Style.textScale
                 text: qsTr("Task Manager")
                 font.weight: UI.Style.weightMedium
                 color: window.active ? UI.Style.ink : UI.Style.inkMuted
@@ -179,8 +182,8 @@ UI.AppWindow {
             id: searchField
             // Centred in the space between the title and the window
             // buttons, as the artboard's two equal spacers put it.
-            x: Math.max(130, (114 + parent.width - width) / 2)
-            width: Math.min(320, parent.width - 150)
+            x: Math.round(Math.max(titleRow.x + titleRow.width + 16, (114 + parent.width - width) / 2))
+            width: Math.min(320, parent.width - titleRow.x - titleRow.width - 32)
             height: 30
             anchors.verticalCenter: parent.verticalCenter
             pill: true

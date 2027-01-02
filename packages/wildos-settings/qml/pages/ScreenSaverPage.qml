@@ -114,9 +114,12 @@ PageScroll {
         value: m, text: m === 1 ? qsTr("1 minute") : qsTr("%1 minutes").arg(m)
     }))
 
-    RowLayout {
+    // The words go under the picture when they would be squeezed beside it.
+    GridLayout {
         Layout.fillWidth: true
-        spacing: 20
+        columns: width >= 320 + 20 + 240 ? 2 : 1
+        columnSpacing: 20
+        rowSpacing: 16
 
         // The chosen saver, running, in the same frame Lock screen and
         // Background preview in.
@@ -244,7 +247,7 @@ PageScroll {
                     SaverTile {
                         required property var modelData
                         width: grid.cell
-                        height: Math.round(grid.cell * 9 / 16) + 30
+                        height: Math.round(grid.cell * 9 / 16) + Math.max(30, Math.ceil(UI.Style.px(14) * 1.5) + 8)
                         saverId: modelData.id
                         name: modelData.name
                         selected: modelData.id === page.chosen

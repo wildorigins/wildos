@@ -423,7 +423,7 @@ Rectangle {
         id: proposePopup
         parent: proposeButton
         y: proposeButton.height + 6
-        width: 300
+        width: Math.max(300, Math.ceil(Math.max(timesRow.implicitWidth, answerRow.implicitWidth)) + leftPadding + rightPadding)
         padding: 14
         modal: false
         focus: true
@@ -468,6 +468,7 @@ Rectangle {
                 }
             }
             RowLayout {
+                id: timesRow
                 spacing: 8
                 UI.ComboBox {
                     implicitWidth: Formats.twelveHour() ? 116 : 96
@@ -500,6 +501,7 @@ Rectangle {
                 placeholderText: qsTr("Add a note (optional)")
             }
             RowLayout {
+                id: answerRow
                 Layout.fillWidth: true
                 spacing: 8
                 Item {

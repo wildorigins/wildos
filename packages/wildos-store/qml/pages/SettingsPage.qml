@@ -108,7 +108,10 @@ PageFlick {
                         // The same, once its app is gone: only Remove.
                         readonly property bool leftover: modelData.leftover === true
                         width: sourceList.width
-                        implicitHeight: Math.max(76, rowText.implicitHeight + 32)
+                        // What's on the right goes under the words when it
+                        // would squeeze them.
+                        readonly property bool stacked: width - controls.width < 320 * UI.Style.textScale
+                        implicitHeight: Math.max(76, rowText.implicitHeight + 32 + (stacked && controls.width > 0 ? controls.height + 10 : 0))
 
                         Rectangle {
                             visible: row.index > 0
@@ -146,15 +149,17 @@ PageFlick {
                             id: rowText
                             anchors.left: tile.right
                             anchors.leftMargin: 16
-                            anchors.right: controls.left
-                            anchors.rightMargin: 16
-                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.right: row.stacked ? parent.right : controls.left
+                            anchors.rightMargin: row.stacked ? 20 : 16
+                            y: row.stacked ? 16 : Math.round((parent.height - height) / 2)
                             spacing: 3
 
-                            Row {
+                            Flow {
+                                width: parent.width
                                 spacing: 8
 
                                 UI.Label {
+                                    id: sourceTitle
                                     text: row.modelData.title
                                     size: 14.5
                                     font.weight: UI.Style.weightSemiBold
@@ -162,7 +167,7 @@ PageFlick {
                                 }
 
                                 UI.Label {
-                                    anchors.baseline: parent.children[0].baseline
+                                    height: sourceTitle.height
                                     text: row.modelData.address
                                     size: 12.5
                                     color: Metrics.inkTertiary
@@ -170,7 +175,7 @@ PageFlick {
 
                                 UI.Label {
                                     visible: row.modelData.everyone && !row.system
-                                    anchors.baseline: parent.children[0].baseline
+                                    height: sourceTitle.height
                                     text: qsTr("For everyone on this PC")
                                     size: 12.5
                                     color: Metrics.inkTertiary
@@ -184,7 +189,7 @@ PageFlick {
                                 size: 12.5
                                 color: Metrics.inkSecondary
                                 wrapMode: Text.Wrap
-                                elide: Text.ElideNone
+                                elide: Text.ElideRight
                                 maximumLineCount: 2
                             }
 
@@ -232,7 +237,7 @@ PageFlick {
                             id: controls
                             anchors.right: parent.right
                             anchors.rightMargin: 20
-                            anchors.verticalCenter: parent.verticalCenter
+                            y: row.stacked ? parent.height - height - 16 : Math.round((parent.height - height) / 2)
                             spacing: 14
 
                             UI.Label {
@@ -308,14 +313,18 @@ PageFlick {
             elide: Text.ElideNone
         }
 
-        RowLayout {
+        GridLayout {
+            id: addRow
             Layout.fillWidth: true
             Layout.maximumWidth: 760
-            spacing: 10
+            columns: width >= addButton.implicitWidth + openButton.implicitWidth + 220 * UI.Style.textScale ? 3 : 2
+            columnSpacing: 10
+            rowSpacing: 10
 
             UI.TextField {
                 id: addressField
                 Layout.fillWidth: true
+                Layout.columnSpan: addRow.columns === 3 ? 1 : 2
                 placeholderText: "https://example.org/apps.flatpakrepo"
                 accessibleName: qsTr("Address of the source")
                 inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
@@ -332,6 +341,7 @@ PageFlick {
             }
 
             UI.Button {
+                id: openButton
                 text: qsTr("Open a file")
                 iconName: "open-folder"
                 onClicked: fileDialog.open()

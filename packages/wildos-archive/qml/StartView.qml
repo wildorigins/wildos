@@ -27,14 +27,20 @@ Item {
             sourceSize.height: 144
         }
         UI.Label {
-            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
             Layout.topMargin: 14
             text: qsTr("Open an archive or make a new one")
             size: 18
             font.weight: UI.Style.weightSemiBold
         }
         UI.Label {
-            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
             Layout.topMargin: 6
             text: qsTr("ZIP, 7z, RAR, TAR and GZ archives open here.")
             size: 13

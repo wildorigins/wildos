@@ -15,7 +15,15 @@ Rectangle {
     signal picked(var value)
 
     implicitWidth: row.implicitWidth + 6
-    implicitHeight: 32
+    // Thai and Japanese letters need more height than Latin ones.
+    readonly property real segmentHeight: {
+        let most = 26;
+        for (let i = 0; i < segments.count; ++i) {
+            most = Math.max(most, Math.ceil(segments.itemAt(i)?.labelHeight ?? 0));
+        }
+        return most;
+    }
+    implicitHeight: segmentHeight + 6
     radius: 7
     color: UI.Style.tone(0.05)
     border.width: 1
@@ -46,7 +54,8 @@ Rectangle {
                 readonly property bool chosen: control.value === modelData.value
 
                 implicitWidth: label.implicitWidth + 24
-                implicitHeight: 26
+                readonly property real labelHeight: label.implicitHeight
+                implicitHeight: control.segmentHeight
                 hoverEnabled: true
                 focusPolicy: Qt.StrongFocus
                 Accessible.role: Accessible.RadioButton

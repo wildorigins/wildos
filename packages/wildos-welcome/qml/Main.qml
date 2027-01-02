@@ -218,7 +218,7 @@ Window {
 
     Item {
         id: sheet
-        width: Metrics.sheetWidth
+        width: Math.min(root.width - 32, Metrics.sheetWidth)
         // Grows with larger text, up to the screen, then the step scrolls.
         height: Math.min(root.height - 48, Math.max(Metrics.sheetHeight, stepLoader.item ? stepLoader.item.implicitHeight + 2 : 0, sidebar.implicitHeight + 2))
         anchors.centerIn: parent

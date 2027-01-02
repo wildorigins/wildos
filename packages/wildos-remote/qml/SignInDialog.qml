@@ -12,7 +12,7 @@ Panel {
     property string error
     property bool answered: false
 
-    width: 460
+    width: UI.Style.centred(Math.min(460, parent ? parent.width - 48 : 460), parent?.width)
     padding: 28
 
     function ask(d, user, reason) {
@@ -65,10 +65,11 @@ Panel {
 
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 56
+            Layout.preferredHeight: Math.max(56, stateRow.implicitHeight + 20)
             radius: 10
             color: dialog.error.length > 0 ? Qt.alpha(UI.Style.danger, 0.10) : UI.Style.tone(0.05)
             RowLayout {
+                id: stateRow
                 anchors.fill: parent
                 anchors.leftMargin: 14
                 anchors.rightMargin: 14

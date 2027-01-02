@@ -190,8 +190,10 @@ Item {
         }
 
         Item {
+            // The size goes under the button when there is no room beside it.
+            readonly property bool stacked: width < button.width + 14 + status.implicitWidth
             width: parent.width
-            height: button.implicitHeight + 6
+            height: button.implicitHeight + 6 + (stacked ? status.height + 8 : 0)
 
             StoreButton {
                 id: button
@@ -211,10 +213,10 @@ Item {
             }
 
             UI.Label {
-                anchors.left: button.right
-                anchors.leftMargin: 14
-                anchors.right: parent.right
-                anchors.verticalCenter: button.verticalCenter
+                id: status
+                x: parent.stacked ? 0 : button.width + 14
+                y: parent.stacked ? button.y + button.height + 8 : button.y + Math.round((button.height - height) / 2)
+                width: parent.width - x
                 readonly property string sizeText: banner.bytes > 0 ? Catalog.sizeText(banner.bytes) : ""
                 text: banner.target && banner.target.statusLine.length > 0 ? banner.target.statusLine
                     : banner.keys.length > 1 && sizeText.length > 0 ? qsTr("%1 apps, %2").arg(banner.keys.length).arg(sizeText)

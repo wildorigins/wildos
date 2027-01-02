@@ -72,7 +72,7 @@ Rectangle {
                     Layout.fillWidth: true
                     // No wider than its words, so the chip follows them.
                     Layout.maximumWidth: Math.ceil(implicitWidth)
-                    wrapMode: Text.WordWrap
+                    wrapMode: Text.Wrap
                     text: card.title
                     size: 14
                     font.weight: UI.Style.weightSemiBold
@@ -80,8 +80,8 @@ Rectangle {
                 Rectangle {
                     visible: card.note.length > 0
                     implicitWidth: noteLabel.implicitWidth + 16
-                    implicitHeight: 20
-                    radius: 10
+                    implicitHeight: Math.max(20, Math.ceil(noteLabel.implicitHeight) + 2)
+                    radius: height / 2
                     color: UI.Style.accentAlpha(0.14, 0.10)
 
                     UI.Label {

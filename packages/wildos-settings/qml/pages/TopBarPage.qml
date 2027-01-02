@@ -164,6 +164,7 @@ PageScroll {
                 }
 
                 UI.SettingRow {
+                    id: placeRow
                     title: qsTr("Where it sits")
                     description: page.each
                         ? qsTr("Pick a display, then where its bar goes. On the left or right it stands upright and shows icons only.")
@@ -173,13 +174,13 @@ PageScroll {
                         size: 20
                     }
 
-                    Row {
+                    Flow {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 10
 
                         UI.ComboBox {
                             visible: page.each && page.displays.length > 1
-                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.min(implicitWidth, placeRow.wrapRoom)
                             accessibleName: qsTr("Display")
                             model: page.displays.map(o => ({ value: o.name, text: page.displayText(o) }))
                             currentIndex: page.chosen ? page.displays.indexOf(page.chosen) : -1
@@ -187,7 +188,6 @@ PageScroll {
                         }
 
                         Segmented {
-                            anchors.verticalCenter: parent.verticalCenter
                             Accessible.role: Accessible.Grouping
                             Accessible.name: qsTr("Where it sits")
                             options: [
@@ -416,12 +416,15 @@ PageScroll {
                 }
 
                 UI.Label {
+                    Layout.fillWidth: !barCaption.visible
                     text: card.title
                     size: 14
                 }
 
                 UI.Label {
+                    id: barCaption
                     Layout.fillWidth: true
+                    visible: captionRow.width > 190 * UI.Style.textScale
                     text: card.caption
                     size: 12.5
                     color: UI.Style.inkAlpha(0.68, 0.52)

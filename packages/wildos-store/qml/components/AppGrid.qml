@@ -21,7 +21,7 @@ GridView {
 
     signal activated(string key)
 
-    readonly property int columns: innerWidth > 900 ? 3 : innerWidth > 560 ? 2 : 1
+    readonly property int columns: innerWidth > 900 * UI.Style.textScale ? 3 : innerWidth > 560 * UI.Style.textScale ? 2 : 1
     readonly property int lastRowStart: {
         const n = keys.length;
         const rem = n % columns;

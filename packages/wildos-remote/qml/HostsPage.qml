@@ -136,18 +136,23 @@ Item {
             spacing: 0
 
             Item {
+                // The filters go under the title when they don't fit beside it.
+                readonly property bool stacked: pageTitle.implicitWidth + filters.width + 16 > width
                 width: parent.width
-                height: 44
+                height: stacked ? pageTitle.height + 8 + filters.height : Math.max(44, pageTitle.height)
 
                 UI.Label {
-                    anchors.verticalCenter: parent.verticalCenter
+                    id: pageTitle
+                    y: parent.stacked ? 0 : Math.round((parent.height - height) / 2)
+                    width: Math.min(implicitWidth, parent.width)
                     text: page.title
                     size: 26
                     font.weight: UI.Style.weightBold
                 }
                 Row {
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
+                    id: filters
+                    x: parent.stacked ? 0 : parent.width - width
+                    y: parent.stacked ? pageTitle.height + 8 : Math.round((parent.height - height) / 2)
                     spacing: 8
                     Repeater {
                         model: [{ v: "all", t: qsTr("All") }, { v: "terminal", t: qsTr("Terminal") }, { v: "desktop", t: qsTr("Desktop") }]
@@ -264,17 +269,24 @@ Item {
                     color: UI.Style.inkMuted
                     lineHeight: 1.4
                 }
-                Row {
+                Flow {
                     visible: Hosts.hosts.length === 0
                     anchors.horizontalCenter: parent.horizontalCenter
+                    width: Math.min(parent.width, newDesktop.implicitWidth + newServer.implicitWidth + spacing)
                     spacing: 10
                     topPadding: 6
                     UI.Button {
+                        id: newDesktop
+                        width: Math.min(implicitWidth, parent.width)
+                        wrapLabel: true
                         text: qsTr("New desktop")
                         iconName: "monitor"
                         onClicked: page.newHost("desktop")
                     }
                     UI.Button {
+                        id: newServer
+                        width: Math.min(implicitWidth, parent.width)
+                        wrapLabel: true
                         text: qsTr("New SSH host")
                         iconName: "terminal"
                         onClicked: page.newHost("terminal")

@@ -152,14 +152,18 @@ PageScroll {
             border.width: 1
             border.color: UI.Style.tone(0.07)
 
-            RowLayout {
+            GridLayout {
                 id: heroRow
+                // The button goes under the words in a narrow window.
+                readonly property bool narrow: page.width < 560 * UI.Style.textScale
+                columns: narrow ? 2 : 3
+                columnSpacing: 18
+                rowSpacing: 12
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.leftMargin: 18
                 anchors.rightMargin: 18
-                spacing: 18
 
                 Rectangle {
                     Layout.preferredWidth: 46
@@ -203,6 +207,8 @@ PageScroll {
                 }
 
                 UI.Button {
+                    Layout.column: heroRow.narrow ? 1 : 2
+                    Layout.row: heroRow.narrow ? 1 : 0
                     implicitHeight: 32
                     iconName: "refresh"
                     text: qsTr("Check again")

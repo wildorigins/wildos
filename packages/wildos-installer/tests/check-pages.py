@@ -36,7 +36,7 @@ ENGLISH_ANYWAY = ('2-terms-full', '1-language', '1-language-search', '9-failed',
 class Installer:
     def __init__(self, language):
         self.path = '/tmp/probe.sock'
-        env = {**os.environ, 'QT_QPA_GENERIC_PLUGINS': 'wildosprobe', 'WILDOS_PROBE': self.path,
+        env = {**os.environ, 'QT_QPA_GENERIC_PLUGINS': 'wildosprobe' + (',wildoslayout' if os.environ.get('WILDOS_LAYOUT') else ''), 'WILDOS_PROBE': self.path,
                'LANG': (language if '_' in language else 'en_GB') + '.UTF-8', 'QT_QUICK_BACKEND': 'software',
                'QT_QPA_PLATFORM': 'xcb', 'LC_ALL': ''}
         self.log = open('/tmp/calamares.log', 'w')
@@ -57,6 +57,22 @@ class Installer:
             if 'value' in self.ask(do='eval', page='calamares-navigation', js='ViewManager.currentStepIndex'):
                 break
         time.sleep(4)
+
+        # tools/check-layout.py asks for its own, stricter look as well.
+        self.layout = None
+        if os.environ.get('WILDOS_LAYOUT'):
+            one = socket.socket(socket.AF_UNIX)
+            one.connect(os.environ['WILDOS_LAYOUT'])
+            self.layout = one.makefile('rw', encoding='utf-8')
+
+    def placed(self, name, texts):
+        """Every item on screen, for tools/layout/judge.py, and the disk
+        page's own widgets, which only the probe here can read."""
+        with open(os.path.join(os.environ['WILDOS_LAYOUT_OUT'], name + '.widgets.json'), 'w', encoding='utf-8') as f:
+            json.dump([t for t in texts if t['wrong']], f, ensure_ascii=False)
+        self.layout.write(json.dumps({'do': 'dump', 'into': os.path.join(os.environ['WILDOS_LAYOUT_OUT'], name + '.items.json')}) + '\n')
+        self.layout.flush()
+        self.layout.readline()
 
     def ask(self, **request):
         self.file.write(json.dumps(request) + '\n')
@@ -95,7 +111,10 @@ def main(language, out):
         nonlocal problems
         time.sleep(1.2)
         app.ask(do='shot', file=os.path.join(out, name + '.png'))
-        for t in app.ask(do='texts')['texts']:
+        texts = app.ask(do='texts')['texts']
+        if app.layout:
+            app.placed(name, texts)
+        for t in texts:
             plain = re.sub(r'<[^>]+>', '', t['text']).strip()
             wrong = list(t['wrong'])
             if pseudo and name in ENGLISH_ANYWAY and not wrong:

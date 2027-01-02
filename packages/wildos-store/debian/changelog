@@ -1,3 +1,10 @@
+wildos-store (0.1.96) trixie; urgency=medium
+
+  * Names, notes and buttons no longer cover or squeeze each other in long
+    languages, with large text and in narrow windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
+
 wildos-store (0.1.95) trixie; urgency=medium
 
   * American spelling when the display language is American English (#997).

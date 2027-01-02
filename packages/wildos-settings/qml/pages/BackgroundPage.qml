@@ -62,10 +62,13 @@ PageScroll {
         }
     }
 
-    RowLayout {
+    // The words go under the picture when they would be squeezed beside it.
+    GridLayout {
         Layout.fillWidth: true
         visible: !System.modeWallpapers
-        spacing: 20
+        columns: width >= 320 + 20 + 240 ? 2 : 1
+        columnSpacing: 20
+        rowSpacing: 16
 
         Preview {
             Layout.preferredWidth: 320

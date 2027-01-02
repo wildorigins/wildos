@@ -70,9 +70,11 @@ PageScroll {
             text: qsTr("Protection level")
         }
 
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
-            spacing: 10
+            columns: width >= 480 * UI.Style.textScale ? 3 : 1
+            columnSpacing: 10
+            rowSpacing: 10
 
             UI.ChoiceCard {
                 Layout.fillWidth: true

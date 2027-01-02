@@ -339,7 +339,7 @@ T.ComboBox {
 
         y: upwards ? -height - gap : control.height + gap
         x: control.width - width
-        width: Math.max(control.width, Math.ceil(control.widest) + 14 + 24 + 12)
+        width: Math.max(control.width, Math.min(Math.ceil(control.widest) + 14 + 24 + 12, control.Window.width - 2 * margins))
         implicitHeight: Math.min(contentItem.implicitHeight + topPadding + bottomPadding, room)
         padding: 6
         margins: 6

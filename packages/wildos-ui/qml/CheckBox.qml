@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Templates as T
 
 // The design's check box (BringFiles.dc, StarterApps.dc): a 20px square
@@ -24,6 +25,9 @@ T.CheckBox {
 
     implicitWidth: indicator.width + (text.length > 0 ? spacing + label.implicitWidth : 0)
     implicitHeight: Math.max(28, label.implicitHeight)
+    // In a layout it gives way and wraps, rather than push the page wider.
+    Layout.fillWidth: true
+    Layout.maximumWidth: implicitWidth
     spacing: 10
     padding: 0
     focusPolicy: Qt.StrongFocus
@@ -137,5 +141,8 @@ T.CheckBox {
         source: control.text
         keys: control.accessKeys
         size: control.size
+        // Only in a box given less width than its words.
+        wrapMode: Text.Wrap
+        elide: Text.ElideNone
     }
 }

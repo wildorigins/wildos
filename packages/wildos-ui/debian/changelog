@@ -1,3 +1,12 @@
+wildos-ui (0.1.156) trixie; urgency=medium
+
+  * Dialogs fit small windows and large text: long ones scroll, and buttons
+    that don't fit side by side go on top of each other.
+  * Long words on a row's button go on to a second line, and nothing in a
+    dialog is drawn half a pixel off, which made it soft.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:05:28 +0000
+
 wildos-ui (0.1.155) trixie; urgency=medium
 
   * The headings inside menus show again, such as Pinned and Recent. They had
