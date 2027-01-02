@@ -104,9 +104,12 @@ T.Dialog {
     }
 
     // Enter presses the button that has the keyboard, otherwise the main
-    // action, as Windows dialogs do. Fields that use Enter themselves accept
-    // it first and never get here.
+    // action, as Windows dialogs do. A field that does something with Enter
+    // itself has already done it.
     function pressDefault(event) {
+        if (AccessKeys.enterUsed()) {
+            return;
+        }
         const w = control.contentItem.Window.window;
         const f = w ? w.activeFocusItem : null;
         const shown = Array.from(buttonRow.children).filter(b => b.visible && b.enabled && b.clicked !== undefined);

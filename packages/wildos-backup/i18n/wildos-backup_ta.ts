@@ -253,6 +253,14 @@
             <translation>முதலில் கோப்புகளில் இந்த டிரைவைத் திறக்கவும்.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>நெட்வொர்க் டிரைவ்</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>பிணைய இயக்ககம் பதிலளிக்கவில்லை. அது இயக்கத்தில் உள்ளதா, இந்தக் கணினி அதே பிணையத்தில் உள்ளதா எனப் பாருங்கள்.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>டிரைவ் இப்போது இணைக்கப்படவில்லை.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>இணைக்கப்படவில்லை</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>இணைக்கப்படவில்லை</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2 இல் %1 காலி</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>இணைக்கப்பட்டுள்ளது</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>இணைக்கப்பட்டது</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>NAS அல்லது வேறு கணினிக்குக் காப்புப்பிரதி எடுக்க, கோப்புகளில் இந்தக் கணினி என்பதைத் திறந்து, அதன் பகிரப்பட்ட கோப்புறையைப் பிணைய இயக்ககமாக இணைக்கவும். பிறகு அது இங்கே தோன்றும்.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>கோப்புகளைத் திற</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · இணைக்கப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · இணைக்கப்படவில்லை</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>உங்கள் காப்புப் பிரதி டிரைவை இணைக்கவும்</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>உங்கள் பிணைய இயக்ககம் இணைக்கப்படவில்லை</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>உங்கள் காப்புப் பிரதி கடவுச்சொல்லை உள்ளிடவும்</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>உங்கள் காப்புப் பிரதிகள் அதில் உள்ளன. அது இணைக்கப்பட்டவுடன் அவை திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>உங்கள் காப்புப்பிரதிகள் அதில் உள்ளன. அது இணைந்ததும் அவை திறக்கும்.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>டிரைவில் காப்புப் பிரதிகளுக்கான கோப்புறையை உருவாக்க முடியவில்லை: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>இந்தக் கணினியால் பிணைய இயக்ககத்தைப் படிக்க முடியும், ஆனால் அதில் சேமிக்க முடியாது. சேமிக்கக்கூடிய கணக்குடன் கோப்புகளில் அதை இணைக்கவும்.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>டிரைவில் காப்புப் பிரதியின் கோப்புறையை உருவாக்க அனுமதி கேட்கிறது</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>முதலில் உங்கள் காப்புப் பிரதி டிரைவை இணைக்கவும்</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>உங்கள் பிணைய இயக்ககம் இணைக்கப்படவில்லை</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

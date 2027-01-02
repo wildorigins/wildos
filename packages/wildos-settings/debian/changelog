@@ -1,4 +1,4 @@
-wildos-settings (0.1.424) trixie; urgency=medium
+wildos-settings (0.1.425) trixie; urgency=medium
 
   * Updates shows how much there is to download before you install.
   * Windows apps has Show in Start menu, a switch for each app.

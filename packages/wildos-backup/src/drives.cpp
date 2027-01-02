@@ -1,5 +1,6 @@
 #include "drives.h"
 #include "backupstatus.h"
+#include "netdrives.h"
 #include "settings.h"
 #include "sizes.h"
 
@@ -18,9 +19,12 @@
 #include <QJsonObject>
 #include <QPointer>
 #include <QProcess>
+#include <QSocketNotifier>
 #include <QStorageInfo>
 #include <QThread>
 #include <QUrl>
+
+#include <algorithm>
 
 using InterfaceProps = QMap<QString, QVariantMap>;
 using ManagedObjects = QMap<QDBusObjectPath, InterfaceProps>;
@@ -66,8 +70,9 @@ DriveClass::Objects testObjects(const QString &file)
 
 QVariantMap DriveInfo::toMap() const
 {
-    const qint64 free = mountPoint.isEmpty() ? -1 : Drives::freeBytes(mountPoint);
-    const qint64 total = mountPoint.isEmpty() ? size : Drives::totalBytes(mountPoint);
+    // Asking a folder on a server that has gone can block for minutes.
+    const qint64 room = network ? free : mountPoint.isEmpty() ? -1 : Drives::freeBytes(mountPoint);
+    const qint64 total = network || mountPoint.isEmpty() ? size : Drives::totalBytes(mountPoint);
     return {
         {QStringLiteral("id"), id},
         {QStringLiteral("usable"), usable},
@@ -79,9 +84,10 @@ QVariantMap DriveInfo::toMap() const
         {QStringLiteral("kind"), kind},
         {QStringLiteral("device"), device},
         {QStringLiteral("size"), double(total > 0 ? total : size)},
-        {QStringLiteral("free"), double(free)},
+        {QStringLiteral("free"), double(room)},
         {QStringLiteral("mountPoint"), mountPoint},
         {QStringLiteral("connected"), true},
+        {QStringLiteral("network"), network},
         {QStringLiteral("known"), !uuid.isEmpty() && !Settings::instance()->drive(uuid).isEmpty()},
     };
 }
@@ -147,6 +153,27 @@ QList<DriveInfo> Drives::scan()
         }
     }
 
+    for (const NetDrives::Mount &mount : NetDrives::mounts()) {
+        if (!mount.shares() || std::any_of(out.cbegin(), out.cend(), [&](const DriveInfo &d) { return d.uuid == mount.id(); })) {
+            continue;
+        }
+        DriveInfo d;
+        d.uuid = mount.id();
+        d.id = d.uuid;
+        d.device = mount.source;
+        d.name = mount.name();
+        d.kind = QCoreApplication::translate("Drives", "Network drive");
+        d.fsType = mount.type;
+        d.mountPoint = mount.point;
+        d.network = true;
+        d.shown = true;
+        if (mount.readOnly) {
+            d.problems << QStringLiteral("readOnly");
+        }
+        DriveClass::judge(d, 0);
+        out.append(d);
+    }
+
     // Everything UDisks2 knows, plugged in before Backup started or since,
     // mounted or not.
     DriveClass::Objects objects;
@@ -180,8 +207,24 @@ DriveInfo Drives::find(const QString &uuid)
     return {};
 }
 
+QString Drives::noAnswer()
+{
+    return QCoreApplication::translate("Drives", "The network drive didn't answer. Check that it's switched on and that this PC is on the same network.");
+}
+
 QString Drives::mount(const DriveInfo &drive, bool interactive, QString *error)
 {
+    if (drive.network) {
+        for (const NetDrives::Mount &mount : NetDrives::mounts()) {
+            if (mount.id() == drive.uuid && NetDrives::answers(mount)) {
+                return mount.point;
+            }
+        }
+        if (error) {
+            *error = noAnswer();
+        }
+        return {};
+    }
     if (!drive.mountPoint.isEmpty()) {
         return drive.mountPoint;
     }
@@ -207,7 +250,7 @@ void Drives::mountLater(QObject *owner, const QString &uuid,
         QString error;
         QString mountPoint;
         if (info.uuid.isEmpty()) {
-            error = QCoreApplication::translate("Drives", "The drive isn't plugged in any more.");
+            error = NetDrives::isId(uuid) ? noAnswer() : QCoreApplication::translate("Drives", "The drive isn't plugged in any more.");
         } else {
             mountPoint = mount(info, true, &error);
         }
@@ -322,6 +365,21 @@ void Drives::formatDrive(const QString &device)
     QProcess::startDetached(QStringLiteral("wildos-files"), {});
 }
 
+bool Drives::isNetwork(const QString &uuid) const
+{
+    return NetDrives::isId(uuid);
+}
+
+bool Drives::onNetwork() const
+{
+    return isNetwork(Settings::instance()->defaultDrive());
+}
+
+void Drives::openNetwork() const
+{
+    QProcess::startDetached(QStringLiteral("wildos-files"), {QStringLiteral("wildos:computer")});
+}
+
 QVariantMap Drives::mine() const
 {
     QVariantMap out;
@@ -345,6 +403,7 @@ QVariantMap Drives::info(const QString &uuid) const
         {QStringLiteral("name"), known.value(QStringLiteral("name")).toString()},
         {QStringLiteral("kind"), known.value(QStringLiteral("kind")).toString()},
         {QStringLiteral("connected"), false},
+        {QStringLiteral("network"), isNetwork(uuid)},
         {QStringLiteral("size"), -1.0},
         {QStringLiteral("free"), -1.0},
         {QStringLiteral("mountPoint"), QString()},
@@ -362,12 +421,61 @@ void Drives::refresh()
         return ids;
     }();
     m_drives = scan();
-    for (const DriveInfo &d : m_drives) {
+    for (DriveInfo &d : m_drives) {
+        if (d.network) {
+            const QPair<qint64, qint64> room = m_room.value(d.uuid, {0, -1});
+            d.size = room.first;
+            d.free = room.second;
+        }
+    }
+    askRoom();
+    for (const DriveInfo &d : std::as_const(m_drives)) {
         if (!d.uuid.isEmpty() && !before.contains(d.uuid)) {
             Q_EMIT appeared(d.uuid);
         }
     }
     Q_EMIT changed();
+}
+
+// Only the app shows how full a network drive is.
+void Drives::askRoom()
+{
+    QHash<QString, NetDrives::Mount> ask;
+    for (const NetDrives::Mount &mount : NetDrives::mounts()) {
+        if (mount.shares()) {
+            ask.insert(mount.id(), mount);
+        }
+    }
+    if (!m_sizes || m_asking || ask.isEmpty()) {
+        return;
+    }
+    m_asking = true;
+    QPointer<Drives> guard(this);
+    QThread *thread = QThread::create([guard, ask] {
+        QHash<QString, QPair<qint64, qint64>> room;
+        for (auto it = ask.cbegin(); it != ask.cend(); ++it) {
+            if (NetDrives::answers(it.value())) {
+                room.insert(it.key(), {qMax<qint64>(0, totalBytes(it.value().point)), freeBytes(it.value().point)});
+            }
+        }
+        QMetaObject::invokeMethod(QCoreApplication::instance(), [guard, room] {
+            if (!guard) {
+                return;
+            }
+            guard->m_asking = false;
+            guard->m_room = room;
+            for (DriveInfo &d : guard->m_drives) {
+                if (d.network) {
+                    const QPair<qint64, qint64> now = room.value(d.uuid, {0, -1});
+                    d.size = now.first;
+                    d.free = now.second;
+                }
+            }
+            Q_EMIT guard->changed();
+        }, Qt::QueuedConnection);
+    });
+    QObject::connect(thread, &QThread::finished, thread, &QObject::deleteLater);
+    thread->start();
 }
 
 void Drives::watch()
@@ -383,7 +491,32 @@ void Drives::watch()
     // Mounting and unmounting change a filesystem's MountPoints.
     bus.connect(service, QString(), QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("PropertiesChanged"), this,
                 SLOT(somethingChanged()));
+    // The kernel flags this file when anything is mounted or unmounted, which
+    // is all there is to hear about a network drive.
+    auto *mounts = new QFile(QStringLiteral("/proc/self/mountinfo"), this);
+    if (mounts->open(QIODevice::ReadOnly)) {
+        auto *changes = new QSocketNotifier(mounts->handle(), QSocketNotifier::Exception, this);
+        connect(changes, &QSocketNotifier::activated, this, &Drives::somethingChanged);
+    }
+    // Back on the network the NAS is on, its folder may have been there all
+    // along.
+    bus.connect(QStringLiteral("org.freedesktop.NetworkManager"), QStringLiteral("/org/freedesktop/NetworkManager"),
+                QStringLiteral("org.freedesktop.NetworkManager"), QStringLiteral("StateChanged"), this, SLOT(networkChanged(uint)));
     refresh();
+}
+
+void Drives::networkChanged(uint state)
+{
+    // NM_STATE_CONNECTED_LOCAL and up.
+    if (state < 50) {
+        return;
+    }
+    for (const DriveInfo &d : std::as_const(m_drives)) {
+        if (d.network) {
+            Q_EMIT appeared(d.uuid);
+        }
+    }
+    m_debounce.start();
 }
 
 void Drives::somethingChanged()

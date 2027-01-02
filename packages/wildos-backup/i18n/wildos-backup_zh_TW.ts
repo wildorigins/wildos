@@ -253,6 +253,14 @@
             <translation>請先在「檔案」中解鎖此磁碟機。</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>網路磁碟機</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>網路磁碟機沒有回應。請確認它已開機，且這台電腦在同一個網路上。</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>磁碟機已不在連接狀態。</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>未連接</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>未連線</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2 中有 %1 可用</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>已連接</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>已連線</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>若要備份到 NAS 或另一台電腦，請在「檔案」中開啟「這部電腦」，並將其共用資料夾對應為網路磁碟機。之後它會顯示在這裡。</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>開啟「檔案」</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · 未連接</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · 未連線</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>請插入您的備份磁碟機</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>您的網路磁碟機未連線</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>輸入備份密碼</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>您的備份在其中。一插上就會立即開啟。</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>您的備份在上面。連線後會立即開啟。</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>無法在磁碟機上建立備份資料夾：%1。</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>這台電腦可以讀取網路磁碟機，但無法儲存到其中。請在「檔案」中使用有權限的帳戶對應它。</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>正在要求在磁碟機上建立備份資料夾</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>請先插入您的備份磁碟機</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>您的網路磁碟機未連線</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

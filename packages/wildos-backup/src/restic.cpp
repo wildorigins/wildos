@@ -1,4 +1,6 @@
 #include "restic.h"
+#include "drives.h"
+#include "netdrives.h"
 
 #include <QCoreApplication>
 #include <QJsonDocument>
@@ -6,6 +8,7 @@
 #include <QProcessEnvironment>
 #include <QStandardPaths>
 
+#include <algorithm>
 #include <cerrno>
 #include <csignal>
 #include <fcntl.h>
@@ -114,6 +117,12 @@ void Restic::start(const QStringList &arguments)
     // Progress twice a second is plenty for the window and the status file.
     env.insert(QStringLiteral("RESTIC_PROGRESS_FPS"), QStringLiteral("2"));
     env.insert(QStringLiteral("LC_ALL"), QStringLiteral("C.UTF-8"));
+    // Go's own signals cut writes to a shared folder short; restic's manual
+    // gives this for SMB.
+    const QList<NetDrives::Mount> mounts = NetDrives::mounts();
+    if (std::any_of(mounts.cbegin(), mounts.cend(), [this](const NetDrives::Mount &m) { return m_repository.startsWith(m.point + QLatin1Char('/')); })) {
+        env.insert(QStringLiteral("GODEBUG"), QStringLiteral("asyncpreemptoff=1"));
+    }
     m_process.setProcessEnvironment(env);
 
     QStringList args{QStringLiteral("--repo"), m_repository, QStringLiteral("--password-file"), QStringLiteral("/dev/fd/3")};
@@ -187,6 +196,11 @@ QString knownProblem(int code, const QString &error)
     }
     if (e.contains(QLatin1String("read-only file system"))) {
         return QCoreApplication::translate("Restic", "The backup drive can be read but not written to.");
+    }
+    for (const char *gone : {"host is down", "no route to host", "connection timed out", "network is unreachable", "stale file handle", "stale nfs file handle"}) {
+        if (e.contains(QLatin1String(gone))) {
+            return Drives::noAnswer();
+        }
     }
     if (e.contains(QLatin1String("input/output error"))) {
         return QCoreApplication::translate("Restic", "The backup drive couldn't be read or written. It may have been unplugged, or it may be failing.");

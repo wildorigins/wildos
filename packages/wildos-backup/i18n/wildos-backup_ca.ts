@@ -253,6 +253,14 @@
             <translation>Desbloqueja primer aquesta unitat a Fitxers.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Unitat de xarxa</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>La unitat de xarxa no ha respost. Comprova que estigui engegada i que aquest PC sigui a la mateixa xarxa.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>La unitat ja no està connectada.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>No connectada</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>No connectat</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 lliures de %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Connectada</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Connectat</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Per fer còpies en un NAS o un altre PC, obre Aquest ordinador a Fitxers i connecta la seva carpeta compartida com a unitat de xarxa. Llavors apareixerà aquí.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Obre Fitxers</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · no connectada</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · no connectat</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Connecta la teva unitat de còpia de seguretat</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>La teva unitat de xarxa no està connectada</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Escriu la contrasenya de la còpia de seguretat</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Les teves còpies de seguretat hi són. S'obriran tan bon punt la connectis.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Les teves còpies de seguretat hi són. S'obriran tan bon punt estigui connectada.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>No s'ha pogut crear la carpeta de còpies a la unitat: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Aquest PC pot llegir la unitat de xarxa però no desar-hi res. Connecta-la a Fitxers amb un compte que pugui.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>S'està demanant crear la carpeta de Còpia de seguretat a la unitat</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Connecta primer la teva unitat de còpia de seguretat</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>La teva unitat de xarxa no està connectada</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

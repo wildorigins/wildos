@@ -253,6 +253,14 @@
             <translation>Avaa tämän aseman lukitus ensin Tiedostoissa.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Verkkoasema</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Verkkoasema ei vastannut. Tarkista, että se on päällä ja että tämä tietokone on samassa verkossa.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Asemaa ei ole enää liitetty.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Ei liitetty</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Ei yhteyttä</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 vapaana, yhteensä %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Liitetty</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Yhdistetty</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Jos haluat varmuuskopioida NASiin tai toiseen tietokoneeseen, avaa Tiedostoissa Tämä tietokone ja yhdistä sen jaettu kansio verkkoasemaksi. Sen jälkeen se näkyy täällä.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Avaa Tiedostot</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · ei liitetty</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · ei yhteyttä</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Liitä varmuuskopiointiasemasi</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Verkkoasemaasi ei ole yhdistetty</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Anna varmuuskopioinnin salasana</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Varmuuskopiosi ovat siellä. Ne avautuvat heti, kun asema on liitetty.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Varmuuskopiosi ovat siinä. Ne avautuvat heti, kun se on yhdistetty.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Varmuuskopioille tarkoitettua kansiota ei voitu luoda asemalle: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Tämä tietokone voi lukea verkkoasemaa mutta ei tallentaa siihen. Yhdistä se Tiedostoissa tilillä, joka voi.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Pyydetään lupaa luoda Varmuuskopioinnin kansio asemalle</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Liitä varmuuskopiointiasema ensin</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Verkkoasemaasi ei ole yhdistetty</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

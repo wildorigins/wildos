@@ -253,6 +253,14 @@
             <translation>먼저 파일에서 이 드라이브의 잠금을 해제하세요.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>네트워크 드라이브</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>네트워크 드라이브가 응답하지 않았습니다. 전원이 켜져 있고 이 PC가 같은 네트워크에 있는지 확인하세요.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>드라이브가 더 이상 연결되어 있지 않습니다.</translation>
         </message>
@@ -280,11 +288,19 @@
             <translation>연결되지 않음</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>연결되지 않음</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2 중 %1 사용 가능</translation>
         </message>
         <message>
             <source>Plugged in</source>
+            <translation>연결됨</translation>
+        </message>
+        <message>
+            <source>Connected</source>
             <translation>연결됨</translation>
         </message>
         <message>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>NAS나 다른 PC에 백업하려면 파일에서 내 PC를 열고 공유 폴더를 네트워크 드라이브로 연결하세요. 그러면 여기에 표시됩니다.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>파일 열기</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · 연결되지 않음</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · 연결되지 않음</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>백업 드라이브를 연결하세요</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>네트워크 드라이브가 연결되어 있지 않음</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>백업 암호 입력</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>백업이 들어 있습니다. 연결하면 바로 열립니다.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>백업이 그 드라이브에 있습니다. 연결되면 바로 열립니다.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>드라이브에 백업 폴더를 만들 수 없었습니다: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>이 PC는 네트워크 드라이브를 읽을 수 있지만 저장할 수는 없습니다. 저장할 수 있는 계정으로 파일에서 연결하세요.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>드라이브에 백업 폴더 만들기를 요청하는 중</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>먼저 백업 드라이브를 연결하세요</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>네트워크 드라이브가 연결되어 있지 않음</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

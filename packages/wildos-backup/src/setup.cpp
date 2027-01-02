@@ -2,6 +2,7 @@
 #include "backupstatus.h"
 #include "drives.h"
 #include "keyring.h"
+#include "netdrives.h"
 #include "paths.h"
 #include "restic.h"
 #include "settings.h"
@@ -102,10 +103,10 @@ void Setup::useDrive(const QString &uuid)
 void Setup::opened(const QString &mountPoint, const QString &error)
 {
     if (mountPoint.isEmpty()) {
-        failed(error.isEmpty() ? tr("The drive couldn't be opened.") : tr("The drive couldn't be opened: %1").arg(error));
+        failed(error.isEmpty() ? tr("The drive couldn't be opened.") : NetDrives::isId(m_uuid) ? error : tr("The drive couldn't be opened: %1").arg(error));
         return;
     }
-    m_repo = mountPoint + QLatin1Char('/') + Paths::repoFolder();
+    m_repo = mountPoint + QLatin1Char('/') + Settings::instance()->folderOn(m_uuid);
     const bool existing = QFileInfo::exists(m_repo + QStringLiteral("/config"));
     setState(QStringLiteral("working"), existing ? tr("Opening the backups on it") : tr("Making the backup folder"));
     Keyring::read(this, [this, existing](bool ok, const QByteArray &password, bool missing, const QString &why) {
@@ -168,6 +169,10 @@ void Setup::createRepository()
                 failed(tr("The folder for backups couldn't be made on the drive: %1.").arg(QString::fromLocal8Bit(std::strerror(error))));
                 return;
             }
+        } else if (NetDrives::isId(m_uuid)) {
+            m_shown.clear();
+            failed(tr("This PC can read the network drive but not save to it. Map it in Files with an account that can."));
+            return;
         } else {
             // The drive's top folder is root's, as on an ext4 drive formatted
             // on another Linux PC: an administrator lets Backup make its own
@@ -333,15 +338,15 @@ void Setup::check()
         Q_EMIT checkChanged();
     };
     if (uuid.isEmpty()) {
-        finish(false, tr("Plug in your backup drive to check it."));
+        finish(false, Drives::instance()->onNetwork() ? Drives::noAnswer() : tr("Plug in your backup drive to check it."));
         return;
     }
-    Drives::mountLater(this, uuid, [this, finish](const QString &mountPoint, const QString &error, const DriveInfo &) {
+    Drives::mountLater(this, uuid, [this, finish, uuid](const QString &mountPoint, const QString &error, const DriveInfo &) {
         if (mountPoint.isEmpty()) {
-            finish(false, tr("The drive couldn't be opened: %1").arg(error));
+            finish(false, NetDrives::isId(uuid) ? error : tr("The drive couldn't be opened: %1").arg(error));
             return;
         }
-        const QString repo = mountPoint + QLatin1Char('/') + Paths::repoFolder();
+        const QString repo = mountPoint + QLatin1Char('/') + Settings::instance()->folderOn(uuid);
         Keyring::read(this, [this, repo, finish](bool ok, const QByteArray &password, bool, const QString &) {
             if (!ok) {
                 finish(false, tr("The backup password couldn't be read from your keyring."));

@@ -1501,6 +1501,8 @@ compatibility for legacy keyboard access
 shortcut in an older app only works when clicked on
 
 [page:windowsapps]
+hide windows notepad from start
+show in start menu switch for windows apps
 run a windows program
 open an exe file
 install an msi
@@ -2305,6 +2307,8 @@ stop logging the files i use
 recents
 
 [page:update]
+how big is this update
+how many mb will it download
 check for updates
 update my computer
 windows update
@@ -5290,6 +5294,9 @@ who is calling me
 messages from my phone
 
 [apps/games#add-a-game-yourself]
+change which exe a game opens
+rename a game i added
+it opens the installer instead of the game
 add my own game
 add a game that isn't on steam
 add a non steam game
@@ -7602,6 +7609,23 @@ wildos backup folder
 get automatic backups started
 how big should the backup drive be
 connect my seagate to back up
+
+[apps/backup#back-up-to-a-nas-or-another-pc]
+back up to my nas
+can backup use a network drive
+save backups on my synology
+back up over wifi to another computer
+put my backups on a shared folder
+backup to a samba share
+qnap or truenas backups
+two computers backing up to one nas
+backups on the home server
+what happens if the nas is switched off at backup time
+backup says the network drive didn't answer
+my network folder isn't in the list of backup drives
+store copies on the file server
+nfs share for backups
+back up without plugging in a drive
 
 [apps/backup#whats-backed-up]
 what gets backed up
@@ -9981,6 +10005,28 @@ cnc machine controller usb
 windows cant see my usb thing
 attach a music hardware box to windows
 programmer cable for radios needs windows
+
+[windows-mode/everyday-use#choose-which-apps-are-in-start]
+hide windows apps from the start menu
+too many windows apps in start
+get rid of windows notepad
+remove media player from start
+i don't want windows security in my apps
+two notepads in start
+hide the apps that came with windows
+show a hidden windows app again
+windows app missing from start
+only show some windows programs
+clean up start after windows mode
+stop windows calculator showing up
+turn off an app in start
+which windows apps show in start
+keep a windows app but don't list it
+windows extras cluttering start
+hide paint from windows
+put a windows app back in the start menu
+duplicate apps in start
+choose windows apps for start
 
 [windows-mode/everyday-use#opening-a-windows-app]
 how to launch a windows program
@@ -12734,6 +12780,7 @@ cold start with devices attached
 stop strict asking about plugged in usb
 
 [updates/how-updates-work]
+size of the update before i install it
 how do updates work
 does it update itself
 explain the update system

@@ -253,6 +253,14 @@
             <translation>Déverrouillez d'abord ce lecteur dans Fichiers.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Lecteur réseau</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Le lecteur réseau n'a pas répondu. Vérifiez qu'il est allumé et que ce PC est sur le même réseau.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Le lecteur n'est plus branché.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Non branché</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Non connecté</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 libres sur %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Branché</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Connecté</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Pour sauvegarder sur un NAS ou un autre PC, ouvrez Ce PC dans Fichiers et connectez son dossier partagé comme lecteur réseau. Il apparaîtra ensuite ici.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Ouvrir Fichiers</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · non branché</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · non connecté</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -751,6 +782,10 @@
             <translation>Branchez votre lecteur de sauvegarde</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Votre lecteur réseau n'est pas connecté</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Saisissez votre mot de passe de sauvegarde</translation>
         </message>
@@ -773,6 +808,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Vos sauvegardes s'y trouvent. Elles s'ouvrent dès qu'il est branché.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Vos sauvegardes s'y trouvent. Elles s'ouvriront dès qu'il sera connecté.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Le dossier des sauvegardes n'a pas pu être créé sur le lecteur : %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Ce PC peut lire le lecteur réseau, mais pas y enregistrer. Connectez-le dans Fichiers avec un compte qui le peut.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Demande de création du dossier de Sauvegarde sur le lecteur</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Branchez d'abord votre lecteur de sauvegarde</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Votre lecteur réseau n'est pas connecté</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

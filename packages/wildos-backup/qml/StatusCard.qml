@@ -33,7 +33,7 @@ Panel {
             Drives.refresh();
         }
         if (Drives.pluggedIn.length === 0) {
-            app.say(qsTr("Plug in your backup drive first"));
+            app.say(Drives.onNetwork ? qsTr("Your network drive isn't connected") : qsTr("Plug in your backup drive first"));
             return;
         }
         Backup.backUpNow();
@@ -148,7 +148,7 @@ Panel {
                         case "failed":
                             return qsTr("The last backup didn't finish");
                         case "missing":
-                            return qsTr("Plug in your backup drive");
+                            return Drives.onNetwork ? qsTr("Your network drive isn't connected") : qsTr("Plug in your backup drive");
                         case "never":
                             return qsTr("Ready for your first backup");
                         default:

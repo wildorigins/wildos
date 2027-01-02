@@ -253,6 +253,14 @@
             <translation>ముందుగా ఫైళ్లలో ఈ డ్రైవ్‌ను అన్‌లాక్ చేయండి.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>నెట్‌వర్క్ డ్రైవ్</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>నెట్‌వర్క్ డ్రైవ్ స్పందించలేదు. అది ఆన్‌లో ఉందో లేదో, ఈ PC అదే నెట్‌వర్క్‌లో ఉందో లేదో చూడండి.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>డ్రైవ్ ఇకపై ప్లగ్ ఇన్ చేసి లేదు.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>ప్లగ్ ఇన్ చేసి లేదు</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>కనెక్ట్ కాలేదు</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2లో %1 ఖాళీ</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>ప్లగ్ ఇన్ చేసి ఉంది</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>కనెక్ట్ చేయబడింది</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>NAS లేదా మరో PCకి బ్యాకప్ చేయడానికి, ఫైళ్లలో ఈ కంప్యూటర్ తెరిచి, దాని షేర్ చేసిన ఫోల్డర్‌ను నెట్‌వర్క్ డ్రైవ్‌గా మ్యాప్ చేయండి. తర్వాత అది ఇక్కడ కనిపిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>ఫైళ్లు తెరవండి</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · ప్లగ్ ఇన్ చేసి లేదు</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · కనెక్ట్ కాలేదు</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>మీ బ్యాకప్ డ్రైవ్‌ను ప్లగ్ ఇన్ చేయండి</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>మీ నెట్‌వర్క్ డ్రైవ్ కనెక్ట్ కాలేదు</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>మీ బ్యాకప్ పాస్‌వర్డ్‌ను టైప్ చేయండి</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>మీ బ్యాకప్‌లు దానిపై ఉన్నాయి. అది ప్లగ్ ఇన్ చేసిన వెంటనే అవి తెరుచుకుంటాయి.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>మీ బ్యాకప్‌లు దానిలో ఉన్నాయి. అది కనెక్ట్ అయిన వెంటనే తెరుచుకుంటాయి.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>బ్యాకప్‌ల ఫోల్డర్‌ను డ్రైవ్‌లో తయారు చేయడం సాధ్యం కాలేదు: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>ఈ PC నెట్‌వర్క్ డ్రైవ్‌ను చదవగలదు, కానీ దానిలో సేవ్ చేయలేదు. సేవ్ చేయగల ఖాతాతో ఫైళ్లలో దాన్ని మ్యాప్ చేయండి.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>డ్రైవ్‌లో బ్యాకప్ ఫోల్డర్‌ను తయారు చేయడానికి అడుగుతోంది</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>ముందుగా మీ బ్యాకప్ డ్రైవ్‌ను ప్లగ్ ఇన్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>మీ నెట్‌వర్క్ డ్రైవ్ కనెక్ట్ కాలేదు</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

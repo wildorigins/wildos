@@ -253,6 +253,14 @@
             <translation>افتح قفل محرك الأقراص هذا في الملفات أولًا.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>محرك أقراص الشبكة</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>لم يستجب محرك أقراص الشبكة. تحقق من أنه قيد التشغيل وأن هذا الكمبيوتر على الشبكة نفسها.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>لم يعد محرك الأقراص موصولًا.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>غير موصول</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>غير متصل</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 متاح من %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>موصول</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>متصل</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>للنسخ الاحتياطي إلى NAS أو كمبيوتر آخر، افتح هذا الكمبيوتر في الملفات وعيّن مجلده المشترك كمحرك أقراص شبكة. سيظهر هنا بعد ذلك.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>فتح الملفات</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · غير موصول</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · غير متصل</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>صِل محرك النسخ الاحتياطي</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>محرك أقراص الشبكة غير متصل</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>اكتب كلمة مرور النسخ الاحتياطي</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>نسخك الاحتياطية عليه. ستُفتح فور توصيله.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>نسخك الاحتياطية موجودة عليه. ستُفتح فور اتصاله.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>تعذر إنشاء مجلد النسخ الاحتياطية على محرك الأقراص: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>يمكن لهذا الكمبيوتر القراءة من محرك أقراص الشبكة لكن لا يمكنه الحفظ عليه. عيّنه في الملفات بحساب يمكنه ذلك.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>جارٍ طلب إنشاء مجلد النسخ الاحتياطي على محرك الأقراص</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>صِل محرك النسخ الاحتياطي أولًا</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>محرك أقراص الشبكة غير متصل</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

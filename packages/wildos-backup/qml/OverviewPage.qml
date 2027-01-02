@@ -76,7 +76,7 @@ Item {
                         text: {
                             const name = page.drive.kind || page.drive.name || qsTr("Your drive");
                             if (!page.drive.connected) {
-                                return qsTr("%1 · not plugged in").arg(page.drive.name || name);
+                                return (Drives.onNetwork ? qsTr("%1 · not connected") : qsTr("%1 · not plugged in")).arg(page.drive.name || name);
                             }
                             return hasRoom ? qsTr("%1 · %2 free of %3").arg(name).arg(BackupStyle.size(page.drive.free)).arg(BackupStyle.size(page.drive.size)) : name;
                         }

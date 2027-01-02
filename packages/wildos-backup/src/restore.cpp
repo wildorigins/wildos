@@ -1,6 +1,7 @@
 #include "restore.h"
 #include "drives.h"
 #include "keyring.h"
+#include "netdrives.h"
 #include "paths.h"
 #include "plan.h"
 #include "restic.h"
@@ -213,12 +214,12 @@ void Restore::open()
     }
     m_driveName = Settings::instance()->drive(uuid).value(QStringLiteral("name")).toString();
     setState(QStringLiteral("opening"));
-    Drives::mountLater(this, uuid, [this](const QString &mountPoint, const QString &error, const DriveInfo &) {
+    Drives::mountLater(this, uuid, [this, uuid](const QString &mountPoint, const QString &error, const DriveInfo &) {
         if (mountPoint.isEmpty()) {
-            setState(QStringLiteral("failed"), tr("The drive couldn't be opened: %1").arg(error));
+            setState(QStringLiteral("failed"), NetDrives::isId(uuid) ? error : tr("The drive couldn't be opened: %1").arg(error));
             return;
         }
-        m_repo = mountPoint + QLatin1Char('/') + Paths::repoFolder();
+        m_repo = mountPoint + QLatin1Char('/') + Settings::instance()->folderOn(uuid);
         if (!QFileInfo::exists(m_repo + QStringLiteral("/config"))) {
             setState(QStringLiteral("failed"), tr("There are no backups on %1.").arg(m_driveName));
             return;

@@ -151,7 +151,7 @@ Item {
                         size: 20
                         font.weight: UI.Style.weightBold
                         text: !Settings.configured ? qsTr("No backups yet")
-                            : Restore.state === "noDrive" ? qsTr("Plug in your backup drive")
+                            : Restore.state === "noDrive" ? (Drives.onNetwork ? qsTr("Your network drive isn't connected") : qsTr("Plug in your backup drive"))
                             : Restore.state === "needPassword" ? qsTr("Type your backup password")
                             : Restore.state === "failed" ? qsTr("The backups couldn't be opened")
                             : Restore.state === "ready" ? qsTr("No backups on this drive yet")
@@ -163,7 +163,7 @@ Item {
                         color: UI.Style.inkMuted
                         wrapMode: Text.Wrap
                         text: !Settings.configured ? qsTr("Set a backup drive up on the Overview first.")
-                            : Restore.state === "noDrive" ? qsTr("Your backups are on it. They open as soon as it's plugged in.")
+                            : Restore.state === "noDrive" ? (Drives.onNetwork ? qsTr("Your backups are on it. They open as soon as it's connected.") : qsTr("Your backups are on it. They open as soon as it's plugged in."))
                             : Restore.state === "needPassword" ? (Restore.error.length > 0 ? Restore.error : qsTr("Your keyring doesn't have the password for these backups. Type the one you wrote down."))
                             : Restore.state === "failed" ? Restore.error
                             : Restore.state === "ready" ? qsTr("The first backup shows up here once it's done.")

@@ -253,6 +253,14 @@
             <translation>আগে ফাইলে এই ড্রাইভ আনলক করুন।</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>নেটওয়ার্ক ড্রাইভ</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>নেটওয়ার্ক ড্রাইভ সাড়া দেয়নি। সেটি চালু আছে কি না এবং এই পিসি একই নেটওয়ার্কে আছে কি না দেখুন।</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>ড্রাইভটি আর সংযুক্ত নেই।</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>সংযুক্ত নেই</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>সংযুক্ত নেই</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2-এর মধ্যে %1 খালি</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>সংযুক্ত আছে</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>সংযুক্ত</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>কোনো NAS বা অন্য পিসিতে ব্যাকআপ নিতে ফাইলস-এ এই কম্পিউটার খুলুন এবং তার শেয়ার করা ফোল্ডারটি নেটওয়ার্ক ড্রাইভ হিসেবে ম্যাপ করুন। তারপর এটি এখানে দেখা যাবে।</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>ফাইলস খুলুন</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · সংযুক্ত নেই</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · সংযুক্ত নেই</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>আপনার ব্যাকআপ ড্রাইভ লাগান</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>আপনার নেটওয়ার্ক ড্রাইভ সংযুক্ত নেই</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>আপনার ব্যাকআপ পাসওয়ার্ড লিখুন</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>আপনার ব্যাকআপ এতে আছে। ড্রাইভ লাগানোর সঙ্গে সঙ্গে খুলে যাবে।</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>আপনার ব্যাকআপ সেখানে আছে। সংযুক্ত হলেই খুলবে।</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>ড্রাইভে ব্যাকআপের ফোল্ডার তৈরি করা যায়নি: %1।</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>এই পিসি নেটওয়ার্ক ড্রাইভ পড়তে পারে, কিন্তু সেখানে সংরক্ষণ করতে পারে না। সংরক্ষণ করতে পারে এমন অ্যাকাউন্ট দিয়ে ফাইলস-এ এটি ম্যাপ করুন।</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>ড্রাইভে ব্যাকআপের ফোল্ডার তৈরির অনুমতি চাওয়া হচ্ছে</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>আগে আপনার ব্যাকআপ ড্রাইভ লাগান</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>আপনার নেটওয়ার্ক ড্রাইভ সংযুক্ত নেই</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

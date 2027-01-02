@@ -35,6 +35,7 @@ public:
 private:
     static bool desktopUp();
     void begin();
+    void makeRoom();
     void backUpFiles();
     void backUpWindows();
     void tidy();

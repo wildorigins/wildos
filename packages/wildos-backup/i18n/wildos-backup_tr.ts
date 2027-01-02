@@ -253,6 +253,14 @@
             <translation>Önce bu sürücünün kilidini Dosyalar'da açın.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Ağ sürücüsü</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Ağ sürücüsü yanıt vermedi. Açık olduğundan ve bu bilgisayarın aynı ağda olduğundan emin olun.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Sürücü artık takılı değil.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Takılı değil</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Bağlı değil</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2 içinde %1 boş</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Takılı</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Bağlı</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Bir NAS'a veya başka bir bilgisayara yedeklemek için Dosyalar'da Bu bilgisayar'ı açın ve paylaşılan klasörünü ağ sürücüsü olarak eşleyin. Ardından burada görünür.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Dosyalar'ı aç</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · takılı değil</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · bağlı değil</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Yedekleme sürücünüzü takın</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ağ sürücünüz bağlı değil</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Yedekleme parolanızı yazın</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Yedekleriniz üzerinde. Sürücü takılır takılmaz açılırlar.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Yedekleriniz onun üzerinde. Bağlandığı anda açılırlar.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Yedekler için klasör sürücüde oluşturulamadı: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Bu bilgisayar ağ sürücüsünü okuyabiliyor ama ona kaydedemiyor. Dosyalar'da kaydedebilen bir hesapla eşleyin.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Yedekleme'nin klasörünü sürücüde oluşturma izni isteniyor</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Önce yedekleme sürücünüzü takın</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ağ sürücünüz bağlı değil</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

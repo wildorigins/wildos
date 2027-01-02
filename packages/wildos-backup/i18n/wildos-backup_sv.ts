@@ -253,6 +253,14 @@
             <translation>Lås upp den här enheten i Filer först.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Nätverksenhet</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Nätverksenheten svarade inte. Kontrollera att den är på och att den här datorn är på samma nätverk.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Enheten är inte längre ansluten.</translation>
         </message>
@@ -280,11 +288,19 @@
             <translation>Inte ansluten</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Inte ansluten</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 ledigt av %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
+            <translation>Ansluten</translation>
+        </message>
+        <message>
+            <source>Connected</source>
             <translation>Ansluten</translation>
         </message>
         <message>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Om du vill säkerhetskopiera till en NAS eller en annan dator öppnar du Den här datorn i Filer och ansluter den delade mappen som nätverksenhet. Sedan visas den här.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Öppna Filer</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · inte ansluten</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · inte ansluten</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>Anslut din enhet för säkerhetskopiering</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Din nätverksenhet är inte ansluten</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Skriv ditt lösenord för säkerhetskopior</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Dina säkerhetskopior finns på den. De öppnas så fort den är ansluten.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Dina säkerhetskopior finns på den. De öppnas så snart den är ansluten.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Mappen för säkerhetskopior kunde inte skapas på enheten: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Den här datorn kan läsa nätverksenheten men inte spara på den. Anslut den i Filer med ett konto som kan.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Ber om att få skapa mappen för Säkerhetskopiering på enheten</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Anslut först din enhet för säkerhetskopiering</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Din nätverksenhet är inte ansluten</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

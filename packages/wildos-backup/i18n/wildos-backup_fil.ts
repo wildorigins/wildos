@@ -253,6 +253,14 @@
             <translation>I-unlock muna ang drive na ito sa Mga File.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Network drive</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Hindi sumagot ang network drive. Tingnan kung nakabukas ito at kung nasa parehong network ang PC na ito.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Hindi na nakasaksak ang drive.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Hindi nakasaksak</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Hindi nakakonekta</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 ang libre sa %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Nakasaksak</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Nakakonekta</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Para mag-back up sa NAS o ibang PC, buksan ang Itong computer sa Mga File at i-map ang nakabahaging folder nito bilang network drive. Lalabas ito rito pagkatapos.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Buksan ang Mga File</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · hindi nakasaksak</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · hindi nakakonekta</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Isaksak ang backup drive mo</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Hindi nakakonekta ang network drive mo</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>I-type ang password ng backup mo</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Nandoon ang mga backup mo. Bubukas ang mga ito pagkasaksak nito.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Naroon ang mga backup mo. Magbubukas ang mga ito kapag nakakonekta na.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Hindi magawa ang folder para sa mga backup sa drive: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Nababasa ng PC na ito ang network drive pero hindi makapag-save doon. I-map ito sa Mga File gamit ang account na puwede.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Humihiling na gawin ang folder ng Backup sa drive</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Isaksak muna ang backup drive mo</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Hindi nakakonekta ang network drive mo</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

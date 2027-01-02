@@ -253,6 +253,14 @@
             <translation>Прво откључајте овај диск у Датотекама.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Мрежни диск</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Мрежни диск није одговорио. Проверите да ли је укључен и да ли је овај рачунар на истој мрежи.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Диск више није прикључен.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Није прикључен</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Није повезано</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 слободно од %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Прикључен</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Повезано</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>За прављење резервних копија на NAS-у или другом рачунару отворите Овај рачунар у Датотекама и мапирајте његову дељену фасциклу као мрежни диск. Затим ће се појавити овде.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Отвори Датотеке</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · није прикључен</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · није повезано</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Прикључите диск за резервне копије</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ваш мрежни диск није повезан</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Унесите лозинку за резервну копију</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Ваше резервне копије су на њему. Отварају се чим се прикључи.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Ваше резервне копије су на њему. Отвориће се чим се повеже.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Фасцикла за резервне копије није могла да се направи на диску: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Овај рачунар може да чита мрежни диск, али не и да чува на њему. Мапирајте га у Датотекама налогом који може.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Тражење дозволе за прављење фасцикле Резервне копије на диску</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Прво прикључите диск за резервне копије</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ваш мрежни диск није повезан</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

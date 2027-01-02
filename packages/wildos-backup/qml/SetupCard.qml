@@ -200,5 +200,10 @@ Panel {
             color: UI.Style.inkSubtle
             wrapMode: Text.Wrap
         }
+
+        NetworkHint {
+            Layout.fillWidth: true
+            Layout.topMargin: 12
+        }
     }
 }

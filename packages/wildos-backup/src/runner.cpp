@@ -2,6 +2,7 @@
 #include "drives.h"
 #include "history.h"
 #include "keyring.h"
+#include "netdrives.h"
 #include "paths.h"
 #include "plan.h"
 #include "restic.h"
@@ -23,6 +24,7 @@
 #include <QTemporaryFile>
 #include <QTimer>
 
+#include <algorithm>
 #include <csignal>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -42,8 +44,14 @@ void onSignal(int)
 constexpr qint64 pruneEvery = 7 * 24 * 3600;
 constexpr qint64 gib = qint64(1) << 30;
 
+// Not for a shared folder: other files fill a NAS, and throwing old backups
+// away would make them no room.
 bool nearlyFull(const QString &mountPoint)
 {
+    const QList<NetDrives::Mount> mounts = NetDrives::mounts();
+    if (std::any_of(mounts.cbegin(), mounts.cend(), [&](const NetDrives::Mount &m) { return m.point == mountPoint; })) {
+        return false;
+    }
     const qint64 free = Drives::freeBytes(mountPoint);
     const qint64 total = Drives::totalBytes(mountPoint);
     if (free < 0 || total <= 0) {
@@ -169,7 +177,9 @@ void Runner::begin()
     DriveInfo drive;
     for (const QString &uuid : order) {
         for (const DriveInfo &d : present) {
-            if (d.uuid == uuid) {
+            // A folder can stay connected to a NAS that's been switched off:
+            // that one is away, like a drive that isn't plugged in.
+            if (d.uuid == uuid && (!d.network || !Drives::mount(d, false, nullptr).isEmpty())) {
                 drive = d;
                 break;
             }
@@ -185,7 +195,7 @@ void Runner::begin()
             return;
         }
         // Asked for by name, so say why nothing happened.
-        fail(QCoreApplication::translate("Runner", "The backup drive isn't plugged in."));
+        fail(NetDrives::isId(settings->defaultDrive()) ? Drives::noAnswer() : QCoreApplication::translate("Runner", "The backup drive isn't plugged in."));
         return;
     }
     m_driveUuid = drive.uuid;
@@ -197,10 +207,10 @@ void Runner::begin()
     QString why;
     m_mountPoint = Drives::mount(drive, false, &why);
     if (m_mountPoint.isEmpty()) {
-        fail(QCoreApplication::translate("Runner", "The backup drive couldn't be opened. %1").arg(why));
+        fail(drive.network ? why : QCoreApplication::translate("Runner", "The backup drive couldn't be opened. %1").arg(why));
         return;
     }
-    m_repo = m_mountPoint + QLatin1Char('/') + Paths::repoFolder();
+    m_repo = m_mountPoint + QLatin1Char('/') + settings->folderOn(m_driveUuid);
     if (!QFileInfo::exists(m_repo + QStringLiteral("/config"))) {
         fail(QCoreApplication::translate("Runner", "There are no backups on %1 any more. Set the drive up again on the Drives page.").arg(m_driveName));
         return;
@@ -222,6 +232,20 @@ void Runner::begin()
         return;
     }
 
+    // A drive pulled out or a network that dropped during a backup leaves
+    // restic's lock behind, and then old backups are never tidied away.
+    // This only takes locks whose owner is gone.
+    newRestic();
+    connect(m_restic, &Restic::finished, this, &Runner::makeRoom);
+    m_restic->start({QStringLiteral("unlock")});
+}
+
+void Runner::makeRoom()
+{
+    if (m_stopping) {
+        finish();
+        return;
+    }
     if (nearlyFull(m_mountPoint)) {
         m_phase = QStringLiteral("tidying");
         writeStatus(true);

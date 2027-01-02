@@ -1,4 +1,5 @@
 #include "settings.h"
+#include "netdrives.h"
 #include "paths.h"
 
 #include <QCoreApplication>
@@ -7,6 +8,7 @@
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QSettings>
+#include <QSysInfo>
 
 #include <algorithm>
 
@@ -114,6 +116,8 @@ void Settings::setDrives(const QJsonArray &drives)
 
 void Settings::addDrive(const QString &uuid, const QString &name, const QString &kind)
 {
+    // Kept with the drive, so that renaming the PC doesn't lose the backups.
+    const QString folder = folderOn(uuid);
     QJsonArray list = driveList();
     for (qsizetype i = 0; i < list.size(); ++i) {
         if (list.at(i).toObject().value(QStringLiteral("uuid")).toString() == uuid) {
@@ -125,9 +129,24 @@ void Settings::addDrive(const QString &uuid, const QString &name, const QString 
         {QStringLiteral("uuid"), uuid},
         {QStringLiteral("name"), name},
         {QStringLiteral("kind"), kind},
+        {QStringLiteral("folder"), folder},
         {QStringLiteral("isDefault"), list.isEmpty()},
     });
     setDrives(list);
+}
+
+QString Settings::folderOn(const QString &uuid) const
+{
+    const QString kept = drive(uuid).value(QStringLiteral("folder")).toString();
+    if (!kept.isEmpty()) {
+        return kept;
+    }
+    if (!NetDrives::isId(uuid)) {
+        return Paths::repoFolder();
+    }
+    // Several PCs and people can share a NAS, each with a password of their
+    // own for their backups.
+    return QStringLiteral("%1 (%2 on %3)").arg(Paths::repoFolder(), QFileInfo(Paths::home()).fileName(), QSysInfo::machineHostName());
 }
 
 void Settings::removeDrive(const QString &uuid)

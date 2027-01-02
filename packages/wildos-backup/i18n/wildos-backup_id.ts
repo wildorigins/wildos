@@ -253,6 +253,14 @@
             <translation>Buka kunci drive ini di Berkas terlebih dahulu.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Drive jaringan</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Drive jaringan tidak merespons. Pastikan drive menyala dan PC ini berada di jaringan yang sama.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Drive sudah tidak tersambung.</translation>
         </message>
@@ -280,11 +288,19 @@
             <translation>Tidak tersambung</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Tidak tersambung</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 kosong dari %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
+            <translation>Tersambung</translation>
+        </message>
+        <message>
+            <source>Connected</source>
             <translation>Tersambung</translation>
         </message>
         <message>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Untuk mencadangkan ke NAS atau PC lain, buka Komputer ini di Berkas dan petakan folder bersamanya sebagai drive jaringan. Setelah itu drive muncul di sini.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Buka Berkas</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · tidak tersambung</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · tidak tersambung</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>Sambungkan drive pencadangan Anda</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Drive jaringan Anda tidak terhubung</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Ketik kata sandi pencadangan Anda</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Cadangan Anda ada di dalamnya. Cadangan terbuka begitu drive tersambung.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Cadangan Anda ada di sana. Cadangan terbuka begitu drive terhubung.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Folder untuk cadangan tidak dapat dibuat di drive: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>PC ini dapat membaca drive jaringan tetapi tidak dapat menyimpan ke sana. Petakan di Berkas dengan akun yang bisa.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Meminta pembuatan folder Pencadangan di drive</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Sambungkan drive pencadangan Anda terlebih dahulu</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Drive jaringan Anda tidak terhubung</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

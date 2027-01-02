@@ -253,6 +253,14 @@
             <translation>Nejdřív tuto jednotku odemkněte v aplikaci Soubory.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Síťová jednotka</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Síťový disk neodpověděl. Zkontrolujte, že je zapnutý a že je tento počítač ve stejné síti.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Jednotka už není připojená.</translation>
         </message>
@@ -280,11 +288,19 @@
             <translation>Nepřipojeno</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Nepřipojeno</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>Volných %1 z %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
+            <translation>Připojeno</translation>
+        </message>
+        <message>
+            <source>Connected</source>
             <translation>Připojeno</translation>
         </message>
         <message>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Chcete-li zálohovat na NAS nebo jiný počítač, otevřete v Souborech Tento počítač a připojte jeho sdílenou složku jako síťový disk. Pak se objeví tady.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Otevřít Soubory</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · nepřipojeno</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · nepřipojeno</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>Připojte jednotku pro zálohování</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Váš síťový disk není připojený</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Zadejte heslo k záloze</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Vaše zálohy na ní jsou. Otevřou se, jakmile ji připojíte.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Vaše zálohy jsou na něm. Otevřou se, jakmile bude připojený.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Složku pro zálohy se na jednotce nepodařilo vytvořit: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Tento počítač může ze síťového disku číst, ale ne na něj ukládat. Připojte ho v Souborech účtem, který to umí.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Žádost o vytvoření složky Zálohování na jednotce</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Nejdřív připojte jednotku pro zálohování</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Váš síťový disk není připojený</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

@@ -242,6 +242,11 @@ if(WILDOS_UI_TESTS)
     set_tests_properties(spring PROPERTIES ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
 
+    # Enter in a dialog's text field does one thing, once.
+    add_test(NAME dialog-enter COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/dialog/tst_enter.qml)
+    set_tests_properties(dialog-enter PROPERTIES ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml")
+
     # When submenus open, stay and go.
     add_test(NAME submenus COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_submenus.qml)
     set_tests_properties(submenus PROPERTIES ENVIRONMENT

@@ -32,6 +32,10 @@ struct DriveInfo {
     bool usable = false;
     bool canFormat = false;
     bool optical = false;
+    // A shared folder on a NAS or another PC (NetDrives), whose room is asked
+    // for off the main thread: -1 until it answers.
+    bool network = false;
+    qint64 free = -1;
 
     QVariantMap toMap() const;
 };

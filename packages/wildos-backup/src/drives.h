@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QList>
 #include <QObject>
 #include <QQmlEngine>
@@ -31,6 +32,8 @@ class Drives : public QObject
     // properties, so bindings follow drives coming, going and mounting.
     Q_PROPERTY(QVariantMap mine READ mine NOTIFY changed)
     Q_PROPERTY(QString pluggedIn READ pluggedIn NOTIFY changed)
+    // The drive backups go to first is a shared folder on the network.
+    Q_PROPERTY(bool onNetwork READ onNetwork NOTIFY changed)
 
 public:
     explicit Drives(QObject *parent);
@@ -50,6 +53,12 @@ public:
     // else any other of theirs that is; empty if none.
     QString pluggedIn() const;
     QVariantMap mine() const;
+    bool onNetwork() const;
+    Q_INVOKABLE bool isNetwork(const QString &uuid) const;
+    // Files, where a shared folder is mapped.
+    Q_INVOKABLE void openNetwork() const;
+    // What to say when a network drive can't be reached.
+    static QString noAnswer();
     static qint64 freeBytes(const QString &mountPoint);
     static qint64 totalBytes(const QString &mountPoint);
 
@@ -75,9 +84,15 @@ Q_SIGNALS:
 
 private Q_SLOTS:
     void somethingChanged();
+    void networkChanged(uint state);
 
 private:
+    void askRoom();
+
     QList<DriveInfo> m_drives;
+    // Network drives by id: how big and how free they were when last asked.
+    QHash<QString, QPair<qint64, qint64>> m_room;
+    bool m_asking = false;
     Sizes *m_sizes = nullptr;
     QTimer m_debounce;
     bool m_watching = false;

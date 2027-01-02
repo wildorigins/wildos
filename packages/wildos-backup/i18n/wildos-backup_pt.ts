@@ -253,6 +253,14 @@
             <translation>Desbloqueie primeiro esta unidade em Ficheiros.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Unidade de rede</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>A unidade de rede não respondeu. Verifique se está ligada e se este PC está na mesma rede.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>A unidade já não está ligada.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Não ligada</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Sem ligação</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 livres de %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Ligada</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Ligado</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Para fazer cópias de segurança num NAS ou noutro PC, abra Este computador em Ficheiros e mapeie a pasta partilhada como unidade de rede. Depois aparece aqui.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Abrir Ficheiros</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · não ligada</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · sem ligação</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Ligue a sua unidade de cópia de segurança</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>A sua unidade de rede não está ligada</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Introduza a palavra-passe da cópia de segurança</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>As suas cópias de segurança estão nela. Abrem assim que for ligada.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>As suas cópias de segurança estão nela. Abrem assim que estiver ligada.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Não foi possível criar a pasta das cópias de segurança na unidade: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Este PC consegue ler a unidade de rede, mas não guardar nela. Mapeie-a em Ficheiros com uma conta que consiga.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>A pedir para criar a pasta da Cópia de segurança na unidade</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Ligue primeiro a sua unidade de cópia de segurança</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>A sua unidade de rede não está ligada</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

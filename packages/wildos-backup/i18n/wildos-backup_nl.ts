@@ -253,6 +253,14 @@
             <translation>Ontgrendel deze schijf eerst in Bestanden.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Netwerkstation</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>De netwerkschijf reageerde niet. Controleer of hij aanstaat en of deze pc op hetzelfde netwerk zit.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>De schijf is niet meer aangesloten.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Niet aangesloten</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Niet verbonden</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 vrij van %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Aangesloten</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Verbonden</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Om een back-up te maken naar een NAS of een andere pc, open je Deze computer in Bestanden en koppel je de gedeelde map als netwerkschijf. Daarna verschijnt hij hier.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Bestanden openen</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · niet aangesloten</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · niet verbonden</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Sluit je back-upschijf aan</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Je netwerkschijf is niet verbonden</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Typ je back-upwachtwoord</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Je back-ups staan erop. Ze openen zodra de schijf is aangesloten.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Je back-ups staan erop. Ze openen zodra hij is verbonden.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>De map voor back-ups kon niet op de schijf worden gemaakt: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Deze pc kan de netwerkschijf lezen, maar er niets op opslaan. Koppel hem in Bestanden met een account dat dat wel kan.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Vragen om de map van Back-up op de schijf te maken</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Sluit eerst je back-upschijf aan</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Je netwerkschijf is niet verbonden</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

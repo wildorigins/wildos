@@ -253,6 +253,14 @@
             <translation>Vispirms atbloķējiet šo disku lietotnē Faili.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Tīkla disks</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Tīkla disks neatbildēja. Pārbaudiet, vai tas ir ieslēgts un vai šis dators ir tajā pašā tīklā.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Disks vairs nav pievienots.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Nav pievienots</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Nav savienots</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 brīvi no %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Pievienots</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Savienots</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Lai dublētu NAS vai citā datorā, lietotnē Faili atveriet Šis dators un pievienojiet tā koplietoto mapi kā tīkla disku. Pēc tam tā parādīsies šeit.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Atvērt Failus</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · nav pievienots</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · nav savienots</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Pievienojiet savu dublēšanas disku</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Jūsu tīkla disks nav savienots</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Ievadiet dublēšanas paroli</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Jūsu dublējumi ir tajā. Tie tiks atvērti, tiklīdz tas būs pievienots.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Jūsu dublējumi ir tajā. Tie atvērsies, tiklīdz tas būs savienots.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Neizdevās izveidot dublējumu mapi diskā: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Šis dators var lasīt tīkla disku, bet ne saglabāt tajā. Pievienojiet to lietotnē Faili ar kontu, kas to var.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Tiek pieprasīta Dublēšanas mapes izveide diskā</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Vispirms pievienojiet savu dublēšanas disku</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Jūsu tīkla disks nav savienots</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

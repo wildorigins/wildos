@@ -1,9 +1,9 @@
 #include "plan.h"
+#include "netdrives.h"
 #include "paths.h"
 #include "settings.h"
 
 #include <QDir>
-#include <QFile>
 #include <QFileInfo>
 #include <QStandardPaths>
 
@@ -19,38 +19,13 @@ QString inHome(const char *relative)
 QStringList networkMounts()
 {
     QStringList points;
-    QFile file(QStringLiteral("/proc/self/mountinfo"));
-    if (!file.open(QIODevice::ReadOnly)) {
-        return points;
-    }
-    static const QList<QByteArray> remote{"cifs", "smb3", "nfs", "nfs4", "fuse.sshfs"};
     const QString home = QDir::cleanPath(Paths::home()) + QLatin1Char('/');
     const QString realHome = QFileInfo(Paths::home()).canonicalFilePath() + QLatin1Char('/');
-    const QList<QByteArray> lines = file.readAll().split('\n');
-    for (const QByteArray &line : lines) {
-        const qsizetype dash = line.indexOf(" - ");
-        const QList<QByteArray> fields = line.left(qMax<qsizetype>(dash, 0)).split(' ');
-        if (dash < 0 || fields.size() < 5 || !remote.contains(line.mid(dash + 3).split(' ').value(0))) {
-            continue;
-        }
-        // mountinfo writes a space as \040, and so on.
-        const QByteArray raw = fields[4];
-        QByteArray point;
-        for (qsizetype i = 0; i < raw.size(); ++i) {
-            bool ok = false;
-            const int value = raw[i] == '\\' && i + 3 < raw.size() ? raw.mid(i + 1, 3).toInt(&ok, 8) : 0;
-            if (ok) {
-                point.append(char(value));
-                i += 3;
-            } else {
-                point.append(raw[i]);
-            }
-        }
-        const QString path = QString::fromUtf8(point);
-        if (path.startsWith(home)) {
-            points << path;
-        } else if (realHome.size() > 1 && path.startsWith(realHome)) {
-            points << home + path.mid(realHome.size());
+    for (const NetDrives::Mount &mount : NetDrives::mounts()) {
+        if (mount.point.startsWith(home)) {
+            points << mount.point;
+        } else if (realHome.size() > 1 && mount.point.startsWith(realHome)) {
+            points << home + mount.point.mid(realHome.size());
         }
     }
     return points;

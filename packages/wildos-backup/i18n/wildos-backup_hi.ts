@@ -253,6 +253,14 @@
             <translation>पहले फ़ाइलें में इस ड्राइव को अनलॉक करें।</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>नेटवर्क ड्राइव</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>नेटवर्क ड्राइव ने जवाब नहीं दिया। देखें कि वह चालू है और यह PC उसी नेटवर्क पर है।</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>ड्राइव अब प्लग इन नहीं है।</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>प्लग इन नहीं है</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>कनेक्ट नहीं है</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%2 में से %1 खाली</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>प्लग इन है</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>कनेक्टेड</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>किसी NAS या दूसरे PC पर बैकअप लेने के लिए, फ़ाइलें में यह PC खोलें और उसका साझा फ़ोल्डर नेटवर्क ड्राइव के रूप में मैप करें। फिर वह यहाँ दिखेगा।</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>फ़ाइलें खोलें</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · प्लग इन नहीं है</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · कनेक्ट नहीं है</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>अपनी बैकअप ड्राइव प्लग इन करें</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>आपकी नेटवर्क ड्राइव कनेक्ट नहीं है</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>अपना बैकअप पासवर्ड टाइप करें</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>आपके बैकअप इस पर हैं। प्लग इन होते ही वे खुल जाते हैं।</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>आपके बैकअप उसी पर हैं। कनेक्ट होते ही वे खुल जाएँगे।</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>ड्राइव पर बैकअप के लिए फ़ोल्डर नहीं बनाया जा सका: %1।</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>यह PC नेटवर्क ड्राइव को पढ़ सकता है, लेकिन उस पर सहेज नहीं सकता। इसे फ़ाइलें में ऐसे खाते से मैप करें जो सहेज सके।</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>ड्राइव पर बैकअप का फ़ोल्डर बनाने की अनुमति माँगी जा रही है</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>पहले अपनी बैकअप ड्राइव प्लग इन करें</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>आपकी नेटवर्क ड्राइव कनेक्ट नहीं है</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

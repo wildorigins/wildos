@@ -253,6 +253,14 @@
             <translation>Najpierw odblokuj ten dysk w aplikacji Pliki.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Dysk sieciowy</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Dysk sieciowy nie odpowiedział. Sprawdź, czy jest włączony i czy ten komputer jest w tej samej sieci.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Dysk nie jest już podłączony.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Niepodłączony</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Brak połączenia</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>Wolne: %1 z %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Podłączony</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Połączono</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Aby tworzyć kopie na serwerze NAS lub innym komputerze, otwórz w aplikacji Pliki „Ten komputer” i zmapuj jego udostępniony folder jako dysk sieciowy. Potem pojawi się tutaj.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Otwórz Pliki</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · niepodłączony</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · brak połączenia</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Podłącz dysk kopii zapasowych</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Twój dysk sieciowy nie jest połączony</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Wpisz hasło kopii zapasowej</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Są na nim Twoje kopie zapasowe. Otworzą się, gdy tylko zostanie podłączony.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Są na nim Twoje kopie zapasowe. Otworzą się, gdy tylko zostanie połączony.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Nie można utworzyć na dysku folderu na kopie zapasowe: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Ten komputer może czytać z dysku sieciowego, ale nie może na nim zapisywać. Zmapuj go w aplikacji Pliki na konto, które może.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Prośba o utworzenie folderu Kopii zapasowej na dysku</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Najpierw podłącz dysk kopii zapasowych</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Twój dysk sieciowy nie jest połączony</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

@@ -253,6 +253,14 @@
             <translation>ปลดล็อกไดรฟ์นี้ในไฟล์ก่อน</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>ไดรฟ์เครือข่าย</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>ไดรฟ์เครือข่ายไม่ตอบสนอง ตรวจสอบว่าเปิดอยู่และพีซีนี้อยู่ในเครือข่ายเดียวกัน</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>ไดรฟ์ไม่ได้เสียบอยู่แล้ว</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>ไม่ได้เสียบอยู่</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>ไม่ได้เชื่อมต่อ</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>ว่าง %1 จาก %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>เสียบอยู่</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>เชื่อมต่อแล้ว</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>หากต้องการสำรองข้อมูลไปยัง NAS หรือพีซีเครื่องอื่น ให้เปิดคอมพิวเตอร์เครื่องนี้ในไฟล์ แล้วแมปโฟลเดอร์ที่แชร์เป็นไดรฟ์เครือข่าย จากนั้นจะแสดงที่นี่</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>เปิดไฟล์</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · ไม่ได้เสียบอยู่</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · ไม่ได้เชื่อมต่อ</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>เสียบไดรฟ์สำรองข้อมูลของคุณ</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>ไดรฟ์เครือข่ายของคุณไม่ได้เชื่อมต่อ</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>พิมพ์รหัสผ่านการสำรองข้อมูลของคุณ</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>ข้อมูลสำรองของคุณอยู่ในไดรฟ์นั้น และจะเปิดได้ทันทีที่เสียบไดรฟ์</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>ข้อมูลสำรองของคุณอยู่ในนั้น และจะเปิดทันทีที่เชื่อมต่อ</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>ไม่สามารถสร้างโฟลเดอร์สำหรับข้อมูลสำรองในไดรฟ์ได้: %1</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>พีซีนี้อ่านไดรฟ์เครือข่ายได้ แต่บันทึกลงไปไม่ได้ ให้แมปในไฟล์ด้วยบัญชีที่บันทึกได้</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>กำลังขอสร้างโฟลเดอร์ของการสำรองข้อมูลในไดรฟ์</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>เสียบไดรฟ์สำรองข้อมูลของคุณก่อน</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>ไดรฟ์เครือข่ายของคุณไม่ได้เชื่อมต่อ</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

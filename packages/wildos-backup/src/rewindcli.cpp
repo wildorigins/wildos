@@ -81,7 +81,7 @@ DriveInfo pluggedDrive()
     const QList<DriveInfo> present = Drives::scan();
     for (const QString &uuid : std::as_const(order)) {
         for (const DriveInfo &d : present) {
-            if (!uuid.isEmpty() && d.uuid == uuid) {
+            if (!uuid.isEmpty() && d.uuid == uuid && (!d.network || !Drives::mount(d, false, nullptr).isEmpty())) {
                 return d;
             }
         }
@@ -114,7 +114,7 @@ QJsonObject open(Repo *repo)
     if (repo->mountPoint.isEmpty()) {
         return problem(QStringLiteral("noDrive"), why);
     }
-    repo->path = repo->mountPoint + QLatin1Char('/') + Paths::repoFolder();
+    repo->path = repo->mountPoint + QLatin1Char('/') + settings->folderOn(drive.uuid);
     if (!QFileInfo::exists(repo->path + QStringLiteral("/config"))) {
         return problem(QStringLiteral("noBackups"));
     }

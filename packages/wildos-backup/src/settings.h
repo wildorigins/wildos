@@ -55,6 +55,8 @@ public:
     bool configured() const;
     QString defaultDrive() const;
     QJsonObject drive(const QString &uuid) const;
+    // The folder on that drive this PC's backups are in.
+    QString folderOn(const QString &uuid) const;
     void addDrive(const QString &uuid, const QString &name, const QString &kind);
     Q_INVOKABLE void removeDrive(const QString &uuid);
     Q_INVOKABLE void makeDefault(const QString &uuid);

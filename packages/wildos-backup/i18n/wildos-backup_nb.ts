@@ -253,6 +253,14 @@
             <translation>Lås opp denne stasjonen i Filer først.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Nettverksstasjon</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Nettverksstasjonen svarte ikke. Sjekk at den er slått på, og at denne PC-en er på samme nettverk.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Stasjonen er ikke koblet til lenger.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Ikke koblet til</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Ikke tilkoblet</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 ledig av %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Koblet til</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Tilkoblet</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Hvis du vil sikkerhetskopiere til en NAS eller en annen PC, åpner du Denne datamaskinen i Filer og kobler til den delte mappen som nettverksstasjon. Da vises den her.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Åpne Filer</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · ikke koblet til</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · ikke tilkoblet</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Koble til sikkerhetskopistasjonen din</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Nettverksstasjonen din er ikke tilkoblet</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Skriv inn sikkerhetskopipassordet</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Sikkerhetskopiene dine ligger på den. De åpnes så snart den er koblet til.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Sikkerhetskopiene dine ligger på den. De åpnes så snart den er tilkoblet.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Mappen for sikkerhetskopier kunne ikke opprettes på stasjonen: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Denne PC-en kan lese nettverksstasjonen, men ikke lagre på den. Koble den til i Filer med en konto som kan.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Ber om å opprette mappen til Sikkerhetskopi på stasjonen</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Koble til sikkerhetskopistasjonen først</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Nettverksstasjonen din er ikke tilkoblet</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

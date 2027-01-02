@@ -253,6 +253,14 @@
             <translation>Entsperren Sie dieses Laufwerk zuerst in Dateien.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Netzlaufwerk</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Das Netzlaufwerk hat nicht geantwortet. Prüfen Sie, ob es eingeschaltet ist und ob dieser PC im selben Netzwerk ist.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Das Laufwerk ist nicht mehr angeschlossen.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Nicht angeschlossen</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Nicht verbunden</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 frei von %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Angeschlossen</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Verbunden</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Um auf einem NAS oder einem anderen PC zu sichern, öffnen Sie in Dateien „Dieser Computer“ und verbinden Sie den freigegebenen Ordner als Netzlaufwerk. Danach erscheint er hier.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Dateien öffnen</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · nicht angeschlossen</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · nicht verbunden</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Schließen Sie Ihr Sicherungslaufwerk an</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ihr Netzlaufwerk ist nicht verbunden</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Geben Sie Ihr Sicherungskennwort ein</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Ihre Sicherungen befinden sich darauf. Sie öffnen sich, sobald es angeschlossen ist.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Ihre Sicherungen liegen darauf. Sie öffnen sich, sobald es verbunden ist.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Der Ordner für Sicherungen konnte auf dem Laufwerk nicht erstellt werden: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Dieser PC kann das Netzlaufwerk lesen, aber nichts darauf speichern. Verbinden Sie es in Dateien mit einem Konto, das das darf.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Es wird angefragt, den Sicherungsordner auf dem Laufwerk zu erstellen</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Schließen Sie zuerst Ihr Sicherungslaufwerk an</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ihr Netzlaufwerk ist nicht verbunden</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

@@ -41,6 +41,10 @@ public:
     // a word where one is free, else any free letter; -1 if none is.
     // `taken` holds the letters already used, in lower case.
     Q_INVOKABLE int pick(const QString &text, const QString &taken) const;
+    // The Enter being pressed went to a text field whose own accepted()
+    // does something with it. Qt lets the key carry on to whatever is around
+    // the field even so, and a dialog would act on it a second time.
+    Q_INVOKABLE bool enterUsed() const { return m_enterUsed; }
 
 Q_SIGNALS:
     void shownChanged();
@@ -52,4 +56,5 @@ private:
     void setShown(bool shown);
 
     bool m_shown = false;
+    bool m_enterUsed = false;
 };

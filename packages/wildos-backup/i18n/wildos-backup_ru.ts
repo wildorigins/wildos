@@ -253,6 +253,14 @@
             <translation>Сначала разблокируйте этот диск в «Файлах».</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Сетевой диск</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Сетевой диск не ответил. Проверьте, что он включён и что этот компьютер в той же сети.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Диск больше не подключён.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Не подключён</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Нет подключения</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>Свободно %1 из %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Подключён</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Подключено</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Чтобы делать резервные копии на NAS или другой компьютер, откройте «Этот компьютер» в «Файлах» и подключите его общую папку как сетевой диск. После этого он появится здесь.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Открыть «Файлы»</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · не подключён</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · нет подключения</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Подключите диск для резервного копирования</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Сетевой диск не подключён</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Введите пароль для резервных копий</translation>
         </message>
@@ -784,6 +819,10 @@
         </message>
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
+            <translation>Ваши резервные копии на нём. Они откроются, как только он будет подключён.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
             <translation>Ваши резервные копии на нём. Они откроются, как только он будет подключён.</translation>
         </message>
         <message>
@@ -1138,6 +1177,10 @@
             <translation>Не удалось создать папку для резервных копий на диске: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Этот компьютер может читать сетевой диск, но не может сохранять на него. Подключите его в «Файлах» с учётной записью, которая может.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Запрос на создание папки резервного копирования на диске</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Сначала подключите диск для резервного копирования</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Сетевой диск не подключён</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

@@ -253,6 +253,14 @@
             <translation>Ava selle draivi lukk esmalt rakenduses Failid.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Võrgudraiv</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Võrguketas ei vastanud. Kontrolli, et see oleks sisse lülitatud ja et see arvuti oleks samas võrgus.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Draiv ei ole enam ühendatud.</translation>
         </message>
@@ -280,11 +288,19 @@
             <translation>Ei ole ühendatud</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Ühendamata</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 vaba, kokku %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
+            <translation>Ühendatud</translation>
+        </message>
+        <message>
+            <source>Connected</source>
             <translation>Ühendatud</translation>
         </message>
         <message>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>NAS-i või teise arvutisse varundamiseks ava rakenduses Failid See arvuti ja ühenda selle jagatud kaust võrgukettana. Seejärel ilmub see siia.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Ava Failid</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · ei ole ühendatud</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · ühendamata</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Ühenda oma varundusdraiv</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Sinu võrguketas pole ühendatud</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Sisesta oma varukoopia parool</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Sinu varukoopiad on sellel. Need avanevad niipea, kui see on ühendatud.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Sinu varukoopiad on seal. Need avanevad kohe, kui see on ühendatud.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Varukoopiate kausta ei saanud draivil luua: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>See arvuti saab võrguketast lugeda, kuid mitte sinna salvestada. Ühenda see rakenduses Failid kontoga, mis saab.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Varunduse kausta loomise taotlemine draivil</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Ühenda esmalt oma varundusdraiv</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Sinu võrguketas pole ühendatud</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

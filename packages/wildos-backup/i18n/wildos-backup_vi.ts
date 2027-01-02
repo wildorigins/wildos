@@ -253,6 +253,14 @@
             <translation>Hãy mở khóa ổ đĩa này trong Tệp trước.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Ổ đĩa mạng</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Ổ đĩa mạng không phản hồi. Hãy kiểm tra xem ổ đã bật và PC này có ở cùng mạng không.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Ổ đĩa không còn được cắm nữa.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Chưa cắm</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Chưa kết nối</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>Còn trống %1 trong %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Đã cắm</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Đã kết nối</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Để sao lưu vào NAS hoặc PC khác, hãy mở Máy tính này trong Tệp và ánh xạ thư mục chia sẻ thành ổ đĩa mạng. Sau đó ổ sẽ xuất hiện ở đây.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Mở Tệp</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · chưa cắm</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · chưa kết nối</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Hãy cắm ổ đĩa sao lưu của bạn</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ổ đĩa mạng của bạn chưa được kết nối</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Nhập mật khẩu sao lưu của bạn</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Các bản sao lưu của bạn nằm trên đó. Chúng sẽ mở ngay khi ổ đĩa được cắm.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Các bản sao lưu của bạn nằm trên đó. Chúng sẽ mở ngay khi ổ được kết nối.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Không thể tạo thư mục sao lưu trên ổ đĩa: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>PC này đọc được ổ đĩa mạng nhưng không lưu vào đó được. Hãy ánh xạ ổ trong Tệp bằng tài khoản có quyền lưu.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Đang yêu cầu tạo thư mục của Sao lưu trên ổ đĩa</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Hãy cắm ổ đĩa sao lưu của bạn trước</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Ổ đĩa mạng của bạn chưa được kết nối</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

@@ -1,3 +1,13 @@
+wildos-backup (0.1.33) trixie; urgency=medium
+
+  * Back up to a NAS or another PC: a network drive mapped in Files can be
+    picked like a drive that is plugged in. Each person and PC gets a folder of
+    its own on it, and a backup missed while it's away is caught up.
+  * A backup cut off when the drive was unplugged no longer stops old backups
+    being tidied away.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:10:00 +0000
+
 wildos-backup (0.1.32) trixie; urgency=medium
 
   * Open on a backup notification opens Backup (#928).

@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Qml Quick QuickControls2)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Qml Quick QuickControls2)
 find_package(Qt6Keychain REQUIRED)
 find_package(KF6DBusAddons REQUIRED)
 find_package(KF6Notifications REQUIRED)
@@ -35,6 +35,7 @@ qt_add_qml_module(wildos-backup
         src/plan.cpp src/plan.h
         src/driveclass.cpp src/driveclass.h
         src/drives.cpp src/drives.h
+        src/netdrives.cpp src/netdrives.h
         src/history.cpp src/history.h
         src/windowsmode.cpp src/windowsmode.h
         src/schedule.cpp src/schedule.h
@@ -49,7 +50,7 @@ qt_add_qml_module(wildos-backup
 
 target_include_directories(wildos-backup PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildos-backup PRIVATE
-    Qt6::Widgets Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2
+    Qt6::Widgets Qt6::Gui Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::DBusAddons KF6::Notifications KF6::WindowSystem
     qt6keychain
 )
@@ -80,6 +81,10 @@ if(BUILD_TESTING)
     target_include_directories(driveclass-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(driveclass-test PRIVATE Qt6::Test Qt6::DBus)
     add_test(NAME driveclass COMMAND driveclass-test)
+    qt_add_executable(netdrives-test tests/netdrives-test.cpp src/netdrives.cpp)
+    target_include_directories(netdrives-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(netdrives-test PRIVATE Qt6::Test Qt6::Network)
+    add_test(NAME netdrives COMMAND netdrives-test)
 endif()
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

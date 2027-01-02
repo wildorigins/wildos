@@ -253,6 +253,14 @@
             <translation>请先在“文件”中解锁此驱动器。</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>网络驱动器</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>网络驱动器没有响应。请检查它是否已开机，以及这台电脑是否在同一网络中。</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>该驱动器已不再连接。</translation>
         </message>
@@ -280,11 +288,19 @@
             <translation>未连接</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>未连接</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>可用 %1，共 %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
+            <translation>已连接</translation>
+        </message>
+        <message>
+            <source>Connected</source>
             <translation>已连接</translation>
         </message>
         <message>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>要备份到 NAS 或另一台电脑，请在“文件”中打开“这台电脑”，并将其共享文件夹映射为网络驱动器。之后它会显示在这里。</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>打开“文件”</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -553,6 +580,10 @@
         </message>
         <message>
             <source>%1 · not plugged in</source>
+            <translation>%1 · 未连接</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
             <translation>%1 · 未连接</translation>
         </message>
         <message>
@@ -763,6 +794,10 @@
             <translation>请插入你的备份驱动器</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>您的网络驱动器未连接</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>输入备份密码</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>你的备份在其中。插入后会立即打开。</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>您的备份在上面。连接后会立即打开。</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>无法在驱动器上创建备份文件夹：%1。</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>这台电脑可以读取网络驱动器，但无法保存到其中。请在“文件”中使用有权限的帐户映射它。</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>正在请求在驱动器上创建“备份”的文件夹</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>请先插入你的备份驱动器</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>您的网络驱动器未连接</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

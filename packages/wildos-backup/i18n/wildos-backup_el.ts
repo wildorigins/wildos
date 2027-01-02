@@ -253,6 +253,14 @@
             <translation>Ξεκλειδώστε πρώτα αυτή τη μονάδα στα Αρχεία.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Μονάδα δίσκου δικτύου</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Η μονάδα δικτύου δεν απάντησε. Βεβαιωθείτε ότι είναι ενεργοποιημένη και ότι αυτός ο υπολογιστής βρίσκεται στο ίδιο δίκτυο.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Η μονάδα δεν είναι πλέον συνδεδεμένη.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Δεν είναι συνδεδεμένη</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Χωρίς σύνδεση</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 ελεύθερα από %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Συνδεδεμένη</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Συνδεδεμένο</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Για αντίγραφα ασφαλείας σε NAS ή άλλον υπολογιστή, ανοίξτε το Αυτός ο υπολογιστής στα Αρχεία και αντιστοιχίστε τον κοινόχρηστο φάκελό του ως μονάδα δικτύου. Έπειτα θα εμφανιστεί εδώ.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Άνοιγμα Αρχείων</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · δεν είναι συνδεδεμένη</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · χωρίς σύνδεση</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Συνδέστε τη μονάδα αντιγράφων ασφαλείας</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Η μονάδα δικτύου σας δεν είναι συνδεδεμένη</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Πληκτρολογήστε τον κωδικό πρόσβασης των αντιγράφων ασφαλείας</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Τα αντίγραφα ασφαλείας σας βρίσκονται σε αυτή. Ανοίγουν μόλις συνδεθεί.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Τα αντίγραφα ασφαλείας σας βρίσκονται εκεί. Θα ανοίξουν μόλις συνδεθεί.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Δεν ήταν δυνατή η δημιουργία του φακέλου για τα αντίγραφα ασφαλείας στη μονάδα: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Αυτός ο υπολογιστής μπορεί να διαβάσει τη μονάδα δικτύου, αλλά όχι να αποθηκεύσει σε αυτήν. Αντιστοιχίστε την στα Αρχεία με λογαριασμό που μπορεί.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Αίτημα δημιουργίας του φακέλου των αντιγράφων ασφαλείας στη μονάδα</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Συνδέστε πρώτα τη μονάδα αντιγράφων ασφαλείας</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Η μονάδα δικτύου σας δεν είναι συνδεδεμένη</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

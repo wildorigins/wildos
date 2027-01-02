@@ -253,6 +253,14 @@
             <translation>Najprej odklenite ta pogon v Datotekah.</translation>
         </message>
         <message>
+            <source>Network drive</source>
+            <translation>Omrežni pogon</translation>
+        </message>
+        <message>
+            <source>The network drive didn't answer. Check that it's switched on and that this PC is on the same network.</source>
+            <translation>Omrežni pogon se ni odzval. Preverite, ali je vklopljen in ali je ta računalnik v istem omrežju.</translation>
+        </message>
+        <message>
             <source>The drive isn't plugged in any more.</source>
             <translation>Pogon ni več priključen.</translation>
         </message>
@@ -280,12 +288,20 @@
             <translation>Ni priključen</translation>
         </message>
         <message>
+            <source>Not connected</source>
+            <translation>Ni povezave</translation>
+        </message>
+        <message>
             <source>%1 free of %2</source>
             <translation>%1 prosto od %2</translation>
         </message>
         <message>
             <source>Plugged in</source>
             <translation>Priključen</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Povezano</translation>
         </message>
         <message>
             <source>last backup %1</source>
@@ -538,6 +554,17 @@
         </message>
     </context>
     <context>
+        <name>NetworkHint</name>
+        <message>
+            <source>To back up to a NAS or another PC, open This computer in Files and map its shared folder as a network drive. Then it shows up here.</source>
+            <translation>Za varnostno kopiranje na NAS ali drug računalnik v Datotekah odprite Ta računalnik in preslikajte mapo v skupni rabi kot omrežni pogon. Nato se prikaže tukaj.</translation>
+        </message>
+        <message>
+            <source>Open Files</source>
+            <translation>Odpri Datoteke</translation>
+        </message>
+    </context>
+    <context>
         <name>OverviewPage</name>
         <message>
             <source>Overview</source>
@@ -554,6 +581,10 @@
         <message>
             <source>%1 · not plugged in</source>
             <translation>%1 · ni priključen</translation>
+        </message>
+        <message>
+            <source>%1 · not connected</source>
+            <translation>%1 · ni povezave</translation>
         </message>
         <message>
             <source>%1 · %2 free of %3</source>
@@ -763,6 +794,10 @@
             <translation>Priključite pogon za varnostne kopije</translation>
         </message>
         <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Vaš omrežni pogon ni povezan</translation>
+        </message>
+        <message>
             <source>Type your backup password</source>
             <translation>Vnesite geslo za varnostno kopijo</translation>
         </message>
@@ -785,6 +820,10 @@
         <message>
             <source>Your backups are on it. They open as soon as it's plugged in.</source>
             <translation>Vaše varnostne kopije so na njem. Odprle se bodo takoj, ko bo priključen.</translation>
+        </message>
+        <message>
+            <source>Your backups are on it. They open as soon as it's connected.</source>
+            <translation>Vaše varnostne kopije so na njem. Odprejo se takoj, ko je povezan.</translation>
         </message>
         <message>
             <source>Your keyring doesn't have the password for these backups. Type the one you wrote down.</source>
@@ -1138,6 +1177,10 @@
             <translation>Mape za varnostne kopije na pogonu ni bilo mogoče ustvariti: %1.</translation>
         </message>
         <message>
+            <source>This PC can read the network drive but not save to it. Map it in Files with an account that can.</source>
+            <translation>Ta računalnik lahko bere omrežni pogon, ne more pa shranjevati nanj. Preslikajte ga v Datotekah z računom, ki lahko.</translation>
+        </message>
+        <message>
             <source>Asking to make Backup's folder on the drive</source>
             <translation>Zahteva za ustvaritev mape Varnostnega kopiranja na pogonu</translation>
         </message>
@@ -1269,6 +1312,10 @@
         <message>
             <source>Plug in your backup drive first</source>
             <translation>Najprej priključite pogon za varnostne kopije</translation>
+        </message>
+        <message>
+            <source>Your network drive isn't connected</source>
+            <translation>Vaš omrežni pogon ni povezan</translation>
         </message>
         <message>
             <source>Stopping. What's backed up so far is kept for next time.</source>

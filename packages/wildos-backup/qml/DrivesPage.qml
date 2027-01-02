@@ -106,11 +106,11 @@ Item {
                                             const parts = [];
                                             const live = driveRow.live;
                                             if (!live.connected) {
-                                                parts.push(qsTr("Not plugged in"));
+                                                parts.push(live.network ? qsTr("Not connected") : qsTr("Not plugged in"));
                                             } else if (live.free >= 0 && live.size > 0) {
                                                 parts.push(qsTr("%1 free of %2").arg(BackupStyle.size(live.free)).arg(BackupStyle.size(live.size)));
                                             } else {
-                                                parts.push(qsTr("Plugged in"));
+                                                parts.push(live.network ? qsTr("Connected") : qsTr("Plugged in"));
                                             }
                                             if (driveRow.modelData.lastBackup) {
                                                 parts.push(qsTr("last backup %1").arg(BackupStyle.whenInSentence(new Date(driveRow.modelData.lastBackup))));
@@ -200,6 +200,11 @@ Item {
                         size: 13
                         color: UI.Style.inkSubtle
                         wrapMode: Text.Wrap
+                    }
+
+                    NetworkHint {
+                        Layout.fillWidth: true
+                        Layout.topMargin: 12
                     }
                 }
             }

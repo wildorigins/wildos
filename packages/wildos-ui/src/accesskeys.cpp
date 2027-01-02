@@ -6,6 +6,19 @@
 
 namespace
 {
+// isSignalConnected() is for an object's own use otherwise.
+struct Connected : QObject {
+    using QObject::isSignalConnected;
+};
+
+// Asked as the key arrives: what the field does may move the keyboard on
+// before a dialog hears of it.
+bool usesEnter(const QObject *field)
+{
+    const int accepted = field ? field->metaObject()->indexOfSignal("accepted()") : -1;
+    return accepted >= 0 && (field->*(&Connected::isSignalConnected))(field->metaObject()->method(accepted));
+}
+
 struct Parsed {
     QString plain;
     int at = -1;
@@ -106,10 +119,14 @@ bool AccessKeys::eventFilter(QObject *watched, QEvent *event)
     case QEvent::KeyRelease: {
         // Every key goes to the window first and then to each item; the
         // window's copy is enough.
-        if (!qobject_cast<QWindow *>(watched)) {
+        const auto window = qobject_cast<QWindow *>(watched);
+        if (!window) {
             break;
         }
         const auto key = static_cast<QKeyEvent *>(event);
+        if (event->type() == QEvent::KeyPress) {
+            m_enterUsed = (key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && usesEnter(window->focusObject());
+        }
         if (key->key() == Qt::Key_Alt) {
             setShown(event->type() == QEvent::KeyPress);
         } else if (m_shown && !(key->modifiers() & Qt::AltModifier)) {
