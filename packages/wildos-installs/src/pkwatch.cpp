@@ -300,6 +300,13 @@ void PkWatch::onFinished(const QString &tid, uint exit)
         m_service->drop(job);
         break;
     default:
+        // Refused before it got to a package, so there is no name to put on
+        // the card. The app that asked says what happened, or, like the
+        // Store after an install that was cut off, tries again.
+        if (job->app().isEmpty()) {
+            m_service->drop(job);
+            break;
+        }
         if (!error.isEmpty()) {
             m_service->appendLog(job, error + QLatin1Char('\n'));
         }
