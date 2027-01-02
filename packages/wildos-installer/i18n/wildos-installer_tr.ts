@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Bir bölümün yerine yükle</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Bir bölümün yerine %1 yükler.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 ve Windows programları için %2 gerekir. %1 için daha fazla yer ayırın veya “Kurulumunuz” adımında Windows programlarını kapatın.</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>%1 ve içindeki tüm dosyalar silinir.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>%1 ve içindeki %2 dosya silinir.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1, kendisi ve Windows programları için %2, dosyalarınız için %3 alır.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Bölümleri ve her birinin ne için olduğunu seçin. Deneyimli kullanıcılar içindir.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Saklamak istediğiniz her şeyi önce kopyalayın.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 için ne kadar yer ayrılsın?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>Şu anda kullanımda. Dosyalar'da çıkarın, sonra yükleyiciyi yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>Daha büyük bir birimin parçası.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>%1 sistemini koru ve %2'u ekle</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>“Bu bilgisayar” adımındaki Windows ayarları değiştirilene kadar kullanılamaz.</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Bu diskte başka hiçbir şey silinmez.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>En küçük, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Bu diskteki sistemler buradan başlar.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Bunların yerine yüklenemez</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>Bu, %1 boyutunda bir disk ve içinde başka sistemler var.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Bu eski tür diskte (MBR) %1 için gereken ek bölümlere yer yok.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>Çok küçük. %1 için %2 gerekir.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Diskin tamamını kullan</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>%1 hangi bölümün yerine geçsin?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Bölümü siz seçersiniz. O bölüm silinir, yerine %1 gelir ve diğerleri kalır.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -630,6 +680,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Windows ile işiniz bittiyse en iyisi budur. Diskteki her şey silinir, bu nedenle önce dosyalarınızı bir USB sürücüye veya çevrimiçi depolamaya kopyalayın. Diskin tamamı Wild OS'a ayrılır.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Bir bölümün yerine yükle</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Wild OS için zaten bir bölüm oluşturduysanız veya onu başka bir sistemin yerine istiyorsanız en iyisi budur. Bir bölüm seçersiniz ve yalnızca o silinir. Wild OS'un ihtiyaç duyduğu her şey onun içine girer.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2224,6 +2282,11 @@ Komut çıktısı yok.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Diğer sistemin yanına, o sistem %1 boyutuna küçülür</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>Şunun yerine: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

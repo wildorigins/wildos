@@ -16025,6 +16025,26 @@ linux already on disk installer choices
 disk selection step
 installer can't see my drive
 says it needs 40gb but there is space
+install wild os on one partition only
+replace a partition in the installer
+put wild os where my old linux is
+install over ubuntu but keep windows
+i already made a partition for wild os
+use a partition i made in windows disk management
+keep my other partitions when installing
+erase only one partition
+install without wiping the whole disk
+swap mint for wild os and leave the rest
+partition too small to install wild os
+why can't i pick this partition in the installer
+partition greyed out in installer
+mbr disk no room for extra partitions
+installer says partition in use right now
+does replacing a partition delete my data drive
+will it make its own efi partition
+install on a disk with no efi partition
+triple boot with windows and another linux
+which partition should wild os replace
 
 [install/install-wild-os#6-disk-password]
 choose a disk password during install

@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Erstat en partition</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Erstatter en partition med %1.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 og Windows-programmer skal bruge %2. Giv %1 mere plads, eller slå Windows-programmer fra under Din opsætning.</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>%1 og alle filer på den slettes.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>%1 og de %2 filer på den slettes.</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 får %2 til sig selv og Windows-programmer og %3 til dine filer.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Vælg partitioner, og hvad hver af dem skal bruges til. For erfarne brugere.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Kopiér først det, du vil beholde.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>Hvor meget skal %1 have?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>I brug lige nu. Skub den ud i Filer, og start installationsprogrammet igen.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>Den er en del af en større diskenhed.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Behold %1, og tilføj %2</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Ikke tilgængelig, før Windows-indstillingerne under Denne pc er ændret.</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Intet andet på denne disk slettes.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Mindst, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Systemerne på denne disk starter fra den.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Disse kan ikke erstattes</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>Dette er en disk på %1 med andre systemer på.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Denne ældre type disk (MBR) har ikke plads til de ekstra partitioner, %1 skal bruge.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>For lille. %1 skal bruge %2.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Brug hele disken</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>Hvilken partition skal %1 erstatte?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Du vælger partitionen. Den slettes, %1 kommer i stedet, og de andre bliver.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -632,6 +682,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Bedst, hvis du er færdig med Windows. Alt på disken slettes, så kopiér først dine filer til et USB-drev eller et onlinelager. Wild OS får hele disken.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Erstat en partition</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Bedst, hvis du allerede har lavet en partition til Wild OS eller vil have det i stedet for et andet system. Du vælger én partition, og kun den slettes. Alt, hvad Wild OS skal bruge, lægges i den.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2228,6 +2286,11 @@ Kommandoen gav ingen uddata.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Ved siden af det andet system, som gøres mindre til %1</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>I stedet for %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

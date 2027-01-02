@@ -64,10 +64,6 @@ The installer will quit and all changes will be lost.</source>
             <translation>Zastąp partycję</translation>
         </message>
         <message>
-            <source>Replaces a partition with %1.</source>
-            <translation>Zastępuje partycję systemem %1.</translation>
-        </message>
-        <message>
             <source>Select storage de&amp;vice:</source>
             <comment>@label</comment>
             <extracomment>Wild OS says "&amp;Disk" instead. Translate that, not the text above.</extracomment>
@@ -117,6 +113,16 @@ The installer will quit and all changes will be lost.</source>
             <translation>%1 i programy Windows potrzebują %2. Przydziel %1 więcej miejsca albo wyłącz programy Windows w kroku „Twoja konfiguracja”.</translation>
         </message>
         <message>
+            <source>%1 and every file on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data".</extracomment>
+            <translation>Usunięte zostaną: %1 i wszystkie pliki na tej partycji.</translation>
+        </message>
+        <message>
+            <source>%1 and the %2 of files on it are erased.</source>
+            <extracomment>%1 is the name of a partition such as "Data", %2 a size.</extracomment>
+            <translation>Usunięte zostaną: %1 i pliki na tej partycji (%2).</translation>
+        </message>
+        <message>
             <source>%1 gets %2 for itself and Windows programs, and %3 for your files.</source>
             <extracomment>%1 is Wild OS, %2 and %3 are sizes.</extracomment>
             <translation>%1 otrzyma %2 dla siebie i programów Windows oraz %3 na Twoje pliki.</translation>
@@ -147,6 +153,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Choose partitions and what each is for. For experienced users.</source>
             <translation>Wybierz partycje i przeznaczenie każdej z nich. Dla doświadczonych użytkowników.</translation>
+        </message>
+        <message>
+            <source>Copy anything you want to keep first.</source>
+            <translation>Najpierw skopiuj wszystko, co chcesz zachować.</translation>
         </message>
         <message>
             <source>Everything on the disk is erased, the %1 already on it and your files included.</source>
@@ -182,6 +192,15 @@ The installer will quit and all changes will be lost.</source>
             <translation>Ile miejsca ma otrzymać %1?</translation>
         </message>
         <message>
+            <source>In use right now. Eject it in Files, then start the installer again.</source>
+            <translation>Jest teraz w użyciu. Wysuń ją w aplikacji Pliki i uruchom instalator ponownie.</translation>
+        </message>
+        <message>
+            <source>It is one piece of a larger volume.</source>
+            <extracomment>Why a partition of an LVM or RAID volume cannot be picked.</extracomment>
+            <translation>Jest częścią większego woluminu.</translation>
+        </message>
+        <message>
             <source>Keep %1 and add %2</source>
             <extracomment>%1 is the other system (Windows), %2 is Wild OS.</extracomment>
             <translation>Zachowaj %1 i dodaj %2</translation>
@@ -197,6 +216,10 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Not available until the Windows settings on This PC are changed.</source>
             <translation>Niedostępne, dopóki ustawienia Windows z kroku „Ten komputer” nie zostaną zmienione.</translation>
+        </message>
+        <message>
+            <source>Nothing else on this disk is erased.</source>
+            <translation>Nic innego na tym dysku nie zostanie usunięte.</translation>
         </message>
         <message>
             <source>Nothing is erased.</source>
@@ -215,6 +238,16 @@ The installer will quit and all changes will be lost.</source>
             <source>Smallest, %1</source>
             <extracomment>%1 is a size. One of three choices side by side, so keep it short.</extracomment>
             <translation>Najmniej, %1</translation>
+        </message>
+        <message>
+            <source>The systems on this disk start from it.</source>
+            <extracomment>Why the EFI partition cannot be picked.</extracomment>
+            <translation>Systemy na tym dysku uruchamiają się z niej.</translation>
+        </message>
+        <message>
+            <source>These can't be replaced</source>
+            <extracomment>Above the partitions that cannot be picked, each with its reason.</extracomment>
+            <translation>Tych nie można zastąpić</translation>
         </message>
         <message>
             <source>This PC has one %1 disk with %2 on it.</source>
@@ -243,8 +276,25 @@ The installer will quit and all changes will be lost.</source>
             <translation>To jest dysk %1, na którym są inne systemy.</translation>
         </message>
         <message>
+            <source>This older kind of disk (MBR) has no room for the extra partitions %1 needs.</source>
+            <translation>Na dysku tego starszego typu (MBR) nie ma miejsca na dodatkowe partycje, których potrzebuje %1.</translation>
+        </message>
+        <message>
+            <source>Too small. %1 needs %2.</source>
+            <extracomment>Why a partition cannot be picked. %1 is Wild OS, %2 a size.</extracomment>
+            <translation>Za mała. %1 potrzebuje %2.</translation>
+        </message>
+        <message>
             <source>Use the whole disk</source>
             <translation>Użyj całego dysku</translation>
+        </message>
+        <message>
+            <source>Which partition should %1 replace?</source>
+            <translation>Którą partycję ma zastąpić %1?</translation>
+        </message>
+        <message>
+            <source>You pick the partition. It is erased, %1 goes in its place and the others stay.</source>
+            <translation>Ty wybierasz partycję. Zostanie usunięta, %1 zajmie jej miejsce, a pozostałe zostaną.</translation>
         </message>
         <message>
             <source>You pick which to use each time the PC starts. Nothing is erased.</source>
@@ -634,6 +684,14 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.</source>
             <translation>Najlepsze, jeśli nie potrzebujesz już systemu Windows. Wszystko na dysku zostanie usunięte, więc najpierw skopiuj swoje pliki na dysk USB lub do magazynu online. Wild OS otrzyma cały dysk.</translation>
+        </message>
+        <message>
+            <source>Replace a partition</source>
+            <translation>Zastąp partycję</translation>
+        </message>
+        <message>
+            <source>Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.</source>
+            <translation>Najlepsze, jeśli masz już partycję przygotowaną dla Wild OS albo chcesz go zamiast innego systemu. Wybierasz jedną partycję i tylko ona jest usuwana. Wszystko, czego potrzebuje Wild OS, trafia do jej wnętrza.</translation>
         </message>
         <message>
             <source>Set up disks yourself</source>
@@ -2232,6 +2290,11 @@ W wyniku polecenia nie ma żadnego rezultatu.</translation>
         <message>
             <source>Beside the other system, which shrinks to %1</source>
             <translation>Obok drugiego systemu, który zostanie zmniejszony do %1</translation>
+        </message>
+        <message>
+            <source>In place of %1</source>
+            <extracomment>%1 is the name of a partition, such as "Data".</extracomment>
+            <translation>Zamiast: %1</translation>
         </message>
         <message>
             <source>In place of Windows</source>

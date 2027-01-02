@@ -1,0 +1,1212 @@
+Description: Where to install can put Wild OS in one partition
+ Calamares' "Replace a partition" is offered again, under a card of its own.
+ The bars it was picked on are out of sight on Wild OS's page, so the
+ partitions are listed as cards to pick from, each with its size and, when it
+ can't be picked, the reason: too small, in use, part of a larger volume, the
+ start-up partition itself, or an MBR disk with no place left for what goes
+ in it. Nothing is picked to begin with, and a note says what is erased.
+ .
+ Only the picked partition is deleted, and everything new stays within its
+ sectors: an EFI system partition when the disk has none (the disk's own is
+ shared otherwise), the bios_grub area on a GPT disk started the old way, and
+ an extended partition when MBR's four places run out.
+ .
+ For every way of installing, the active flag of an MBR disk stays with the
+ partition that has it, which Windows needs for its updates, and /boot on a
+ GPT disk no longer gets it, where it means an EFI system partition.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/src/modules/partition/PartitionViewStep.cpp
++++ b/src/modules/partition/PartitionViewStep.cpp
+@@ -492,6 +492,11 @@ PartitionViewStep::onActivate()
+         m_choicePage->applyActionChoice( Config::InstallChoice::Alongside );
+         //        m_choicePage->reset();
+     }
++    // Your setup can have asked for more room, and the words for another language.
++    if ( m_widget->currentWidget() == m_choicePage && m_config->installChoice() == Config::InstallChoice::Replace )
++    {
++        m_choicePage->applyActionChoice( Config::InstallChoice::Replace );
++    }
+ }
+ 
+ static QString
+--- a/src/modules/partition/core/PartitionActions.cpp
++++ b/src/modules/partition/core/PartitionActions.cpp
+@@ -18,6 +18,7 @@
+ 
+ #include "GlobalStorage.h"
+ #include "JobQueue.h"
++#include "partition/PartitionIterator.h"
+ #include "utils/Logger.h"
+ #include "utils/NamedEnum.h"
+ #include "utils/System.h"
+@@ -28,6 +29,7 @@
+ 
+ #include <QDir>
+ 
++using Calamares::Partition::PartitionIterator;
+ using namespace Calamares::Units;
+ 
+ static quint64
+@@ -229,11 +231,72 @@ doAutopartition( PartitionCoreModule* core, Device* dev, Choices::AutoPartitionO
+     core->dumpQueue();
+ }
+ 
++Partition*
++efiPartitionOn( Device* dev )
++{
++    for ( auto it = PartitionIterator::begin( dev ); it != PartitionIterator::end( dev ); ++it )
++    {
++        const auto type = ( *it )->fileSystem().type();
++        // On an MBR disk the boot flag alone says little: C: can have it.
++        if ( PartUtils::isEfiBootable( *it ) && ( *it )->capacity() < 8_GiB
++             && ( type == FileSystem::Fat32 || type == FileSystem::Fat16 || type == FileSystem::Fat12 ) )
++        {
++            return *it;
++        }
++    }
++    return nullptr;
++}
++
++ReplaceNeeds
++replaceNeeds( PartitionCoreModule* core, Device* dev, const Partition* partition )
++{
++    ReplaceNeeds needs;
++    const PartitionTable* table = dev->partitionTable();
++    needs.efi = PartUtils::isEfiSystem() && !efiPartitionOn( dev );
++    if ( !PartUtils::isEfiSystem() && table->type() == PartitionTable::gpt )
++    {
++        // As much as shouldWarnForGPTOnBIOS() asks for.
++        needs.biosBoot = true;
++        for ( auto it = PartitionIterator::begin( dev ); it != PartitionIterator::end( dev ); ++it )
++        {
++            needs.biosBoot = needs.biosBoot
++                && !( PartitionInfo::flags( *it ).testFlag( PartitionTable::Flag::BiosGrub )
++                      && ( *it )->capacity() >= 900_KiB );
++        }
++    }
++    if ( table->type() != PartitionTable::msdos )
++    {
++        return needs;
++    }
++
++    // An MBR disk holds four primary partitions, one of which can be an
++    // extended one with any number inside it.
++    if ( partition->roles().has( PartitionRole::Logical ) )
++    {
++        // Firmware looks for its start-up files in primary partitions only.
++        needs.possible = !needs.efi;
++        return needs;
++    }
++    int others = 0;
++    bool hasExtended = false;
++    for ( const Partition* p : table->children() )
++    {
++        const bool extended = p->roles().has( PartitionRole::Extended );
++        hasExtended = hasExtended || extended;
++        others += p != partition && ( extended || p->roles().has( PartitionRole::Primary ) ) ? 1 : 0;
++    }
++    const int efi = needs.efi ? 1 : 0;
++    if ( others + efi + core->partitionLayout().count() > 4 )
++    {
++        needs.extended = true;
++        needs.possible = !hasExtended && others + efi + 1 <= 4;
++    }
++    return needs;
++}
++
+ void
+ doReplacePartition( PartitionCoreModule* core, Device* dev, Partition* partition, Choices::ReplacePartitionOptions o )
+ {
+-    qint64 firstSector, lastSector;
+-
+     cDebug() << "doReplacePartition for device" << partition->partitionPath();
+ 
+     // Looking up the defaultFsType (which should name a filesystem type)
+@@ -242,35 +305,77 @@ doReplacePartition( PartitionCoreModule* core, Device* dev, Partition* partition
+     PartUtils::canonicalFilesystemName( o.defaultFsType, &type );
+     core->partitionLayout().setDefaultFsType( type == FileSystem::Unknown ? FileSystem::Ext4 : type );
+ 
+-    PartitionRole newRoles( partition->roles() );
+-    if ( partition->roles().has( PartitionRole::Extended ) )
++    const ReplaceNeeds needs = replaceNeeds( core, dev, partition );
++    if ( !needs.possible )
+     {
+-        newRoles = PartitionRole( PartitionRole::Primary );
++        cWarning() << "No room in the partition table to replace" << partition->partitionPath();
++        return;
+     }
+ 
+-    if ( partition->roles().has( PartitionRole::Unallocated ) )
++    auto* gs = Calamares::JobQueue::instance()->globalStorage();
++    const QString efiMountPoint = gs->value( "efiSystemPartition" ).toString();
++
++    // Everything stays within the sectors of the partition that goes.
++    PartitionNode* parent = partition->parent();
++    PartitionRole role( partition->roles().has( PartitionRole::Logical ) ? PartitionRole::Logical
++                                                                         : PartitionRole::Primary );
++    const qint64 align = Calamares::bytesToSectors( 1_MiB, dev->logicalSize() );
++    qint64 first = ( ( partition->firstSector() + align - 1 ) / align ) * align;
++    const qint64 last = partition->lastSector();
++    core->deletePartition( dev, partition );
++
++    if ( needs.biosBoot )
+     {
+-        newRoles = PartitionRole( PartitionRole::Primary );
+-        cWarning() << "selected partition is free space";
+-        if ( partition->parent() )
+-        {
+-            Partition* parent = dynamic_cast< Partition* >( partition->parent() );
+-            if ( parent && parent->roles().has( PartitionRole::Extended ) )
+-            {
+-                newRoles = PartitionRole( PartitionRole::Logical );
+-            }
+-        }
++        Partition* biosBoot = KPMHelpers::createNewPartition( parent,
++                                                              *dev,
++                                                              role,
++                                                              FileSystem::Unformatted,
++                                                              QStringLiteral( "BIOS boot" ),
++                                                              first,
++                                                              first + align - 1,
++                                                              KPM_PARTITION_FLAG( None ) );
++        PartitionInfo::setFormat( biosBoot, false );
++        core->createPartition( dev, biosBoot, KPM_PARTITION_FLAG( BiosGrub ) );
++        first += align;
+     }
+-
+-    // Save the first and last sector values as the partition will be deleted
+-    firstSector = partition->firstSector();
+-    lastSector = partition->lastSector();
+-    if ( !partition->roles().has( PartitionRole::Unallocated ) )
++    if ( needs.efi )
++    {
++        const qint64 sectors
++            = Calamares::bytesToSectors( PartUtils::efiFilesystemRecommendedSize(), dev->logicalSize() );
++        Partition* efi = KPMHelpers::createNewPartition( parent,
++                                                         *dev,
++                                                         role,
++                                                         FileSystem::Fat32,
++                                                         gs->value( "efiSystemPartitionName" ).toString(),
++                                                         first,
++                                                         first + sectors - 1,
++                                                         KPM_PARTITION_FLAG( None ) );
++        PartitionInfo::setFormat( efi, true );
++        PartitionInfo::setMountPoint( efi, efiMountPoint );
++        core->createPartition( dev, efi, KPM_PARTITION_FLAG_ESP );
++        first += sectors;
++    }
++    else if ( PartUtils::isEfiSystem() )
++    {
++        // Shared with the systems already starting from it, and not formatted.
++        PartitionInfo::setMountPoint( efiPartitionOn( dev ), efiMountPoint );
++    }
++    if ( needs.extended )
+     {
+-        core->deletePartition( dev, partition );
++        Partition* extended = KPMHelpers::createNewPartition( parent,
++                                                              *dev,
++                                                              PartitionRole( PartitionRole::Extended ),
++                                                              FileSystem::Extended,
++                                                              QString(),
++                                                              first,
++                                                              last,
++                                                              KPM_PARTITION_FLAG( None ) );
++        core->createPartition( dev, extended );
++        parent = extended;
++        role = PartitionRole( PartitionRole::Logical );
+     }
+ 
+-    core->layoutApply( dev, firstSector, lastSector, o.luksFsType, o.luksPassphrase );
++    core->layoutApply( dev, first, last, o.luksFsType, o.luksPassphrase, parent, role );
+ 
+     core->dumpQueue();
+ }
+--- a/src/modules/partition/core/PartitionActions.h
++++ b/src/modules/partition/core/PartitionActions.h
+@@ -77,6 +77,21 @@ struct AutoPartitionOptions : ReplacePartitionOptions
+  */
+ void doAutopartition( PartitionCoreModule* core, Device* dev, Choices::AutoPartitionOptions options );
+ 
++/// The EFI system partition @p dev starts from, or nullptr
++Partition* efiPartitionOn( Device* dev );
++
++/// What has to be made besides the partition layout when one partition is replaced
++struct ReplaceNeeds
++{
++    bool efi = false;  ///< An EFI system partition: the disk has none
++    bool biosBoot = false;  ///< The bios_grub area GRUB uses on a GPT disk
++    bool extended = false;  ///< An extended partition, to get past the four of MBR
++    bool possible = true;  ///< False when the partition table has no place for it all
++};
++
++/// Looks at @p dev as it is, with @p partition still on it
++ReplaceNeeds replaceNeeds( PartitionCoreModule* core, Device* dev, const Partition* partition );
++
+ /**
+  * @brief doReplacePartition sets up replace-partitioning with the given partition.
+  * @param core a pointer to the PartitionCoreModule instance.
+--- a/src/modules/partition/core/PartitionCoreModule.cpp
++++ b/src/modules/partition/core/PartitionCoreModule.cpp
+@@ -1011,6 +1011,14 @@ PartitionCoreModule::layoutApply( Device* dev,
+ 
+     const bool separate_boot_partition
+         = std::find_if( partList.constBegin(), partList.constEnd(), is_boot ) != partList.constEnd();
++    // An MBR disk has one active partition. Windows needs it to stay its own, for
++    // its updates and to start without GRUB, which has no use for it. On GPT the
++    // same flag would make this an EFI system partition.
++    bool markBootable = !isEfi && dev->partitionTable() && dev->partitionTable()->type() == PartitionTable::msdos;
++    for ( auto it = PartitionIterator::begin( dev ); it != PartitionIterator::end( dev ); ++it )
++    {
++        markBootable = markBootable && !PartitionInfo::flags( *it ).testFlag( KPM_PARTITION_FLAG( Boot ) );
++    }
+     for ( Partition* part : partList )
+     {
+         applyDefaultLabel( part, is_root, QStringLiteral( "root" ) );
+@@ -1018,7 +1026,7 @@ PartitionCoreModule::layoutApply( Device* dev,
+         if ( ( separate_boot_partition && is_boot( part ) ) || ( !separate_boot_partition && is_root( part ) ) )
+         {
+             createPartition(
+-                dev, part, part->activeFlags() | ( isEfi ? KPM_PARTITION_FLAG( None ) : KPM_PARTITION_FLAG( Boot ) ) );
++                dev, part, part->activeFlags() | ( markBootable ? KPM_PARTITION_FLAG( Boot ) : KPM_PARTITION_FLAG( None ) ) );
+         }
+         else
+         {
+--- a/src/modules/partition/gui/ChoicePage.cpp
++++ b/src/modules/partition/gui/ChoicePage.cpp
+@@ -30,6 +30,7 @@
+ #include "gui/PartitionLabelsView.h"
+ #include "gui/PartitionSplitterWidget.h"
+ #include "gui/ScanningDialog.h"
++#include "gui/DiskEditorPage.h"
+ #include "gui/WildWidgets.h"
+ 
+ #include "Branding.h"
+@@ -248,10 +249,40 @@ ChoicePage::retranslate()
+     }
+ }
+ 
++static bool
++readsFromTheRight()
++{
++    return QLocale().textDirection() == Qt::RightToLeft;
++}
++
++/// Keeps "40 GB" and "/dev/sda1" in one piece inside a line of Arabic.
++static QString
++inOnePiece( const QString& text )
++{
++    return readsFromTheRight() ? QChar( 0x2068 ) + text + QChar( 0x2069 ) : text;
++}
++
+ static QString
+ sizeText( qint64 bytes )
+ {
+-    return ChoicePage::tr( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
++    return inOnePiece( ChoicePage::tr( "%1 GB" ).arg( qRound64( bytes / 1e9 ) ) );
++}
++
++/// Fills a choice card: a title over one line of explanation.
++static void
++setCard( PrettyRadioButton* card, const QString& title, const QString& body )
++{
++    // A name like "Windows" would make the line read from the left in Arabic.
++    const QString mark = readsFromTheRight() ? QString( QChar( 0x200F ) ) : QString();
++    card->setText( QStringLiteral( "<div style=\"font-size:15px; font-weight:600;\">%1</div>"
++                                   "<div style=\"margin-top:4px; font-size:13px; color:#c0c4d2;\">%2</div>" )
++                       .arg( mark + title.toHtmlEscaped(), mark + body.toHtmlEscaped() ) );
++    // Without a name of its own the button takes the label's, and a screen reader reads out the tags.
++    if ( auto* radio = card->findChild< QRadioButton* >() )
++    {
++        radio->setAccessibleName( title );
++        radio->setAccessibleDescription( body );
++    }
+ }
+ 
+ /** @brief Sets the @p model for the given @p box and adjusts UI sizes to match.
+@@ -305,8 +336,7 @@ ChoicePage::init( PartitionCoreModule* core )
+              this,
+              &ChoicePage::onEncryptWidgetStateChanged,
+              m_encryptWidget->passphraseLater() ? Qt::QueuedConnection : Qt::AutoConnection );
+-    connect(
+-        m_reuseHomeCheckBox, Calamares::checkBoxStateChangedSignal, this, &ChoicePage::onHomeCheckBoxStateChanged );
++
+ 
+     ChoicePage::applyDeviceChoice();
+ }
+@@ -418,8 +448,8 @@ ChoicePage::setupChoices()
+ 
+     // Before the encryption card, which the constructor put in this layout.
+     m_itemsLayout->insertWidget( 0, m_alongsideButton );
+-    m_itemsLayout->insertWidget( 1, m_replaceButton );
+-    m_itemsLayout->insertWidget( 2, m_eraseButton );
++    m_itemsLayout->insertWidget( 1, m_eraseButton );
++    m_itemsLayout->insertWidget( 2, m_replaceButton );
+ 
+     m_somethingElseButton = new PrettyRadioButton;
+     m_somethingElseButton->setIconSize( iconSize );
+@@ -578,6 +608,7 @@ ChoicePage::continueApplyDeviceChoice()
+     if ( m_lastSelectedDeviceIndex != m_drivesCombo->currentIndex() )
+     {
+         m_lastSelectedDeviceIndex = m_drivesCombo->currentIndex();
++        m_replacePath.clear();
+         // Keeping the other system is the safe first choice. When that is not
+         // possible, nothing is picked: erasing must be a choice, unless
+         // the disk is empty.
+@@ -655,7 +686,6 @@ ChoicePage::applyActionChoice( InstallChoice choice )
+ {
+     cDebug() << "InstallChoice" << choice << Config::installChoiceNames().find( choice );
+     m_beforePartitionBarsView->selectionModel()->disconnect( SIGNAL( currentRowChanged( QModelIndex, QModelIndex ) ) );
+-    auto priorSelection = m_beforePartitionBarsView->selectionModel()->currentIndex();
+     m_beforePartitionBarsView->selectionModel()->clearSelection();
+     m_beforePartitionBarsView->selectionModel()->clearCurrentIndex();
+ 
+@@ -697,29 +727,7 @@ ChoicePage::applyActionChoice( InstallChoice choice )
+     }
+     break;
+     case InstallChoice::Replace:
+-        if ( m_core->isDirty() )
+-        {
+-            ScanningDialog::run(
+-                QtConcurrent::run(
+-                    [ = ]
+-                    {
+-                        QMutexLocker locker( &m_coreMutex );
+-                        m_core->revertDevice( selectedDevice() );
+-                    } ),
+-                [] {},
+-                this );
+-        }
+-        connect( m_beforePartitionBarsView->selectionModel(),
+-                 &QItemSelectionModel::currentRowChanged,
+-                 this,
+-                 &ChoicePage::onPartitionToReplaceSelected,
+-                 Qt::UniqueConnection );
+-
+-        // Maintain the selection for replace
+-        if ( priorSelection.isValid() )
+-        {
+-            m_beforePartitionBarsView->selectionModel()->setCurrentIndex( priorSelection, QItemSelectionModel::Select );
+-        }
++        planReplace();
+         break;
+ 
+     case InstallChoice::Alongside:
+@@ -1084,25 +1092,14 @@ ChoicePage::onEncryptWidgetStateChanged()
+     }
+     else if ( m_config->installChoice() == InstallChoice::Replace )
+     {
+-        if ( m_beforePartitionBarsView && m_beforePartitionBarsView->selectionModel()->currentIndex().isValid()
+-             && ( state == EncryptWidget::Encryption::Confirmed || state == EncryptWidget::Encryption::Disabled ) )
++        if ( state == EncryptWidget::Encryption::Confirmed || state == EncryptWidget::Encryption::Disabled )
+         {
+-            doReplaceSelectedPartition( m_beforePartitionBarsView->selectionModel()->currentIndex() );
++            planReplace();
+         }
+     }
+     updateNextEnabled();
+ }
+ 
+-void
+-ChoicePage::onHomeCheckBoxStateChanged()
+-{
+-    if ( m_config->installChoice() == InstallChoice::Replace
+-         && m_beforePartitionBarsView->selectionModel()->currentIndex().isValid() )
+-    {
+-        doReplaceSelectedPartition( m_beforePartitionBarsView->selectionModel()->currentIndex() );
+-    }
+-}
+-
+ void
+ ChoicePage::onLeave()
+ {
+@@ -1111,7 +1108,7 @@ ChoicePage::onLeave()
+     const QString storedLuksPassphrase
+         = useLuksPassphrase ? Calamares::String::obscure( m_encryptWidget->passphrase() ) : QString();
+     gs->insert( "luksPassphrase", storedLuksPassphrase );
+-    gs->insert( "otherSystemName", otherSystemName() );
++    gs->insert( "otherSystemName", keptSystemName() );
+     storePlan();
+ 
+     if ( m_config->installChoice() == InstallChoice::Alongside )
+@@ -1123,9 +1120,8 @@ ChoicePage::onLeave()
+         }
+     }
+ 
+-    if ( m_isEfi
+-         && ( m_config->installChoice() == InstallChoice::Alongside
+-              || m_config->installChoice() == InstallChoice::Replace ) )
++    // Replace has settled which start-up partition it uses (see planReplace()).
++    if ( m_isEfi && m_config->installChoice() == InstallChoice::Alongside )
+     {
+         QList< Partition* > efiSystemPartitions = m_core->efiSystemPartitions();
+         if ( efiSystemPartitions.count() == 1 )
+@@ -1249,143 +1245,322 @@ ChoicePage::doAlongsideApply()
+     }
+ }
+ 
+-void
+-ChoicePage::onPartitionToReplaceSelected( const QModelIndex& current, const QModelIndex& previous )
++/// The active partition of an MBR disk, when it is a small one made for that:
++/// Windows' System Reserved, or a /boot.
++static bool
++isSmallActive( const Partition* part )
+ {
+-    Q_UNUSED( previous )
+-    if ( !current.isValid() )
++    return part->activeFlags().testFlag( PartitionTable::Flag::Boot ) && part->capacity() < qint64( 3e9 );
++}
++
++/** @brief The name people know a partition by
++ *
++ * The same names as in Set up disks yourself, and its translations of them.
++ */
++QString
++ChoicePage::partitionName( Partition* part ) const
++{
++    const auto type = part->fileSystem().type();
++    const bool ntfs = type == FileSystem::Ntfs;
++    const bool small = part->capacity() < qint64( 3e9 );
++    Device* device = const_cast< ChoicePage* >( this )->selectedDevice();
++    Device* before = device ? m_core->immutableDeviceCopy( device ) : nullptr;
++    if ( before && part == PartitionActions::efiPartitionOn( before ) )
+     {
+-        return;
++        return otherSystemName() == QLatin1String( "Windows" ) ? DiskEditorPage::tr( "Windows start-up files" )
++                                                               : DiskEditorPage::tr( "EFI start-up files" );
+     }
++    if ( PartitionInfo::flags( part ).testFlag( PartitionTable::Flag::BiosGrub ) )
++    {
++        return DiskEditorPage::tr( "BIOS start-up area" );
++    }
++    if ( ( ntfs || type == FileSystem::BitLocker ) && systemPartitions().contains( part->partitionPath() ) )
++    {
++        return QStringLiteral( "Windows" );
++    }
++    if ( ntfs && isSmallActive( part ) )
++    {
++        return DiskEditorPage::tr( "Windows start-up files" );
++    }
++    if ( ntfs && ( small || part->label().contains( QLatin1String( "Recovery" ), Qt::CaseInsensitive ) ) )
++    {
++        return DiskEditorPage::tr( "Windows recovery" );
++    }
++    for ( const OsproberEntry& entry : m_core->osproberEntries() )
++    {
++        if ( entry.path == part->partitionPath() && !entry.prettyName.isEmpty() )
++        {
++            return entry.prettyName;
++        }
++    }
++    if ( part->label() == QLatin1String( "wildos-root" ) )
++    {
++        return DiskEditorPage::tr( "Wild OS system" );
++    }
++    if ( part->label() == QLatin1String( "wildos-boot" ) )
++    {
++        return DiskEditorPage::tr( "Wild OS start-up files" );
++    }
++    if ( small
++         && ( type == FileSystem::Unknown
++              || part->activeFlags().testFlag( PartitionTable::Flag::MsftReserved ) ) )
++    {
++        return DiskEditorPage::tr( "Windows reserved" );
++    }
++    if ( !part->fileSystem().label().isEmpty() )
++    {
++        return part->fileSystem().label();
++    }
++    if ( !part->label().isEmpty() && part->label() != QLatin1String( "Basic data partition" ) )
++    {
++        return part->label();
++    }
++    return ntfs || type == FileSystem::BitLocker
++        ? DiskEditorPage::tr( "Windows data" )
++        : DiskEditorPage::tr( "Other partition (%1)" ).arg( part->fileSystem().name() );
++}
+ 
+-    // Reset state on selection regardless of whether this will be used.
+-    m_reuseHomeCheckBox->setChecked( false );
+-
+-    doReplaceSelectedPartition( current );
++/// Why Wild OS cannot go in place of @p part, a partition of the disk as it
++/// was. Empty when it can.
++QString
++ChoicePage::replaceBlockedReason( Partition* part ) const
++{
++    const QString product = Calamares::Branding::instance()->shortProductName();
++    Device* before = m_core->immutableDeviceCopy( const_cast< ChoicePage* >( this )->selectedDevice() );
++    if ( part == PartitionActions::efiPartitionOn( before ) || isSmallActive( part ) )
++    {
++        return tr( "The systems on this disk start from it." );
++    }
++    // A partition made as "40 GB" can come out a little under it.
++    if ( part->capacity() < qint64( 39.5e9 ) )
++    {
++        return tr( "Too small. %1 needs %2." ).arg( product, sizeText( qint64( 40e9 ) ) );
++    }
++    const auto type = part->fileSystem().type();
++    if ( type == FileSystem::Lvm2_PV || type == FileSystem::LinuxRaidMember )
++    {
++        return tr( "It is one piece of a larger volume." );
++    }
++    if ( part->isMounted() )
++    {
++        return tr( "In use right now. Eject it in Files, then start the installer again." );
++    }
++    if ( !PartitionActions::replaceNeeds( m_core, before, part ).possible )
++    {
++        return tr( "This older kind of disk (MBR) has no room for the extra partitions %1 needs." ).arg( product );
++    }
++    return QString();
+ }
+ 
+-void
+-ChoicePage::doReplaceSelectedPartition( const QModelIndex& current )
++/// The partitions the disk has, without free space and the extended partition
++/// around logical ones, which are listed themselves.
++QList< Partition* >
++ChoicePage::partitionsBefore() const
+ {
+-    if ( !current.isValid() )
++    QList< Partition* > list;
++    Device* device = const_cast< ChoicePage* >( this )->selectedDevice();
++    Device* before = device ? m_core->immutableDeviceCopy( device ) : nullptr;
++    for ( auto it = PartitionIterator::begin( before ); before && it != PartitionIterator::end( before ); ++it )
+     {
+-        return;
++        if ( !isPartitionFreeSpace( *it ) && !( *it )->roles().has( PartitionRole::Extended ) )
++        {
++            list << *it;
++        }
+     }
++    return list;
++}
+ 
+-    // This will be deleted by the second lambda, below.
+-    QString* homePartitionPath = new QString();
++/// The partition picked to make way for Wild OS, as it is on the disk.
++Partition*
++ChoicePage::pickedToReplace() const
++{
++    for ( Partition* part : partitionsBefore() )
++    {
++        if ( part->partitionPath() == m_replacePath )
++        {
++            return part;
++        }
++    }
++    return nullptr;
++}
+ 
+-    ScanningDialog::run(
+-        QtConcurrent::run(
+-            [ this, current, homePartitionPath ]( bool doReuseHomePartition )
+-            {
+-                QMutexLocker locker( &m_coreMutex );
++/// Puts Wild OS in the picked partition, in the plan for this disk.
++void
++ChoicePage::planReplace()
++{
++    m_replacePlanned = false;
++    updateNextEnabled();
++    const auto plan = [ this ]
++    {
++        // Another card, or another partition, can be picked while the disk is read again.
++        Partition* before = m_config->installChoice() == InstallChoice::Replace ? pickedToReplace() : nullptr;
++        if ( !before || !replaceBlockedReason( before ).isEmpty() || m_core->isDirty() )
++        {
++            return;
++        }
++        Device* device = selectedDevice();
++        if ( Partition* part = findPartitionByPath( { device }, m_replacePath ) )
++        {
++            auto* gs = Calamares::JobQueue::instance()->globalStorage();
++            PartitionActions::doReplacePartition( m_core,
++                                                  device,
++                                                  part,
++                                                  { gs->value( "defaultPartitionTableType" ).toString(),
++                                                    m_config->replaceModeFilesystem(),
++                                                    m_config->luksFileSystemType(),
++                                                    m_encryptWidget->passphrase() } );
++            m_replacePlanned = true;
++        }
++        updateNextEnabled();
++        Q_EMIT deviceChosen();
++    };
++    if ( m_core->isDirty() )
++    {
++        ScanningDialog::run( QtConcurrent::run(
++                                 [ this ]
++                                 {
++                                     QMutexLocker locker( &m_coreMutex );
++                                     m_core->revertDevice( selectedDevice() );
++                                 } ),
++                             plan,
++                             this );
++    }
++    else
++    {
++        plan();
++    }
++}
+ 
+-                if ( m_core->isDirty() )
+-                {
+-                    m_core->revertDevice( selectedDevice() );
+-                }
++/// The partitions of the disk, to pick the one that makes way.
++void
++ChoicePage::addReplaceList( QVBoxLayout* layout )
++{
++    auto* title = new QLabel(
++        tr( "Which partition should %1 replace?" ).arg( Calamares::Branding::instance()->shortProductName() ),
++        m_previewAfterFrame );
++    title->setObjectName( "sectionTitle" );
++    title->setWordWrap( true );
++    layout->addWidget( title );
++
++    // What is erased shows right under the ones to pick from. The others come
++    // after it, only to say why they aren't among them.
++    auto* rows = new QVBoxLayout;
++    rows->setSpacing( 6 );
++    layout->addLayout( rows );
++    auto* note = new WildNote( m_previewAfterFrame );
++    note->setObjectName( "replaceNote" );
++    layout->addWidget( note );
++    auto* others = new QLabel( tr( "These can't be replaced" ), m_previewAfterFrame );
++    others->setObjectName( "sectionTitle" );
++    others->setWordWrap( true );
++    others->hide();
++    layout->addWidget( others );
++    auto* blockedRows = new QVBoxLayout;
++    blockedRows->setSpacing( 6 );
++    layout->addLayout( blockedRows );
++
++    auto* group = new QButtonGroup( m_previewAfterFrame );
++    for ( Partition* part : partitionsBefore() )
++    {
++        const QString path = part->partitionPath();
++        const QString node = inOnePiece( path );
++        const QString blocked = replaceBlockedReason( part );
++        QString detail = DiskEditorPage::tr( "%1, %2" ).arg( sizeText( part->capacity() ), node );
++        if ( part->capacity() < qint64( 1e9 ) )
++        {
++            detail = DiskEditorPage::tr( "%1, %2" )
++                         .arg( inOnePiece( DiskEditorPage::tr( "%1 MB" ).arg( qRound64( part->capacity() / 1e6 ) ) ), node );
++        }
++        else if ( part->used() >= qint64( 1e9 ) )
++        {
++            detail = DiskEditorPage::tr( "%1, %2" )
++                         .arg( sizeText( part->capacity() ),
++                               DiskEditorPage::tr( "%1, %2" )
++                                   .arg( DiskEditorPage::tr( "%1 used" ).arg( sizeText( part->used() ) ), node ) );
++        }
++        auto* row = new PrettyRadioButton( m_previewAfterFrame );
++        row->setProperty( "row", true );
++        row->layout()->setContentsMargins( 16, 8, 16, 8 );
++        if ( auto* grid = qobject_cast< QGridLayout* >( row->layout() ) )
++        {
++            grid->setHorizontalSpacing( 14 );
++        }
++        setCard( row, partitionName( part ), blocked.isEmpty() ? detail : detail + QStringLiteral( ". " ) + blocked );
++        row->setEnabled( blocked.isEmpty() );
++        row->addToGroup( group );
++        row->setChecked( blocked.isEmpty() && path == m_replacePath );
++        connect( row->findChild< QRadioButton* >(),
++                 &QRadioButton::toggled,
++                 this,
++                 [ this, path ]( bool on )
++                 {
++                     if ( on )
++                     {
++                         m_replacePath = path;
++                         updateReplaceNote();
++                         planReplace();
++                     }
++                 } );
++        ( blocked.isEmpty() ? rows : blockedRows )->addWidget( row );
++        others->setVisible( others->isVisibleTo( m_previewAfterFrame ) || !blocked.isEmpty() );
++    }
++    updateReplaceNote();
++    QTimer::singleShot( 0, note, [ this ] { fitReplaceList(); } );
++}
+ 
+-                // if the partition is unallocated(free space), we don't replace it but create new one
+-                // with the same first and last sector
+-                Partition* selectedPartition
+-                    = static_cast< Partition* >( current.data( PartitionModel::PartitionPtrRole ).value< void* >() );
+-                if ( isPartitionFreeSpace( selectedPartition ) )
+-                {
+-                    //NOTE: if the selected partition is free space, we don't deal with
+-                    //      a separate /home partition at all because there's no existing
+-                    //      rootfs to read it from.
+-                    PartitionRole newRoles = PartitionRole( PartitionRole::Primary );
+-                    PartitionNode* newParent = selectedDevice()->partitionTable();
++/// Gives the list all the height it needs. Cards whose words can wrap would
++/// otherwise be squeezed to make room for the note, and the page not scroll.
++void
++ChoicePage::fitReplaceList()
++{
++    // A little narrower than it is now, for when the scroll bar comes.
++    const int width = m_previewAfterFrame->parentWidget()->width() - 14;
++    m_previewAfterFrame->setMinimumHeight( m_previewAfterFrame->layout()->totalHeightForWidth( width ) );
++    m_previewAfterFrame->parentWidget()->layout()->activate();
++}
+ 
+-                    if ( selectedPartition->parent() )
+-                    {
+-                        Partition* parent = dynamic_cast< Partition* >( selectedPartition->parent() );
+-                        if ( parent && parent->roles().has( PartitionRole::Extended ) )
+-                        {
+-                            newRoles = PartitionRole( PartitionRole::Logical );
+-                            newParent = findPartitionByPath( { selectedDevice() }, parent->partitionPath() );
+-                        }
+-                    }
+-
+-                    m_core->layoutApply( selectedDevice(),
+-                                         selectedPartition->firstSector(),
+-                                         selectedPartition->lastSector(),
+-                                         m_config->luksFileSystemType(),
+-                                         m_encryptWidget->passphrase(),
+-                                         newParent,
+-                                         newRoles );
+-                }
+-                else
+-                {
+-                    // We can't use the PartitionPtrRole because we need to make changes to the
+-                    // main DeviceModel, not the immutable copy.
+-                    QString partPath = current.data( PartitionModel::PartitionPathRole ).toString();
+-                    selectedPartition = findPartitionByPath( { selectedDevice() }, partPath );
+-                    if ( selectedPartition )
+-                    {
+-                        // Find out is the selected partition has a rootfs. If yes, then make the
+-                        // m_reuseHomeCheckBox visible and set its text to something meaningful.
+-                        homePartitionPath->clear();
+-                        for ( const OsproberEntry& osproberEntry : m_core->osproberEntries() )
++/// What goes with the picked partition, and that nothing else does.
++void
++ChoicePage::updateReplaceNote()
++{
++    auto* note = static_cast< WildNote* >( m_previewAfterFrame->findChild< QWidget* >( "replaceNote" ) );
++    if ( !note )
++    {
++        return;
++    }
++    Partition* part = pickedToReplace();
++    note->setVisible( part );
++    if ( !part )
++    {
++        return;
++    }
++    const QString name = partitionName( part );
++    QStringList text;
++    text << ( part->used() >= qint64( 1e9 )
++                  ? tr( "%1 and the %2 of files on it are erased." ).arg( name, sizeText( part->used() ) )
++                  : tr( "%1 and every file on it are erased." ).arg( name ) )
++         << tr( "Copy anything you want to keep first." ) << tr( "Nothing else on this disk is erased." );
++    if ( part->capacity() + qint64( 5e8 ) < qint64( wantedGB() * 1e9 ) )
++    {
++        text << tr( "%1 and Windows programs need %2. Give %1 more room, or turn Windows programs off in Your setup." )
++                    .arg( Calamares::Branding::instance()->shortProductName(), sizeText( qint64( wantedGB() * 1e9 ) ) );
++    }
++    note->setNote( WildNote::Careful, text.join( QLatin1Char( ' ' ) ) );
++    // On a small screen it can be below the edge of the page.
++    QTimer::singleShot( 0,
++                        note,
++                        [ this, note ]
+                         {
+-                            if ( osproberEntry.path == partPath )
++                            fitReplaceList();
++                            for ( QWidget* w = note->parentWidget(); w; w = w->parentWidget() )
+                             {
+-                                *homePartitionPath = osproberEntry.homePath;
++                                if ( auto* scroll = qobject_cast< QScrollArea* >( w ) )
++                                {
++                                    scroll->ensureWidgetVisible( note, 0, 12 );
++                                    return;
++                                }
+                             }
+-                        }
+-                        if ( homePartitionPath->isEmpty() )
+-                        {
+-                            doReuseHomePartition = false;
+-                        }
+-
+-                        Calamares::GlobalStorage* gs = Calamares::JobQueue::instance()->globalStorage();
+-
+-                        PartitionActions::doReplacePartition( m_core,
+-                                                              selectedDevice(),
+-                                                              selectedPartition,
+-                                                              { gs->value( "defaultPartitionType" ).toString(),
+-                                                                m_config->replaceModeFilesystem(),
+-                                                                m_config->luksFileSystemType(),
+-                                                                m_encryptWidget->passphrase() } );
+-                        Partition* homePartition = findPartitionByPath( { selectedDevice() }, *homePartitionPath );
+-
+-                        if ( homePartition && doReuseHomePartition )
+-                        {
+-                            PartitionInfo::setMountPoint( homePartition, "/home" );
+-                            gs->insert( "reuseHome", true );
+-                        }
+-                        else
+-                        {
+-                            gs->insert( "reuseHome", false );
+-                        }
+-                    }
+-                }
+-            },
+-            m_reuseHomeCheckBox->isChecked() ),
+-        [ this, homePartitionPath ]
+-        {
+-            m_reuseHomeCheckBox->setVisible( !homePartitionPath->isEmpty() );
+-            if ( !homePartitionPath->isEmpty() )
+-            {
+-                m_reuseHomeCheckBox->setText( tr( "Reuse %1 as home partition for %2", "@label" )
+-                                                  .arg( *homePartitionPath )
+-                                                  .arg( Calamares::Branding::instance()->shortProductName() ) );
+-            }
+-            delete homePartitionPath;
+-
+-            if ( m_isEfi )
+-            {
+-                setupEfiSystemPartitionSelector();
+-            }
+-
+-            updateNextEnabled();
+-            if ( !m_bootloaderComboBox.isNull() && m_bootloaderComboBox->currentIndex() < 0 )
+-            {
+-                m_bootloaderComboBox->setCurrentIndex( m_lastSelectedDeviceIndex );
+-            }
+-        },
+-        this );
++                        } );
+ }
+ 
+ /**
+@@ -1478,6 +1653,7 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
+ 
+     cDebug() << "Updating partitioning preview widgets.";
+     qDeleteAll( m_previewAfterFrame->children() );
++    m_previewAfterFrame->setMinimumHeight( 0 );
+ 
+     auto oldlayout = m_previewAfterFrame->layout();
+     if ( oldlayout )
+@@ -1568,8 +1744,17 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
+ 
+         break;
+     }
+-    case InstallChoice::Erase:
+     case InstallChoice::Replace:
++        m_selectLabel->hide();
++        if ( shouldShowEncryptWidget( choice ) )
++        {
++            m_encryptWidget->show();
++        }
++        addReplaceList( layout );
++        layout->addStretch();
++        m_previewAfterFrame->show();
++        break;
++    case InstallChoice::Erase:
+     {
+         if ( shouldShowEncryptWidget( choice ) )
+         {
+@@ -1615,24 +1800,7 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
+         m_previewAfterFrame->show();
+         m_previewAfterLabel->show();
+ 
+-        if ( m_config->installChoice() == InstallChoice::Erase )
+-        {
+-            m_selectLabel->hide();
+-        }
+-        else
+-        {
+-            SelectionFilter filter = []( const QModelIndex& index )
+-            {
+-                return PartUtils::canBeReplaced(
+-                    static_cast< Partition* >( index.data( PartitionModel::PartitionPtrRole ).value< void* >() ),
+-                    Logger::Once() );
+-            };
+-            m_beforePartitionBarsView->setSelectionFilter( filter );
+-            m_beforePartitionLabelsView->setSelectionFilter( filter );
+-
+-            m_selectLabel->show();
+-            m_selectLabel->setText( tr( "<strong>Select a partition to install on</strong>", "@label" ) );
+-        }
++        m_selectLabel->hide();
+ 
+         break;
+     }
+@@ -1646,9 +1814,7 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
+         break;
+     }
+ 
+-    if ( m_isEfi
+-         && ( m_config->installChoice() == InstallChoice::Alongside
+-              || m_config->installChoice() == InstallChoice::Replace ) )
++    if ( m_isEfi && m_config->installChoice() == InstallChoice::Alongside )
+     {
+         QHBoxLayout* efiLayout = new QHBoxLayout;
+         layout->addLayout( efiLayout );
+@@ -1819,17 +1985,22 @@ ChoicePage::setupActions()
+             cDebug() << Logger::SubEntry << "contains resizable" << it;
+             atLeastOneCanBeResized = true;
+         }
+-        if ( PartUtils::canBeReplaced( *it, o ) )
+-        {
+-            cDebug() << Logger::SubEntry << "contains replaceable" << it;
+-            atLeastOneCanBeReplaced = true;
+-        }
+         if ( ( *it )->isMounted() )
+         {
+             atLeastOneIsMounted = true;
+         }
+     }
+ 
++    // An LVM volume group has volumes where a disk has partitions, and GRUB
++    // cannot start from there.
++    if ( matchTableType && currentDevice->type() == Device::Type::Disk_Device )
++    {
++        for ( Partition* part : partitionsBefore() )
++        {
++            atLeastOneCanBeReplaced = atLeastOneCanBeReplaced || replaceBlockedReason( part ).isEmpty();
++        }
++    }
++
+     m_osproberEntriesCount = osproberEntriesForCurrentDevice.count();
+     if ( m_osproberEntriesCount == 0 && !systemPartitions().isEmpty() )
+     {
+@@ -1838,10 +2009,8 @@ ChoicePage::setupActions()
+     if ( m_osproberEntriesCount == 0 )
+     {
+         m_osproberOneEntryName.clear();
+-        m_replaceButton->hide();
+         m_alongsideButton->hide();
+         m_grp->setExclusive( false );
+-        m_replaceButton->setChecked( false );
+         m_alongsideButton->setChecked( false );
+         m_grp->setExclusive( true );
+     }
+@@ -1868,10 +2037,14 @@ ChoicePage::setupActions()
+ #endif
+ #endif
+ 
+-    // Wild OS offers three choices; replacing one partition is done with
+-    // "Something else".
+-    Q_UNUSED( atLeastOneCanBeReplaced )
+-    force_uncheck( m_grp, m_replaceButton );
++    if ( atLeastOneCanBeReplaced )
++    {
++        m_replaceButton->show();
++    }
++    else
++    {
++        force_uncheck( m_grp, m_replaceButton );
++    }
+ 
+     // A locked or full Windows cannot be made smaller, but the card stays, to
+     // say why, when This PC found the reason.
+@@ -1903,9 +2076,8 @@ ChoicePage::setupActions()
+     if ( isEfi && !efiSystemPartitionFound )
+     {
+         cWarning() << "System is EFI but there's no EFI system partition, "
+-                      "DISABLING alongside and replace features.";
++                      "DISABLING alongside feature.";
+         m_alongsideButton->hide();
+-        m_replaceButton->hide();
+     }
+ 
+     applyAlongsideBlock();
+@@ -1932,7 +2104,8 @@ ChoicePage::setupActions()
+         force_uncheck( m_grp, m_replaceButton );
+     }
+ 
+-    if ( atLeastOneIsMounted )
++    // With a partition to replace, the list says which one is in use.
++    if ( atLeastOneIsMounted && !atLeastOneCanBeReplaced )
+     {
+         m_messageLabel->setText(
+             tr( "This storage device has one of its partitions <strong>mounted</strong>.", "@info" ) );
+@@ -1996,13 +2169,19 @@ ChoicePage::calculateNextEnabled() const
+         cDebug() << "No partitioning choice has been made yet";
+         return false;
+     case InstallChoice::Replace:
++        if ( !m_replacePlanned )
++        {
++            cDebug() << "No partition picked to replace";
++            return false;
++        }
++        break;
+     case InstallChoice::Alongside:
+         if ( !( sm_p && sm_p->currentIndex().isValid() ) )
+         {
+-            cDebug() << "No partition selected for alongside or replace";
++            cDebug() << "No partition selected for alongside";
+             return false;
+         }
+-        if ( m_config->installChoice() == InstallChoice::Alongside && m_afterPartitionSplitterWidget
++        if ( m_afterPartitionSplitterWidget
+              && m_afterPartitionSplitterWidget->newPartitionSize() < qint64( 20e9 ) )
+         {
+             cDebug() << "No room was made for Wild OS";
+@@ -2015,13 +2194,11 @@ ChoicePage::calculateNextEnabled() const
+         break;
+     }
+ 
+-    if ( m_isEfi
+-         && ( m_config->installChoice() == InstallChoice::Alongside
+-              || m_config->installChoice() == InstallChoice::Replace ) )
++    if ( m_isEfi && m_config->installChoice() == InstallChoice::Alongside )
+     {
+         if ( m_core->efiSystemPartitions().count() == 0 )
+         {
+-            cDebug() << "No EFI partition for alongside or replace";
++            cDebug() << "No EFI partition for alongside";
+             return false;
+         }
+     }
+@@ -2105,21 +2282,6 @@ ChoicePage::updateSwapChoicesTr()
+     }
+ }
+ 
+-/// Fills a choice card: a title over one line of explanation.
+-static void
+-setCard( PrettyRadioButton* card, const QString& title, const QString& body )
+-{
+-    card->setText( QStringLiteral( "<div style=\"font-size:15px; font-weight:600;\">%1</div>"
+-                                   "<div style=\"margin-top:4px; font-size:13px; color:#c0c4d2;\">%2</div>" )
+-                       .arg( title.toHtmlEscaped(), body.toHtmlEscaped() ) );
+-    // Without a name of its own the button takes the label's, and a screen reader reads out the tags.
+-    if ( auto* radio = card->findChild< QRadioButton* >() )
+-    {
+-        radio->setAccessibleName( title );
+-        radio->setAccessibleDescription( body );
+-    }
+-}
+-
+ void
+ ChoicePage::updateChoiceButtonsTr()
+ {
+@@ -2161,6 +2323,19 @@ ChoicePage::otherSystemName() const
+     return QString();
+ }
+ 
++/// The other system that is still there afterwards: not one in the partition that goes.
++QString
++ChoicePage::keptSystemName() const
++{
++    const QString other = otherSystemName();
++    if ( m_config->installChoice() != InstallChoice::Replace )
++    {
++        return other;
++    }
++    QStringList kept = systemPartitions();
++    return kept.removeAll( m_replacePath ) && kept.isEmpty() ? QString() : other;
++}
++
+ QString
+ ChoicePage::alongsideBlockedReason() const
+ {
+@@ -2205,7 +2380,7 @@ ChoicePage::storePlan()
+ {
+     Device* device = selectedDevice();
+     QVariantMap plan;
+-    plan.insert( "other", otherSystemName() );
++    plan.insert( "other", keptSystemName() );
+     if ( device )
+     {
+         plan.insert( "disk", friendlyDiskName( device ) );
+@@ -2228,6 +2403,16 @@ ChoicePage::storePlan()
+         plan.insert( "wildosSize", device ? device->capacity() : 0 );
+         plan.insert( "erase", QStringList { QStringLiteral( "everything" ) } );
+         break;
++    case InstallChoice::Replace:
++        plan.insert( "mode", "replace" );
++        if ( Partition* part = pickedToReplace() )
++        {
++            plan.insert( "wildosSize", part->capacity() );
++            plan.insert( "erase", QStringList { partitionName( part ) } );
++            plan.insert( "eraseSize", part->capacity() );
++            plan.insert( "eraseNode", part->partitionPath() );
++        }
++        break;
+     default:
+         plan.insert( "mode", "manual" );
+         break;
+@@ -2430,6 +2615,9 @@ ChoicePage::updateActionDescriptionsTr()
+     const QString product = Calamares::Branding::instance()->shortProductName();
+     const QString other = otherSystemName();
+     const bool keepPossible = m_alongsideButton && !m_alongsideButton->isHidden();
++    // Erasing is only missing when the disk is in use, and then a lack of
++    // space is not why there is no room beside the other system.
++    const bool sayWhatIsThere = keepPossible || m_eraseButton->isHidden();
+ 
+     Device* device = selectedDevice();
+     const QString size = device ? sizeText( device->capacity() ) : QString();
+@@ -2455,7 +2643,7 @@ ChoicePage::updateActionDescriptionsTr()
+     else if ( !other.isEmpty() )
+     {
+         m_messageLabel->setText(
+-            keepPossible ? ( oneDisk ? tr( "This PC has one %1 disk with %2 on it." )
++            sayWhatIsThere ? ( oneDisk ? tr( "This PC has one %1 disk with %2 on it." )
+                                      : tr( "This is a %1 disk with %2 on it." ) )
+                                .arg( size, other )
+                          : tr( "We found %1 on this computer, but %2 cannot make room beside it. It may be short "
+@@ -2471,7 +2659,7 @@ ChoicePage::updateActionDescriptionsTr()
+     else
+     {
+         m_messageLabel->setText(
+-            keepPossible ? ( oneDisk ? tr( "This PC has one %1 disk with other systems on it." )
++            sayWhatIsThere ? ( oneDisk ? tr( "This PC has one %1 disk with other systems on it." )
+                                      : tr( "This is a %1 disk with other systems on it." ) )
+                                .arg( size )
+                          : tr( "We found other systems on this computer, but %1 cannot make room beside them." )
+@@ -2484,5 +2672,7 @@ ChoicePage::updateActionDescriptionsTr()
+                           ? tr( "You pick which to use each time the PC starts. Nothing is erased." )
+                           : alongsideBlockedReason() );
+     }
+-    setCard( m_replaceButton, tr( "Replace a partition" ), tr( "Replaces a partition with %1." ).arg( product ) );
++    setCard( m_replaceButton, tr( "Replace a partition" ), 
++                  tr( "You pick the partition. It is erased, %1 goes in its place and the others stay." )
++                      .arg( product ) );
+ }
+--- a/src/modules/partition/gui/ChoicePage.h
++++ b/src/modules/partition/gui/ChoicePage.h
+@@ -102,11 +102,8 @@ signals:
+     void deviceChosen();
+ 
+ private slots:
+-    void onPartitionToReplaceSelected( const QModelIndex& current, const QModelIndex& previous );
+-    void doReplaceSelectedPartition( const QModelIndex& current );
+     void doAlongsideSetupSplitter( const QModelIndex& current, const QModelIndex& previous );
+     void onEncryptWidgetStateChanged();
+-    void onHomeCheckBoxStateChanged();
+ 
+     /// @brief Calls applyActionChoice() as needed.
+     void onActionChanged();
+@@ -183,6 +180,7 @@ private:
+     QWidget* m_diskRow = nullptr;  ///< Disk picker, shown with more than one disk
+     QLabel* m_diskLabel = nullptr;
+     QString otherSystemName() const;
++    QString keptSystemName() const;
+     QString alongsideBlockedReason() const;
+     void storePlan();
+     void autoSelectPartitionToShrink();
+@@ -191,6 +189,16 @@ private:
+     double wantedGB() const;
+     void updateAlongsideNote();
+     QString eraseWarning() const;
++    QList< Partition* > partitionsBefore() const;
++    QString partitionName( Partition* part ) const;
++    QString replaceBlockedReason( Partition* part ) const;
++    Partition* pickedToReplace() const;
++    void planReplace();
++    void addReplaceList( QVBoxLayout* layout );
++    void updateReplaceNote();
++    void fitReplaceList();
++    QString m_replacePath;  ///< The partition picked to make way for Wild OS
++    bool m_replacePlanned = false;
+     QString m_keptName;
+     qint64 m_keptUsed = 0;
+     bool m_canMakeRoom = false;  ///< Something on this disk can be made smaller

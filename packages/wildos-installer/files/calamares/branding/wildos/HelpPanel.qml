@@ -37,6 +37,7 @@ FocusScope {
             sections: [
                 { t: qsTr("Keep Windows and add Wild OS"), b: qsTr("Best if you still need Windows now and then. Both stay on the disk, and each time you switch on you pick which one starts. Windows keeps its files, and the space you give Wild OS comes from Windows' free space.") },
                 { t: qsTr("Replace Windows with Wild OS"), b: qsTr("Best if you are done with Windows. Everything on the disk is erased, so copy your files to a USB drive or online storage first. Wild OS gets the whole disk.") },
+                { t: qsTr("Replace a partition"), b: qsTr("Best if you already made a partition for Wild OS, or want it in place of another system. You pick one partition and only that one is erased. Everything Wild OS needs goes inside it.") },
                 { t: qsTr("Set up disks yourself"), b: qsTr("For people who know partitions: decide what each part of the disk is for, its size and whether it is encrypted.") }
             ],
             steps: []
