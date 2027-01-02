@@ -265,6 +265,15 @@ else
     if [ "$todo" -gt 0 ] && [ "$todo" -lt "$max_jobs" ]; then max_jobs=$todo; fi
     threads=$(( BUILD_THREADS / max_jobs ))
     [ "$threads" -lt 1 ] && threads=1
+    # A fixed share leaves the last big package compiling on one core once
+    # the small ones are done: Games took ten minutes that way. Instead every
+    # package may start as many compilers as there is room for, and they take
+    # turns over BUILD_THREADS slots between them.
+    if [ -d /ccache ] && [ -d /usr/lib/ccache ]; then
+        export CCACHE_PREFIX="$SRC/build/compile-slot.sh" WILDOS_COMPILE_SLOTS=$BUILD_THREADS WILDOS_COMPILE_SLOT_DIR=$WORK/compile-slots
+        mkdir -p "$WILDOS_COMPILE_SLOT_DIR"
+        threads=$BUILD_THREADS
+    fi
     failed=0
     running=0
     built=()
@@ -292,6 +301,7 @@ else
         wait -n || failed=1
         running=$((running - 1))
     done
+    unset CCACHE_PREFIX
     [ "$failed" = 0 ] || exit 1
     rm -f "$WORK"/build-*.log
 fi
