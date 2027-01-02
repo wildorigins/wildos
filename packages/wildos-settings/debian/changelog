@@ -1,3 +1,12 @@
+wildos-settings (0.1.428) trixie; urgency=medium
+
+  * Going back to a restore point drops an update that was waiting to install,
+    so it no longer keeps asking, fails and turns install at restart off.
+  * An update installing at restart waits up to 10 minutes for Debian's own
+    updater to finish, instead of 2.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 13:42:44 +0000
+
 wildos-settings (0.1.427) trixie; urgency=medium
 
   * Text, buttons and cards keep their places in long languages, with large
