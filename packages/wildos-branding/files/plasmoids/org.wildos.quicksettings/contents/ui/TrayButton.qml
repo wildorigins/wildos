@@ -201,19 +201,29 @@ MouseArea {
         minimumWidth: 220
     }
 
+    WheelNotch { id: volumeNotch }
+    WheelNotch { id: brightnessNotch }
+
     // Scrolling over the button changes the volume, as it does over the stock
-    // volume icon, and with Ctrl held the brightness of the screens.
+    // volume icon, and with Ctrl held the brightness of the screens. A
+    // high-resolution wheel moves one whole notch at a time, whatever its
+    // speed.
     onWheel: wheel => {
-        const delta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : -wheel.angleDelta.x;
+        const angle = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : -wheel.angleDelta.x;
         if (wheel.modifiers & Qt.ControlModifier) {
-            quick.stepBrightness(delta, "");
+            const notches = brightnessNotch.take(angle);
+            if (notches !== 0) {
+                quick.stepBrightness(notches, "");
+            }
             return;
         }
         if (!showVolume) {
             return;
         }
-        const step = Math.abs(delta) >= 120 ? 5 * Math.round(delta / 120) : delta / 24;
-        quick.audio.setPercent(Math.max(0, Math.min(100, Math.round(quick.audio.percent + step))));
+        const notches = volumeNotch.take(angle);
+        if (notches !== 0) {
+            quick.audio.stepPercent(5 * notches);
+        }
     }
 
     WildOS.BarHighlight {

@@ -13,6 +13,28 @@ QtObject {
     readonly property bool available: sink !== null && sink.name !== "auto_null"
     readonly property bool muted: available && sink.muted
     readonly property int percent: available ? Math.round(sink.volume / PulseAudio.NormalVolume * 100) : 0
+    // The level the slider is heading to while the output catches up.
+    property int targetPercent: -1
+    readonly property int shownPercent: targetPercent >= 0 ? targetPercent : percent
+
+    function clearTarget(): void {
+        targetPercent = -1;
+        targetTimer.stop();
+    }
+
+    readonly property Timer targetTimer: Timer {
+        interval: 1000
+        onTriggered: audio.clearTarget()
+    }
+
+    readonly property Connections volumeWatch: Connections {
+        target: audio.sink
+        function onVolumeChanged() {
+            if (audio.targetPercent >= 0 && audio.percent === audio.targetPercent) {
+                audio.clearTarget();
+            }
+        }
+    }
 
     // The keyboard's mute key mutes every output and saves that in
     // plasmaparc, and Plasma mutes them all again at each sign-in until the
@@ -59,11 +81,25 @@ QtObject {
     }
 
     function setPercent(value: int): void {
+        clearTarget();
         if (!available) {
             return;
         }
         sink.volume = Math.round(value / 100 * PulseAudio.NormalVolume);
         if (sink.muted && value > 0) {
+            unmute();
+        }
+    }
+
+    function stepPercent(steps: int): void {
+        if (!available || steps === 0) {
+            return;
+        }
+        const next = Math.max(0, Math.min(100, shownPercent + steps));
+        targetPercent = next;
+        targetTimer.restart();
+        sink.volume = Math.round(next / 100 * PulseAudio.NormalVolume);
+        if (sink.muted && next > 0) {
             unmute();
         }
     }

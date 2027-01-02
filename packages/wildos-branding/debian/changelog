@@ -1,3 +1,10 @@
+wildos-branding (0.1.413) trixie; urgency=medium
+
+  * Volume and brightness change evenly with a high-resolution mouse wheel:
+    one whole step for every wheel notch, whatever the speed.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:45:00 +0000
+
 wildos-branding (0.1.412) trixie; urgency=medium
 
   * The list of Wi-Fi networks stays where you scrolled it when a new scan
