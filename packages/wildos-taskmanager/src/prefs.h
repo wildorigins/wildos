@@ -19,6 +19,8 @@ class Prefs : public QObject
     // The page list was folded to its icons by hand.
     Q_PROPERTY(bool navFolded READ navFolded WRITE setNavFolded NOTIFY changed)
     Q_PROPERTY(bool showSystem READ showSystem WRITE setShowSystem NOTIFY changed)
+    // The window stays above the others.
+    Q_PROPERTY(bool alwaysOnTop READ alwaysOnTop WRITE setAlwaysOnTop NOTIFY changed)
 
 public:
     explicit Prefs(QObject *parent = nullptr);
@@ -32,6 +34,8 @@ public:
     void setNavFolded(bool folded);
     bool showSystem() const { return m_showSystem; }
     void setShowSystem(bool show);
+    bool alwaysOnTop() const { return m_alwaysOnTop; }
+    void setAlwaysOnTop(bool on);
 
     // Returns an empty string when the command started, else why not.
     Q_INVOKABLE QString runTask(const QString &command);
@@ -45,6 +49,7 @@ public:
 
 Q_SIGNALS:
     void changed();
+    void alwaysOnTopChanged();
 
 private:
     void save();
@@ -53,4 +58,5 @@ private:
     QString m_updateSpeed = QStringLiteral("normal");
     bool m_navFolded = false;
     bool m_showSystem = true;
+    bool m_alwaysOnTop = false;
 };

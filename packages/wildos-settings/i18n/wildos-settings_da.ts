@@ -10652,6 +10652,14 @@
             <translation>%1 er en del af Wild OS, så den kan ikke afinstalleres.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 er nulstillet. Den åbner som ny.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 blev ikke nulstillet. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 blev afinstalleret.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>En del af Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Nulstil</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Afinstallerer</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Afinstaller</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Nulstil %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 lukkes og bliver, som den var fra ny. Dens indstillinger, logins og alt andet, den gemmer for sig selv, flyttes til papirkurven, f.eks. beskeder eller hentede spil. Filer, du har gemt i dine egne mapper, bliver.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

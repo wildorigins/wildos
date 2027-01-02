@@ -997,6 +997,14 @@
             <translation>आकडे आणि आलेख किती वेळा बदलतात</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>नेहमी वर</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>टास्क मॅनेजर इतर विंडोच्या वर ठेवा</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS प्रोसेस दाखवा</translation>
         </message>

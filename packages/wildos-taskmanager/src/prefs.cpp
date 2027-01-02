@@ -17,6 +17,7 @@ Prefs::Prefs(QObject *parent)
     m_updateSpeed = group.readEntry("UpdateSpeed", m_updateSpeed);
     m_navFolded = group.readEntry("PageListFolded", m_navFolded);
     m_showSystem = group.readEntry("ShowSystemProcesses", m_showSystem);
+    m_alwaysOnTop = group.readEntry("AlwaysOnTop", m_alwaysOnTop);
 }
 
 void Prefs::save()
@@ -27,6 +28,7 @@ void Prefs::save()
     group.writeEntry("UpdateSpeed", m_updateSpeed);
     group.writeEntry("PageListFolded", m_navFolded);
     group.writeEntry("ShowSystemProcesses", m_showSystem);
+    group.writeEntry("AlwaysOnTop", m_alwaysOnTop);
     config.sync();
 }
 
@@ -105,6 +107,17 @@ void Prefs::setShowSystem(bool show)
     m_showSystem = show;
     save();
     Q_EMIT changed();
+}
+
+void Prefs::setAlwaysOnTop(bool on)
+{
+    if (on == m_alwaysOnTop) {
+        return;
+    }
+    m_alwaysOnTop = on;
+    save();
+    Q_EMIT changed();
+    Q_EMIT alwaysOnTopChanged();
 }
 
 QString Prefs::runTask(const QString &command)

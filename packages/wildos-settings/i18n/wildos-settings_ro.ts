@@ -10660,6 +10660,14 @@
             <translation>%1 face parte din Wild OS, deci nu poate fi dezinstalată.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 a fost resetată. Se va deschide ca nouă.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 nu a fost resetată. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 a fost dezinstalată.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Face parte din Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Resetare</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Se dezinstalează</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Dezinstalare</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Resetați %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 se închide și revine la starea în care era nouă. Setările, conectările și tot ce mai păstrează pentru sine merg în Coșul de reciclare, de exemplu mesaje sau jocuri descărcate. Fișierele salvate în folderele dvs. rămân.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

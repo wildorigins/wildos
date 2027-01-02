@@ -997,6 +997,14 @@
             <translation>Ako často sa čísla a grafy menia</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Vždy navrchu</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Správca úloh zostane nad ostatnými oknami</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Zobraziť procesy Wild OS</translation>
         </message>

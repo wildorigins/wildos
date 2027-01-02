@@ -15,6 +15,7 @@ PageScroll {
 
     property string message
     property bool messageIsError: false
+    property bool messageIsReset: false
     readonly property var sorts: [
         { value: "name", text: qsTr("Name (A to Z)") },
         { value: "name-desc", text: qsTr("Name (Z to A)") },
@@ -38,8 +39,16 @@ PageScroll {
             page.ask(id, name);
         } else {
             page.messageIsError = true;
+            page.messageIsReset = false;
             page.message = qsTr("%1 is part of Wild OS, so it can't be uninstalled.").arg(name);
         }
+    }
+
+    function askReset(id, name) {
+        reset.appId = id;
+        reset.appName = name;
+        reset.data = apps.resetData(id);
+        reset.open();
     }
 
     function ask(id, name) {
@@ -65,15 +74,28 @@ PageScroll {
 
     AppsModel {
         id: apps
+        onAppReset: name => {
+            page.messageIsError = false;
+            page.messageIsReset = true;
+            page.message = qsTr("%1 was reset. It opens like new.").arg(name);
+        }
+        onResetFailed: (name, reason) => {
+            page.messageIsError = true;
+            page.messageIsReset = true;
+            page.message = qsTr("%1 was not reset. %2").arg(name).arg(reason);
+        }
         onUninstalled: name => {
+            page.messageIsReset = false;
             page.messageIsError = false;
             page.message = qsTr("%1 was uninstalled.").arg(name);
         }
         onUninstallOpened: name => {
+            page.messageIsReset = false;
             page.messageIsError = false;
             page.message = qsTr("%1's uninstaller is open in Windows. Finish there, and %1 leaves this list once it's done.").arg(name);
         }
         onUninstallFailed: (name, reason) => {
+            page.messageIsReset = false;
             page.messageIsError = true;
             page.message = qsTr("%1 was not uninstalled. %2").arg(name).arg(reason.length > 0 ? reason : qsTr("Try again from the Store."));
         }
@@ -114,8 +136,8 @@ PageScroll {
         visible: page.message.length > 0
         iconName: page.messageIsError ? "warning" : "check"
         warning: page.messageIsError
-        title: page.messageIsError ? qsTr("Not uninstalled") : qsTr("Uninstalled")
-        description: page.message
+        title: page.messageIsReset ? page.message : page.messageIsError ? qsTr("Not uninstalled") : qsTr("Uninstalled")
+        description: page.messageIsReset ? "" : page.message
 
         UI.Button {
             text: qsTr("Dismiss")
@@ -140,11 +162,20 @@ PageScroll {
                     required property string source
                     required property string packageName
                     required property bool canUninstall
+                    required property bool canReset
                     required property var lastChanged
                     themeIcon: appIcon.length > 0 ? appIcon : "application-x-executable"
                     status: apps.sort === "date" && Format.isValid(lastChanged) ? Format.dayTitle(lastChanged) : ""
                     title: name
                     description: canUninstall && apps.copiesOf(appId).length > 1 ? qsTr("Installed more than once") : source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of Wild OS")
+
+                    UI.Button {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: app.canReset
+                        text: qsTr("Reset")
+                        enabled: apps.busyId.length === 0
+                        onClicked: page.askReset(app.appId, app.name)
+                    }
 
                     UI.Button {
                         anchors.verticalCenter: parent.verticalCenter
@@ -156,6 +187,40 @@ PageScroll {
                 }
             }
         }
+    }
+
+    UI.Dialog {
+        id: reset
+
+        property string appId
+        property string appName
+        property var data: []
+
+        title: qsTr("Reset %1?").arg(appName)
+        text: qsTr("%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.").arg(appName)
+
+        UI.Label {
+            Layout.fillWidth: true
+            text: reset.data.join("\n")
+            color: UI.Style.inkMuted
+            size: 12
+            wrapMode: Text.WrapAnywhere
+        }
+        buttons: [
+            UI.Button {
+                text: qsTr("Reset")
+                kind: "primary"
+                onClicked: {
+                    reset.close();
+                    page.message = "";
+                    apps.resetApp(reset.appId);
+                }
+            },
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: reset.close()
+            }
+        ]
     }
 
     UI.Dialog {

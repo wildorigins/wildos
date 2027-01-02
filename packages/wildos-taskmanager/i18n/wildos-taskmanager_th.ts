@@ -997,6 +997,14 @@
             <translation>ความถี่ที่ตัวเลขและกราฟเปลี่ยน</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>อยู่บนสุดเสมอ</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>ให้ตัวจัดการงานอยู่เหนือหน้าต่างอื่น</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>แสดงโพรเซสของ Wild OS</translation>
         </message>

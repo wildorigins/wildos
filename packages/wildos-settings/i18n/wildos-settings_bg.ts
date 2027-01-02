@@ -10652,6 +10652,14 @@
             <translation>%1 е част от Wild OS, затова не може да бъде деинсталирано.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 е нулирано. Ще се отвори като ново.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 не е нулирано. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 беше деинсталирано.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Част от Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Нулиране</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Деинсталиране</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Деинсталиране</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Да се върне ли %1 към стандартните?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 се затваря и се връща в първоначалния си вид. Настройките, влизанията и всичко друго, което пази за себе си, отиват в кошчето, например съобщения или изтеглени игри. Файловете, които сте записали в своите папки, остават.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

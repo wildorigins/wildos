@@ -10644,6 +10644,14 @@
             <translation>%1 ialah sebahagian daripada Wild OS, jadi ia tidak boleh dinyahpasang.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 telah ditetapkan semula. Ia akan dibuka seperti baharu.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 tidak ditetapkan semula. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 dinyahpasang.</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Sebahagian daripada Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Tetapkan semula</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Menyahpasang</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Nyahpasang</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Tetapkan semula %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 ditutup dan kembali seperti semasa baharu. Tetapan, log masuk dan semua yang disimpannya sendiri dipindahkan ke Tong Kitar Semula, seperti mesej atau permainan yang dimuat turun. Fail yang anda simpan dalam folder anda sendiri kekal.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

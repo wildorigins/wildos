@@ -34,6 +34,7 @@ public:
         PackageRole,
         CanUninstallRole,
         ChangedRole,
+        CanResetRole,
     };
 
     explicit AppsModel(QObject *parent = nullptr);
@@ -63,6 +64,12 @@ public:
     // as ~/ paths, so the dialog can show it before anything goes.
     Q_INVOKABLE QStringList homeFiles(const QString &id) const;
     Q_INVOKABLE QStringList homeData(const QString &id) const;
+    // Puts an app back to how it was when new: closes it, and moves what it
+    // keeps for itself to the Trash. For apps whose data has a place of its
+    // own: Flathub apps, and apps in the home folder.
+    Q_INVOKABLE void resetApp(const QString &id);
+    // What resetApp would move, as ~/ paths.
+    Q_INVOKABLE QStringList resetData(const QString &id) const;
     Q_INVOKABLE QString nameOf(const QString &id) const;
     Q_INVOKABLE QString iconOf(const QString &id) const;
     Q_INVOKABLE bool isWindowsApp(const QString &id) const;
@@ -75,6 +82,8 @@ Q_SIGNALS:
     void busyChanged();
     void uninstalled(const QString &name);
     void uninstallFailed(const QString &name, const QString &reason);
+    void appReset(const QString &name);
+    void resetFailed(const QString &name, const QString &reason);
     // A Windows app's own uninstaller is open in its window; the app leaves
     // the list once that finishes.
     void uninstallOpened(const QString &name);
@@ -111,6 +120,8 @@ private:
         QStringList data;
     };
 
+    static QStringList ownData(const App &app);
+    void moveData(const App &app);
     static void findHomeFiles(App &app, const QString &entryPath, const QString &exec, const QString &icon);
 
     void applyFilter();

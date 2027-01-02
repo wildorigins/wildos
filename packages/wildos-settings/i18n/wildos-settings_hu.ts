@@ -10644,6 +10644,14 @@
             <translation>A(z) %1 a Wild OS része, ezért nem távolítható el.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 visszaállítva. Úgy nyílik meg, mintha új lenne.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 nem lett visszaállítva. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>A(z) %1 el lett távolítva.</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>A Wild OS része</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Visszaállítás</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Eltávolítás</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Eltávolítás</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Visszaállítja: %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 bezárul, és olyan lesz, mint új korában. A beállításai, a bejelentkezései és minden más, amit magának tárol, a Lomtárba kerül, például üzenetek vagy letöltött játékok. A saját mappáiba mentett fájlok megmaradnak.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

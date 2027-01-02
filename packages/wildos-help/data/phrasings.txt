@@ -9344,6 +9344,11 @@ configure task manager
 it opens on the wrong screen tab
 paused setting
 options for the monitor tool
+keep task manager on top
+task manager always on top
+pin task manager above other windows
+task manager hides behind my game
+keep the task manager window in front
 
 [apps/terminal]
 command line
@@ -9586,6 +9591,26 @@ do i lose my settings if i uninstall an app
 delete everything an app saved
 does removing an app remove its data
 reinstall an app and keep my stuff
+
+[apps/the-store#reset-an-app]
+reset an app
+put an app back to how it was when new
+clear an app's data
+clear the data of an app without uninstalling
+delete app data and start again
+app won't open any more, start it fresh
+wipe an app's settings
+app keeps crashing when it opens
+restore an app to its defaults
+reset vscodium
+reset discord
+sign out of everything in one app
+start over with an app
+repair an app
+where is the reset button for an app
+get rid of an app's cache and settings
+make an app like new without reinstalling
+undo resetting an app
 
 [apps/the-store#wild-oss-own-apps]
 where is the wild os section

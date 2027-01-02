@@ -997,6 +997,14 @@
             <translation>Kaip dažnai keičiasi skaičiai ir diagramos</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Visada viršuje</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Laikyti užduočių tvarkytuvę virš kitų langų</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Rodyti Wild OS procesus</translation>
         </message>

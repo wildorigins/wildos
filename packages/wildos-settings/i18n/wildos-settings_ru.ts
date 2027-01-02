@@ -10660,6 +10660,14 @@
             <translation>«%1» входит в состав Wild OS, поэтому его нельзя удалить.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Приложение «%1» сброшено. Оно откроется как новое.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Приложение «%1» не сброшено. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>«%1» удалено.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Входит в состав Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Сбросить</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Удаление</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Сбросить «%1»?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Приложение «%1» закроется и станет таким, каким было сразу после установки. Его настройки, данные для входа и всё остальное, что оно хранит для себя, например сообщения или загруженные игры, попадут в корзину. Файлы, сохранённые в ваших папках, останутся.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

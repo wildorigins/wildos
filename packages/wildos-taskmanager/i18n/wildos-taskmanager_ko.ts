@@ -997,6 +997,14 @@
             <translation>숫자와 그래프가 바뀌는 빈도</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>항상 위에 표시</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>작업 관리자를 다른 창 위에 유지</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS 프로세스 표시</translation>
         </message>

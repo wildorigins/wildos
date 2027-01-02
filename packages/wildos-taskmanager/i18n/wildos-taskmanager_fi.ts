@@ -997,6 +997,14 @@
             <translation>Kuinka usein numerot ja kaaviot muuttuvat</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Aina päällimmäisenä</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Pidä Tehtävienhallinta muiden ikkunoiden päällä</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Näytä Wild OS -prosessit</translation>
         </message>

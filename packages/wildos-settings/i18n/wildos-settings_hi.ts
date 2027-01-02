@@ -10652,6 +10652,14 @@
             <translation>%1 Wild OS का हिस्सा है, इसलिए इसे अनइंस्टॉल नहीं किया जा सकता।</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 रीसेट हो गया। यह नए जैसा खुलेगा।</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 रीसेट नहीं हुआ। %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 अनइंस्टॉल हो गया।</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Wild OS का हिस्सा</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>रीसेट करें</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>अनइंस्टॉल हो रहा है</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>अनइंस्टॉल करें</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 रीसेट करें?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 बंद होकर वैसा हो जाएगा जैसा नया होने पर था। इसकी सेटिंग्स, साइन-इन और बाकी सब कुछ जो यह अपने लिए रखता है, जैसे संदेश या डाउनलोड किए गए गेम, रीसायकल बिन में चला जाएगा। आपके अपने फ़ोल्डरों में सहेजी गई फ़ाइलें बनी रहेंगी।</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करें</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

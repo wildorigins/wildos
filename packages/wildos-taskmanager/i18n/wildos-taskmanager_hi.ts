@@ -997,6 +997,14 @@
             <translation>संख्याएँ और ग्राफ़ कितनी बार बदलते हैं</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>हमेशा सबसे ऊपर</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>टास्क मैनेजर को दूसरी विंडो के ऊपर रखें</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS प्रक्रियाएँ दिखाएँ</translation>
         </message>

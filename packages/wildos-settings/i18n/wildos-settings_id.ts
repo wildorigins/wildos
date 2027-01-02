@@ -10644,6 +10644,14 @@
             <translation>%1 adalah bagian dari Wild OS, jadi tidak dapat dihapus instalasinya.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 telah diatur ulang. Aplikasi akan terbuka seperti baru.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 tidak diatur ulang. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 telah dihapus instalasinya.</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Bagian dari Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Atur ulang</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Menghapus instalasi</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Hapus instalasi</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Atur ulang %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 ditutup dan kembali seperti saat baru. Pengaturan, info masuk, dan semua hal lain yang disimpannya sendiri dipindahkan ke Keranjang Sampah, seperti pesan atau game yang diunduh. File yang Anda simpan di folder Anda sendiri tetap ada.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -997,6 +997,14 @@
             <translation>Amb quina freqüència canvien els números i els gràfics</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Sempre visible</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Mantén el Gestor de tasques per sobre de les altres finestres</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Mostra els processos de Wild OS</translation>
         </message>

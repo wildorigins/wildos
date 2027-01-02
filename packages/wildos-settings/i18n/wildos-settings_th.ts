@@ -10644,6 +10644,14 @@
             <translation>%1 เป็นส่วนหนึ่งของ Wild OS จึงถอนการติดตั้งไม่ได้</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>รีเซ็ต %1 แล้ว แอปจะเปิดเหมือนใหม่</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>ไม่ได้รีเซ็ต %1 %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>ถอนการติดตั้ง %1 แล้ว</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>ส่วนหนึ่งของ Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>รีเซ็ต</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>กำลังถอนการติดตั้ง</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>ถอนการติดตั้ง</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>รีเซ็ต %1 หรือไม่</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 จะปิดและกลับไปเป็นเหมือนตอนใหม่ การตั้งค่า การลงชื่อเข้าใช้ และทุกอย่างที่แอปเก็บไว้เองจะไปอยู่ในถังรีไซเคิล เช่น ข้อความหรือเกมที่ดาวน์โหลด ไฟล์ที่คุณบันทึกไว้ในโฟลเดอร์ของคุณเองจะยังอยู่</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

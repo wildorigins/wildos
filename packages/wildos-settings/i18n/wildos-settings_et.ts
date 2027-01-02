@@ -10652,6 +10652,14 @@
             <translation>%1 on Wild OS-i osa, seega seda ei saa desinstallida.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 on lähtestatud. See avaneb nagu uus.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Rakendust %1 ei lähtestatud. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 desinstalliti.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Wild OS-i osa</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Lähtesta</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Desinstallimine</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Desinstalli</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Kas lähtestada %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 suletakse ja muutub taas selliseks, nagu see uuena oli. Selle sätted, sisselogimised ja kõik muu, mida see enda jaoks hoiab, näiteks sõnumid või allalaaditud mängud, lähevad prügikasti. Failid, mille salvestasid oma kaustadesse, jäävad alles.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

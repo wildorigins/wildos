@@ -997,6 +997,14 @@
             <translation>Jak często zmieniają się liczby i wykresy</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Zawsze na wierzchu</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Menedżer zadań pozostaje nad innymi oknami</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Pokaż procesy Wild OS</translation>
         </message>

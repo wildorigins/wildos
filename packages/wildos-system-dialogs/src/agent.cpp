@@ -545,12 +545,32 @@ bool Agent::securityKey() const
     return false;
 }
 
+static bool pinTurnedDown()
+{
+    if (QFile::exists(QStringLiteral("/run/wildos/lockdown"))) {
+        return true;
+    }
+    QFile store(QStringLiteral("/etc/wildos/advanced-protection"));
+    int hours = 0;
+    if (store.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        while (!store.atEnd()) {
+            const QByteArray line = store.readLine().trimmed();
+            if (line.startsWith("fingerprint_hours=")) {
+                hours = line.mid(18).toInt();
+            }
+        }
+    }
+    return hours > 0;
+}
+
 // wildos-pin keeps how many digits a PIN has where anyone can see it (for
 // signing in as the last digit goes in), so that is also how the prompt
-// knows there is one.
+// knows there is one. pam_wildos_pin turns a PIN down during a lockdown and
+// while Advanced protection wants the password now and then, so the prompt
+// must not ask for one then.
 bool Agent::pin() const
 {
-    if (withoutPassword() || m_person < 0 || m_person >= m_people.size()) {
+    if (pinTurnedDown() || withoutPassword() || m_person < 0 || m_person >= m_people.size()) {
         return false;
     }
     const QString login = m_people.at(m_person).login;

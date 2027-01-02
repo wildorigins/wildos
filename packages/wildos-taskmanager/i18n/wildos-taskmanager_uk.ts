@@ -997,6 +997,14 @@
             <translation>Як часто змінюються числа й графіки</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Завжди зверху</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Тримати диспетчер завдань над іншими вікнами</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Показувати процеси Wild OS</translation>
         </message>

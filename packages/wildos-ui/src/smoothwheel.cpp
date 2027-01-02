@@ -119,10 +119,27 @@ void moveTo(QQuickItem *flickable, qreal y, qreal top, qreal bottom)
     flickable->setProperty("contentY", y <= top || y >= bottom ? y : std::clamp(whole, top, bottom));
 }
 
+// plasmashell holds Plasma's own widgets beside ours, and those keep Qt's
+// wheel. A part of ours that wants this one says so with a property,
+// wildosSmoothWheel, on any item around its lists.
+bool askedFor(QQuickWindow *window, const QPointF &scenePos)
+{
+    for (QQuickItem *item : itemsUnder(window, scenePos)) {
+        if (item->property("wildosSmoothWheel").toBool()) {
+            return true;
+        }
+    }
+    return false;
+}
+
 class SmoothWheel : public QObject
 {
 public:
-    using QObject::QObject;
+    SmoothWheel(QObject *parent, bool onlyWhereAsked)
+        : QObject(parent)
+        , m_onlyWhereAsked(onlyWhereAsked)
+    {
+    }
 
     bool eventFilter(QObject *watched, QEvent *event) override
     {
@@ -143,6 +160,24 @@ public:
             return false;
         }
         auto *wheel = static_cast<QWheelEvent *>(event);
+        if (m_onlyWhereAsked && !askedFor(window, wheel->position())) {
+            stopGlide();
+            return false;
+        }
+        // On Wayland a notch of a mouse wheel carries pixels as well, 15 of
+        // them, and calls itself a touchpad. Only its angle says how far
+        // it was turned. It goes round again without the pixels, so that
+        // what asks for pixels first and the angle second, as most of our
+        // pages do, sees a mouse too.
+        if (wheel->phase() == Qt::NoScrollPhase && wheel->source() == Qt::MouseEventNotSynthesized
+            && !wheel->pixelDelta().isNull() && !wheel->angleDelta().isNull()) {
+            QWheelEvent notch(wheel->position(), wheel->globalPosition(), QPoint(), wheel->angleDelta(), wheel->buttons(), wheel->modifiers(),
+                              wheel->phase(), wheel->inverted(), wheel->source(), wheel->pointingDevice());
+            notch.setTimestamp(wheel->timestamp());
+            QCoreApplication::sendEvent(window, &notch);
+            wheel->setAccepted(notch.isAccepted());
+            return true;
+        }
         // Fingers moving slowly move less than a pixel between events, and
         // Wayland sends those with no pixels, only an angle. Qt Quick takes
         // such an event for a mouse wheel and flicks the list on from it;
@@ -390,6 +425,7 @@ private:
         return true;
     }
 
+    const bool m_onlyWhereAsked;
     QHash<QObject *, QPointer<QVariantAnimation>> m_animations;
     QHash<QObject *, qreal> m_targets;
     QPointer<QVariantAnimation> m_glide;
@@ -406,17 +442,14 @@ void installSmoothWheel()
     if (!qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         return;
     }
-    // Plasma's own widgets keep Qt's wheel; this is for Wild OS's apps.
-    if (QCoreApplication::applicationName() == QLatin1String("plasmashell")) {
-        return;
-    }
+    const bool plasma = QCoreApplication::applicationName() == QLatin1String("plasmashell");
     // QML loads this library on its loading thread; the filter belongs to
     // the app's own thread, where the events are.
     QCoreApplication *app = QCoreApplication::instance();
     QMetaObject::invokeMethod(
         app,
-        [app] {
-            app->installEventFilter(new SmoothWheel(app));
+        [app, plasma] {
+            app->installEventFilter(new SmoothWheel(app, plasma));
         },
         Qt::QueuedConnection);
 }

@@ -997,6 +997,14 @@
             <translation>Gaano kadalas nagbabago ang mga numero at graph</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Laging nasa ibabaw</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Panatilihin ang Task Manager sa ibabaw ng ibang window</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Ipakita ang mga proseso ng Wild OS</translation>
         </message>

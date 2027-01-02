@@ -10660,6 +10660,14 @@
             <translation>%1 је део система Wild OS, па не може да се деинсталира.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Апликација %1 је ресетована. Отвориће се као нова.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Апликација %1 није ресетована. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 је деинсталиран.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Део система Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Ресетуј</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Деинсталирање</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Деинсталирај</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Ресетовати %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Апликација %1 се затвара и враћа у стање у ком је била нова. Њена подешавања, пријаве и све остало што чува за себе, на пример поруке или преузете игре, иде у корпу за отпатке. Датотеке које сте сачували у својим фасциклама остају.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

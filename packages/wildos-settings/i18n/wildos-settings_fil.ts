@@ -10652,6 +10652,14 @@
             <translation>Bahagi ng Wild OS ang %1, kaya hindi ito maaaring i-uninstall.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Na-reset ang %1. Magbubukas ito na parang bago.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Hindi na-reset ang %1. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>Na-uninstall ang %1.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Bahagi ng Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>I-reset</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Ina-uninstall</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>I-uninstall</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>I-reset ang %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Magsasara ang %1 at babalik sa dati nitong ayos noong bago pa. Mapupunta sa Recycle Bin ang mga setting, pag-sign in at lahat ng iba pang itinatago nito, gaya ng mga mensahe o na-download na laro. Mananatili ang mga file na na-save mo sa sarili mong mga folder.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

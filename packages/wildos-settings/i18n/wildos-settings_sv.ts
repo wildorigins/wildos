@@ -10652,6 +10652,14 @@
             <translation>%1 är en del av Wild OS, så den kan inte avinstalleras.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 har återställts. Appen öppnas som ny.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 återställdes inte. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 avinstallerades.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Del av Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Återställ</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Avinstallerar</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Avinstallera</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Återställa %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 stängs och blir som den var när den var ny. Inställningarna, inloggningarna och allt annat som appen sparar åt sig själv hamnar i Papperskorgen, till exempel meddelanden eller nedladdade spel. Filer du har sparat i dina egna mappar finns kvar.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

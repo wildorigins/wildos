@@ -10660,6 +10660,14 @@
             <translation>%1 je súčasťou Wild OS, takže sa nedá odinštalovať.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Aplikácia %1 bola obnovená. Otvorí sa ako nová.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Aplikácia %1 nebola obnovená. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>Aplikácia %1 bola odinštalovaná.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Súčasť Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Obnoviť</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Odinštalúva sa</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Odinštalovať</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Obnoviť %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Aplikácia %1 sa zavrie a vráti do stavu, v akom bola nová. Jej nastavenia, prihlásenia a všetko ostatné, čo si ukladá pre seba, napríklad správy alebo stiahnuté hry, sa presunie do koša. Súbory uložené vo vašich priečinkoch zostanú.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

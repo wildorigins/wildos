@@ -10652,6 +10652,14 @@
             <translation>%1 ist Teil von Wild OS und kann nicht deinstalliert werden.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 wurde zurückgesetzt. Die App öffnet sich wie neu.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 wurde nicht zurückgesetzt. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 wurde deinstalliert.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Teil von Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Zurücksetzen</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Wird deinstalliert</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Deinstallieren</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 zurücksetzen?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 wird geschlossen und ist danach wieder wie neu. Einstellungen, Anmeldungen und alles andere, was die App für sich speichert, kommen in den Papierkorb, zum Beispiel Nachrichten oder heruntergeladene Spiele. Dateien in deinen eigenen Ordnern bleiben.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

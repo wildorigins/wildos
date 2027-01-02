@@ -10652,6 +10652,14 @@
             <translation>%1 Wild OS இன் பகுதி, எனவே நிறுவல் நீக்க முடியாது.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 மீட்டமைக்கப்பட்டது. இது புதியது போல் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 மீட்டமைக்கப்படவில்லை. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 நிறுவல் நீக்கப்பட்டது.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Wild OS இன் பகுதி</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>மீட்டமை</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>நிறுவல் நீக்குகிறது</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>நிறுவல் நீக்கு</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 ஐ மீட்டமைக்கவா?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 மூடப்பட்டு, புதிதாக இருந்த நிலைக்குத் திரும்பும். அதன் அமைப்புகள், உள்நுழைவுகள் மற்றும் அது தனக்காக வைத்திருக்கும் மற்ற அனைத்தும், செய்திகள் அல்லது பதிவிறக்கிய கேம்கள் போன்றவை, மறுசுழற்சித் தொட்டிக்குச் செல்லும். உங்கள் சொந்தக் கோப்புறைகளில் சேமித்த கோப்புகள் அப்படியே இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

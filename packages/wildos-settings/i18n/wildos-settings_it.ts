@@ -10652,6 +10652,14 @@
             <translation>%1 fa parte di Wild OS, quindi non può essere disinstallata.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 è stata reimpostata. Si aprirà come nuova.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 non è stata reimpostata. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 è stata disinstallata.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Parte di Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Reimposta</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Disinstallazione in corso</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Disinstalla</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Reimpostare %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 si chiude e torna com'era da nuova. Le impostazioni, gli accessi e tutto ciò che conserva per sé vanno nel Cestino, per esempio messaggi o giochi scaricati. I file salvati nelle tue cartelle restano.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annulla</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

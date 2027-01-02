@@ -997,6 +997,14 @@
             <translation>Seberapa sering angka dan grafik berubah</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Selalu di atas</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Jaga Pengelola Tugas di atas jendela lain</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Tampilkan proses Wild OS</translation>
         </message>

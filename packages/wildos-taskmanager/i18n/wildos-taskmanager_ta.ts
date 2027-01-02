@@ -997,6 +997,14 @@
             <translation>எண்களும் வரைபடங்களும் எவ்வளவு அடிக்கடி மாறும்</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>எப்போதும் மேலே</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>பணி நிர்வாகியை மற்ற சாளரங்களுக்கு மேலே வைத்திரு</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS செயல்முறைகளைக் காட்டு</translation>
         </message>

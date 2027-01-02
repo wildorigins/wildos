@@ -10652,6 +10652,14 @@
             <translation>%1 forma parte de Wild OS, así que no se puede desinstalar.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 se ha restablecido. Se abrirá como nuevo.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 no se ha restablecido. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>Se desinstaló %1.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Parte de Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Restablecer</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Desinstalando</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Desinstalar</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>¿Restablecer %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 se cierra y vuelve a estar como cuando era nuevo. Su configuración, los inicios de sesión y todo lo demás que guarda para sí van a la Papelera de reciclaje, como mensajes o juegos descargados. Los archivos que guardaste en tus propias carpetas se quedan.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

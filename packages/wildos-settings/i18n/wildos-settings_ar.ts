@@ -10684,6 +10684,14 @@
             <translation>%1 جزء من Wild OS، لذا لا يمكن إلغاء تثبيته.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>تمت إعادة تعيين %1. سيُفتح كأنه جديد.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>لم تتم إعادة تعيين %1. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>تم إلغاء تثبيت %1.</translation>
         </message>
@@ -10748,12 +10756,28 @@
             <translation>جزء من Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>إعادة تعيين</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>جارٍ إلغاء التثبيت</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>إلغاء التثبيت</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>هل تريد إعادة تعيين %1؟</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>يُغلق %1 ويعود كما كان عند تثبيته. تنتقل إعداداته وعمليات تسجيل الدخول وكل ما يحتفظ به لنفسه إلى سلة المحذوفات، مثل الرسائل أو الألعاب التي تم تنزيلها. تبقى الملفات التي حفظتها في مجلداتك.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -1,3 +1,11 @@
+wildos-branding (0.1.411) trixie; urgency=medium
+
+  * Start, the calendar and Quick settings scroll as far and as smoothly as
+    the apps do with a mouse wheel. Found and first written by 6y6oH (#1020).
+  * The touchpad of the HP Pavilion with board 8096 works after sleep (#978).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:15:49 +0000
+
 wildos-branding (0.1.410) trixie; urgency=medium
 
   * Quick settings show the charge of a wireless mouse, keyboard, headset or

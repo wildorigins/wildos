@@ -997,6 +997,14 @@
             <translation>مدى تكرار تغيّر الأرقام والرسوم البيانية</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>دائمًا في المقدمة</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>إبقاء إدارة المهام فوق النوافذ الأخرى</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>إظهار عمليات Wild OS</translation>
         </message>

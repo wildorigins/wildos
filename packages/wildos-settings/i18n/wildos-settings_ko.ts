@@ -10644,6 +10644,14 @@
             <translation>%1은(는) Wild OS의 일부이므로 제거할 수 없습니다.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 앱을 초기화했습니다. 새 앱처럼 열립니다.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 앱을 초기화하지 못했습니다. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1을(를) 제거했습니다.</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Wild OS의 일부</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>초기화</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>제거하는 중</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>제거</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1을(를) 재설정하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 앱이 닫히고 처음 상태로 돌아갑니다. 설정, 로그인 정보, 메시지나 다운로드한 게임 등 앱이 자체적으로 보관하는 모든 항목이 휴지통으로 이동합니다. 내 폴더에 저장한 파일은 그대로 남습니다.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

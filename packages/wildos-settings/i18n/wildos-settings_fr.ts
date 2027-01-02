@@ -10640,6 +10640,14 @@
             <translation>%1 fait partie de Wild OS et ne peut donc pas être désinstallé.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 a été réinitialisé. L'application s'ouvrira comme neuve.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 n'a pas été réinitialisé. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 a été désinstallé.</translation>
         </message>
@@ -10700,12 +10708,28 @@
             <translation>Fait partie de Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Réinitialiser</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Désinstallation</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Désinstaller</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Réinitialiser %1 ?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 se ferme et redevient comme neuf. Ses paramètres, ses connexions et tout ce qu'il garde pour lui vont dans la Corbeille, comme des messages ou des jeux téléchargés. Les fichiers enregistrés dans vos propres dossiers restent.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuler</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

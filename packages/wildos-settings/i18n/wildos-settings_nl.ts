@@ -10652,6 +10652,14 @@
             <translation>%1 maakt deel uit van Wild OS en kan niet worden verwijderd.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 is opnieuw ingesteld. De app opent als nieuw.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 is niet opnieuw ingesteld. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 is verwijderd.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Onderdeel van Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Opnieuw instellen</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Verwijderen</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Verwijderen</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 opnieuw instellen?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 wordt gesloten en is daarna weer als nieuw. De instellingen, aanmeldingen en al het andere dat de app voor zichzelf bewaart, gaan naar de Prullenbak, zoals berichten of gedownloade games. Bestanden in je eigen mappen blijven staan.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuleren</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -997,6 +997,14 @@
             <translation>সংখ্যা ও গ্রাফ কত ঘন ঘন বদলায়</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>সবসময় উপরে</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>টাস্ক ম্যানেজার অন্য উইন্ডোর উপরে রাখুন</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS প্রসেস দেখান</translation>
         </message>

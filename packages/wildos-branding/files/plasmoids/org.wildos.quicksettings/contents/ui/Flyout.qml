@@ -15,6 +15,9 @@ import org.wildos.shell as WildOS
 FocusScope {
     id: flyout
 
+    // Asks wildos-ui for the smooth mouse wheel the apps have.
+    readonly property bool wildosSmoothWheel: true
+
     required property var quick
 
     // "" is the tiles and sliders; "wifi", "bluetooth" and "vpn" are the

@@ -1,3 +1,10 @@
+wildos-settings (0.1.432) trixie; urgency=medium
+
+  * Installed apps can reset an app from the Store: it closes, its settings
+    and data go to the Recycle Bin, and it opens like new (D1015).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:15:49 +0000
+
 wildos-settings (0.1.431) trixie; urgency=medium
 
   * The charge of wireless devices shows on Devices, and a mouse's and a

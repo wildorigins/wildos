@@ -42,6 +42,7 @@ files/skel/.config etc/skel/
 files/polkit/* usr/share/polkit-1/actions/
 files/polkit-rules/* usr/share/polkit-1/rules.d/
 files/grub/45_wildos_theme.cfg etc/default/grub.d/
+files/grub/46_wildos_models.cfg etc/default/grub.d/
 files/grub/01_wildos_tpm_log etc/grub.d/
 files/grub/06_wildos_menu_look etc/grub.d/
 files/pam-configs/* usr/share/pam-configs/

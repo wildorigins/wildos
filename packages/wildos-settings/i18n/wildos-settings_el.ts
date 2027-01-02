@@ -10652,6 +10652,14 @@
             <translation>Το %1 αποτελεί μέρος του Wild OS, επομένως δεν μπορεί να απεγκατασταθεί.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Έγινε επαναφορά του %1. Θα ανοίξει σαν καινούριο.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Δεν έγινε επαναφορά του %1. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>Το %1 απεγκαταστάθηκε.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Μέρος του Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Επαναφορά</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Απεγκατάσταση</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Κατάργηση εγκατάστασης</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Να γίνει επαναφορά του %1;</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Το %1 κλείνει και επιστρέφει στην αρχική του κατάσταση. Οι ρυθμίσεις, οι συνδέσεις και ό,τι άλλο κρατά για τον εαυτό του, όπως μηνύματα ή ληφθέντα παιχνίδια, πηγαίνουν στον Κάδο Ανακύκλωσης. Τα αρχεία που αποθηκεύσατε στους δικούς σας φακέλους μένουν.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

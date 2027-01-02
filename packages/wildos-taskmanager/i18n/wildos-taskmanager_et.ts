@@ -997,6 +997,14 @@
             <translation>Kui tihti numbrid ja graafikud muutuvad</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Alati pealmine</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Hoia tegumihaldur teiste akende kohal</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Kuva Wild OS-i protsessid</translation>
         </message>

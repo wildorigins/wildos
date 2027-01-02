@@ -997,6 +997,14 @@
             <translation>Ogni quanto cambiano numeri e grafici</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Sempre in primo piano</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Mantieni Gestione attività sopra le altre finestre</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Mostra i processi di Wild OS</translation>
         </message>

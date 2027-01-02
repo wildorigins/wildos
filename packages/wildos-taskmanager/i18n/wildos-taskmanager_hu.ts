@@ -997,6 +997,14 @@
             <translation>Milyen gyakran változnak a számok és a grafikonok</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Mindig felül</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>A Feladatkezelő a többi ablak fölött marad</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS-folyamatok megjelenítése</translation>
         </message>

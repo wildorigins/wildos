@@ -997,6 +997,14 @@
             <translation>Wie oft sich Zahlen und Diagramme ändern</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Immer im Vordergrund</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Task-Manager über anderen Fenstern halten</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS-Prozesse anzeigen</translation>
         </message>

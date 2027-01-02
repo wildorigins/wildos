@@ -997,6 +997,14 @@
             <translation>La fréquence à laquelle les chiffres et les graphiques changent</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Toujours visible</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Garder le Gestionnaire des tâches au-dessus des autres fenêtres</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Afficher les processus Wild OS</translation>
         </message>

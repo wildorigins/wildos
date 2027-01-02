@@ -997,6 +997,14 @@
             <translation>Tần suất các con số và biểu đồ thay đổi</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Luôn ở trên cùng</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Giữ Trình quản lý tác vụ ở trên các cửa sổ khác</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Hiện tiến trình Wild OS</translation>
         </message>

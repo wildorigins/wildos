@@ -997,6 +997,14 @@
             <translation>Cât de des se schimbă numerele și graficele</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Mereu deasupra</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Păstrează Managerul de activități deasupra celorlalte ferestre</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Afișare procese Wild OS</translation>
         </message>

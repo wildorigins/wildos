@@ -1,3 +1,10 @@
+wildos-taskmanager (0.1.35) trixie; urgency=medium
+
+  * Task Manager can stay above other windows: Always on top, in its
+    settings (D1017).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:10:00 +0000
+
 wildos-taskmanager (0.1.34) trixie; urgency=medium
 
   * Performance shows how much graphics memory is in use in full, and lists

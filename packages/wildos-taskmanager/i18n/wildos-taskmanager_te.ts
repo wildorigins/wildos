@@ -997,6 +997,14 @@
             <translation>సంఖ్యలు మరియు గ్రాఫ్‌లు ఎంత తరచుగా మారతాయి</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>ఎల్లప్పుడూ పైన</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>టాస్క్ మేనేజర్‌ను ఇతర విండోల పైన ఉంచు</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS ప్రక్రియలను చూపించు</translation>
         </message>

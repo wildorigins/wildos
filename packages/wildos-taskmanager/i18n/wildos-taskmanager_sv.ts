@@ -997,6 +997,14 @@
             <translation>Hur ofta siffrorna och graferna ändras</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Alltid överst</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Håll Aktivitetshanteraren ovanför andra fönster</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Visa Wild OS-processer</translation>
         </message>

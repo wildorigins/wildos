@@ -13,6 +13,10 @@ import WildOS.UI as UI
 FocusScope {
     id: menu
 
+    // Its lists scroll as Wild OS's apps do (wildos-ui's smoothwheel.cpp),
+    // not by Qt's fixed step.
+    readonly property bool wildosSmoothWheel: true
+
     required property var launcher
 
     property string view: "home"

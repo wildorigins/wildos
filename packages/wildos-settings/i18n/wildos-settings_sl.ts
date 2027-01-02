@@ -10668,6 +10668,14 @@
             <translation>%1 je del sistema Wild OS, zato ga ni mogoče odstraniti.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Aplikacija %1 je ponastavljena. Odprla se bo kot nova.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Aplikacija %1 ni bila ponastavljena. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 je bil odstranjen.</translation>
         </message>
@@ -10732,12 +10740,28 @@
             <translation>Del sistema Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Ponastavi</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Odstranjevanje</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Odstrani</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Želite ponastaviti %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Aplikacija %1 se zapre in vrne v stanje, v kakršnem je bila nova. Njene nastavitve, prijave in vse drugo, kar hrani zase, na primer sporočila ali prenesene igre, gredo v koš. Datoteke, ki ste jih shranili v svoje mape, ostanejo.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

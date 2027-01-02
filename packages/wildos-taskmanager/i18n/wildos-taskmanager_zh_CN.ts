@@ -997,6 +997,14 @@
             <translation>数字和图表的更改频率</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>始终置顶</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>让任务管理器保持在其他窗口上方</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>显示 Wild OS 进程</translation>
         </message>

@@ -423,6 +423,7 @@ Help is welcome, and so are reports of how Wild OS runs on your hardware.
 
 - Ask questions, suggest ideas and show off your setup in [Discussions](https://github.com/wildorigins/wildos/discussions).
 - Report bugs and compatibility results through [Issues](https://github.com/wildorigins/wildos/issues).
+- Improve a translation with a pull request. The texts are in `packages/<app>/i18n/<app>_<language>.ts`, for example [Files in Polish](packages/wildos-files/i18n/wildos-files_pl.ts). Change only what's between `<translation>` and `</translation>`, keep marks such as `%1`, and use the word Windows uses in your language where there is one. You can do it in the browser with the pencil on the file's page. Accepted translations go out with the next Beta build, with your name in the list below.
 - Chat with other Wild OS users, share your setup and talk games on [Discord](https://discord.gg/N58PBYKJDv). Bugs aren't tracked or fixed there, so report them through Issues.
 - Found a security problem? Please don't open a public issue. [Report it privately](https://github.com/wildorigins/wildos/security/advisories/new) instead.
 

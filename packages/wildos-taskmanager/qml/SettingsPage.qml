@@ -79,6 +79,19 @@ Item {
 
                 UI.SettingRow {
                     width: parent.width
+                    iconName: "pin"
+                    title: qsTr("Always on top")
+                    description: qsTr("Keep Task Manager above other windows")
+
+                    UI.Toggle {
+                        checked: Prefs.alwaysOnTop
+                        Accessible.name: qsTr("Always on top")
+                        onToggled: Prefs.alwaysOnTop = checked
+                    }
+                }
+
+                UI.SettingRow {
+                    width: parent.width
                     iconName: "system"
                     title: qsTr("Show Wild OS processes")
                     description: qsTr("List what the system runs for itself under Processes")

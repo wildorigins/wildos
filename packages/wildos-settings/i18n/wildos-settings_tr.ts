@@ -10644,6 +10644,14 @@
             <translation>%1, Wild OS'un parçası olduğu için kaldırılamaz.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 sıfırlandı. Yeni gibi açılacak.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 sıfırlanmadı. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 kaldırıldı.</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Wild OS'un parçası</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Sıfırla</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Kaldırılıyor</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Kaldır</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 sıfırlansın mı?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 kapanır ve ilk günkü haline döner. Ayarları, oturumları ve kendisi için sakladığı diğer her şey, örneğin mesajlar veya indirilen oyunlar, Geri Dönüşüm Kutusu'na gider. Kendi klasörlerinize kaydettiğiniz dosyalar kalır.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

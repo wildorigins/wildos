@@ -10644,6 +10644,14 @@
             <translation>%1 是 Wild OS 的一部分，因此無法解除安裝。</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 已重設，開啟時會像新的一樣。</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 未重設。%2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>已解除安裝 %1。</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Wild OS 的一部分</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>重設</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>正在解除安裝</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>解除安裝</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>要重設 %1 嗎？</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 會關閉並恢復到全新時的狀態。它的設定、登入資訊以及自己保存的其他所有內容（例如訊息或下載的遊戲）都會移到資源回收筒。你儲存在自己資料夾中的檔案會保留。</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

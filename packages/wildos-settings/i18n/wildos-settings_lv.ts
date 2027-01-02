@@ -10660,6 +10660,14 @@
             <translation>%1 ir Wild OS daļa, tāpēc to nevar atinstalēt.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 ir atiestatīta. Tā atvērsies kā jauna.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 netika atiestatīta. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 tika atinstalēta.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Wild OS daļa</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Atiestatīt</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Atinstalē</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Atinstalēt</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Vai atiestatīt %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 tiks aizvērta un atkal būs tāda, kāda bija jauna. Tās iestatījumi, pierakstīšanās un viss pārējais, ko tā glabā sev, piemēram, ziņojumi vai lejupielādētas spēles, nonāks atkritnē. Faili, ko saglabājāt savās mapēs, paliks.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

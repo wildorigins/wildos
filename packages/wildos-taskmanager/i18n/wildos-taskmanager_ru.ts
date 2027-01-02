@@ -997,6 +997,14 @@
             <translation>Как часто меняются числа и графики</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Поверх других окон</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Держать диспетчер задач поверх других окон</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Показывать процессы Wild OS</translation>
         </message>

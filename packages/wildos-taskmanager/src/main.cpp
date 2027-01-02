@@ -1,3 +1,5 @@
+#include "prefs.h"
+
 #include <KWindowSystem>
 
 #include <QCommandLineParser>
@@ -26,11 +28,8 @@ QDBusMessage kwin(const QString &path, const QString &interface, const QString &
     return message;
 }
 
-// KWin only brings a window forward for an activation token from the app the
-// person was using, and the Ctrl+Alt+Del screen, which closes as it starts
-// Task Manager, has none to give: an open Task Manager stayed minimised or
-// buried (D674). KWin itself is asked instead, for this process's window only.
-void bringForward()
+// Runs body in KWin for each of this process's own windows, as w.
+void forOwnWindow(const QString &body)
 {
     const QString scripting = QStringLiteral("org.kde.kwin.Scripting");
     const QString path = QStringLiteral("/Scripting");
@@ -41,12 +40,10 @@ void bringForward()
     }
     file->write(QStringLiteral("for (const w of workspace.windowList()) {\n"
                                "    if (w.pid === %1 && w.normalWindow && !w.transient) {\n"
-                               "        w.minimized = false;\n"
-                               "        workspace.activeWindow = w;\n"
-                               "        workspace.raiseWindow(w);\n"
+                               "%2"
                                "    }\n"
                                "}\n")
-                    .arg(QCoreApplication::applicationPid())
+                    .arg(QString::number(QCoreApplication::applicationPid()), body)
                     .toUtf8());
     file->flush();
     // A name of its own each time, so one still unloading is never in the
@@ -62,6 +59,23 @@ void bringForward()
         QDBusConnection::sessionBus().asyncCall(kwin(path, scripting, QStringLiteral("unloadScript"), {plugin}));
         delete file;
     });
+}
+
+// KWin only brings a window forward for an activation token from the app the
+// person was using, and the Ctrl+Alt+Del screen, which closes as it starts
+// Task Manager, has none to give: an open Task Manager stayed minimised or
+// buried (D674). KWin itself is asked instead, for this process's window only.
+void bringForward()
+{
+    forOwnWindow(QStringLiteral("        w.minimized = false;\n"
+                                "        workspace.activeWindow = w;\n"
+                                "        workspace.raiseWindow(w);\n"));
+}
+
+// Wayland has no way for an app to ask for this itself.
+void keepAbove(bool on)
+{
+    forOwnWindow(QStringLiteral("        w.keepAbove = %1;\n").arg(on ? QLatin1String("true") : QLatin1String("false")));
 }
 }
 
@@ -185,7 +199,16 @@ int main(int argc, char *argv[])
     // keyboard, and Alt+F4 then asked to shut down instead of closing it
     // (#801).
     if (KWindowSystem::isPlatformWayland()) {
-        QTimer::singleShot(600, &engine, [&engine] {
+        auto *prefs = engine.singletonInstance<Prefs *>("WildOS.TaskManager", "Prefs");
+        if (prefs) {
+            QObject::connect(prefs, &Prefs::alwaysOnTopChanged, &engine, [prefs] {
+                keepAbove(prefs->alwaysOnTop());
+            });
+        }
+        QTimer::singleShot(600, &engine, [&engine, prefs] {
+            if (prefs && prefs->alwaysOnTop()) {
+                keepAbove(true);
+            }
             const auto roots = engine.rootObjects();
             auto window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.constFirst());
             if (window && window->isVisible() && !window->isActive()) {

@@ -10660,6 +10660,14 @@
             <translation>„%1“ yra Wild OS dalis, todėl jos pašalinti negalima.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>„%1“ atstatyta. Programa atsidarys kaip nauja.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>„%1“ neatstatyta. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>„%1“ pašalinta.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Wild OS dalis</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Atstatyti</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Šalinama</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Pašalinti</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Atstatyti „%1“?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>„%1“ užsidarys ir vėl bus tokia, kokia buvo nauja. Jos nuostatos, prisijungimai ir visa kita, ką ji saugo sau, pavyzdžiui, žinutės ar atsisiųsti žaidimai, pateks į šiukšlinę. Jūsų aplankuose įrašyti failai liks.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -10652,6 +10652,14 @@
             <translation>%1 forma part de Wild OS, de manera que no es pot desinstal·lar.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>S'ha restablert %1. S'obrirà com si fos nou.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>No s'ha restablert %1. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>S'ha desinstal·lat %1.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Forma part de Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Restableix</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>S'està desinstal·lant</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Desinstal·la</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Vols restablir %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 es tanca i torna a estar com quan era nou. La configuració, els inicis de sessió i tota la resta que desa per a si mateix van a la paperera, com ara missatges o jocs baixats. Els fitxers que heu desat a les vostres carpetes es conserven.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

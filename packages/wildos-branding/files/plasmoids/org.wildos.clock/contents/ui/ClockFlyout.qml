@@ -15,6 +15,9 @@ import WildOS.UI as UI
 FocusScope {
     id: flyout
 
+    // Asks wildos-ui for the smooth mouse wheel the apps have.
+    readonly property bool wildosSmoothWheel: true
+
     required property var clock
 
     KSvg.FrameSvgItem {

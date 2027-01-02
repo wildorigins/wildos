@@ -10652,6 +10652,14 @@
             <translation>%1 faz parte do Wild OS, pelo que não pode ser desinstalado.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 foi reposta. Abre como nova.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 não foi reposta. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 foi desinstalado.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Parte do Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Repor</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>A desinstalar</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Desinstalar</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Repor %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 fecha e volta a ficar como quando era nova. As definições, os inícios de sessão e tudo o resto que guarda para si vão para a Reciclagem, como mensagens ou jogos transferidos. Os ficheiros que guardou nas suas pastas ficam.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

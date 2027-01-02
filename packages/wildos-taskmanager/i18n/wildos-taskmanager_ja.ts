@@ -997,6 +997,14 @@
             <translation>数値とグラフが変わる頻度</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>常に手前に表示</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>タスク マネージャーを他のウィンドウの手前に表示します</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Wild OS プロセスを表示</translation>
         </message>

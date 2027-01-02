@@ -686,6 +686,8 @@ QVariant AppsModel::data(const QModelIndex &index, int role) const
         return !app.protectedApp;
     case ChangedRole:
         return app.changed;
+    case CanResetRole:
+        return !ownData(app).isEmpty();
     }
     return {};
 }
@@ -700,6 +702,7 @@ QHash<int, QByteArray> AppsModel::roleNames() const
         {PackageRole, "packageName"},
         {CanUninstallRole, "canUninstall"},
         {ChangedRole, "lastChanged"},
+        {CanResetRole, "canReset"},
     };
 }
 
@@ -759,6 +762,89 @@ void AppsModel::uninstall(const QString &id, bool withData, const QStringList &c
         return;
     }
     uninstallCopies(app, left, {});
+}
+
+// Where an app keeps what is its own, and only what is there now. A Flathub
+// app has one folder, whichever copy of it is installed. A link there was
+// put by a person who keeps the data elsewhere, and is left alone.
+QStringList AppsModel::ownData(const App &app)
+{
+    QStringList paths;
+    if (app.homeApp) {
+        paths = app.data;
+    } else if (!app.flatpak.isEmpty() && !app.flatpak.contains(QLatin1Char('/')) && !app.flatpak.startsWith(QLatin1Char('.'))) {
+        paths << homePath() + QStringLiteral("/.var/app/") + app.flatpak;
+    }
+    paths.removeIf([](const QString &path) {
+        const QFileInfo info(path);
+        return !insideHome(path) || sharedRoots().contains(path) || info.isSymLink() || !info.exists();
+    });
+    return paths;
+}
+
+QStringList AppsModel::resetData(const QString &id) const
+{
+    QStringList shown;
+    for (const App &app : m_all) {
+        if (app.id == id) {
+            for (const QString &path : ownData(app)) {
+                shown << displayPath(path);
+            }
+            break;
+        }
+    }
+    return shown;
+}
+
+void AppsModel::resetApp(const QString &id)
+{
+    const auto it = std::find_if(m_all.cbegin(), m_all.cend(), [&id](const App &app) {
+        return app.id == id;
+    });
+    if (!m_busyId.isEmpty() || it == m_all.cend() || ownData(*it).isEmpty()) {
+        return;
+    }
+    const App app = *it;
+    m_busyId = id;
+    Q_EMIT busyChanged();
+    if (app.homeApp) {
+        moveData(app);
+        return;
+    }
+    // An open app would write its settings back as it closes. kill fails
+    // when the app isn't running, which is as good.
+    auto *kill = new QProcess(this);
+    const auto closed = [this, kill, app] {
+        kill->deleteLater();
+        QTimer::singleShot(1000, this, [this, app] {
+            moveData(app);
+        });
+    };
+    connect(kill, &QProcess::finished, this, closed);
+    connect(kill, &QProcess::errorOccurred, this, [closed](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            closed();
+        }
+    });
+    kill->start(QStringLiteral("flatpak"), {QStringLiteral("kill"), app.flatpak});
+}
+
+void AppsModel::moveData(const App &app)
+{
+    QStringList stuck;
+    for (const QString &path : ownData(app)) {
+        if (!QFile::moveToTrash(path)) {
+            stuck << displayPath(path);
+        }
+    }
+    m_busyId.clear();
+    Q_EMIT busyChanged();
+    applyFilter();
+    if (stuck.isEmpty()) {
+        Q_EMIT appReset(app.name);
+    } else {
+        Q_EMIT resetFailed(app.name, tr("These could not be moved to the Recycle Bin: %1").arg(stuck.join(QStringLiteral(", "))));
+    }
 }
 
 void AppsModel::uninstallCopies(const App &app, QStringList left, QStringList failures)

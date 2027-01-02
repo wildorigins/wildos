@@ -10652,6 +10652,14 @@
             <translation>%1 Wild OS-এর অংশ, তাই এটি আনইনস্টল করা যায় না।</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 রিসেট হয়েছে। এটি নতুনের মতো খুলবে।</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 রিসেট হয়নি। %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 আনইনস্টল হয়েছে।</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Wild OS-এর অংশ</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>রিসেট</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>আনইনস্টল হচ্ছে</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>আনইনস্টল করুন</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 রিসেট করবেন?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 বন্ধ হয়ে নতুন অবস্থায় ফিরে যাবে। এর সেটিংস, সাইন-ইন এবং নিজের জন্য রাখা বাকি সবকিছু, যেমন বার্তা বা ডাউনলোড করা গেম, রিসাইকেল বিনে যাবে। আপনার নিজের ফোল্ডারে সংরক্ষিত ফাইল থেকে যাবে।</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

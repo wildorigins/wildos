@@ -10652,6 +10652,14 @@
             <translation>%1 on osa Wild OS:ää, joten sitä ei voi poistaa.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 palautettiin. Se avautuu kuin uusi.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Sovellusta %1 ei palautettu. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 poistettiin.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Osa Wild OS:ää</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Palauta</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Poistetaan</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Poista asennus</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Palautetaanko sovelluksen %1 oletukset?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 suljetaan ja palaa uudenveroiseksi. Sen asetukset, kirjautumiset ja kaikki muu, mitä se säilyttää itselleen, siirretään roskakoriin, esimerkiksi viestit tai ladatut pelit. Omiin kansioihisi tallentamasi tiedostot säilyvät.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

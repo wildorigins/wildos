@@ -997,6 +997,14 @@
             <translation>Πόσο συχνά αλλάζουν οι αριθμοί και τα γραφήματα</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Πάντα σε πρώτο πλάνο</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Η Διαχείριση Εργασιών μένει πάνω από τα άλλα παράθυρα</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Εμφάνιση διεργασιών του Wild OS</translation>
         </message>

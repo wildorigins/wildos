@@ -270,6 +270,16 @@ private Q_SLOTS:
         QVERIFY(last > 90);
     }
 
+    // A notch as Wayland sends it, with 15 pixels beside its angle, goes as
+    // far as one without (#1020).
+    void waylandNotchIsANotch()
+    {
+        QCoreApplication::postEvent(window, new QWheelEvent(where, window->mapToGlobal(where), QPoint(0, -15), QPoint(0, -120),
+                                                            Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false));
+        frames(400);
+        QVERIFY(flick->property("contentY").toReal() > 90);
+    }
+
     void glidesOn_data()
     {
         QTest::addColumn<bool>("covered");

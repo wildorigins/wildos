@@ -997,6 +997,14 @@
             <translation>Cik bieži mainās skaitļi un grafiki</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Vienmēr virspusē</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Turēt uzdevumu pārvaldnieku virs citiem logiem</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Rādīt Wild OS procesus</translation>
         </message>

@@ -10660,6 +10660,14 @@
             <translation>%1 jest częścią Wild OS, więc nie można go odinstalować.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Zresetowano: %1. Aplikacja otworzy się jak nowa.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Nie zresetowano: %1. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>Odinstalowano: %1.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Część Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Resetuj</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Odinstalowywanie</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Odinstaluj</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Zresetować: %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 zostanie zamknięta i wróci do stanu, w jakim była nowa. Jej ustawienia, logowania i wszystko inne, co przechowuje dla siebie, na przykład wiadomości lub pobrane gry, trafi do Kosza. Pliki zapisane w Twoich folderach zostaną.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

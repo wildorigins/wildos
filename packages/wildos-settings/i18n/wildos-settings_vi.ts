@@ -10644,6 +10644,14 @@
             <translation>%1 là một phần của Wild OS, nên không thể gỡ cài đặt.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Đã đặt lại %1. Ứng dụng sẽ mở như mới.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Chưa đặt lại được %1. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 đã được gỡ cài đặt.</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Một phần của Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Đặt lại</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Đang gỡ cài đặt</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Gỡ cài đặt</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Đặt lại %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 sẽ đóng và trở về như lúc mới. Cài đặt, thông tin đăng nhập và mọi thứ khác mà ứng dụng tự lưu sẽ vào Thùng rác, chẳng hạn như tin nhắn hoặc trò chơi đã tải xuống. Các tệp bạn đã lưu trong thư mục của mình vẫn còn.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

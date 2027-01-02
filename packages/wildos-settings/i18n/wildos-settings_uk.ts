@@ -10660,6 +10660,14 @@
             <translation>%1 є частиною Wild OS, тому її не можна видалити.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>Програму «%1» скинуто. Вона відкриється як нова.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>Програму «%1» не скинуто. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 видалено.</translation>
         </message>
@@ -10724,12 +10732,28 @@
             <translation>Частина Wild OS</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>Скинути</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>Видалення</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>Видалити</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>Скинути %1?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>Програма «%1» закриється й стане такою, якою була новою. Її налаштування, дані для входу та все інше, що вона зберігає для себе, наприклад повідомлення чи завантажені ігри, потраплять до кошика. Файли, збережені у ваших папках, залишаться.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Скасувати</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

@@ -997,6 +997,14 @@
             <translation>Колико често се бројеви и графикони мењају</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>Увек на врху</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>Задржи управљач задатака изнад других прозора</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>Прикажи Wild OS процесе</translation>
         </message>

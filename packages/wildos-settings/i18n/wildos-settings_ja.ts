@@ -10644,6 +10644,14 @@
             <translation>%1 は Wild OS の一部のため、アンインストールできません。</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 をリセットしました。新品の状態で開きます。</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 はリセットされませんでした。%2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 をアンインストールしました。</translation>
         </message>
@@ -10708,12 +10716,28 @@
             <translation>Wild OS の一部</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>リセット</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>アンインストールしています</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>アンインストール</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1 をリセットしますか?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 を閉じて、最初の状態に戻します。設定、サインイン情報、メッセージやダウンロードしたゲームなど、アプリ自身が保存しているものはすべてごみ箱に移動します。自分のフォルダーに保存したファイルは残ります。</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

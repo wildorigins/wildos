@@ -1,3 +1,13 @@
+wildos-ui (0.1.158) trixie; urgency=medium
+
+  * A notch of the mouse wheel scrolls as far as on Windows, and smoothly, in
+    every Wild OS app. Wayland gives a wheel's events a touchpad's few
+    pixels, which were taken for fingers. Found by 6y6oH (#1020).
+  * The smooth wheel and the touchpad's glide can be had by a part of the
+    desktop itself, for Start, the calendar and Quick settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 17:40:00 +0000
+
 wildos-ui (0.1.157) trixie; urgency=medium
 
   * Names no longer shake while a list scrolls with the mouse wheel, or as a

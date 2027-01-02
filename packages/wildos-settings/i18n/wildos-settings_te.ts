@@ -10652,6 +10652,14 @@
             <translation>%1 Wild OSలో భాగం, కాబట్టి దాన్ని అన్‌ఇన్‌స్టాల్ చేయలేరు.</translation>
         </message>
         <message>
+            <source>%1 was reset. It opens like new.</source>
+            <translation>%1 రీసెట్ చేయబడింది. ఇది కొత్తదానిలా తెరుచుకుంటుంది.</translation>
+        </message>
+        <message>
+            <source>%1 was not reset. %2</source>
+            <translation>%1 రీసెట్ కాలేదు. %2</translation>
+        </message>
+        <message>
             <source>%1 was uninstalled.</source>
             <translation>%1 అన్‌ఇన్‌స్టాల్ చేయబడింది.</translation>
         </message>
@@ -10716,12 +10724,28 @@
             <translation>Wild OSలో భాగం</translation>
         </message>
         <message>
+            <source>Reset</source>
+            <translation>రీసెట్ చేయి</translation>
+        </message>
+        <message>
             <source>Uninstalling</source>
             <translation>అన్‌ఇన్‌స్టాల్ చేస్తోంది</translation>
         </message>
         <message>
             <source>Uninstall</source>
             <translation>అన్‌ఇన్‌స్టాల్ చేయి</translation>
+        </message>
+        <message>
+            <source>Reset %1?</source>
+            <translation>%1ని రీసెట్ చేయాలా?</translation>
+        </message>
+        <message>
+            <source>%1 closes and goes back to how it was when new. Its settings, sign-ins and everything else it keeps for itself go to the Recycle Bin, such as messages or downloaded games. Files you saved in your own folders stay.</source>
+            <translation>%1 మూసుకుని, కొత్తగా ఉన్నప్పటి స్థితికి తిరిగి వెళ్తుంది. దాని సెట్టింగ్‌లు, సైన్-ఇన్‌లు మరియు అది తన కోసం ఉంచుకునే మిగతావన్నీ, సందేశాలు లేదా డౌన్‌లోడ్ చేసిన గేమ్‌ల వంటివి, రీసైకిల్ బిన్‌కు వెళ్తాయి. మీ సొంత ఫోల్డర్‌లలో సేవ్ చేసిన ఫైల్‌లు అలాగే ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>

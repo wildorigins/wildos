@@ -997,6 +997,14 @@
             <translation>數字和圖表變更的頻率</translation>
         </message>
         <message>
+            <source>Always on top</source>
+            <translation>永遠在最上層</translation>
+        </message>
+        <message>
+            <source>Keep Task Manager above other windows</source>
+            <translation>讓工作管理員保持在其他視窗上方</translation>
+        </message>
+        <message>
             <source>Show Wild OS processes</source>
             <translation>顯示 Wild OS 處理程序</translation>
         </message>
