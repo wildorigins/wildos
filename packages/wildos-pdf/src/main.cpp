@@ -9,6 +9,7 @@
 //
 // Each file opens in a window of its own.
 
+#include "arranger.h"
 #include "comic.h"
 #include "document.h"
 #include "library.h"
@@ -102,6 +103,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     engine.setIncubationController(&incubation);
     engine.addImageProvider(QStringLiteral("page"), new PageProvider);
+    engine.addImageProvider(QStringLiteral("arrange"), new ArrangeProvider);
     engine.addImageProvider(QStringLiteral("signature"), new SignatureProvider);
     engine.addImageProvider(QStringLiteral("comic"), new ComicProvider);
     engine.addImageProvider(QStringLiteral("cover"), new CoverProvider);

@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF ต้องมีอย่างน้อยหนึ่งหน้า</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>เพิ่ม PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>ย้ายไปก่อนหน้า</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>ย้ายไปถัดไป</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>ลบ</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>เลิกทำ</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>จัดเรียงหน้า</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>บันทึกเป็น</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>หน้า %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>ลากหน้าเพื่อย้าย กด Ctrl ค้างไว้เพื่อเลือกหลายหน้า</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>เขียน PDF ไม่ได้ ดิสก์อาจเต็ม</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 ไม่ใช่ PDF ที่อ่านได้ หรือไฟล์เสียหาย</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 มีรหัสผ่าน จึงเพิ่มหน้าของไฟล์นี้ไม่ได้</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>ผู้สร้าง %1 ตั้งค่าไว้ไม่ให้เปลี่ยนหน้า</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (จัดเรียงแล้ว)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>เขียน PDF ไม่ได้</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>ตัวอ่านเขียนลงในโฟลเดอร์นั้นไม่ได้ ลองบันทึกไว้ที่อื่น เช่น เอกสาร</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -339,6 +417,10 @@
             <translation>ชื่อเรื่อง ผู้เขียน หรือชื่อไฟล์</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>รวม PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>เปิดไฟล์</translation>
         </message>
@@ -472,6 +554,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>คลิกที่หน้าเพื่อวางลายเซ็นก่อน</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>ผู้สร้าง %1 ตั้งค่าไว้ไม่ให้เปลี่ยนหน้า</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -614,6 +700,10 @@
             <translation>รายงานปัญหา</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>จัดเรียงหน้า</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>PDF นี้มีรหัสผ่าน</translation>
         </message>
@@ -640,6 +730,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>ใช้รูปภาพนั้นไม่ได้ ลองใช้รูปถ่ายหรือภาพสแกนลายเซ็นของคุณบนกระดาษสีขาว</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>เพิ่ม PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>รวม PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -684,6 +782,14 @@
         <message>
             <source>Don't save</source>
             <translation>ไม่บันทึก</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>ปิดโดยไม่บันทึกหน้าใช่ไหม</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>หน้าที่คุณจัดเรียงไว้ยังไม่ได้บันทึกไว้ที่ใด</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1178,6 +1284,10 @@
         <message>
             <source>Page %1</source>
             <translation>หน้า %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>จัดเรียงหน้า</translation>
         </message>
     </context>
 </TS>

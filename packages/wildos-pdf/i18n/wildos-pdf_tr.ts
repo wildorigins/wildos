@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>Bir PDF'de en az bir sayfa olmalı.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF ekle</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Öne taşı</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Arkaya taşı</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Sil</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Geri al</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Sayfaları düzenle</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Farklı kaydet</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Sayfa %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Taşımak için sayfaları sürükleyin. Birden fazla seçmek için Ctrl tuşunu basılı tutun.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF yazılamadı. Disk dolu olabilir.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 okunabilir bir PDF değil veya bozuk.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 parolalı, bu yüzden sayfaları eklenemiyor.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 dosyasını hazırlayan kişi sayfalarının değiştirilmesini engellemiş.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (düzenlenmiş)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF yazılamadı.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Okuyucu o klasöre yazamıyor. Belgeler gibi başka bir yere kaydetmeyi deneyin.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -339,6 +417,10 @@
             <translation>Başlık, yazar veya dosya adı</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>PDF'leri birleştir</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Dosya aç</translation>
         </message>
@@ -472,6 +554,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>İmzanızı yerleştirmek için önce sayfada bir yere tıklayın.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 dosyasını hazırlayan kişi sayfalarının değiştirilmesini engellemiş.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -614,6 +700,10 @@
             <translation>Sorun bildir</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Sayfaları düzenle</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Bu PDF parolalı</translation>
         </message>
@@ -640,6 +730,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Bu resim kullanılamadı. İmzanızın beyaz kağıt üzerindeki bir fotoğrafını veya taramasını deneyin.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF ekle</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>PDF'leri birleştir</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -684,6 +782,14 @@
         <message>
             <source>Don't save</source>
             <translation>Kaydetme</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Sayfalar kaydedilmeden kapatılsın mı?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Düzenlediğiniz sayfalar henüz hiçbir yere kaydedilmedi.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1178,6 +1284,10 @@
         <message>
             <source>Page %1</source>
             <translation>Sayfa %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Sayfaları düzenle</translation>
         </message>
     </context>
 </TS>

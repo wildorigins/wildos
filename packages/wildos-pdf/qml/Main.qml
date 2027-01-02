@@ -59,6 +59,8 @@ UI.AppWindow {
     readonly property bool hasSignaturePlaced: placements.some(p => p.kind === "signature")
 
     readonly property bool ready: PdfDocument.loaded
+    // Arrange pages is over the page view.
+    property bool arranging: false
     readonly property var sizes: PdfDocument.pageSizes
 
     // Typing in a form field or on the page is put into the document
@@ -358,6 +360,55 @@ UI.AppWindow {
         }
         Reader.open(url);
     }
+    // Arrange pages, with other PDFs' pages after the open one's to merge
+    // them.
+    function arrange(files) {
+        commitEdits();
+        if (!PdfDocument.canArrange) {
+            say(qsTr("Whoever made %1 has set it so its pages can't be changed.").arg(PdfDocument.fileName));
+            return;
+        }
+        if (hasSignaturePlaced) {
+            say(qsTr("The signature you placed isn't saved anywhere yet."));
+            return;
+        }
+        setTool("select");
+        findBar.stop();
+        ReadAloud.close();
+        const problem = Arranger.begin();
+        if (problem.length > 0) {
+            say(problem);
+            return;
+        }
+        arranging = true;
+        arrangeView.forceActiveFocus();
+        if (files.length > 0) {
+            arrangeView.addAt(files, -1);
+        }
+    }
+    function stopArranging() {
+        arranging = false;
+        Arranger.end();
+        focusPages();
+    }
+    // The first file opens and the rest go after it.
+    function merge(files) {
+        Reader.open(files[0]);
+        if (ready) {
+            arrange(files.slice(1));
+        }
+    }
+    Connections {
+        target: Arranger
+        function onSaved(error) {
+            if (error.length > 0) {
+                window.say(error);
+                return;
+            }
+            window.stopArranging();
+            window.say(qsTr("Saved"), qsTr("Show in Files"));
+        }
+    }
     // Back to the home page, asking first if there is something to save.
     property bool goingHome: false
     function goHome() {
@@ -412,6 +463,19 @@ UI.AppWindow {
 
     property bool closingNow: false
     onClosing: close => {
+        if (arranging) {
+            if (Arranger.busy) {
+                close.accepted = false;
+                return;
+            }
+            if (Arranger.changed && !closingNow) {
+                close.accepted = false;
+                arrangedDialog.closing = true;
+                arrangedDialog.open();
+                return;
+            }
+            stopArranging();
+        }
         pages.rememberPlace();
         Book.remember();
         Comic.remember();
@@ -459,32 +523,32 @@ UI.AppWindow {
         font.pixelSize: 100
     }
 
-    Shortcut { sequence: StandardKey.Open; onActivated: window.openFile() }
-    Shortcut { sequences: [StandardKey.Save]; enabled: window.ready && PdfDocument.modified; onActivated: window.save() }
-    Shortcut { sequence: "Ctrl+Shift+S"; enabled: PdfDocument.canSave; onActivated: window.saveAs() }
-    Shortcut { sequences: [StandardKey.Print]; enabled: window.ready; onActivated: window.printDocument() }
-    Shortcut { sequences: [StandardKey.Find]; enabled: window.ready || window.kind === ""; onActivated: window.ready ? findBar.start() : home.openSearch() }
-    Shortcut { sequences: [StandardKey.Undo]; enabled: PdfDocument.canUndo; onActivated: PdfDocument.undo() }
-    Shortcut { sequences: [StandardKey.Redo, "Ctrl+Y"]; enabled: PdfDocument.canRedo; onActivated: PdfDocument.redo() }
-    Shortcut { sequences: [StandardKey.Copy]; enabled: window.selectionText.length > 0; onActivated: window.copySelection() }
+    Shortcut { sequence: StandardKey.Open; enabled: !window.arranging; onActivated: window.openFile() }
+    Shortcut { sequences: [StandardKey.Save]; enabled: !window.arranging && window.ready && PdfDocument.modified; onActivated: window.save() }
+    Shortcut { sequence: "Ctrl+Shift+S"; enabled: !window.arranging && PdfDocument.canSave; onActivated: window.saveAs() }
+    Shortcut { sequences: [StandardKey.Print]; enabled: !window.arranging && window.ready; onActivated: window.printDocument() }
+    Shortcut { sequences: [StandardKey.Find]; enabled: !window.arranging && (window.ready || window.kind === ""); onActivated: window.ready ? findBar.start() : home.openSearch() }
+    Shortcut { sequences: [StandardKey.Undo]; enabled: !window.arranging && PdfDocument.canUndo; onActivated: PdfDocument.undo() }
+    Shortcut { sequences: [StandardKey.Redo, "Ctrl+Y"]; enabled: !window.arranging && PdfDocument.canRedo; onActivated: PdfDocument.redo() }
+    Shortcut { sequences: [StandardKey.Copy]; enabled: !window.arranging && window.selectionText.length > 0; onActivated: window.copySelection() }
     // Edge's key for Read aloud.
-    Shortcut { sequence: "Ctrl+Shift+U"; enabled: window.ready; onActivated: window.toggleReadAloud() }
-    Shortcut { sequence: "F11"; enabled: window.kind === "comic"; onActivated: window.toggleFullScreen() }
-    Shortcut { sequences: [StandardKey.ZoomIn, "Ctrl+="]; enabled: window.ready; onActivated: pages.setZoom(pages.zoom * 1.25) }
-    Shortcut { sequences: [StandardKey.ZoomOut]; enabled: window.ready; onActivated: pages.setZoom(pages.zoom / 1.25) }
-    Shortcut { sequence: "Ctrl+0"; enabled: window.ready; onActivated: pages.setZoom(1) }
-    Shortcut { sequence: "Ctrl+Shift+D"; enabled: window.kind === "pages"; onActivated: settings.darkPages = !settings.darkPages }
-    Shortcut { sequence: "Ctrl+]"; enabled: window.ready; onActivated: pages.turn(1) }
-    Shortcut { sequence: "Ctrl+["; enabled: window.ready; onActivated: pages.turn(-1) }
+    Shortcut { sequence: "Ctrl+Shift+U"; enabled: !window.arranging && window.ready; onActivated: window.toggleReadAloud() }
+    Shortcut { sequence: "F11"; enabled: !window.arranging && window.kind === "comic"; onActivated: window.toggleFullScreen() }
+    Shortcut { sequences: [StandardKey.ZoomIn, "Ctrl+="]; enabled: !window.arranging && window.ready; onActivated: pages.setZoom(pages.zoom * 1.25) }
+    Shortcut { sequences: [StandardKey.ZoomOut]; enabled: !window.arranging && window.ready; onActivated: pages.setZoom(pages.zoom / 1.25) }
+    Shortcut { sequence: "Ctrl+0"; enabled: !window.arranging && window.ready; onActivated: pages.setZoom(1) }
+    Shortcut { sequence: "Ctrl+Shift+D"; enabled: !window.arranging && window.kind === "pages"; onActivated: settings.darkPages = !settings.darkPages }
+    Shortcut { sequence: "Ctrl+]"; enabled: !window.arranging && window.ready; onActivated: pages.turn(1) }
+    Shortcut { sequence: "Ctrl+["; enabled: !window.arranging && window.ready; onActivated: pages.turn(-1) }
     Shortcut { sequences: [StandardKey.Close]; onActivated: window.close() }
     Shortcut {
         sequences: [StandardKey.Delete]
-        enabled: window.selectedPlacement.length > 0
+        enabled: !window.arranging && window.selectedPlacement.length > 0
         onActivated: window.removePlacement(window.selectedPlacement)
     }
     Shortcut {
         sequence: "Escape"
-        enabled: window.kind === "pages"
+        enabled: window.kind === "pages" && !window.arranging
         onActivated: {
             if (window.selectedPlacement.length > 0) {
                 window.selectedPlacement = "";
@@ -544,7 +608,7 @@ UI.AppWindow {
 
         // The toolbar: 46px on a slightly deeper band, a hairline under it.
         Rectangle {
-            visible: window.kind === "pages"
+            visible: window.kind === "pages" && !window.arranging
             Layout.fillWidth: true
             Layout.preferredHeight: 46
             color: UI.Style.shade(0.2, 0.02)
@@ -816,6 +880,7 @@ UI.AppWindow {
                     { text: ReadAloud.active ? qsTr("Stop reading") : qsTr("Read aloud"), shortcut: "Ctrl+Shift+U", enabled: window.ready, run: () => window.toggleReadAloud() },
                     { separator: true },
                     { text: qsTr("Dark pages"), shortcut: "Ctrl+Shift+D", checked: window.darkPages, run: () => settings.darkPages = !settings.darkPages },
+                    { text: qsTr("Arrange pages"), icon: "pages", enabled: window.ready && PdfDocument.canSave, run: () => window.arrange([]) },
                     { text: qsTr("Rotate right"), icon: "rotate", shortcut: "Ctrl+]", enabled: window.ready, run: () => pages.turn(1) },
                     { text: qsTr("Rotate left"), shortcut: "Ctrl+[", enabled: window.ready, run: () => pages.turn(-1) },
                     { separator: true },
@@ -838,6 +903,11 @@ UI.AppWindow {
             Layout.fillHeight: true
             narrow: window.width < 900
             onOpenRequested: window.openFile()
+            onMergeRequested: {
+                mergeDialog.adding = false;
+                mergeDialog.currentFolder = StandardPaths.writableLocation(StandardPaths.DocumentsLocation);
+                mergeDialog.open();
+            }
             onChosen: file => window.openUrl(file)
             onMenuRequested: (entry, item, x, y) => {
                 viewMenu.entries = [
@@ -876,8 +946,38 @@ UI.AppWindow {
             onMoreRequested: (button, entries) => window.showMore(button, entries)
         }
 
+        ArrangeView {
+            id: arrangeView
+            visible: window.arranging
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            maximised: window.maximised
+            onSaid: message => window.say(message)
+            onAddRequested: {
+                mergeDialog.adding = true;
+                mergeDialog.currentFolder = PdfDocument.folderUrl();
+                mergeDialog.open();
+            }
+            onSaveRequested: {
+                arrangedSaveDialog.currentFolder = PdfDocument.folderUrl();
+                arrangedSaveDialog.selectedFile = Arranger.suggestedUrl();
+                arrangedSaveDialog.open();
+            }
+            onLeaveRequested: {
+                if (Arranger.busy) {
+                    return;
+                }
+                if (Arranger.changed) {
+                    arrangedDialog.closing = false;
+                    arrangedDialog.open();
+                } else {
+                    window.stopArranging();
+                }
+            }
+        }
+
         RowLayout {
-            visible: window.kind === "pages"
+            visible: window.kind === "pages" && !window.arranging
             Layout.fillWidth: true
             Layout.fillHeight: true
             spacing: 0
@@ -912,6 +1012,10 @@ UI.AppWindow {
                     current: pages.currentPage
                     darkPages: window.darkPages
                     wantContents: settings.showContents
+                    onArrangeRequested: {
+                        window.thumbsOver = false;
+                        window.arrange([]);
+                    }
                     onContentsChosen: shown => settings.showContents = shown
                     onPageChosen: index => {
                         pages.goToPage(index);
@@ -1070,6 +1174,7 @@ UI.AppWindow {
 
     DropArea {
         anchors.fill: parent
+        enabled: !window.arranging
         keys: ["text/uri-list"]
         onDropped: drop => {
             const file = drop.urls.find(u => Reader.opens(u));
@@ -1101,19 +1206,17 @@ UI.AppWindow {
             id: slow
             property bool shown: false
             interval: 300
-            running: Reader.busy
+            readonly property bool busy: Reader.busy || Arranger.busy
+            running: busy
             onRunningChanged: {
-                if (!running && !Reader.busy) {
+                if (!running && !busy) {
                     shown = false;
                 }
             }
-            onTriggered: shown = Reader.busy
-        }
-        Connections {
-            target: Reader
-            function onBusyChanged() {
-                if (!Reader.busy) {
-                    slow.shown = false;
+            onTriggered: shown = busy
+            onBusyChanged: {
+                if (!busy) {
+                    shown = false;
                 }
             }
         }
@@ -1126,7 +1229,8 @@ UI.AppWindow {
         id: toast
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 24
+        // Clear of the line of help under the pages being arranged.
+        anchors.bottomMargin: window.arranging ? 48 : 24
         z: 10
         onActionClicked: {
             if (actionText === qsTr("Show in Files")) {
@@ -1165,6 +1269,25 @@ UI.AppWindow {
         fileMode: FileDialog.OpenFile
         nameFilters: Reader.filters
         onAccepted: window.openUrl(selectedFile)
+    }
+
+    FileDialog {
+        id: mergeDialog
+        // To the pages being arranged, rather than from the home page.
+        property bool adding: false
+        title: adding ? qsTr("Add PDFs") : qsTr("Merge PDFs")
+        fileMode: FileDialog.OpenFiles
+        nameFilters: [qsTr("PDF files (*.pdf)")]
+        onAccepted: adding ? arrangeView.addAt(selectedFiles, -1) : window.merge(selectedFiles)
+    }
+
+    FileDialog {
+        id: arrangedSaveDialog
+        title: qsTr("Save as")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "pdf"
+        nameFilters: [qsTr("PDF files (*.pdf)")]
+        onAccepted: Arranger.save(selectedFile)
     }
 
     FileDialog {
@@ -1298,6 +1421,35 @@ UI.AppWindow {
                     } else {
                         window.say(PdfDocument.lastError(), qsTr("Save as"));
                     }
+                }
+            }
+        ]
+    }
+
+    UI.Dialog {
+        id: arrangedDialog
+        // The window was being closed, not only this view.
+        property bool closing: false
+        title: qsTr("Close without saving the pages?")
+        text: qsTr("The pages as you arranged them aren't saved anywhere yet.")
+        primaryLast: true
+        buttons: [
+            UI.Button {
+                text: qsTr("Close anyway")
+                onClicked: {
+                    arrangedDialog.close();
+                    window.stopArranging();
+                    if (arrangedDialog.closing) {
+                        window.close();
+                    }
+                }
+            },
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Keep working")
+                onClicked: {
+                    window.goingHome = false;
+                    arrangedDialog.close();
                 }
             }
         ]

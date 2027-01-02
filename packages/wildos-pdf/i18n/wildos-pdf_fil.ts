@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fil">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>Kailangan ng PDF ng kahit isang pahina.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Magdagdag ng mga PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Ilipat nang mas maaga</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Ilipat nang mas huli</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Burahin</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>I-undo</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Ayusin ang mga pahina</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>I-save bilang</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Page %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>I-drag ang mga pahina para ilipat. Pindutin nang matagal ang Ctrl para pumili ng ilan.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>Hindi maisulat ang PDF. Maaaring puno na ang disk.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>Hindi mababasa ang %1 bilang PDF, o sira ito.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>May password ang %1, kaya hindi maidaragdag ang mga pahina nito.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Itinakda ng gumawa ng %1 na hindi mababago ang mga pahina nito.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (inayos)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>Hindi maisulat ang PDF.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Hindi makakasulat ang Reader sa folder na iyan. Subukang i-save sa ibang lugar, gaya ng Mga Dokumento.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>Pamagat, manunulat o pangalan ng file</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Pagsamahin ang mga PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Magbukas ng file</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Mag-click muna sa isang pahina para ilagay ang iyong lagda.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Itinakda ng gumawa ng %1 na hindi mababago ang mga pahina nito.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>Mag-ulat ng problema</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Ayusin ang mga pahina</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>May password ang PDF na ito</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Hindi magamit ang larawang iyon. Subukan ang litrato o scan ng iyong lagda sa puting papel.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Magdagdag ng mga PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Pagsamahin ang mga PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>Huwag i-save</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Isara nang hindi sine-save ang mga pahina?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Hindi pa naka-save kahit saan ang mga pahinang inayos mo.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>Page %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Ayusin ang mga pahina</translation>
         </message>
     </context>
 </TS>

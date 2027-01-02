@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="mr">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF मध्ये किमान एक पृष्ठ असावे लागते.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF जोडा</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>आधी हलवा</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>नंतर हलवा</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>हटवा</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>पूर्ववत करा</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>पृष्ठे मांडा</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करा</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>असे जतन करा</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>पान %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>पृष्ठे हलवण्यासाठी ती ड्रॅग करा. अनेक निवडण्यासाठी Ctrl दाबून ठेवा.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF लिहिता आली नाही. कदाचित डिस्क भरली असेल.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 ही वाचता येण्याजोगी PDF नाही किंवा खराब झाली आहे.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 ला पासवर्ड आहे, त्यामुळे तिची पृष्ठे जोडता येत नाहीत.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 बनवणाऱ्याने तिची पृष्ठे बदलता येणार नाहीत असे ठेवले आहे.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (मांडलेली)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF लिहिता आली नाही.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>वाचक त्या फोल्डरमध्ये लिहू शकत नाही. दुसरीकडे, जसे दस्तऐवजमध्ये, जतन करून पाहा.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -340,6 +418,10 @@
             <translation>शीर्षक, लेखक किंवा फाइलचे नाव</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>PDF एकत्र करा</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>फाइल उघडा</translation>
         </message>
@@ -475,6 +557,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>आधी तुमची स्वाक्षरी ठेवण्यासाठी पृष्ठावर क्लिक करा.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>%1 बनवणाऱ्याने तिची पृष्ठे बदलता येणार नाहीत असे ठेवले आहे.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -617,6 +703,10 @@
             <translation>समस्येची तक्रार करा</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>पृष्ठे मांडा</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>या PDF ला पासवर्ड आहे</translation>
         </message>
@@ -643,6 +733,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>ते चित्र वापरता आले नाही. पांढऱ्या कागदावरील तुमच्या स्वाक्षरीचा फोटो किंवा स्कॅन वापरून पहा.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>PDF जोडा</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>PDF एकत्र करा</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -687,6 +785,14 @@
         <message>
             <source>Don't save</source>
             <translation>जतन करू नका</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>पृष्ठे सेव्ह न करता बंद करायचे?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>तुम्ही मांडलेली पृष्ठे अजून कुठेही सेव्ह झालेली नाहीत.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1183,6 +1289,10 @@
         <message>
             <source>Page %1</source>
             <translation>पान %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>पृष्ठे मांडा</translation>
         </message>
     </context>
 </TS>

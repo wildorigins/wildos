@@ -34,6 +34,7 @@ Rectangle {
     signal pageChosen(int index)
     signal spotChosen(int index, real top)
     signal contentsChosen(bool shown)
+    signal arrangeRequested()
 
     // Room for Pages and Contents side by side, at any text size.
     readonly property real tabsWidth: tabs.visible ? tabs.x * 2 + tabs.width : 0
@@ -192,6 +193,7 @@ Rectangle {
         anchors.fill: parent
         anchors.rightMargin: 1
         anchors.topMargin: tabs.visible ? tabs.y + tabs.height + 4 : 0
+        anchors.bottomMargin: arrange.visible ? arrange.height + 20 : 0
         visible: !strip.contents
         topMargin: 18
         bottomMargin: 18
@@ -261,5 +263,16 @@ Rectangle {
         }
 
         T.ScrollBar.vertical: UI.ScrollBar {}
+    }
+
+    PaneButton {
+        id: arrange
+        visible: !strip.contents && PdfDocument.canArrange
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 10
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: Math.max(Math.min(implicitWidth, parent.width - 16), 104)
+        text: qsTr("Arrange pages")
+        onClicked: strip.arrangeRequested()
     }
 }

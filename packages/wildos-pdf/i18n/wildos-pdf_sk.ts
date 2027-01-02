@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sk">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>PDF musí mať aspoň jednu stranu.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Pridať súbory PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Presunúť skôr</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Presunúť neskôr</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Odstrániť</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Späť</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Usporiadať strany</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Uložiť ako</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Strana %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Strany presuniete potiahnutím. Podržaním Ctrl ich vyberiete viac.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>PDF sa nepodarilo zapísať. Disk môže byť plný.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 nie je čitateľné PDF alebo je poškodené.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>%1 má heslo, takže jeho strany nemožno pridať.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Autor súboru %1 nepovolil zmenu jeho strán.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (usporiadané)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>PDF sa nepodarilo zapísať.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Čítačka do tohto priečinka nedokáže zapisovať. Skúste ho uložiť inam, napríklad do Dokumentov.</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -341,6 +419,10 @@
             <translation>Názov, autor alebo meno súboru</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Zlúčiť súbory PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Otvoriť súbor</translation>
         </message>
@@ -478,6 +560,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Najprv kliknite na stranu, kam sa má podpis umiestniť.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Autor súboru %1 nepovolil zmenu jeho strán.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -620,6 +706,10 @@
             <translation>Nahlásiť problém</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Usporiadať strany</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Toto PDF je chránené heslom</translation>
         </message>
@@ -646,6 +736,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Tento obrázok sa nepodarilo použiť. Skúste fotografiu alebo sken svojho podpisu na bielom papieri.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Pridať súbory PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Zlúčiť súbory PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -690,6 +788,14 @@
         <message>
             <source>Don't save</source>
             <translation>Neukladať</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Zavrieť bez uloženia strán?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Strany tak, ako ste ich usporiadali, ešte nie sú nikde uložené.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1188,6 +1294,10 @@
         <message>
             <source>Page %1</source>
             <translation>Strana %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Usporiadať strany</translation>
         </message>
     </context>
 </TS>

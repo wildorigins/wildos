@@ -2,6 +2,84 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru">
     <context>
+        <name>ArrangeView</name>
+        <message>
+            <source>A PDF needs at least one page.</source>
+            <translation>В PDF должна быть хотя бы одна страница.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Добавить PDF</translation>
+        </message>
+        <message>
+            <source>Move earlier</source>
+            <translation>Переместить раньше</translation>
+        </message>
+        <message>
+            <source>Move later</source>
+            <translation>Переместить позже</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Удалить</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Отменить</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Упорядочить страницы</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Save as</source>
+            <translation>Сохранить как</translation>
+        </message>
+        <message>
+            <source>Page %1</source>
+            <translation>Страница %1</translation>
+        </message>
+        <message>
+            <source>Drag pages to move them. Hold Ctrl to choose several.</source>
+            <translation>Перетаскивайте страницы, чтобы переместить их. Удерживайте Ctrl, чтобы выбрать несколько.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Arranger</name>
+        <message>
+            <source>The PDF couldn't be written. The disk may be full.</source>
+            <translation>Не удалось записать PDF. Возможно, на диске нет места.</translation>
+        </message>
+        <message>
+            <source>%1 isn't a PDF that can be read, or it is damaged.</source>
+            <translation>%1 не является читаемым PDF или повреждён.</translation>
+        </message>
+        <message>
+            <source>%1 has a password, so its pages can't be added.</source>
+            <translation>У %1 есть пароль, поэтому его страницы нельзя добавить.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Автор %1 запретил изменять его страницы.</translation>
+        </message>
+        <message>
+            <source>%1 (arranged)</source>
+            <translation>%1 (упорядочено)</translation>
+        </message>
+        <message>
+            <source>The PDF couldn't be written.</source>
+            <translation>Не удалось записать PDF.</translation>
+        </message>
+        <message>
+            <source>Reader can't write to that folder. Try saving it somewhere else, such as Documents.</source>
+            <translation>Читалка не может записывать в эту папку. Сохраните в другое место, например в «Документы».</translation>
+        </message>
+    </context>
+    <context>
         <name>BookContents</name>
         <message>
             <source>Contents</source>
@@ -341,6 +419,10 @@
             <translation>Название, автор или имя файла</translation>
         </message>
         <message>
+            <source>Merge PDFs</source>
+            <translation>Объединить PDF</translation>
+        </message>
+        <message>
             <source>Open a file</source>
             <translation>Открыть файл</translation>
         </message>
@@ -478,6 +560,10 @@
         <message>
             <source>Click on a page to place your signature first.</source>
             <translation>Сначала щёлкните на странице, чтобы разместить подпись.</translation>
+        </message>
+        <message>
+            <source>Whoever made %1 has set it so its pages can't be changed.</source>
+            <translation>Автор %1 запретил изменять его страницы.</translation>
         </message>
         <message>
             <source>Whoever made this PDF has set it so it can't be printed.</source>
@@ -620,6 +706,10 @@
             <translation>Сообщить о проблеме</translation>
         </message>
         <message>
+            <source>Arrange pages</source>
+            <translation>Упорядочить страницы</translation>
+        </message>
+        <message>
             <source>This PDF has a password</source>
             <translation>Этот PDF защищён паролем</translation>
         </message>
@@ -646,6 +736,14 @@
         <message>
             <source>That picture couldn't be used. Try a photo or scan of your signature on white paper.</source>
             <translation>Не удалось использовать это изображение. Попробуйте фото или скан подписи на белой бумаге.</translation>
+        </message>
+        <message>
+            <source>Add PDFs</source>
+            <translation>Добавить PDF</translation>
+        </message>
+        <message>
+            <source>Merge PDFs</source>
+            <translation>Объединить PDF</translation>
         </message>
         <message>
             <source>PDF files (*.pdf)</source>
@@ -690,6 +788,14 @@
         <message>
             <source>Don't save</source>
             <translation>Не сохранять</translation>
+        </message>
+        <message>
+            <source>Close without saving the pages?</source>
+            <translation>Закрыть без сохранения страниц?</translation>
+        </message>
+        <message>
+            <source>The pages as you arranged them aren't saved anywhere yet.</source>
+            <translation>Упорядоченные вами страницы ещё нигде не сохранены.</translation>
         </message>
         <message>
             <source>Close without saving a signed copy?</source>
@@ -1188,6 +1294,10 @@
         <message>
             <source>Page %1</source>
             <translation>Страница %1</translation>
+        </message>
+        <message>
+            <source>Arrange pages</source>
+            <translation>Упорядочить страницы</translation>
         </message>
     </context>
 </TS>
