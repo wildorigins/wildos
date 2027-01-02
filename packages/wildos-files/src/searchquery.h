@@ -51,6 +51,9 @@ public:
     // Words or phrases to look for in the names (and contents).
     QStringList terms() const { return m_terms; }
     bool hasTags() const { return m_hasTags; }
+    // Whether a filter asks what sort of file it is (kind:, type:). Telling
+    // that for sure can mean opening the file.
+    bool asksForType() const { return m_asksForType; }
 
     // Without a reader, contents and tags are unknown.
     SearchMatch match(const SearchItem &item, const Reader *reader = nullptr) const;
@@ -74,4 +77,5 @@ private:
     NodePtr m_root;
     QStringList m_terms;
     bool m_hasTags = false;
+    bool m_asksForType = false;
 };

@@ -8,11 +8,14 @@
 
 #include "../gaps.h"
 
+#include <core/output.h>
 #include <effect/effecthandler.h>
 #include <input_event.h>
 #include <options.h>
 #include <window.h>
 #include <workspace.h>
+
+#include <algorithm>
 
 namespace WildOS
 {
@@ -26,6 +29,11 @@ constexpr qreal band = 8;
 // How far along an edge from a corner still counts as the corner.
 constexpr qreal corner = 16;
 constexpr qreal decorationBand = 7;
+// How close to the screen's edge the pointer has to rest for a hidden
+// taskbar to come back, and for how long in ms. Long enough that a pointer
+// passing along the edge doesn't bring it up.
+constexpr qreal restBand = 3;
+constexpr int restTime = 180;
 
 bool resizable(KWin::Window *window)
 {
@@ -118,6 +126,16 @@ EdgesEffect::EdgesEffect()
         if (window == m_window) {
             release();
         }
+    });
+    m_restTimer.setSingleShot(true);
+    m_restTimer.setInterval(restTime);
+    connect(&m_restTimer, &QTimer::timeout, this, [this] {
+        KWin::Window *bar = hiddenBarAt(KWin::input()->globalPointer());
+        if (bar && bar == m_hiddenBar && !KWin::workspace()->moveResizeWindow()
+            && !KWin::effects->hasActiveFullScreenEffect()) {
+            bar->showOnScreenEdge();
+        }
+        m_hiddenBar.clear();
     });
     KWin::input()->installInputEventFilter(this);
 }
@@ -234,8 +252,78 @@ void EdgesEffect::release()
     }
 }
 
+KWin::Window *EdgesEffect::hiddenBarAt(const QPointF &pos) const
+{
+    for (KWin::Window *window : KWin::workspace()->windows()) {
+        if (window->isDeleted() || !window->isDock() || !window->isHidden() || !window->output()) {
+            continue;
+        }
+        const QRectF screen = window->output()->geometryF();
+        // The pointer can sit exactly on the far edge.
+        if (!screen.adjusted(0, 0, 1, 1).contains(pos)) {
+            continue;
+        }
+        const QRectF frame = window->frameGeometry();
+        const bool wide = frame.width() >= frame.height();
+        QPointF beyond = pos;
+        if (wide) {
+            if (pos.x() < frame.left() || pos.x() > frame.right()) {
+                continue;
+            }
+            const bool bottom = frame.center().y() > screen.center().y();
+            if (bottom ? pos.y() < screen.bottom() - restBand : pos.y() > screen.top() + restBand) {
+                continue;
+            }
+            beyond.setY(bottom ? screen.bottom() + 1 : screen.top() - 1);
+        } else {
+            if (pos.y() < frame.top() || pos.y() > frame.bottom()) {
+                continue;
+            }
+            const bool right = frame.center().x() > screen.center().x();
+            if (right ? pos.x() < screen.right() - restBand : pos.x() > screen.left() + restBand) {
+                continue;
+            }
+            beyond.setX(right ? screen.right() + 1 : screen.left() - 1);
+        }
+        // With another screen past this edge, resting near it is no sign of
+        // wanting the taskbar. KWin's own edge still answers there.
+        const auto outputs = KWin::workspace()->outputs();
+        const bool inner = std::any_of(outputs.cbegin(), outputs.cend(), [&beyond](const auto *output) {
+            return output->geometryF().contains(beyond);
+        });
+        if (inner) {
+            continue;
+        }
+        // A full-screen game or video keeps the whole screen, as with
+        // KWin's own edges.
+        const KWin::Window *active = KWin::workspace()->activeWindow();
+        if (active && active->isFullScreen() && active->output() == window->output()) {
+            continue;
+        }
+        return window;
+    }
+    return nullptr;
+}
+
+void EdgesEffect::watchForBar(const QPointF &pos)
+{
+    KWin::Window *bar = hiddenBarAt(pos);
+    if (!bar) {
+        m_restTimer.stop();
+        m_hiddenBar.clear();
+    } else if (bar != m_hiddenBar || !m_restTimer.isActive()) {
+        m_hiddenBar = bar;
+        m_restTimer.start();
+    }
+}
+
 bool EdgesEffect::pointerMotion(KWin::PointerMotionEvent *event)
 {
+    if (event->buttons == Qt::NoButton) {
+        watchForBar(event->position);
+    } else {
+        m_restTimer.stop();
+    }
     // Something else has the pointer: a drag, a resize under way, Task view,
     // another effect's own interception.
     if (event->buttons != Qt::NoButton || KWin::workspace()->moveResizeWindow()

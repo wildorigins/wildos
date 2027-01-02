@@ -552,6 +552,7 @@ public:
 
     QStringList terms;
     bool hasTags = false;
+    bool asksForType = false;
 
 private:
     bool at(Token::Kind kind) const { return m_pos < m_tokens.size() && m_tokens.at(m_pos).kind == kind; }
@@ -612,6 +613,9 @@ private:
         case Token::Filter:
             if (t.field == Field::Tags) {
                 hasTags = true;
+            }
+            if (t.field == Field::Kind || t.field == Field::Type) {
+                asksForType = true;
             }
             return makeFilter(t, m_today);
         case Token::Word: {
@@ -835,6 +839,7 @@ SearchQuery SearchQuery::parse(const QString &text, const QDate &today)
     query.m_root = parser.parse();
     query.m_terms = parser.terms;
     query.m_hasTags = parser.hasTags;
+    query.m_asksForType = parser.asksForType;
     return query;
 }
 
