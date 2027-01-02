@@ -1,3 +1,10 @@
+wildos-system-dialogs (0.1.82) trixie; urgency=medium
+
+  * The shadow round the password box shows on every side, not only below
+    (#922).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 14:25:15 -0000
+
 wildos-system-dialogs (0.1.81) trixie; urgency=medium
 
   * The Bluetooth speaker or headphones used last are connected again after
