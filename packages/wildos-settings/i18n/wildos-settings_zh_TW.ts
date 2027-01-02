@@ -4452,17 +4452,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>Battery %1%, charging</source>
-            <translation>電池 %1%，正在充電</translation>
-        </message>
-        <message>
-            <source>Battery %1%</source>
-            <translation>電池 %1%</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5144,10 +5133,6 @@
         <message>
             <source>Check again</source>
             <translation>重新檢查</translation>
-        </message>
-        <message>
-            <source>Battery</source>
-            <translation>電池</translation>
         </message>
         <message>
             <source>Needs attention</source>

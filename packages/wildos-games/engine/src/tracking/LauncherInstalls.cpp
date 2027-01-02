@@ -1,5 +1,6 @@
 #include "tracking/LauncherInstalls.h"
 
+#include "sources/FlatpakInstall.h"
 #include "tracking/WindowsGame.h"
 
 #include <QDir>
@@ -565,6 +566,8 @@ QVector<SessionMatch> matchProcesses(const QVector<ProcessSnapshot>& processes,
          rec.sessionKey.contains(QStringLiteral("com.nvidia.geforcenow")))) {
       item.flatpakAppId = QStringLiteral("com.nvidia.geforcenow");
     }
+    if (rec.source == QLatin1String("Manual"))
+      item.flatpakAppId = flatpakAppIn(rec.executablePath, rec.launchArguments);
     if (rec.source == QLatin1String("ScummVM") && !rec.launchArguments.isEmpty()) {
       const QString targetId = rec.launchArguments.constLast();
       if (!targetId.isEmpty() && !targetId.startsWith(QLatin1Char('-'))) {
@@ -667,7 +670,8 @@ QVector<SessionMatch> matchProcesses(const QVector<ProcessSnapshot>& processes,
                 break;
               }
             }
-          } else if (item.record->source == QLatin1String("GeForce NOW") &&
+          } else if ((item.record->source == QLatin1String("GeForce NOW") ||
+                      item.record->source == QLatin1String("Manual")) &&
                      !item.flatpakAppId.isEmpty() &&
                      process.flatpakAppId == item.flatpakAppId) {
             argHit = true;

@@ -47,6 +47,10 @@
             <translation>Palitan ang pangalan o program</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Naka-install ang mga larong ito sa PC na ito. Para sa ibang laro, piliin ang program nito.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Tumatakbo ang mga larong Windows gamit ang Wild OS Proton. Mananatili ang mga file ng laro kung nasaan ang mga ito.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Pumili ng program</translation>
         </message>
         <message>
             <source>Add</source>

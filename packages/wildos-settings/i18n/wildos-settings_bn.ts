@@ -4455,17 +4455,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>Battery %1%, charging</source>
-            <translation>ব্যাটারি %1%, চার্জ হচ্ছে</translation>
-        </message>
-        <message>
-            <source>Battery %1%</source>
-            <translation>ব্যাটারি %1%</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5147,10 +5136,6 @@
         <message>
             <source>Check again</source>
             <translation>আবার পরীক্ষা করুন</translation>
-        </message>
-        <message>
-            <source>Battery</source>
-            <translation>ব্যাটারি</translation>
         </message>
         <message>
             <source>Needs attention</source>

@@ -21,6 +21,9 @@ public:
   int count() const { return m_entries.size(); }
   QString lastError() const { return m_error; }
   Q_INVOKABLE QVariantMap draftFromFile(const QUrl& file);
+  // The games on this PC that came from the Store, Flatpak or Debian, as drafts with an icon,
+  // without those already added and those a launcher's own library brings in.
+  Q_INVOKABLE QVariantList installedGames() const;
   Q_INVOKABLE QVariantMap get(const QString& id) const;
   // The folder that is a Windows game's own C: drive, or nothing before it has one.
   Q_INVOKABLE QString driveC(const QString& id) const;

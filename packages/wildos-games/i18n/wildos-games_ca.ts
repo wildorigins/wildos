@@ -47,6 +47,10 @@
             <translation>Canvia el nom o el programa</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Aquests jocs estan instal·lats en aquest PC. Per a qualsevol altre joc, trieu-ne el programa.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Els jocs de Windows funcionen amb Wild OS Proton. Els fitxers del joc es queden on són.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Tria un programa</translation>
         </message>
         <message>
             <source>Add</source>

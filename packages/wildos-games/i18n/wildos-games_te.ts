@@ -47,6 +47,10 @@
             <translation>పేరు లేదా ప్రోగ్రామ్ మార్చండి</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>ఈ గేమ్‌లు ఈ PCలో ఇన్‌స్టాల్ చేయబడ్డాయి. వేరే ఏ గేమ్ కోసమైనా, దాని ప్రోగ్రామ్‌ను ఎంచుకోండి.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows గేమ్‌లు Wild OS Protonతో నడుస్తాయి. గేమ్ ఫైళ్లు ఉన్న చోటే ఉంటాయి.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>ప్రోగ్రామ్‌ను ఎంచుకోండి</translation>
         </message>
         <message>
             <source>Add</source>

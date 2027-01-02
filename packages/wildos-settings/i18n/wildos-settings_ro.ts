@@ -4458,17 +4458,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>Battery %1%, charging</source>
-            <translation>Baterie %1%, se încarcă</translation>
-        </message>
-        <message>
-            <source>Battery %1%</source>
-            <translation>Baterie %1%</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5150,10 +5139,6 @@
         <message>
             <source>Check again</source>
             <translation>Verificare din nou</translation>
-        </message>
-        <message>
-            <source>Battery</source>
-            <translation>Baterie</translation>
         </message>
         <message>
             <source>Needs attention</source>

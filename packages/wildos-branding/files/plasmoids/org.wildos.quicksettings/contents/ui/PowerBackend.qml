@@ -46,41 +46,6 @@ Item {
 
     BatteryControlModel { id: battery }
 
-    // The batteries of wireless devices (a mouse, a keyboard, a headset), from
-    // the same model. One whose level can't be read says 0, and is left out.
-    property var deviceRows: []
-    readonly property var devices: deviceRows.filter(d => d.percent > 0).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
-
-    function collectDevices(): var {
-        const list = [];
-        for (let i = 0; i < batteries.count; ++i) {
-            const row = batteries.objectAt(i);
-            if (row && !row.supply) {
-                list.push(row);
-            }
-        }
-        return list;
-    }
-
-    Instantiator {
-        id: batteries
-        model: battery
-        delegate: QtObject {
-            required property var model
-            readonly property bool supply: model.IsPowerSupply
-            readonly property string name: model.PrettyName
-            readonly property string type: model.Type
-            readonly property int percent: model.Percent
-            readonly property bool charging: model.ChargeState === BatteryControlModel.Charging
-            readonly property bool low: percent <= 20 && !charging
-            readonly property string icon: ({ Mouse: "mouse", Keyboard: "keyboard", KeyboardMouse: "keyboard", Headset: "headphones",
-                Headphone: "headphones", GamingInput: "games", Touchpad: "touchpad", Phone: "phone", Bluetooth: "bluetooth" })[type] || "battery"
-            readonly property int order: ["mouse", "keyboard", "touchpad", "headphones", "games"].indexOf(icon) + 1 || 9
-        }
-        onObjectAdded: power.deviceRows = power.collectDevices()
-        onObjectRemoved: power.deviceRows = power.collectDevices()
-    }
-
 
     // Power mode, from power-profiles-daemon through Plasma's own control:
     // "power-saver", "balanced" and "performance".

@@ -47,6 +47,10 @@
             <translation>Vaihda nimi tai ohjelma</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Nämä pelit on asennettu tähän tietokoneeseen. Valitse muun pelin kohdalla sen ohjelma.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows-pelit toimivat Wild OS Protonilla. Pelin omat tiedostot pysyvät paikoillaan.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Valitse ohjelma</translation>
         </message>
         <message>
             <source>Add</source>

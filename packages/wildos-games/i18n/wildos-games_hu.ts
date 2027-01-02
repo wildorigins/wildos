@@ -47,6 +47,10 @@
             <translation>Név vagy program módosítása</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Ezek a játékok telepítve vannak ezen a gépen. Bármely más játéknál válaszd ki a programját.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>A windowsos játékok a Wild OS Proton segítségével futnak. A játék fájljai a helyükön maradnak.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Program kiválasztása</translation>
         </message>
         <message>
             <source>Add</source>

@@ -4467,17 +4467,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>Battery %1%, charging</source>
-            <translation>البطارية %1%، جارٍ الشحن</translation>
-        </message>
-        <message>
-            <source>Battery %1%</source>
-            <translation>البطارية %1%</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5159,10 +5148,6 @@
         <message>
             <source>Check again</source>
             <translation>التحقق مرة أخرى</translation>
-        </message>
-        <message>
-            <source>Battery</source>
-            <translation>البطارية</translation>
         </message>
         <message>
             <source>Needs attention</source>

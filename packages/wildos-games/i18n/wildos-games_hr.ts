@@ -47,6 +47,10 @@
             <translation>Promijeni naziv ili program</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Ove su igre instalirane na ovom računalu. Za bilo koju drugu igru odaberite njezin program.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Igre za Windows rade uz Wild OS Proton. Datoteke igre ostaju gdje jesu.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Odaberi program</translation>
         </message>
         <message>
             <source>Add</source>

@@ -820,11 +820,10 @@ FocusScope {
                 readonly property real mediaTop: addressBanner.needed ? addressBanner.implicitHeight + Metrics.sectionGap : 0
                 readonly property real gridTop: mediaTop + (mediaHeight > 0 ? mediaHeight + Metrics.sectionGap : 0)
                 readonly property real slidersTop: gridTop + (grid.visible ? gridHeight + Metrics.sectionGap : 0) - 13
-                readonly property real controlsHeight: volumeRow.visible ? volumeRow.y + 44 - 13
+                implicitHeight: volumeRow.visible ? volumeRow.y + 44 - 13
                     : brightnessRow.visible ? brightnessRow.y + brightnessRow.implicitHeight - 13
                     : grid.visible ? gridTop + gridHeight
                     : mediaTop + mediaHeight
-                implicitHeight: deviceStrip.visible ? deviceStrip.y + deviceStrip.implicitHeight - 7 : controlsHeight
 
                 AddressBanner {
                     id: addressBanner
@@ -975,18 +974,6 @@ FocusScope {
                         tip: qsTr("Choose a sound output")
                         onClicked: flyout.showPage("output")
                     }
-                }
-
-                // Each entry has 8 px of its own around the icon, so the
-                // first one lines up with the rows above.
-                DeviceBatteries {
-                    id: deviceStrip
-                    visible: needed && !flyout.editing
-                    x: -7
-                    y: mainBody.controlsHeight + 11
-                    width: parent.width + 14
-                    power: flyout.power
-                    quick: flyout.quick
                 }
             }
         }

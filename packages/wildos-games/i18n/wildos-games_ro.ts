@@ -47,6 +47,10 @@
             <translation>Schimbă numele sau programul</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Aceste jocuri sunt instalate pe acest PC. Pentru orice alt joc, alege programul lui.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Jocurile Windows rulează cu Wild OS Proton. Fișierele jocului rămân unde sunt.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Alege un program</translation>
         </message>
         <message>
             <source>Add</source>

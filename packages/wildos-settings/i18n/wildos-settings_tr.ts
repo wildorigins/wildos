@@ -4452,17 +4452,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>Battery %1%, charging</source>
-            <translation>Pil %%1, şarj oluyor</translation>
-        </message>
-        <message>
-            <source>Battery %1%</source>
-            <translation>Pil %%1</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5144,10 +5133,6 @@
         <message>
             <source>Check again</source>
             <translation>Yeniden denetle</translation>
-        </message>
-        <message>
-            <source>Battery</source>
-            <translation>Pil</translation>
         </message>
         <message>
             <source>Needs attention</source>

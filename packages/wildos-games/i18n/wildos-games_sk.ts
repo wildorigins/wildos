@@ -47,6 +47,10 @@
             <translation>Zmeniť názov alebo program</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Tieto hry sú nainštalované v tomto počítači. Pri akejkoľvek inej hre vyberte jej program.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Hry pre Windows bežia s Wild OS Proton. Súbory hry zostanú tam, kde sú.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Vybrať program</translation>
         </message>
         <message>
             <source>Add</source>

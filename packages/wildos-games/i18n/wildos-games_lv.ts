@@ -47,6 +47,10 @@
             <translation>Mainīt nosaukumu vai programmu</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Šīs spēles ir instalētas šajā datorā. Jebkurai citai spēlei izvēlieties tās programmu.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows spēles darbojas ar Wild OS Proton. Spēles faili paliek savā vietā.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Izvēlēties programmu</translation>
         </message>
         <message>
             <source>Add</source>

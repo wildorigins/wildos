@@ -1,3 +1,12 @@
+wildos-games (0.1.18) trixie; urgency=medium
+
+  * Add a game lists the games already installed on the PC, from the Store,
+    Flatpak or Debian, and one press adds them. Flatpak games had no way in,
+    as their launchers are in a folder nobody would look in.
+  * Stop and the time played work for a Flatpak game.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 16:21:21 +0000
+
 wildos-games (0.1.17) trixie; urgency=medium
 
   * Text, buttons and boxes keep their places in long languages, with large

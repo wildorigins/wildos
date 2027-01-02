@@ -4455,17 +4455,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>Battery %1%, charging</source>
-            <translation>बॅटरी %1%, चार्ज होत आहे</translation>
-        </message>
-        <message>
-            <source>Battery %1%</source>
-            <translation>बॅटरी %1%</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5147,10 +5136,6 @@
         <message>
             <source>Check again</source>
             <translation>पुन्हा तपासा</translation>
-        </message>
-        <message>
-            <source>Battery</source>
-            <translation>बॅटरी</translation>
         </message>
         <message>
             <source>Needs attention</source>

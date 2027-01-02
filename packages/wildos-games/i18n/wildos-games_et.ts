@@ -47,6 +47,10 @@
             <translation>Muuda nime või programmi</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Need mängud on sellesse arvutisse installitud. Muu mängu puhul vali selle programm.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windowsi mängud töötavad Wild OS Protoniga. Mängu failid jäävad sinna, kus need on.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Vali programm</translation>
         </message>
         <message>
             <source>Add</source>

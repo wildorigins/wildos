@@ -47,6 +47,10 @@
             <translation>Adı veya programı değiştir</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Bu oyunlar bu bilgisayarda yüklü. Başka bir oyun için programını seçin.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows oyunları Wild OS Proton ile çalışır. Oyunun kendi dosyaları olduğu yerde kalır.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Program seç</translation>
         </message>
         <message>
             <source>Add</source>

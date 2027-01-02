@@ -803,21 +803,6 @@
         </message>
     </context>
     <context>
-        <name>DeviceBatteries</name>
-        <message>
-            <source>%1%</source>
-            <translation>%1%</translation>
-        </message>
-        <message>
-            <source>%1: %2%, charging</source>
-            <translation>%1: %2%, 충전 중</translation>
-        </message>
-        <message>
-            <source>%1: %2%</source>
-            <translation>%1: %2%</translation>
-        </message>
-    </context>
-    <context>
         <name>DeviceCard</name>
         <message>
             <source>Says it's a keyboard</source>
@@ -5043,14 +5028,6 @@
         <message>
             <source>Battery: %1% remaining</source>
             <translation>배터리: %1% 남음</translation>
-        </message>
-        <message>
-            <source>%1: %2%, charging</source>
-            <translation>%1: %2%, 충전 중</translation>
-        </message>
-        <message>
-            <source>%1: %2%</source>
-            <translation>%1: %2%</translation>
         </message>
         <message>
             <source>Unpin from taskbar</source>

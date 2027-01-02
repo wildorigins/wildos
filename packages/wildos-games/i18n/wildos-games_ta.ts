@@ -47,6 +47,10 @@
             <translation>பெயரை அல்லது நிரலை மாற்று</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>இந்த கேம்கள் இந்த PC இல் நிறுவப்பட்டுள்ளன. வேறு எந்த கேமுக்கும், அதன் நிரலைத் தேர்வுசெய்யவும்.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Windows விளையாட்டுகள் Wild OS Proton மூலம் இயங்குகின்றன. விளையாட்டின் கோப்புகள் இருக்கும் இடத்திலேயே இருக்கும்.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>நிரலைத் தேர்வுசெய்</translation>
         </message>
         <message>
             <source>Add</source>

@@ -2,6 +2,7 @@
 
 #include "library/PersonalDataRules.h"
 #include "library/GameRoles.h"
+#include "sources/FlatpakInstall.h"
 #include "sources/desktop/DesktopEntry.h"
 #include "tracking/PlaySessionStore.h"
 #include "tracking/WindowsGame.h"
@@ -13,10 +14,13 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSet>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QStandardPaths>
 #include <QUuid>
+
+#include <algorithm>
 
 namespace {
 QString encodedTarget(const QVariantMap& entry) {
@@ -34,6 +38,27 @@ bool protonInstalled() {
                               QStringLiteral("/.steam/steam")})
     if (QFileInfo::exists(home + root + QStringLiteral("/compatibilitytools.d/wildos-proton/ge/proton"))) return true;
   return false;
+}
+
+// Launchers whose games are in the library already, by what opens them. Steam and Lutris also
+// make an entry of their own for each game.
+bool isLauncher(const DesktopEntry& entry) {
+  static const QSet<QString> names{
+      QStringLiteral("steam"),           QStringLiteral("lutris"),
+      QStringLiteral("heroic"),          QStringLiteral("faugus-launcher"),
+      QStringLiteral("bottles"),         QStringLiteral("bottles-cli"),
+      QStringLiteral("itch"),            QStringLiteral("scummvm"),
+      QStringLiteral("prismlauncher"),   QStringLiteral("minecraft-launcher"),
+      QStringLiteral("wildos-games"),    QStringLiteral("com.valvesoftware.Steam"),
+      QStringLiteral("net.lutris.Lutris"), QStringLiteral("com.heroicgameslauncher.hgl"),
+      QStringLiteral("io.github.Faugus.faugus-launcher"), QStringLiteral("com.usebottles.bottles"),
+      QStringLiteral("io.itch.itch"),    QStringLiteral("org.scummvm.ScummVM"),
+      QStringLiteral("org.prismlauncher.PrismLauncher"), QStringLiteral("com.mojang.Minecraft"),
+      QStringLiteral("com.nvidia.geforcenow")};
+  const QString app = flatpakAppIn(entry.executable, entry.arguments);
+  return names.contains(app.isEmpty() ? QFileInfo(entry.executable).fileName() : app) ||
+         entry.categories.contains(QLatin1String("Emulator")) ||
+         entry.categories.contains(QLatin1String("PackageManager"));
 }
 } // namespace
 
@@ -180,6 +205,52 @@ void ManualGameModel::reload() {
   m_entries = entries;
   endResetModel();
   emit stateChanged();
+}
+QVariantList ManualGameModel::installedGames() const {
+  QStringList directories = DesktopEntry::applicationDirectories();
+  // Flatpak adds these to a session's folders, but only from the sign-in after its first app.
+  for (const QString& root : {QDir::homePath() + QStringLiteral("/.local/share/flatpak"),
+                              QStringLiteral("/var/lib/flatpak")}) {
+    const QString exported = root + QStringLiteral("/exports/share/applications");
+    if (!directories.contains(exported)) directories.append(exported);
+  }
+  const auto added = [this](const DesktopEntry& entry) {
+    const QString app = flatpakAppIn(entry.executable, entry.arguments);
+    for (const QVariantMap& game : m_entries) {
+      const QString program = game.value("executable").toString();
+      const QStringList arguments = game.value("arguments").toStringList();
+      if (app.isEmpty() ? program == entry.executable && arguments == entry.arguments
+                        : flatpakAppIn(program, arguments) == app)
+        return true;
+    }
+    return false;
+  };
+  QVector<DesktopEntry> found;
+  QSet<QString> seen;
+  for (const QString& directory : directories) {
+    const QFileInfoList files =
+        QDir(directory).entryInfoList({QStringLiteral("*.desktop")}, QDir::Files, QDir::Name);
+    for (const QFileInfo& file : files) {
+      // The first entry of a name wins, as it does in Start.
+      if (seen.contains(file.fileName())) continue;
+      seen.insert(file.fileName());
+      const std::optional<DesktopEntry> entry = DesktopEntry::read(file.absoluteFilePath());
+      if (entry.has_value() && !entry->noDisplay && !entry->title.isEmpty() &&
+          entry->categories.contains(QLatin1String("Game")) && !isLauncher(*entry) && !added(*entry))
+        found.append(*entry);
+    }
+  }
+  std::sort(found.begin(), found.end(), [](const DesktopEntry& a, const DesktopEntry& b) {
+    return QString::localeAwareCompare(a.title, b.title) < 0;
+  });
+  QVariantList games;
+  for (const DesktopEntry& entry : found)
+    games.append(QVariantMap{{"title", entry.title},
+                             {"executable", entry.executable},
+                             {"arguments", entry.arguments},
+                             {"directory", entry.directory},
+                             {"icon", entry.icon}});
+  return games;
 }
 QVariantMap ManualGameModel::get(const QString& id) const {
   for (const auto& entry : m_entries)

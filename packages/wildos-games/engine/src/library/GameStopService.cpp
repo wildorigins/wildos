@@ -1,5 +1,6 @@
 #include "library/GameStopService.h"
 
+#include "sources/FlatpakInstall.h"
 #include "sources/steam/SteamScanner.h"
 #include "tracking/EpicGames.h"
 #include "tracking/ProcFs.h"
@@ -8,6 +9,8 @@
 #include <QCoreApplication>
 #include <QFutureWatcher>
 #include <QHash>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSet>
 #include <QThread>
 #include <QtConcurrent/QtConcurrentRun>
@@ -176,7 +179,14 @@ GameStop::GameIdentity GameStopService::identityFor(const QVariantMap& game) {
     }
   }
 
-  if (identity.flatpak) {
+  // A game added by hand holds its command, which can be a Flatpak's.
+  if (source == QLatin1String("Manual")) {
+    const QJsonObject entry = QJsonDocument::fromJson(launchTarget.toUtf8()).object();
+    identity.flatpakAppId = flatpakAppIn(
+        entry.value(QLatin1String("executable")).toString(),
+        entry.value(QLatin1String("arguments")).toVariant().toStringList());
+    identity.flatpak = !identity.flatpakAppId.isEmpty();
+  } else if (identity.flatpak) {
     identity.flatpakAppId = looksLikeFlatpakAppId(identity.runner)
                                 ? identity.runner.trimmed()
                                 : flatpakAppIdForSource(source);

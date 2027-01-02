@@ -47,6 +47,10 @@
             <translation>Змінити назву або програму</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Ці ігри встановлено на цьому комп'ютері. Для будь-якої іншої гри виберіть її програму.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Ігри для Windows працюють через Wild OS Proton. Файли гри залишаються на своєму місці.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Вибрати програму</translation>
         </message>
         <message>
             <source>Add</source>

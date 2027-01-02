@@ -47,6 +47,10 @@
             <translation>Ubah nama atau program</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Game ini terpasang di PC ini. Untuk game lain, pilih programnya.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Game Windows berjalan dengan Wild OS Proton. Berkas game tetap di tempatnya.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Pilih program</translation>
         </message>
         <message>
             <source>Add</source>

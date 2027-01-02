@@ -47,6 +47,10 @@
             <translation>Zmień nazwę lub program</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Te gry są zainstalowane na tym komputerze. W przypadku innej gry wybierz jej program.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Gry z Windows działają z Wild OS Proton. Pliki gry zostają tam, gdzie są.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Wybierz program</translation>
         </message>
         <message>
             <source>Add</source>

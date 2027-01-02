@@ -47,6 +47,10 @@
             <translation>Đổi tên hoặc chương trình</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Các trò chơi này đã được cài trên PC này. Với trò chơi khác, hãy chọn chương trình của nó.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Trò chơi Windows chạy bằng Wild OS Proton. Tệp của trò chơi vẫn ở nguyên chỗ cũ.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Chọn một chương trình</translation>
         </message>
         <message>
             <source>Add</source>

@@ -225,19 +225,6 @@ PageScroll {
             Layout.topMargin: 4
             Layout.bottomMargin: -4
             Layout.fillWidth: true
-            visible: batteries.visible
-            text: qsTr("Battery")
-        }
-
-        DeviceBatteries {
-            id: batteries
-            Layout.fillWidth: true
-        }
-
-        SectionTitle {
-            Layout.topMargin: 4
-            Layout.bottomMargin: -4
-            Layout.fillWidth: true
             visible: page.attention.length > 0
             text: qsTr("Needs attention")
         }

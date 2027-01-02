@@ -47,6 +47,10 @@
             <translation>Αλλαγή ονόματος ή προγράμματος</translation>
         </message>
         <message>
+            <source>These games are installed on this PC. For any other game, choose its program.</source>
+            <translation>Αυτά τα παιχνίδια είναι εγκατεστημένα σε αυτόν τον υπολογιστή. Για οποιοδήποτε άλλο παιχνίδι, επιλέξτε το πρόγραμμά του.</translation>
+        </message>
+        <message>
             <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
             <translation>Τα παιχνίδια Windows τρέχουν με το Wild OS Proton. Τα αρχεία του παιχνιδιού μένουν εκεί που είναι.</translation>
         </message>
@@ -77,6 +81,10 @@
         <message>
             <source>Cancel</source>
             <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Choose a program</source>
+            <translation>Επιλογή προγράμματος</translation>
         </message>
         <message>
             <source>Add</source>

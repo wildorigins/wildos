@@ -4,9 +4,13 @@
 #include "gameoptions.h"
 #include "gameshelves.h"
 #include "library/GameRoles.h"
+#include "library/GameStopService.h"
+#include "library/ManualGameModel.h"
 #include "library/SteamArtwork.h"
 #include "library/UnifiedGameModel.h"
 #include "sources/steam/SteamLicences.h"
+#include "tracking/LauncherInstalls.h"
+#include "tracking/ProcFs.h"
 #include "logoart.h"
 #include "openingplan.h"
 #include "launcherquiet.h"
@@ -18,6 +22,7 @@
 #include <QJsonObject>
 #include <QPainter>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStandardItemModel>
 #include <QTemporaryDir>
@@ -426,6 +431,76 @@ private Q_SLOTS:
         SDL_CloseJoystick(stick);
         SDL_DetachVirtualJoystick(id);
         QTRY_VERIFY(!input.connected());
+    }
+
+    void installedGamesCanBeAdded()
+    {
+        QTemporaryDir folder;
+        const QString applications = folder.filePath(QStringLiteral("applications"));
+        QVERIFY(QDir().mkpath(applications));
+        const QString flatpak = folder.filePath(QStringLiteral("flatpak"));
+        const auto write = [](const QString &path, const QByteArray &text) {
+            QFile file(path);
+            return file.open(QIODevice::WriteOnly) && file.write(text) == text.size()
+                && file.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        };
+        QVERIFY(write(flatpak, "#!/bin/sh\n"));
+        const auto entry = [&](const char *name, const QByteArray &exec, const QByteArray &rest) {
+            return write(applications + QLatin1Char('/') + QLatin1String(name),
+                         "[Desktop Entry]\nType=Application\nExec=" + exec + "\n" + rest);
+        };
+        const QByteArray run = flatpak.toUtf8() + " run --branch=stable --arch=x86_64 --command=game --file-forwarding ";
+        QVERIFY(entry("net.game.Kart.desktop", run + "net.game.Kart @@u %U @@", "Name=Kart\nIcon=net.game.Kart\nCategories=Game;\n"));
+        QVERIFY(entry("org.game.Chess.desktop", run + "org.game.Chess", "Name=Chess\nCategories=Game;BoardGame;\n"));
+        QVERIFY(entry("org.app.Editor.desktop", run + "org.app.Editor", "Name=Editor\nCategories=Office;\n"));
+        QVERIFY(entry("org.emu.Box.desktop", run + "org.emu.Box", "Name=Box\nCategories=Game;Emulator;\n"));
+        QVERIFY(entry("com.valvesoftware.Steam.desktop", run + "com.valvesoftware.Steam", "Name=Steam\nCategories=Game;\n"));
+        QVERIFY(entry("hidden.desktop", run + "org.game.Hidden", "Name=Hidden\nNoDisplay=true\nCategories=Game;\n"));
+        const QByteArray home = qgetenv("XDG_DATA_HOME"), dirs = qgetenv("XDG_DATA_DIRS"), person = qgetenv("HOME");
+        const auto restore = qScopeGuard([&] {
+            home.isNull() ? qunsetenv("XDG_DATA_HOME") : qputenv("XDG_DATA_HOME", home);
+            dirs.isNull() ? qunsetenv("XDG_DATA_DIRS") : qputenv("XDG_DATA_DIRS", dirs);
+            qputenv("HOME", person);
+        });
+        qputenv("HOME", folder.path().toUtf8());
+        qputenv("XDG_DATA_HOME", folder.path().toUtf8());
+        qputenv("XDG_DATA_DIRS", folder.path().toUtf8());
+
+        ManualGameModel manual(folder.filePath(QStringLiteral("library.sqlite3")));
+        const auto titles = [&] {
+            QStringList names;
+            for (const QVariant &game : manual.installedGames()) {
+                names.append(game.toMap().value(QStringLiteral("title")).toString());
+            }
+            return names;
+        };
+        QCOMPARE(titles(), (QStringList{QStringLiteral("Chess"), QStringLiteral("Kart")}));
+
+        const QString id = manual.saveEntry(manual.installedGames().at(1).toMap());
+        QVERIFY2(!id.isEmpty(), qPrintable(manual.lastError()));
+        QCOMPARE(titles(), QStringList{QStringLiteral("Chess")});
+
+        // Play, Stop and the time played all know it by its Flatpak name.
+        const QVariantMap game{{QStringLiteral("source"), QStringLiteral("Manual")},
+                               {QStringLiteral("launchTarget"), manual.index(0).data(GameRoles::LaunchTarget)}};
+        QCOMPARE(GameStopService::identityFor(game).flatpakAppId, QStringLiteral("net.game.Kart"));
+        QVERIFY(GameStopService::identityFor(game).flatpak);
+        const QVariantMap saved = manual.get(id);
+        LauncherInstalls::Record record;
+        record.source = QStringLiteral("Manual");
+        record.sessionKey = id;
+        record.installPath = saved.value(QStringLiteral("directory")).toString();
+        record.executablePath = saved.value(QStringLiteral("executable")).toString();
+        record.launchArguments = saved.value(QStringLiteral("arguments")).toStringList();
+        ProcessSnapshot process;
+        process.pid = 7001;
+        process.procStart = 100;
+        process.comm = QStringLiteral("game");
+        process.exePath = QStringLiteral("/app/bin/game");
+        process.flatpakAppId = QStringLiteral("net.game.Kart");
+        QCOMPARE(LauncherInstalls::matchProcesses({process}, {record}).size(), 1);
+        process.flatpakAppId = QStringLiteral("org.game.Chess");
+        QVERIFY(LauncherInstalls::matchProcesses({process}, {record}).isEmpty());
     }
 
     void theEngineStillSaysWhatIsTranslated()
