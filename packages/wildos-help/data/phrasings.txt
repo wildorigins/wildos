@@ -9437,6 +9437,11 @@ difference between the editions on the app page
 which one integrates better
 version from the distro
 pick where the app comes from
+add a flatpak repo to the store
+add another source of apps
+where are the apps from the repo i added
+tab for a source in the store
+remove a repo from the store
 
 [apps/the-store#what-an-app-can-reach]
 app permissions
@@ -12054,7 +12059,6 @@ can my isp see the sites i visit
 change dns server
 use my own dns like pihole
 some network blocks secure dns
-quad9 does not work in france
 dns lookups private
 malicious site blocked by dns
 flush dns or set 8.8.8.8

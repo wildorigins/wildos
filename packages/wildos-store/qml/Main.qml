@@ -83,8 +83,22 @@ UI.AppWindow {
             return a ? a.name : qsTr("App");
         }
         case "file": return qsTr("Package file");
+        case "source": return sourceTitle(entry.arg);
         }
         return qsTr("Discover");
+    }
+
+    function sourceTitle(name) {
+        const tab = Sources.tabs.find(t => t.name === name);
+        return tab ? tab.title : name;
+    }
+
+    // An app picked from a source's tab comes from that source, even when
+    // Flathub has it too.
+    function preferSource(app) {
+        if (current.page === "source" && app && !app.installed && app.remote !== current.arg) {
+            app.useRemote(current.arg);
+        }
     }
 
     function load(entry) {
@@ -109,6 +123,7 @@ UI.AppWindow {
             apps: "pages/BrowsePage.qml",
             games: "pages/BrowsePage.qml",
             windowsapps: "pages/WindowsAppsPage.qml",
+            source: "pages/BrowsePage.qml",
             updates: "pages/UpdatesPage.qml",
             library: "pages/LibraryPage.qml",
             settings: "pages/SettingsPage.qml",
@@ -121,9 +136,9 @@ UI.AppWindow {
 
     function open(page, arg) {
         page = aliases[page] || page;
-        const isSection = sections.indexOf(page) >= 0;
+        const isSection = sections.indexOf(page) >= 0 || page === "source";
         // A package file belongs to no section.
-        const section = isSection ? page : (page === "apps" || page === "games") ? "categories" : page === "file" ? "" : current.section;
+        const section = page === "source" ? "source/" + arg : isSection ? page : (page === "apps" || page === "games") ? "categories" : page === "file" ? "" : current.section;
         const entry = { page: page, arg: arg || "", section: section };
         navOpen = false;
         if (current.page === entry.page && current.arg === entry.arg) {
@@ -161,6 +176,7 @@ UI.AppWindow {
     // Get on a Flathub app whose choices are known asks first
     // (StoreConsent.dc.html). True when the dialog took over.
     function requestInstall(app) {
+        preferSource(app);
         if (app && !app.installed && app.vendorOnly) {
             root.vendorApp = app;
             vendorDialog.open();
@@ -388,6 +404,18 @@ UI.AppWindow {
         open(startPage);
         if (startApp.length > 0 || startSearch.length > 0) {
             openTarget(startApp, startSearch, "");
+        }
+    }
+
+    Connections {
+        target: Sources
+        // A source switched off or removed takes its tab, and the page with it.
+        function onTabsChanged() {
+            const gone = e => e.page === "source" && !Sources.tabs.some(t => t.name === e.arg);
+            root.history = root.history.filter(e => !gone(e));
+            if (gone(root.current)) {
+                root.open("discover");
+            }
         }
     }
 
@@ -677,6 +705,23 @@ UI.AppWindow {
                     text: qsTr("Windows apps")
                     current: root.current.section === "windowsapps"
                     onClicked: root.open("windowsapps")
+                }
+
+                // Each source added in Settings, once its apps are known.
+                Repeater {
+                    model: Sources.tabs
+
+                    NavItem {
+                        required property var modelData
+                        // A long title is cut short rather than widening
+                        // the sidebar.
+                        implicitWidth: 0
+                        compact: root.navCompact && !root.navOpen
+                        iconName: "globe"
+                        text: modelData.title
+                        current: root.current.section === "source/" + modelData.name
+                        onClicked: root.open("source", modelData.name)
+                    }
                 }
 
                 Item {

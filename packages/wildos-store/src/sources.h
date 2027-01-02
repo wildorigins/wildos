@@ -32,6 +32,9 @@ class Sources : public QObject
     // app has gone, which only offers Remove), names (the apps of the one
     // row that several files with no address share)}.
     Q_PROPERTY(QVariantList list READ list NOTIFY changed)
+    // The sources with a tab in the sidebar, each {name, title}. Changes
+    // only when a tab comes, goes or is renamed.
+    Q_PROPERTY(QVariantList tabs READ tabs NOTIFY tabsChanged)
     // The key of the source being switched or removed, so its row can show it.
     Q_PROPERTY(QString busyKey READ busyKey NOTIFY changed)
     // Why the last switch or removal didn't happen, until the next.
@@ -47,6 +50,7 @@ public:
     static Sources *create(QQmlEngine *, QJSEngine *);
 
     QVariantList list() const;
+    QVariantList tabs() const { return m_tabs; }
     QString busyKey() const { return m_busy; }
     QString message() const { return m_message; }
     QString previewState() const { return m_previewState; }
@@ -83,13 +87,16 @@ public:
 
 Q_SIGNALS:
     void changed();
+    void tabsChanged();
     void previewChanged();
 
 private:
+    void readTabs();
     void read(const QByteArray &data, const QString &nameHint, const QString &address);
     void fail(const QString &problem, const QString &address);
 
     QNetworkAccessManager *m_network = nullptr;
+    QVariantList m_tabs;
     QString m_busy;
     QString m_message;
     QString m_previewState;

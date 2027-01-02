@@ -3,8 +3,6 @@ wildos-settings (0.1.421) trixie; urgency=medium
   * An install that was cut off, by a crash or the power going, is finished by
     itself after the next start-up. Until now every install failed until dpkg
     was run by hand.
-  * The internet works again in France, where Quad9 has refused every lookup
-    since 24 November. Lookups go to Cloudflare there, encrypted too (#983).
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:36:40 +0000
 

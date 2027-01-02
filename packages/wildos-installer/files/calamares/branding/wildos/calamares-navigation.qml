@@ -51,12 +51,6 @@ Item {
                 return;
             }
         }
-        // Here from Change on the overview, and nothing on the way back to it
-        // depends on this page. The disk and its password do.
-        if (current < diskStep && ViewManager.canReturnTo(summaryStep)) {
-            ViewManager.jumpTo(summaryStep);
-            return;
-        }
         if (current === checksStep)
             Installer.setupPage = "ask";
         ViewManager.next();
