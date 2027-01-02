@@ -26,6 +26,8 @@ class GLShader;
 // in Windows mode come with no decoration and square corners (Remote
 // Desktop never rounds them); their windows get all four corners rounded
 // instead, while they are solid and not maximised, snapped or full screen.
+// With a gap kept around snapped windows (gaps.h) nothing is squared, and a
+// maximised window gets its four corners cut too.
 class RoundCornersEffect : public OffscreenEffect
 {
     Q_OBJECT
@@ -41,13 +43,16 @@ public:
     void drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data) override;
     bool isActive() const override;
     int requestedEffectChainPosition() const override;
+    // Hears of the gap around snapped windows being turned on or off.
+    bool eventFilter(QObject *object, QEvent *event) override;
 
 private:
     enum class Shape {
         Untouched,
         Rounded,
         Tiled,
-        // A Windows app's window: all four corners, no edge or shadow.
+        // A Windows app's window, and a maximised one with a gap round it:
+        // all four corners, no edge or shadow.
         RoundedAll,
     };
 

@@ -12717,6 +12717,14 @@
             <translation>Pärast akna kinnitamist vali teised avatud aknad, et täita selle kõrval olevad tühjad kohad</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Vahed kinnitatud akende ümber</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Jätab veidi ruumi maksimeeritud akende ümber ja kõrvuti kinnitatud akende vahele</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktiivsed nurgad</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Kui Windowsi režiim on seadistatud: kas see töötab ja kui palju mälu see hoiab</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windowsi režiimi oleku asukoht</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Starti kõrval</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Vasakus servas</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Kella kõrval</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Vidinad tegumiribal</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Muud tegumiriba nurgaikoonid</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Vali, millised rakenduseikoonid jäävad tegumiribale. Ülejäänud ootavad noole taga.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Kui avatud rakendustele ruumi ei jätku, muutub tegumiriba ühe suuruse võrra väiksemaks, kuni need jälle ära mahuvad</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Vali, millised rakenduseikoonid jäävad tegumiribale ja mis järjekorras. Ülejäänud ootavad noole taga.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Liiguta üles: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Liiguta alla: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

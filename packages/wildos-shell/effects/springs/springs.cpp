@@ -18,6 +18,7 @@
 #include <wayland/surface.h>
 #include <wayland_server.h>
 #include <window.h>
+#include <workspace.h>
 
 #include <QDBusConnection>
 #include <QFile>
@@ -625,8 +626,10 @@ void SpringsEffect::paintWindow(const RenderTarget &renderTarget, const RenderVi
         const double scale = viewport.scale();
         const QRectF expanded = w->expandedGeometry();
         const double grown = std::clamp(x, 0.0, 1.0);
-        // Full screen and maximised windows have square corners.
-        const double end = w->isFullScreen() || (w->window() && w->window()->maximizeMode() == MaximizeFull) ? 0 : windowRadius;
+        // Full screen and maximised windows have square corners, unless a gap
+        // is kept round them (effects/gaps.h).
+        const bool gaps = workspace()->property("wildosSnapGap").toDouble() > 0;
+        const double end = w->isFullScreen() || (w->window() && w->window()->maximizeMode() == MaximizeFull && !gaps) ? 0 : windowRadius;
         const double most = std::min(frame.width(), frame.height()) / 2;
         ShaderBinder binder(m_shader.get());
         m_shader->setUniform(m_origin, QVector2D((expanded.topLeft() - frame.topLeft()) * scale));

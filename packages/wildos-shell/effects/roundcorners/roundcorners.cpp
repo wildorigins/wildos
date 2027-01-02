@@ -7,6 +7,7 @@
 #include "roundcorners.h"
 
 #include "../focus/windowsapp.h"
+#include "../gaps.h"
 #include "../ring/ring.h"
 
 #include <core/output.h>
@@ -24,6 +25,7 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include <QDynamicPropertyChangeEvent>
 #include <QFile>
 #include <QVector2D>
 #include <QVector4D>
@@ -74,6 +76,7 @@ RoundCornersEffect::RoundCornersEffect()
 
     connect(effects, &EffectsHandler::windowAdded, this, &RoundCornersEffect::track);
     connect(effects, &EffectsHandler::windowDeleted, this, &RoundCornersEffect::forget);
+    workspace()->installEventFilter(this);
 
     const auto windows = effects->stackingOrder();
     for (EffectWindow *w : windows) {
@@ -115,6 +118,17 @@ void RoundCornersEffect::reconfigure(ReconfigureFlags flags)
     for (EffectWindow *w : windows) {
         update(w);
     }
+}
+
+bool RoundCornersEffect::eventFilter(QObject *object, QEvent *event)
+{
+    if (event->type() == QEvent::DynamicPropertyChange && static_cast<QDynamicPropertyChangeEvent *>(event)->propertyName() == WildOS::snapGapProperty) {
+        const auto windows = m_shapes.keys();
+        for (EffectWindow *w : windows) {
+            update(w);
+        }
+    }
+    return OffscreenEffect::eventFilter(object, event);
 }
 
 bool RoundCornersEffect::readDecorationSetting()
@@ -207,10 +221,15 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
     }
     if (!w->hasDecoration() && WildOS::isWindowsApp(window)) {
         // Square when maximised or snapped, as on Windows 11.
-        if (!WildOS::isSolid(window) || window->maximizeMode() == MaximizeFull || window->tile()
-            || window->quickTileMode() != QuickTileMode(QuickTileFlag::None)) {
+        if (!WildOS::isSolid(window) || window->maximizeMode() == MaximizeFull
+            || ((window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None)) && !WildOS::gapsOn())) {
             return Shape::Untouched;
         }
+        return Shape::RoundedAll;
+    }
+    // Every app draws itself square when maximised, its own title bar or
+    // ours, which looks cut off with the wallpaper showing round it.
+    if (window->maximizeMode() == MaximizeFull && WildOS::gapsOn()) {
         return Shape::RoundedAll;
     }
     if (!w->hasDecoration() || isFramelessWildOSApp(w)) {
@@ -223,7 +242,7 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
         return Shape::Untouched;
     }
     if (window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None)) {
-        return Shape::Tiled;
+        return WildOS::gapsOn() ? Shape::Rounded : Shape::Tiled;
     }
     return Shape::Rounded;
 }

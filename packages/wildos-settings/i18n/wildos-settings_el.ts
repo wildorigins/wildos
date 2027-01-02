@@ -12717,6 +12717,14 @@
             <translation>Αφού κουμπώσετε ένα παράθυρο, επιλέξτε άλλα ανοιχτά παράθυρα για να γεμίσουν τους κενούς χώρους δίπλα του</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Κενά γύρω από τα κουμπωμένα παράθυρα</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Αφήνει λίγο χώρο γύρω από τα μεγιστοποιημένα παράθυρα και ανάμεσα σε παράθυρα κουμπωμένα δίπλα δίπλα</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Ενεργές γωνίες</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Μόλις ρυθμιστεί η λειτουργία Windows: αν εκτελείται και πόση μνήμη κρατά</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Θέση της κατάστασης της λειτουργίας Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Δίπλα στην Έναρξη</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Τέρμα αριστερά</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Δίπλα στο ρολόι</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Γραφικά στοιχεία στη γραμμή εργασιών</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Άλλα εικονίδια γωνίας της γραμμής εργασιών</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Επιλέξτε ποια εικονίδια εφαρμογών παραμένουν στη γραμμή εργασιών. Τα υπόλοιπα περιμένουν πίσω από το βέλος.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Αν οι ανοιχτές εφαρμογές δεν χωράνε, η γραμμή εργασιών μικραίνει κατά ένα μέγεθος μέχρι να χωρέσουν ξανά</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Επιλέξτε ποια εικονίδια εφαρμογών παραμένουν στη γραμμή εργασιών και με ποια σειρά. Τα υπόλοιπα περιμένουν πίσω από το βέλος.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Μετακίνηση προς τα πάνω: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Μετακίνηση προς τα κάτω: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

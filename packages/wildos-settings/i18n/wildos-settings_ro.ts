@@ -12725,6 +12725,14 @@
             <translation>După ce ancorați o fereastră, alegeți alte ferestre deschise pentru a umple spațiile goale de lângă ea</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Spații în jurul ferestrelor ancorate</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Lasă puțin spațiu în jurul ferestrelor maximizate și între ferestrele ancorate una lângă alta</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Colțuri active</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>După configurarea modului Windows: dacă rulează și memoria pe care o ocupă</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Unde apare starea modului Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Lângă Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>În extrema stângă</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Lângă ceas</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgeturi în bara de activități</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Alte pictograme din colțul barei de activități</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Alegeți ce pictograme de aplicații rămân în bara de activități. Restul așteaptă în spatele săgeții.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Dacă aplicațiile deschise rămân fără spațiu, bara de activități scade cu o dimensiune până când încap din nou</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Alegeți ce pictograme de aplicații rămân în bara de activități și în ce ordine. Restul așteaptă în spatele săgeții.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Mutare în sus: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Mutare în jos: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

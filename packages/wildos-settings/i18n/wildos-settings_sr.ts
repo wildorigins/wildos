@@ -12725,6 +12725,14 @@
             <translation>Након што прилепите прозор, изаберите друге отворене прозоре да попуне празна места поред њега</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Размаци око прилепљених прозора</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Оставља мало простора око увећаних прозора и између прозора прилепљених један уз други</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Активни углови</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>Када се Windows режим подеси: да ли ради и колико меморије заузима</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Где стоји стање Windows режима</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Поред Старта</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Скроз лево</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Поред сата</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Виџети на траци задатака</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Остале иконе у углу траке задатака</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Изаберите које иконе апликација остају на траци задатака. Остале чекају иза стрелице.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Ако отвореним апликацијама понестане места, трака задатака се смањи за једну величину док поново не стану</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Изаберите које иконе апликација остају на траци задатака и којим редоследом. Остале чекају иза стрелице.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Помери %1 нагоре</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Помери %1 надоле</translation>
         </message>
         <message>
             <source>%1 px</source>

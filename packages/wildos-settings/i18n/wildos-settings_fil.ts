@@ -12717,6 +12717,14 @@
             <translation>Pagkatapos mong mag-snap ng window, pumili ng ibang bukas na window na pupuno sa mga bakanteng espasyo sa tabi nito</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Puwang sa paligid ng mga naka-snap na window</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Nag-iiwan ng kaunting puwang sa paligid ng mga naka-maximize na window, at sa pagitan ng mga window na magkatabing naka-snap</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Mga hot corner</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Kapag na-set up na ang Windows mode: kung tumatakbo ito at ang memory na hawak nito</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Kung nasaan ang status ng Windows mode</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Sa tabi ng Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Dulong kaliwa</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Sa tabi ng orasan</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Mga widget sa taskbar</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Iba pang icon sa sulok ng taskbar</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Piliin kung aling mga icon ng app ang mananatili sa taskbar. Maghihintay ang iba sa likod ng arrow.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Kapag naubusan ng puwang ang mga bukas na app, bababa ng isang laki ang taskbar hanggang magkasya ulit ang mga ito</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Piliin kung aling mga icon ng app ang mananatili sa taskbar, at ang ayos ng mga ito. Maghihintay ang iba sa likod ng arrow.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Ilipat pataas ang %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Ilipat pababa ang %1</translation>
         </message>
         <message>
             <source>%1 px</source>

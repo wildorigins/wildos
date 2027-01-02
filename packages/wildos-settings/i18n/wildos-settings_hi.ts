@@ -12717,6 +12717,14 @@
             <translation>विंडो स्नैप करने के बाद, उसके बगल की खाली जगह भरने के लिए दूसरी खुली विंडो चुनें</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>स्नैप की गई विंडो के आसपास खाली जगह</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>बड़ी की गई विंडो के आसपास और अगल-बगल स्नैप की गई विंडो के बीच थोड़ी जगह छोड़ता है</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>हॉट कॉर्नर</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Windows मोड सेट होने के बाद: वह चल रहा है या नहीं और कितनी मेमोरी रखता है</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows मोड की स्थिति कहाँ दिखे</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>प्रारंभ के पास</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>सबसे बाएँ</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>घड़ी के पास</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>टास्कबार पर विजेट</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>टास्कबार कोने के अन्य आइकन</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>चुनें कि कौन से ऐप आइकन टास्कबार पर रहें। बाकी तीर के पीछे रहते हैं।</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>अगर खुले ऐप के लिए जगह न बचे, तो टास्कबार एक आकार छोटा हो जाता है जब तक वे फिर से न समा जाएँ</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>चुनें कि कौन से ऐप आइकन टास्कबार पर रहें और किस क्रम में। बाकी तीर के पीछे रहते हैं।</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 को ऊपर ले जाएँ</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 को नीचे ले जाएँ</translation>
         </message>
         <message>
             <source>%1 px</source>

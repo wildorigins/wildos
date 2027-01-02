@@ -12717,6 +12717,14 @@
             <translation>ஒரு சாளரத்தை ஸ்னாப் செய்த பிறகு, அதன் அருகில் உள்ள காலி இடங்களை நிரப்ப திறந்துள்ள பிற சாளரங்களைத் தேர்ந்தெடுக்கவும்</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>ஸ்னாப் செய்த சாளரங்களைச் சுற்றி இடைவெளி</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>பெரிதாக்கிய சாளரங்களைச் சுற்றியும், அருகருகே ஸ்னாப் செய்த சாளரங்களுக்கு இடையிலும் சிறிது இடம் விடும்</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>சூடான மூலைகள்</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Windows பயன்முறை அமைக்கப்பட்டதும்: அது இயங்குகிறதா என்பதும் அது வைத்திருக்கும் நினைவகமும்</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows பயன்முறை நிலை இருக்கும் இடம்</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>தொடக்கத்தின் அருகில்</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>இடது ஓரம்</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>கடிகாரத்தின் அருகில்</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>பணிப்பட்டியில் விட்ஜெட்டுகள்</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>மற்ற பணிப்பட்டி மூலை ஐகான்கள்</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>எந்தப் பயன்பாட்டு ஐகான்கள் பணிப்பட்டியில் இருக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும். மற்றவை அம்புக்குறிக்குப் பின்னால் காத்திருக்கும்.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>திறந்த ஆப்ஸுக்கு இடம் போதவில்லை என்றால், அவை மீண்டும் பொருந்தும் வரை பணிப்பட்டி ஒரு அளவு குறையும்</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>எந்தப் பயன்பாட்டு ஐகான்கள் பணிப்பட்டியில் இருக்க வேண்டும், எந்த வரிசையில் எனத் தேர்ந்தெடுக்கவும். மற்றவை அம்புக்குறிக்குப் பின்னால் காத்திருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 ஐ மேலே நகர்த்து</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 ஐ கீழே நகர்த்து</translation>
         </message>
         <message>
             <source>%1 px</source>

@@ -12725,6 +12725,14 @@
             <translation>Pēc loga piesaistīšanas izvēlieties citus atvērtos logus, lai aizpildītu tukšās vietas blakus tam</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Atstarpes ap piesaistītajiem logiem</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Atstāj nedaudz vietas ap maksimizētiem logiem un starp blakus piesaistītiem logiem</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktīvie stūri</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>Kad Windows režīms ir iestatīts: vai tas darbojas un cik atmiņas tas aizņem</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Kur atrodas Windows režīma statuss</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Pie Sākuma</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Kreisajā malā</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Pie pulksteņa</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Logrīki uzdevumjoslā</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Citas uzdevumjoslas stūra ikonas</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Izvēlieties, kuru lietotņu ikonas paliek uzdevumjoslā. Pārējās gaida aiz bultiņas.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Ja atvērtajām lietotnēm pietrūkst vietas, uzdevumjosla kļūst par vienu izmēru mazāka, līdz tās atkal ietilpst</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Izvēlieties, kuru lietotņu ikonas paliek uzdevumjoslā un kādā secībā. Pārējās gaida aiz bultiņas.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Pārvietot uz augšu: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Pārvietot uz leju: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

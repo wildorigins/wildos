@@ -83,7 +83,7 @@ class System : public QObject
     Q_PROPERTY(QVariantMap desktopIcons READ desktopIcons NOTIFY desktopIconsChanged)
     Q_PROPERTY(bool taskbarWidgets READ taskbarWidgets NOTIFY taskbarWidgetsChanged)
     Q_PROPERTY(QVariantList addedTaskbarWidgets READ addedTaskbarWidgets NOTIFY addedTaskbarWidgetsChanged)
-    // Windows mode's status at the taskbar's left end (org.wildos.winmode),
+    // Windows mode's status on the taskbar (org.wildos.winmode),
     // which only shows once Windows mode is set up. Read on demand too.
     Q_PROPERTY(bool taskbarWinModeStatus READ taskbarWinModeStatus NOTIFY taskbarWinModeStatusChanged)
     // The sliver at the taskbar's far right end that shows the desktop, and
@@ -136,6 +136,7 @@ class System : public QObject
     Q_PROPERTY(bool edgeHold READ edgeHold WRITE setEdgeHold NOTIFY kwinChanged)
     Q_PROPERTY(bool snapLayouts READ snapLayouts WRITE setSnapLayouts NOTIFY kwinChanged)
     Q_PROPERTY(bool snapAssist READ snapAssist WRITE setSnapAssist NOTIFY kwinChanged)
+    Q_PROPERTY(bool snapGaps READ snapGaps WRITE setSnapGaps NOTIFY kwinChanged)
     Q_PROPERTY(bool altTabAllDesktops READ altTabAllDesktops WRITE setAltTabAllDesktops NOTIFY kwinChanged)
     Q_PROPERTY(bool dockedWindows READ dockedWindows WRITE setDockedWindows NOTIFY kwinChanged)
     Q_PROPERTY(bool dockedGaps READ dockedGaps WRITE setDockedGaps NOTIFY kwinChanged)
@@ -247,6 +248,8 @@ public:
     void setDockedGaps(bool on);
     bool snapAssist() const;
     void setSnapAssist(bool on);
+    bool snapGaps() const;
+    void setSnapGaps(bool on);
     bool altTabAllDesktops() const;
     void setAltTabAllDesktops(bool on);
     QVariantMap hotCorners() const;

@@ -12749,6 +12749,14 @@
             <translation>بعد تثبيت نافذة، اختر نوافذ مفتوحة أخرى لملء المساحات الفارغة بجانبها</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>فراغات حول النوافذ المثبّتة</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>يترك مساحة صغيرة حول النوافذ المكبّرة وبين النوافذ المثبّتة جنبًا إلى جنب</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>الزوايا النشطة</translation>
         </message>
@@ -23651,6 +23659,22 @@
             <translation>بعد إعداد وضع Windows: ما إذا كان قيد التشغيل والذاكرة التي يشغلها</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>موضع حالة وضع Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>بجوار «ابدأ»</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>أقصى اليسار</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>بجوار الساعة</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>عناصر واجهة على شريط المهام</translation>
         </message>
@@ -23681,10 +23705,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>أيقونات زاوية شريط المهام الأخرى</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>اختر أيقونات التطبيقات التي تبقى على شريط المهام. تنتظر البقية خلف السهم.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23733,6 +23753,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>إذا لم تعد هناك مساحة كافية للتطبيقات المفتوحة، يصغر شريط المهام حجمًا واحدًا حتى تتسع مجددًا</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>اختر أيقونات التطبيقات التي تبقى على شريط المهام وترتيبها. تنتظر البقية خلف السهم.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>نقل %1 لأعلى</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>نقل %1 لأسفل</translation>
         </message>
         <message>
             <source>%1 px</source>

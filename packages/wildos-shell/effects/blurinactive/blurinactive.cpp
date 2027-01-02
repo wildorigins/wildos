@@ -7,6 +7,7 @@
 #include "blurinactive.h"
 
 #include "../focus/focus.h"
+#include "../gaps.h"
 
 #include <core/output.h>
 #include <core/pixelgrid.h>
@@ -535,7 +536,8 @@ void BlurInactiveEffect::composite(const RenderTarget &renderTarget, const Rende
     qreal radius = 12.0;
     const Window *window = w->window();
     if (w->isDesktop()
-        || (window && (window->maximizeMode() == MaximizeFull || window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None)))) {
+        || (window && (window->maximizeMode() == MaximizeFull || window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None))
+            && !WildOS::standsClear(window))) {
         radius = 0.0;
     } else if (w->hasDecoration()) {
         radius = 14.0;

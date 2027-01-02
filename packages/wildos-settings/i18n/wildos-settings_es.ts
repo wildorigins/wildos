@@ -12717,6 +12717,14 @@
             <translation>Después de ajustar una ventana, elige otras ventanas abiertas para llenar los espacios vacíos a su lado</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Espacios alrededor de las ventanas ajustadas</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Deja un poco de espacio alrededor de las ventanas maximizadas y entre las ventanas ajustadas una al lado de otra</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Esquinas activas</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Cuando el modo Windows está configurado: si se está ejecutando y la memoria que ocupa</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Dónde se muestra el estado del modo Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Junto a Inicio</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Extremo izquierdo</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Junto al reloj</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgets en la barra de tareas</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Otros iconos de la esquina de la barra de tareas</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Elige qué iconos de aplicaciones permanecen en la barra de tareas. El resto esperan tras la flecha.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Si las aplicaciones abiertas no caben, la barra de tareas baja un tamaño hasta que vuelvan a caber</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Elige qué iconos de aplicaciones permanecen en la barra de tareas y en qué orden. El resto esperan tras la flecha.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Subir %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Bajar %1</translation>
         </message>
         <message>
             <source>%1 px</source>

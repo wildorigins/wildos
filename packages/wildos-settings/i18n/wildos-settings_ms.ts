@@ -12709,6 +12709,14 @@
             <translation>Selepas anda melekapkan tetingkap, pilih tetingkap terbuka lain untuk mengisi ruang kosong di sebelahnya</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Ruang di sekeliling tetingkap yang dilekapkan</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Meninggalkan sedikit ruang di sekeliling tetingkap yang dimaksimumkan dan antara tetingkap yang dilekapkan bersebelahan</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Sudut panas</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>Setelah Mod Windows disediakan: sama ada ia sedang berjalan dan memori yang dipegangnya</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Kedudukan status Mod Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Di sebelah Mula</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Paling kiri</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Di sebelah jam</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widget pada bar tugas</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Ikon penjuru bar tugas lain</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Pilih ikon apl yang kekal pada bar tugas. Selebihnya menunggu di sebalik anak panah.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Jika apl yang terbuka kehabisan ruang, bar tugas turun satu saiz sehingga semuanya muat semula</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Pilih ikon apl yang kekal pada bar tugas dan susunannya. Selebihnya menunggu di sebalik anak panah.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Alih %1 ke atas</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Alih %1 ke bawah</translation>
         </message>
         <message>
             <source>%1 px</source>

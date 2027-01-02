@@ -21,8 +21,9 @@
 // line between it and the apps (TaskView, AppsDivider, both on unless turned
 // off, as Windows 11 lets Task view be hidden), the built-in corner icons
 // (SecurityIcon, UpdatesIcon, PhoneIcon, ArrangeIcon, all on unless turned
-// off, as Windows 11 lets its own corner icons be hidden), and whether an
-// app's taskbar menu offers End task
+// off, as Windows 11 lets its own corner icons be hidden), where Windows
+// mode's status sits (WinModePlace, "left" for the bar's left end unless it
+// is "clock"), and whether an app's taskbar menu offers End task
 // (EndTask, off by default as on Windows 11, where it sits in the developer
 // settings: ending an app loses whatever it had unsaved).
 //
@@ -58,6 +59,8 @@ class TaskbarStyle : public QObject
     Q_PROPERTY(bool updatesIcon READ updatesIcon NOTIFY itemsChanged)
     Q_PROPERTY(bool phoneIcon READ phoneIcon NOTIFY itemsChanged)
     Q_PROPERTY(bool arrangeIcon READ arrangeIcon NOTIFY itemsChanged)
+    // Windows mode's status: "left", or "clock" for just before the clock.
+    Q_PROPERTY(QString winModePlace READ winModePlace NOTIFY itemsChanged)
     Q_PROPERTY(bool separateWindows READ separateWindows NOTIFY itemsChanged)
     Q_PROPERTY(bool windowNames READ windowNames NOTIFY itemsChanged)
     Q_PROPERTY(bool endTask READ endTask NOTIFY endTaskChanged)
@@ -116,6 +119,7 @@ public:
     bool updatesIcon() const { return m_updatesIcon; }
     bool phoneIcon() const { return m_phoneIcon; }
     bool arrangeIcon() const { return m_arrangeIcon; }
+    QString winModePlace() const { return m_winModePlace; }
     // A button for every window, instead of one for each app.
     bool separateWindows() const { return m_separateWindows; }
     // The window's name beside its icon, with a button for every window.
@@ -205,6 +209,7 @@ private:
     bool m_updatesIcon = true;
     bool m_phoneIcon = true;
     bool m_arrangeIcon = true;
+    QString m_winModePlace = QStringLiteral("left");
     bool m_separateWindows = false;
     bool m_windowNames = false;
     bool m_endTask = false;

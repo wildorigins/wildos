@@ -5,6 +5,14 @@ wildos-settings (0.1.426) trixie; urgency=medium
   * What's new starts with the update that is ready to install, when there is
     one (#725).
   * A lone line on a card of Settings' Home sits in the middle (#907).
+  * Searching for transparency finds Personalisation first (#996).
+  * Settings no longer opens by itself when Discord starts (#981).
+  * With the display language set to American English, Wild OS's own apps use
+    American spelling (#997).
+  * Taskbar has Where Windows mode status sits, at the far left or by the clock
+    (#799, #963).
+  * Other taskbar corner icons has up and down buttons for their order (#938).
+  * Multitasking has Gaps around snapped windows, off until turned on (#809).
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:05:00 +0000
 

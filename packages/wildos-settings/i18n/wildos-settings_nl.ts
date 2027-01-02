@@ -12717,6 +12717,14 @@
             <translation>Kies na het uitlijnen van een venster andere geopende vensters om de lege ruimtes ernaast te vullen</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Ruimte rond uitgelijnde vensters</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Laat wat ruimte vrij rond gemaximaliseerde vensters en tussen vensters die naast elkaar zijn uitgelijnd</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Actieve hoeken</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Zodra Windows-modus is ingesteld: of het actief is en hoeveel geheugen het gebruikt</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Plaats van de status van Windows-modus</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Bij Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Helemaal links</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Bij de klok</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgets op de taakbalk</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Andere hoekpictogrammen van de taakbalk</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Kies welke app-pictogrammen op de taakbalk blijven staan. De rest wacht achter de pijl.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Als geopende apps geen ruimte meer hebben, gaat de taakbalk een maat kleiner tot ze weer passen</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Kies welke app-pictogrammen op de taakbalk blijven staan en in welke volgorde. De rest wacht achter de pijl.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 omhoog</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 omlaag</translation>
         </message>
         <message>
             <source>%1 px</source>

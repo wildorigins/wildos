@@ -33,6 +33,7 @@ namespace WildOS
 {
 
 class SharedEdges;
+class SnapGaps;
 class TilingBus;
 
 // Arrange windows automatically (Settings > Multitasking): each desktop on
@@ -167,6 +168,7 @@ private:
     QStringList m_floatApps;
     QList<Kind> m_enabled;
     bool m_gaps = true;
+    bool m_snapGapsOn = false;
     bool m_applying = false;
     bool m_wasDocked = false;
     bool m_edgeSnapPaused = false;
@@ -176,6 +178,7 @@ private:
     QString m_lastActive;
     QTimer m_syncTimer;
     std::unique_ptr<TilingBus> m_bus;
+    std::unique_ptr<SnapGaps> m_snapGaps;
     std::unique_ptr<SharedEdges> m_sharedEdges;
     std::vector<std::unique_ptr<QAction>> m_actions;
 };

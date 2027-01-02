@@ -8,8 +8,8 @@ import org.wildos.shell as WildOS
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.workspace.dbus as DBus
 
-// Windows mode's status at the left end of the taskbar, where Windows 11
-// puts its weather (boards 4.13 and 4.14): what Windows mode is doing in a
+// Windows mode's status, at the left end of the taskbar, where Windows 11
+// puts its weather (boards 4.13 and 4.14), or by the clock: what Windows mode is doing in a
 // word, the memory it holds on hover, and a panel with processor use, memory
 // and the Windows apps open. Everything comes from "wildos-winmode status",
 // so it only appears once this account has Windows mode set up, or while

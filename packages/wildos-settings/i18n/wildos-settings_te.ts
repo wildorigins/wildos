@@ -12717,6 +12717,14 @@
             <translation>మీరు విండోను స్నాప్ చేసిన తర్వాత, దాని పక్కన ఖాళీ స్థలాలను నింపడానికి తెరిచి ఉన్న ఇతర విండోలను ఎంచుకోండి</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>స్నాప్ చేసిన విండోల చుట్టూ ఖాళీలు</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>పెద్దవిగా చేసిన విండోల చుట్టూ, పక్కపక్కన స్నాప్ చేసిన విండోల మధ్య కొంచెం ఖాళీ ఉంచుతుంది</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>హాట్ కార్నర్‌లు</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Windows మోడ్ సెటప్ అయిన తర్వాత: అది నడుస్తోందా మరియు అది ఉంచుకునే మెమరీ</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows మోడ్ స్థితి ఉండే చోటు</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>ప్రారంభం పక్కన</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>ఎడమ చివర</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>గడియారం పక్కన</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>టాస్క్‌బార్‌లో విడ్జెట్‌లు</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>ఇతర టాస్క్‌బార్ మూల చిహ్నాలు</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>ఏ యాప్ చిహ్నాలు టాస్క్‌బార్‌లో ఉండాలో ఎంచుకోండి. మిగిలినవి బాణం వెనుక వేచి ఉంటాయి.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>తెరిచిన యాప్‌లకు చోటు సరిపోకపోతే, అవి మళ్లీ సరిపోయే వరకు టాస్క్‌బార్ ఒక పరిమాణం తగ్గుతుంది</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>ఏ యాప్ చిహ్నాలు టాస్క్‌బార్‌లో ఉండాలో, ఏ క్రమంలో ఉండాలో ఎంచుకోండి. మిగిలినవి బాణం వెనుక వేచి ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1ని పైకి జరుపు</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1ని కిందికి జరుపు</translation>
         </message>
         <message>
             <source>%1 px</source>

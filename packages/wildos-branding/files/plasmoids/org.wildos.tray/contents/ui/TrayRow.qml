@@ -56,18 +56,21 @@ Item {
     Layout.preferredHeight: vertical ? Layout.minimumHeight : -1
     Layout.maximumHeight: vertical ? Layout.minimumHeight : Number.POSITIVE_INFINITY
 
-    // A grid of one row, or of one column on a rail. Left to right with no
-    // column limit it lays out exactly as a row does.
+    // A grid of one row, or of one column on a rail. Everything in it says
+    // which cell it is in, so the icons can stand in the order chosen in
+    // Settings without being made again.
     GridLayout {
         id: row
 
         readonly property var tray: slot.tray
 
+        // The cell after the last icon.
+        readonly property int after: 1 + tray.inlineRows.length
+
         x: slot.vertical ? 0 : slot.lead
         y: slot.vertical ? Math.round(slot.gap / 2) : 0
         width: slot.vertical ? parent.width : implicitWidth
         height: slot.vertical ? implicitHeight : parent.height
-        flow: slot.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
         columnSpacing: 0
         rowSpacing: slot.vertical ? slot.gap : 0
 
@@ -78,13 +81,50 @@ Item {
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
                 Nav.keyboard = true;
+                event.accepted = row.tabFrom(event.key === Qt.Key_Tab);
+                return;
             }
             event.accepted = false;
         }
 
+        // Tab goes along the icons as they stand, which is not the order
+        // they were made in once Settings has moved them. Past either end it
+        // goes on as it always does, from the icon made last or first.
+        function tabFrom(forward: bool): bool {
+            const icons = [];
+            for (let i = 0; i < iconCells.count; i++) {
+                const icon = iconCells.itemAt(i);
+                if (icon && icon.visible) {
+                    icons.push(icon);
+                }
+            }
+            if (icons.length < 2) {
+                return false;
+            }
+            const shown = icons.slice().sort((a, b) => a.place - b.place);
+            const at = shown.findIndex(icon => icon.activeFocus);
+            let to = null;
+            if (at >= 0) {
+                to = shown[at + (forward ? 1 : -1)]
+                    ?? icons[forward ? icons.length - 1 : 0].nextItemInFocusChain(forward);
+            } else if (forward && arrow.activeFocus) {
+                to = shown[0];
+            } else if (!forward && (usb.activeFocus || (cup.activeFocus && !usb.visible))) {
+                to = shown[shown.length - 1];
+            }
+            if (!to) {
+                return false;
+            }
+            to.forceActiveFocus(forward ? Qt.TabFocusReason : Qt.BacktabFocusReason);
+            return true;
+        }
+
         TrayButton {
+            id: arrow
             alone: slot.barAlone
             visible: row.tray.overflowCount > 0
+            Layout.row: 0
+            Layout.column: 0
             Layout.preferredWidth: slot.vertical ? -1 : slot.cell
             Layout.preferredHeight: slot.vertical ? slot.cell : -1
             Layout.fillWidth: slot.vertical
@@ -98,11 +138,17 @@ Item {
         }
 
         Repeater {
+            id: iconCells
             model: row.tray.items
 
             TrayIcon {
                 required property int index
-                visible: row.tray.inlineRows.indexOf(index) >= 0
+                readonly property int place: row.tray.inlineRows.indexOf(index)
+                visible: place >= 0
+                // The hidden ones are out of the way of every other cell.
+                readonly property int cell: place >= 0 ? 1 + place : row.after + 2 + index
+                Layout.row: slot.vertical ? cell : 0
+                Layout.column: slot.vertical ? 0 : cell
                 Layout.preferredWidth: slot.vertical ? -1 : slot.cell
                 Layout.preferredHeight: slot.vertical ? slot.cell : -1
                 // The panel gives this row less height than the 44 px the other
@@ -124,8 +170,11 @@ Item {
         // A USB plug with a tick, Windows' "safely remove hardware" mark,
         // which the shared icon set does not have.
         TrayButton {
+            id: usb
             alone: slot.barAlone
             visible: row.tray.mountedDrives.count > 0
+            Layout.row: slot.vertical ? row.after : 0
+            Layout.column: slot.vertical ? 0 : row.after
             Layout.preferredWidth: slot.vertical ? -1 : slot.cell
             Layout.preferredHeight: slot.vertical ? slot.cell : -1
             Layout.fillWidth: slot.vertical
@@ -138,8 +187,11 @@ Item {
 
         // The cup quick settings uses for its own Keep awake.
         TrayButton {
+            id: cup
             alone: slot.barAlone
             visible: WildOS.KeepAwake.active
+            Layout.row: slot.vertical ? row.after + 1 : 0
+            Layout.column: slot.vertical ? 0 : row.after + 1
             Layout.preferredWidth: slot.vertical ? -1 : slot.cell
             Layout.preferredHeight: slot.vertical ? slot.cell : -1
             Layout.fillWidth: slot.vertical

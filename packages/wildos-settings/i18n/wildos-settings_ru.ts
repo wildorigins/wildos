@@ -12725,6 +12725,14 @@
             <translation>После прикрепления окна выберите другие открытые окна, чтобы заполнить пустые места рядом с ним</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Промежутки вокруг прикреплённых окон</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Оставляет немного места вокруг развёрнутых окон и между окнами, прикреплёнными рядом</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Активные углы</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>После настройки режима Windows: работает ли он и сколько памяти занимает</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Где находится состояние режима Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Рядом с «Пуском»</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Слева с краю</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Рядом с часами</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Мини-приложения на панели задач</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Другие значки в углу панели задач</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Выберите, какие значки приложений остаются на панели задач. Остальные ждут за стрелкой.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Если открытым приложениям не хватает места, панель задач уменьшается на один размер, пока они снова не поместятся</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Выберите, какие значки приложений остаются на панели задач и в каком порядке. Остальные ждут за стрелкой.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Переместить вверх: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Переместить вниз: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

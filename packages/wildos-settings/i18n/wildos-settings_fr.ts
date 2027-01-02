@@ -12717,6 +12717,14 @@
             <translation>Après avoir ancré une fenêtre, choisissez d'autres fenêtres ouvertes pour remplir les espaces vides à côté</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Espaces autour des fenêtres ancrées</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Laisse un peu d'espace autour des fenêtres agrandies et entre les fenêtres ancrées côte à côte</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Coins actifs</translation>
         </message>
@@ -23595,10 +23603,6 @@
             <translation>Autres icônes du coin de la barre des tâches</translation>
         </message>
         <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Choisissez les icônes d'application qui restent sur la barre des tâches. Les autres sont masquées derrière la flèche.</translation>
-        </message>
-        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgets dans la barre des tâches</translation>
         </message>
@@ -23673,6 +23677,34 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Si les applications ouvertes manquent de place, la barre des tâches passe à la taille inférieure jusqu'à ce qu'elles tiennent à nouveau</translation>
+        </message>
+        <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Emplacement de l'état du mode Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Près de Démarrer</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Tout à gauche</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Près de l'horloge</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Choisissez les icônes d'application qui restent sur la barre des tâches et leur ordre. Les autres sont masquées derrière la flèche.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Monter %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Descendre %1</translation>
         </message>
         <message>
             <source>%1 px</source>

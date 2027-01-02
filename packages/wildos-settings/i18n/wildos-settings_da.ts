@@ -12717,6 +12717,14 @@
             <translation>Når du har fastgjort et vindue, kan du vælge andre åbne vinduer til at fylde de tomme pladser ved siden af det</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Mellemrum omkring fastgjorte vinduer</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Giver lidt plads omkring maksimerede vinduer og mellem vinduer, der er fastgjort side om side</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Hjørner med handlinger</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Når Windows-tilstand er sat op: om den kører, og hvor meget hukommelse den holder</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Hvor status for Windows-tilstand sidder</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Ved Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Yderst til venstre</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Ved uret</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgets på proceslinjen</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Andre ikoner i proceslinjens hjørne</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Vælg, hvilke appikoner der bliver på proceslinjen. Resten venter bag pilen.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Hvis der ikke er plads til de åbne apps, går proceslinjen en størrelse ned, indtil de kan være der igen</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Vælg, hvilke appikoner der bliver på proceslinjen, og deres rækkefølge. Resten venter bag pilen.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Flyt %1 op</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Flyt %1 ned</translation>
         </message>
         <message>
             <source>%1 px</source>

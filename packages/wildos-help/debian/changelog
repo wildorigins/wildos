@@ -1,3 +1,16 @@
+wildos-help (0.1.53) trixie; urgency=medium
+
+  * Search finds the order of the icons by the clock, where Windows mode's status
+    sits, and the gaps around snapped windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:09:54 +0000
+
+wildos-help (0.1.52) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 11:59:04 +0000
+
 wildos-help (0.1.51) trixie; urgency=medium
 
   * The newest guides.

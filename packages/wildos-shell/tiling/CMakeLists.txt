@@ -6,8 +6,9 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Widgets)
 find_package(KWin 6.3 REQUIRED)
 find_package(KF6 6.10 REQUIRED COMPONENTS Config GlobalAccel)
 
-add_library(wildos_tiling MODULE main.cpp tiling.cpp tiling.h tilingbus.h arrange.cpp arrange.h sharededges.cpp sharededges.h snapedges.cpp snapedges.h)
+add_library(wildos_tiling MODULE main.cpp tiling.cpp tiling.h tilingbus.h arrange.cpp arrange.h sharededges.cpp sharededges.h snapedges.cpp snapedges.h snapgaps.cpp snapgaps.h quicktiles.h)
 set_target_properties(wildos_tiling PROPERTIES AUTOMOC ON PREFIX "")
 target_link_libraries(wildos_tiling PRIVATE KWin::kwin KF6::ConfigCore KF6::GlobalAccel Qt6::Core Qt6::Gui Qt6::DBus Qt6::Widgets)
+target_link_options(wildos_tiling PRIVATE LINKER:-z,defs)
 
 install(TARGETS wildos_tiling LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)

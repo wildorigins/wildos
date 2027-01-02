@@ -17,8 +17,12 @@
             <label>Where the person wants each app icon, as JSON: the icon's key to "bar" or "overflow". An icon with no entry follows the app's own status. Settings, Taskbar writes it.</label>
             <default></default>
         </entry>
+        <entry name="iconOrder" type="String">
+            <label>The order the person put the app icons in, as a JSON list of icon keys. Icons not in it come after the ones that are, in the order they turned up. An icon keeps its place while its app is closed. Settings, Taskbar writes it.</label>
+            <default></default>
+        </entry>
         <entry name="seenIcons" type="String">
-            <label>The app icons there are to choose from, as JSON, for Settings to list: key, title, icon name and whether the icon is on the taskbar now.</label>
+            <label>The app icons there are to choose from, as JSON in the order they are shown, for Settings to list: key, title, icon name and whether the icon is on the taskbar now.</label>
             <default></default>
         </entry>
     </group>

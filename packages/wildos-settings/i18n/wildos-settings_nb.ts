@@ -12717,6 +12717,14 @@
             <translation>Etter at du har festet et vindu, velg andre åpne vinduer som fyller de tomme områdene ved siden av det</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Mellomrom rundt festede vinduer</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Gir litt plass rundt maksimerte vinduer og mellom vinduer som er festet side om side</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktive hjørner</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Når Windows-modus er satt opp: om den kjører og minnet den holder</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Hvor statusen for Windows-modus vises</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Ved Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Helt til venstre</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Ved klokken</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Moduler på oppgavelinjen</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Andre ikoner i hjørnet av oppgavelinjen</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Velg hvilke appikoner som blir på oppgavelinjen. Resten venter bak pilen.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Hvis det ikke er plass til de åpne appene, går oppgavelinjen ned én størrelse til de får plass igjen</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Velg hvilke appikoner som blir på oppgavelinjen, og rekkefølgen på dem. Resten venter bak pilen.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Flytt %1 opp</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Flytt %1 ned</translation>
         </message>
         <message>
             <source>%1 px</source>

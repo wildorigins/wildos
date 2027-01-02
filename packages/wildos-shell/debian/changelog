@@ -1,3 +1,12 @@
+wildos-shell (0.1.170) trixie; urgency=medium
+
+  * Maximised and snapped windows can have gaps around them, off until turned on
+    (#809).
+  * Windows mode's status can sit by the clock (#799, #963), and the taskbar's
+    empty space closes up again when it moves or is turned off.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:09:54 +0000
+
 wildos-shell (0.1.169) trixie; urgency=medium
 
   * Dragging the taskbar to another size is off until turned on, and the input indicator is on.

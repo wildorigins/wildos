@@ -12709,6 +12709,14 @@
             <translation>창을 맞춘 후 옆의 빈 공간을 채울 다른 열린 창을 선택합니다</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>맞춘 창 주위 간격</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>최대화한 창 주위와 나란히 맞춘 창 사이에 약간의 공간을 둡니다</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>핫 코너</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>Windows 모드를 설정한 후: 실행 중인지 여부와 사용 중인 메모리</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows 모드 상태 위치</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>시작 옆</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>맨 왼쪽</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>시계 옆</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>작업 표시줄의 위젯</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>기타 작업 표시줄 모서리 아이콘</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>작업 표시줄에 계속 표시할 앱 아이콘을 선택하세요. 나머지는 화살표 뒤에 있습니다.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>열린 앱의 공간이 부족하면 다시 들어갈 때까지 작업 표시줄이 한 단계 작아집니다</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>작업 표시줄에 계속 표시할 앱 아이콘과 그 순서를 선택하세요. 나머지는 화살표 뒤에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 위로 이동</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 아래로 이동</translation>
         </message>
         <message>
             <source>%1 px</source>

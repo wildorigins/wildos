@@ -12725,6 +12725,14 @@
             <translation>Після прикріплення вікна виберіть інші відкриті вікна, щоб заповнити порожнє місце поруч</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Проміжки навколо прикріплених вікон</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Залишає трохи місця навколо розгорнутих вікон і між вікнами, прикріпленими поруч</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Гарячі кути</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>Коли режим Windows налаштовано: чи він працює та скільки пам'яті займає</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Де розташовано стан режиму Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Біля «Пуску»</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Ліворуч скраю</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Біля годинника</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Віджети на панелі завдань</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Інші значки в куті панелі завдань</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Виберіть, які значки програм залишаються на панелі завдань. Решта ховається за стрілкою.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Якщо відкритим застосункам бракує місця, панель завдань зменшується на один розмір, доки вони знову не помістяться</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Виберіть, які значки програм залишаються на панелі завдань і в якому порядку. Решта ховається за стрілкою.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Перемістити вгору: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Перемістити вниз: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

@@ -12725,6 +12725,14 @@
             <translation>Pafiksavę langą, pasirinkite kitus atidarytus langus, kad užpildytumėte šalia esančias tuščias vietas</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Tarpai aplink fiksuotus langus</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Palieka šiek tiek vietos aplink išskleistus langus ir tarp greta fiksuotų langų</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktyvieji kampai</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>Kai „Windows“ režimas nustatytas: ar jis veikia ir kiek atminties užima</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Kur rodoma „Windows“ režimo būsena</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Prie Pradžios</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Kairiajame krašte</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Prie laikrodžio</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Valdikliai užduočių juostoje</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Kitos užduočių juostos kampo piktogramos</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Pasirinkite, kurių programų piktogramos lieka užduočių juostoje. Likusios laukia už rodyklės.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Jei atidarytoms programoms pritrūksta vietos, užduočių juosta sumažėja vienu dydžiu, kol jos vėl tilps</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Pasirinkite, kurių programų piktogramos lieka užduočių juostoje ir kokia tvarka. Likusios laukia už rodyklės.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Perkelti aukštyn: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Perkelti žemyn: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

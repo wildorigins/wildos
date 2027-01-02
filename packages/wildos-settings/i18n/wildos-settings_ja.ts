@@ -12709,6 +12709,14 @@
             <translation>ウィンドウをスナップすると、その横の空き領域を埋める他の開いているウィンドウを選べます</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>スナップしたウィンドウの周りのすき間</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>最大化したウィンドウの周りと、並べてスナップしたウィンドウの間に少しすき間を空けます</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>ホット コーナー</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>Windows モードを設定すると、実行中かどうかと使用しているメモリを表示します</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows モードの状態を表示する位置</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>スタートの横</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>左端</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>時計の横</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>タスクバーのウィジェット</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>その他のタスクバー コーナー アイコン</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>タスクバーに表示するアプリのアイコンを選びます。残りは矢印の中に表示されます。</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>開いているアプリが収まらなくなると、収まるまでタスクバーのサイズが 1 段階小さくなります</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>タスクバーに表示するアプリのアイコンとその順番を選びます。残りは矢印の中に表示されます。</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 を上へ移動</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 を下へ移動</translation>
         </message>
         <message>
             <source>%1 px</source>

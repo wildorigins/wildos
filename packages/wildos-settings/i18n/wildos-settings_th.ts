@@ -12709,6 +12709,14 @@
             <translation>หลังจากสแนปหน้าต่าง เลือกหน้าต่างอื่นที่เปิดอยู่เพื่อเติมพื้นที่ว่างข้างๆ</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>ช่องว่างรอบหน้าต่างที่สแนป</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>เว้นที่เล็กน้อยรอบหน้าต่างที่ขยายใหญ่สุด และระหว่างหน้าต่างที่สแนปไว้ข้างกัน</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>มุมร้อน</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>เมื่อตั้งค่าโหมด Windows แล้ว: ทำงานอยู่หรือไม่ และหน่วยความจำที่ใช้</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>ตำแหน่งของสถานะโหมด Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>ข้างปุ่มเริ่ม</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>ซ้ายสุด</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>ข้างนาฬิกา</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>วิดเจ็ตบนแถบงาน</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>ไอคอนมุมอื่นๆ ของแถบงาน</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>เลือกไอคอนแอปที่จะคงอยู่บนแถบงาน ที่เหลือจะรออยู่หลังลูกศร</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>ถ้าแอปที่เปิดอยู่ไม่มีที่พอ แถบงานจะลดลงหนึ่งขนาดจนกว่าแอปจะพอดีอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>เลือกไอคอนแอปที่จะคงอยู่บนแถบงานและลำดับของไอคอน ที่เหลือจะรออยู่หลังลูกศร</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>ย้าย %1 ขึ้น</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>ย้าย %1 ลง</translation>
         </message>
         <message>
             <source>%1 px</source>

@@ -105,6 +105,9 @@ FocusScope {
                 list.push(item);
             }
         }
+        if (!usb) {
+            list.sort((a, b) => a.place - b.place);
+        }
         return list;
     }
 
@@ -170,7 +173,12 @@ FocusScope {
 
             TrayIcon {
                 required property int index
-                visible: popup.tray.inlineRows.indexOf(index) < 0
+                readonly property int place: popup.tray.overflowRows.indexOf(index)
+                visible: place >= 0
+                // The ones on the bar are out of the way of every other cell.
+                readonly property int cell: place >= 0 ? place : popup.rows * popup.columns + index
+                Layout.row: Math.floor(cell / popup.columns)
+                Layout.column: cell % popup.columns
                 Layout.preferredWidth: popup.cell
                 Layout.preferredHeight: popup.cell
                 iconSize: popup.iconSize

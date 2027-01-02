@@ -12709,6 +12709,14 @@
             <translation>贴靠窗口后，可选择其他打开的窗口来填充其旁边的空白区域</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>贴靠窗口周围的间距</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>在最大化的窗口周围以及并排贴靠的窗口之间留出少许空间</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>热角</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>设置好 Windows 模式后：显示它是否正在运行以及占用的内存</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows 模式状态的位置</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>“开始”旁边</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>最左侧</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>时钟旁边</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>任务栏上的小组件</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>其他任务栏角落图标</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>选择哪些应用图标保留在任务栏上。其余的收在箭头后面。</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>如果打开的应用放不下，任务栏会缩小一档，直到它们重新放得下</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>选择哪些应用图标保留在任务栏上以及它们的顺序。其余的收在箭头后面。</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>上移 %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>下移 %1</translation>
         </message>
         <message>
             <source>%1 px</source>

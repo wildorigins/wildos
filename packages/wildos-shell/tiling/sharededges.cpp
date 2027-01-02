@@ -63,9 +63,10 @@ QSizeF leastSize(KWin::Window *window)
 
 }
 
-SharedEdges::SharedEdges(std::function<bool(KWin::Window *)> inLayout, QObject *parent)
+SharedEdges::SharedEdges(std::function<bool(KWin::Window *)> inLayout, std::function<double()> gap, QObject *parent)
     : QObject(parent)
     , m_inLayout(std::move(inLayout))
+    , m_gap(std::move(gap))
 {
     connect(KWin::workspace(), &KWin::Workspace::windowAdded, this, &SharedEdges::watch);
     const auto windows = KWin::workspace()->windows();
@@ -157,7 +158,7 @@ void SharedEdges::started(KWin::Window *window)
 
 void SharedEdges::joinAlong(const QList<KWin::Window *> &windows, const QList<QRectF> &rects, const QRectF &area, Qt::Edge edge)
 {
-    const auto found = SnapEdges::followers(area, rects, 0, edge);
+    const auto found = SnapEdges::followers(area, rects, 0, edge, m_gap());
     if (found.isEmpty()) {
         return;
     }
@@ -182,6 +183,10 @@ void SharedEdges::follow()
     }
     m_following = true;
     QRectF frame = m_dragged->moveResizeGeometry();
+    // Two edges that face each other stay the gap apart.
+    const auto apart = [gap = m_gap()](Qt::Edge own, Qt::Edge edge) {
+        return own == edge ? 0.0 : SnapEdges::outward(edge, gap);
+    };
     // The edge stops where a window beside it can get no smaller.
     for (const Qt::Edge edge : allEdges) {
         if (!(m_edges & edge)) {
@@ -199,16 +204,16 @@ void SharedEdges::follow()
                 }
                 switch (own) {
                 case Qt::LeftEdge:
-                    at = std::min(at, j.start.right() - least.width());
+                    at = std::min(at, j.start.right() - least.width() - apart(own, edge));
                     break;
                 case Qt::RightEdge:
-                    at = std::max(at, j.start.left() + least.width());
+                    at = std::max(at, j.start.left() + least.width() - apart(own, edge));
                     break;
                 case Qt::TopEdge:
-                    at = std::min(at, j.start.bottom() - least.height());
+                    at = std::min(at, j.start.bottom() - least.height() - apart(own, edge));
                     break;
                 default:
-                    at = std::max(at, j.start.top() + least.height());
+                    at = std::max(at, j.start.top() + least.height() - apart(own, edge));
                     break;
                 }
             }
@@ -229,7 +234,7 @@ void SharedEdges::follow()
             }
             for (const Qt::Edge own : allEdges) {
                 if ((j.edges & own) && upright(own) == upright(edge)) {
-                    r = SnapEdges::withEdge(r, own, SnapEdges::edgeOf(frame, edge));
+                    r = SnapEdges::withEdge(r, own, SnapEdges::edgeOf(frame, edge) + apart(own, edge));
                 }
             }
         }

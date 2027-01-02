@@ -12709,6 +12709,14 @@
             <translation>貼齊視窗後，從其他開啟的視窗中選擇，以填滿它旁邊的空白處</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>貼齊視窗周圍的間距</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>在最大化的視窗周圍以及並排貼齊的視窗之間留出少許空間</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>熱角</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>設定好 Windows 模式後：顯示它是否正在執行，以及佔用的記憶體</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows 模式狀態的位置</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>「開始」旁邊</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>最左側</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>時鐘旁邊</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>工作列上的小工具</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>其他工作列角落圖示</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>選擇要保留在工作列上的應用程式圖示。其餘的會放在箭頭後方。</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>如果開啟的應用程式放不下，工作列會縮小一級，直到它們再次放得下</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>選擇要保留在工作列上的應用程式圖示及其順序。其餘的會放在箭頭後方。</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>上移 %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>下移 %1</translation>
         </message>
         <message>
             <source>%1 px</source>

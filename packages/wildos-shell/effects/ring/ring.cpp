@@ -6,6 +6,8 @@
 
 #include "ring.h"
 
+#include "../gaps.h"
+
 #include <core/pixelgrid.h>
 #include <core/rendertarget.h>
 #include <core/renderviewport.h>
@@ -36,7 +38,8 @@ namespace KWin::WildOS
 bool isMaximisedOrSnapped(EffectWindow *w)
 {
     const Window *window = w->window();
-    return window && (window->maximizeMode() == MaximizeFull || window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None));
+    return window && (window->maximizeMode() == MaximizeFull || window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None))
+        && !standsClear(window);
 }
 
 void makeRoom(EffectWindow *w, WindowPrePaintData &data, const QRectF &ring)

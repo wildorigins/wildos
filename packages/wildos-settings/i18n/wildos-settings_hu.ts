@@ -12709,6 +12709,14 @@
             <translation>Egy ablak igazítása után válasszon más nyitott ablakokat a mellette lévő üres helyek kitöltéséhez</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Hézag az igazított ablakok körül</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Kis helyet hagy a teljes méretű ablakok körül és az egymás mellé igazított ablakok között</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktív sarkok</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>A Windows-mód beállítása után: fut-e, és mennyi memóriát tart lefoglalva</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>A Windows-mód állapotának helye</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>A Start mellett</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Bal szélen</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Az óra mellett</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgetek a tálcán</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>További tálca sarokikonok</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Válassza ki, mely alkalmazásikonok maradjanak a tálcán. A többi a nyíl mögött vár.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Ha a megnyitott alkalmazásoknak elfogy a hely, a tálca egy mérettel kisebb lesz, amíg újra el nem férnek</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Válassza ki, mely alkalmazásikonok maradjanak a tálcán, és milyen sorrendben. A többi a nyíl mögött vár.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 feljebb</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 lejjebb</translation>
         </message>
         <message>
             <source>%1 px</source>

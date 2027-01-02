@@ -12717,6 +12717,14 @@
             <translation>När du har fäst ett fönster kan du välja andra öppna fönster som fyller de tomma ytorna bredvid det</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Mellanrum runt fästa fönster</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Lämnar lite utrymme runt maximerade fönster och mellan fönster som är fästa sida vid sida</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktiva hörn</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>När Windows-läge har ställts in: om det körs och minnet det håller</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Var statusen för Windows-läge visas</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Vid Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Längst till vänster</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Vid klockan</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgetar i aktivitetsfältet</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Andra hörnikoner i aktivitetsfältet</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Välj vilka appikoner som ska stanna i aktivitetsfältet. Resten väntar bakom pilen.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Om de öppna apparna får slut på plats går aktivitetsfältet ner en storlek tills de får plats igen</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Välj vilka appikoner som ska stanna i aktivitetsfältet och i vilken ordning. Resten väntar bakom pilen.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Flytta upp %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Flytta ned %1</translation>
         </message>
         <message>
             <source>%1 px</source>

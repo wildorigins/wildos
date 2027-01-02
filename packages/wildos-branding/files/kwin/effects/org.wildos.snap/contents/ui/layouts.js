@@ -44,6 +44,23 @@ function quickTileSlot(zone) {
     }[key] || "";
 }
 
+// As wide as between arranged windows (gapOn in wildos-shell's tiling.cpp).
+var gapOn = 8;
+
+// Where a window snapped to a zone goes: the whole gap off the screen's
+// edges, and half of it off the zone beside, as KWin pads its own halves.
+function windowRect(zone, area, gaps) {
+    var r = zoneRect(zone, area);
+    if (!gaps) {
+        return r;
+    }
+    var left = zone[0] < 0.001 ? gapOn : gapOn / 2;
+    var top = zone[1] < 0.001 ? gapOn : gapOn / 2;
+    var right = zone[0] + zone[2] > 0.999 ? gapOn : gapOn / 2;
+    var bottom = zone[1] + zone[3] > 0.999 ? gapOn : gapOn / 2;
+    return Qt.rect(r.x + left, r.y + top, r.width - left - right, r.height - top - bottom);
+}
+
 function zoneRect(zone, area) {
     var left = Math.round(area.x + zone[0] * area.width);
     var top = Math.round(area.y + zone[1] * area.height);

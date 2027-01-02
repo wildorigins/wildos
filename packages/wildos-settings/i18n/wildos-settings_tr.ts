@@ -12709,6 +12709,14 @@
             <translation>Bir pencereyi yasladıktan sonra yanındaki boş alanları doldurmak için diğer açık pencereleri seçin</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Yaslanan pencerelerin çevresinde boşluk</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Ekranı kaplayan pencerelerin çevresinde ve yan yana yaslanan pencerelerin arasında biraz boşluk bırakır</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Etkin köşeler</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>Windows modu kurulduktan sonra: çalışıp çalışmadığı ve tuttuğu bellek</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows modu durumunun yeri</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Başlat'ın yanında</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>En solda</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Saatin yanında</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Görev çubuğunda pencere öğeleri</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Diğer görev çubuğu köşe simgeleri</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Hangi uygulama simgelerinin görev çubuğunda kalacağını seçin. Geri kalanlar okun arkasında bekler.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Açık uygulamalara yer kalmazsa, görev çubuğu yeniden sığana kadar bir boyut küçülür</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Hangi uygulama simgelerinin görev çubuğunda kalacağını ve sıralarını seçin. Geri kalanlar okun arkasında bekler.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Yukarı taşı: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Aşağı taşı: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

@@ -12733,6 +12733,14 @@
             <translation>Ko pripnete okno, izberite druga odprta okna, ki zapolnijo prazne prostore ob njem</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Razmik okoli pripetih oken</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Pusti malo prostora okoli povečanih oken in med okni, pripetimi drugo ob drugem</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Vroči koti</translation>
         </message>
@@ -23621,6 +23629,22 @@
             <translation>Ko je način Windows nastavljen: ali deluje in koliko pomnilnika drži</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Kje je stanje načina Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Ob Začetku</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Skrajno levo</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Ob uri</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Pripomočki v opravilni vrstici</translation>
         </message>
@@ -23651,10 +23675,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Druge ikone v kotu opravilne vrstice</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Izberite, katere ikone aplikacij ostanejo v opravilni vrstici. Ostale čakajo za puščico.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23703,6 +23723,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Če odprtim aplikacijam zmanjka prostora, se opravilna vrstica zmanjša za eno velikost, dokler spet ne gredo nanjo</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Izberite, katere ikone aplikacij ostanejo v opravilni vrstici in v kakšnem vrstnem redu. Ostale čakajo za puščico.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Premakni %1 navzgor</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Premakni %1 navzdol</translation>
         </message>
         <message>
             <source>%1 px</source>

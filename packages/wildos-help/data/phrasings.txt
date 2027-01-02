@@ -402,6 +402,11 @@ turn off snap assist
 caffeine mode
 corner of the screen keeps opening things
 managing lots of open windows
+gaps around maximised windows
+space between snapped windows
+windows should not touch the edge of the screen
+leave a margin around windows
+turn off the gap around a maximised window
 
 [page:clipboard]
 clipboard history
@@ -1263,6 +1268,12 @@ show the taskbar on both screens
 remove the task view button
 is there a setting to show the battery level as a number
 show which keyboard language is on
+move the windows mode icon to the other side of the taskbar
+put windows mode by the clock
+i keep clicking windows mode instead of start
+change the order of the icons by the clock
+rearrange system tray icons
+move a tray icon to the left
 
 [page:topbar]
 add a bar at the top
@@ -6579,6 +6590,8 @@ progress on taskbar icon
 right click app menu on the bar
 quick launch
 add shortcut to the task bar
+speaker on a taskbar icon
+mute an app from its taskbar icon
 
 [using/taskbar#the-clock-and-battery]
 show seconds on the clock
@@ -6646,6 +6659,9 @@ tidy the tray
 systray
 my antivirus style icon is missing from the bar
 remove the updates icon from the taskbar
+sort the little icons next to the clock
+tray icons in the wrong order
+windows mode status next to the clock
 
 [using/taskbar#widgets-on-the-taskbar]
 network speed on the taskbar
@@ -7492,6 +7508,8 @@ apps from other desktops appear on my taskbar
 window behaviour options
 disable drag to maximise
 snapping is annoying
+padding between two windows side by side
+gaps when i snap windows
 
 [apps/anti-cheat]
 my online game says anti cheat is not allowed

@@ -101,6 +101,20 @@ PageScroll {
                     onToggled: System.snapAssist = checked
                 }
             }
+
+            UI.SettingRow {
+                iconName: "group-window"
+                title: qsTr("Gaps around snapped windows")
+                description: qsTr("Leaves a little space around maximised windows, and between windows snapped side by side")
+                status: (System.snapGaps) ? qsTr("On") : qsTr("Off")
+
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: System.snapGaps
+                    Accessible.name: qsTr("Gaps around snapped windows")
+                    onToggled: System.snapGaps = checked
+                }
+            }
         }
     }
 

@@ -6,6 +6,7 @@
 
 #include "tiling.h"
 #include "sharededges.h"
+#include "snapgaps.h"
 #include "tilingbus.h"
 
 #include <core/output.h>
@@ -48,6 +49,7 @@ const QString configGroup = QStringLiteral("WildOS Tiling");
 const QString layoutsGroup = QStringLiteral("WildOS Tiling Layouts");
 const QString ratiosGroup = QStringLiteral("WildOS Tiling Ratios");
 const QString lastGroup = QStringLiteral("WildOS Tiling Last");
+const QString snapGroup = QStringLiteral("Effect-org.wildos.snap");
 const QString busPath = QStringLiteral("/Tiling");
 // Read by wildos-shell's gesture effect, also inside KWin: the scrolling
 // strips (desktop id|output name), and this object, whose stepStrip() three
@@ -61,6 +63,8 @@ const char *tilingProperty = "wildosTiling";
 // org.wildos.snapglide for a strip swap that also slides the view.
 constexpr int stripGlideRole = 1001;
 
+// Also the gap around maximised and snapped windows, when that is on, and
+// gapOn in org.wildos.snap's layouts.js.
 constexpr double gapOn = 8;
 constexpr double gapOff = 2;
 // How much one press of the grow and shrink keys moves the main column.
@@ -166,8 +170,11 @@ Tiling::Tiling()
 
     // Snapped windows are the other half of this: where nothing arranges
     // them, they still share the edges between them.
+    m_snapGaps = std::make_unique<SnapGaps>();
     m_sharedEdges = std::make_unique<SharedEdges>([this](KWin::Window *window) {
         return takesPart(window);
+    }, [this] {
+        return m_snapGaps->gap();
     });
 
     m_bus = std::make_unique<TilingBus>(this);
@@ -256,6 +263,9 @@ void Tiling::loadConfig()
     config->reparseConfiguration();
     const KConfigGroup general = config->group(configGroup);
     m_gaps = general.readEntry("Gaps", true);
+    // Beside the snap layouts' own switches, as their effect keeps the same
+    // gap and can only read its own settings.
+    m_snapGapsOn = config->group(snapGroup).readEntry("Gaps", false);
 
     m_floatApps = general.readEntry("FloatApps", QStringList());
     const QList<Kind> previous = m_enabled;
@@ -569,6 +579,8 @@ void Tiling::scheduleSync()
 // any) and places the windows of every layout.
 void Tiling::sync()
 {
+    // Docked windows keep gaps of their own.
+    m_snapGaps->setGap(m_snapGapsOn && !dockedOn() ? gapOn : 0);
     if (dockedOn()) {
         if (!m_wasDocked) {
             m_wasDocked = true;

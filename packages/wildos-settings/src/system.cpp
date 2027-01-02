@@ -1360,6 +1360,27 @@ void System::setSnapAssist(bool on)
     applySnapEffect(snapLayouts(), on);
 }
 
+// Kept with the snap effect's switches, the only settings that effect can
+// read. wildos-shell's wildos_tiling plugin follows the same key for
+// maximised windows and KWin's own halves and quarters.
+bool System::snapGaps() const
+{
+    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Effect-org.wildos.snap")).readEntry("Gaps", false);
+}
+
+void System::setSnapGaps(bool on)
+{
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
+    config->group(QStringLiteral("Effect-org.wildos.snap")).writeEntry("Gaps", on);
+    config->sync();
+    if (config->group(QStringLiteral("Plugins")).readEntry("org.wildos.snapEnabled", true)) {
+        auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"), QStringLiteral("reconfigureEffect"));
+        message << QStringLiteral("org.wildos.snap");
+        QDBusConnection::sessionBus().asyncCall(message);
+    }
+    reconfigureKWin();
+}
+
 void System::applySnapEffect(bool layouts, bool assist)
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
@@ -1460,6 +1481,11 @@ void System::setDockedWindows(bool on)
                                                   on ? QStringLiteral("loadEffect") : QStringLiteral("unloadEffect"));
     message << QStringLiteral("wildos_docked");
     QDBusConnection::sessionBus().asyncCall(message);
+    // The gaps around snapped windows make way for docking's own, and come
+    // back after it. What keeps them only looks again when KWin does.
+    if (snapGaps()) {
+        reconfigureKWin();
+    }
     Q_EMIT kwinChanged();
 }
 
@@ -2613,7 +2639,10 @@ void System::setTaskbarFloating(bool floating)
     const int size = taskbarSize();
     const int height = floating ? qRound(size * 62.0 / 52.0) + 14 : size;
     evaluatePlasmaScript(taskbarsScript + QStringLiteral("taskbars.forEach(function (p) { if (p.location === 'bottom' || p.location === 'top' || p.location === 'left' || p.location === 'right') p.height = %1; });").arg(height));
-    evaluatePlasmaScript(placeWinModeScript);
+    // By the clock, the panel has moved it there itself.
+    if (wildos->group(QStringLiteral("Taskbar")).readEntry("WinModePlace") != QLatin1String("clock")) {
+        evaluatePlasmaScript(placeWinModeScript);
+    }
     if (floating != m_taskbarFloating) {
         m_taskbarFloating = floating;
         Q_EMIT taskbarFloatingChanged();

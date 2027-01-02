@@ -12717,6 +12717,14 @@
             <translation>След като прикрепите прозорец, изберете други отворени прозорци, които да запълнят празните места до него</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Разстояние около прикрепените прозорци</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Оставя малко място около увеличените прозорци и между прозорците, прикрепени един до друг</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Активни ъгли</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>След като режим Windows е настроен: дали работи и колко памет държи</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Къде стои състоянието на режим Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>До Старт</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Най-вляво</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>До часовника</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Джаджи в лентата на задачите</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Други икони в ъгъла на лентата на задачите</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Изберете кои икони на приложения да остават в лентата на задачите. Останалите чакат зад стрелката.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Ако отворените приложения нямат място, лентата на задачите намалява с един размер, докато се поберат отново</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Изберете кои икони на приложения да остават в лентата на задачите и в какъв ред. Останалите чакат зад стрелката.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Преместване на %1 нагоре</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Преместване на %1 надолу</translation>
         </message>
         <message>
             <source>%1 px</source>

@@ -121,6 +121,40 @@ PlasmoidItem {
         return String(value(items, row, undefined, "itemId") || "") + ":" + String(value(items, row, undefined, "Title") || "");
     }
 
+    // The order chosen in Settings, as icon keys.
+    readonly property var iconOrder: {
+        try {
+            const order = JSON.parse(Plasmoid.configuration.iconOrder || "[]");
+            return Array.isArray(order) ? order : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    // Icons Settings has never moved come last, as they turned up.
+    function rank(key: string): int {
+        const at = iconOrder.indexOf(key);
+        return at < 0 ? iconOrder.length : at;
+    }
+
+    // Every row of the model in the order it is shown. The model itself is
+    // never sorted: moving its rows about while apps come and go is what
+    // took the taskbar down before (#452).
+    readonly property var orderedRows: {
+        if (revision < 0 || layoutRevision < 0) {
+            return [];
+        }
+        const rows = [];
+        for (let i = 0; i < items.count; i++) {
+            rows.push({ row: i, rank: rank(keyAt(i)) });
+        }
+        rows.sort((a, b) => a.rank - b.rank || a.row - b.row);
+        return rows.map(r => r.row);
+    }
+
+    // The ones behind the arrow, in the same order.
+    readonly property var overflowRows: orderedRows.filter(row => inlineRows.indexOf(row) < 0)
+
     // An icon the person placed stays where they put it. Of the rest, an
     // active app sits on the taskbar only while it is the one such app (up
     // to maxInline); once there are more, they all go behind the arrow
@@ -128,12 +162,9 @@ PlasmoidItem {
     // Apps asking for attention always show. The app's own status is used,
     // not Plasma's tray settings, which this widget does not have.
     readonly property var inlineRows: {
-        if (revision < 0 || layoutRevision < 0) {
-            return [];
-        }
         const rows = [];
         const active = [];
-        for (let i = 0; i < items.count; i++) {
+        for (const i of orderedRows) {
             const place = places[keyAt(i)];
             if (place === "bar") {
                 rows.push(i);
@@ -151,7 +182,7 @@ PlasmoidItem {
         }
         if (active.length <= maxInline) {
             active.forEach(row => rows.push(row));
-            rows.sort((a, b) => a - b);
+            rows.sort((a, b) => orderedRows.indexOf(a) - orderedRows.indexOf(b));
         }
         return rows;
     }
@@ -161,7 +192,7 @@ PlasmoidItem {
     function publishIcons(): void {
         const seen = [];
         const here = {};
-        for (let i = 0; i < items.count; i++) {
+        for (const i of orderedRows) {
             const key = keyAt(i);
             if (here[key] === true) {
                 continue;
@@ -189,6 +220,7 @@ PlasmoidItem {
                 }
             });
         }
+        seen.sort((a, b) => rank(a.key) - rank(b.key));
         const list = JSON.stringify(seen);
         if (list !== Plasmoid.configuration.seenIcons) {
             Plasmoid.configuration.seenIcons = list;
@@ -203,6 +235,7 @@ PlasmoidItem {
         onTriggered: tray.publishIcons()
     }
     onInlineRowsChanged: publishTimer.start()
+    onOrderedRowsChanged: publishTimer.start()
     Component.onCompleted: publishTimer.start()
     readonly property int overflowCount: items.count - inlineRows.length
 

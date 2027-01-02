@@ -87,6 +87,32 @@ private Q_SLOTS:
         QCOMPARE(names(followers(area, w, 0, Qt::RightEdge)), QStringList{"1 left"});
     }
 
+    void withGapBetween()
+    {
+        // Three columns, 8 px apart and from the edges.
+        const QList<QRectF> w{{8, 8, 388, 784}, {404, 8, 392, 784}, {804, 8, 388, 784}};
+        QCOMPARE(names(followers(area, w, 0, Qt::RightEdge, 8)), QStringList{"1 left"});
+        QCOMPARE(names(followers(area, w, 2, Qt::LeftEdge, 8)), QStringList{"1 right"});
+        QVERIFY(followers(area, w, 0, Qt::LeftEdge, 8).isEmpty());
+        // A half beside two quarters.
+        const QList<QRectF> h{{8, 8, 588, 784}, {604, 8, 588, 388}, {604, 404, 588, 388}};
+        const QStringList both{"1 left", "2 left"};
+        QCOMPARE(names(followers(area, h, 0, Qt::RightEdge, 8)), both);
+        QCOMPARE(names(followers(area, h, 1, Qt::BottomEdge, 8)), QStringList{"2 top"});
+    }
+
+    void gapTurnedOnAndOff()
+    {
+        const QList<QRectF> flush{{0, 0, 400, 800}, {400, 0, 400, 800}, {800, 0, 400, 800}, {300, 200, 500, 300}};
+        const QList<QRectF> apart{{8, 8, 388, 784}, {404, 8, 392, 784}, {804, 8, 388, 784}, {300, 200, 500, 300}};
+        QCOMPARE(withGap(area, flush, 0, 8), apart);
+        QCOMPARE(withGap(area, apart, 8, 0), flush);
+        QCOMPARE(withGap(area, flush, 0, 0), flush);
+        // The free side of a layout with an empty place stays where it is.
+        const QList<QRectF> one{{0, 0, 400, 800}};
+        QCOMPARE(withGap(area, one, 0, 8), (QList<QRectF>{{8, 8, 392, 784}}));
+    }
+
     void moveEdge()
     {
         const QRectF r(400, 0, 400, 800);

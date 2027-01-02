@@ -12717,6 +12717,14 @@
             <translation>Després d'ajustar una finestra, tria altres finestres obertes per omplir els espais buits del costat</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Espais al voltant de les finestres ajustades</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Deixa una mica d'espai al voltant de les finestres maximitzades i entre les finestres ajustades de costat</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Cantonades actives</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Quan el mode Windows està configurat: si s'està executant i la memòria que ocupa</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>On es mostra l'estat del mode Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Al costat d'Inici</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>A l'extrem esquerre</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Al costat del rellotge</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Ginys a la barra de tasques</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Altres icones de l'extrem de la barra de tasques</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Tria quines icones d'aplicacions es queden a la barra de tasques. Les altres esperen darrere de la fletxa.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Si les aplicacions obertes no hi caben, la barra de tasques baixa una mida fins que tornin a cabre</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Tria quines icones d'aplicacions es queden a la barra de tasques i en quin ordre. Les altres esperen darrere de la fletxa.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Mou %1 amunt</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Mou %1 avall</translation>
         </message>
         <message>
             <source>%1 px</source>

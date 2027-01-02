@@ -26,8 +26,9 @@
 "use strict";
 
 // A snapped window may sit a few pixels off its share of the screen
-// (rounding, an app that sizes in steps of a character).
-const slack = 12;
+// (rounding, an app that sizes in steps of a character), or the gap Settings
+// can keep around it: 8 px at each side.
+const slack = 20;
 
 // What Win+Down has just minimised, the last one at the end, for Win+Up to
 // bring back. It counts for a moment only, and not once another window has

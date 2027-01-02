@@ -37,6 +37,7 @@ KWin.SceneEffect {
 
     readonly property bool showLayouts: effect.configuration.ShowLayouts !== false
     readonly property bool assistEnabled: effect.configuration.SnapAssist !== false
+    readonly property bool gaps: effect.configuration.Gaps === true
 
     onShowLayoutsChanged: {
         if (!showLayouts) {
@@ -300,7 +301,7 @@ KWin.SceneEffect {
         }
         const zone = Layouts.layouts[layoutIndex].zones[zoneIndex];
         const screen = output ?? window.output;
-        const rect = Layouts.zoneRect(zone, areaFor(screen));
+        const rect = Layouts.windowRect(zone, areaFor(screen), gaps);
         if (Layouts.sameRect(window.frameGeometry, rect)) {
             return;
         }
@@ -459,7 +460,7 @@ KWin.SceneEffect {
         const zones = Layouts.layouts[p.layout].zones;
         const empty = [];
         for (let z = 0; z < zones.length; ++z) {
-            if (z !== p.zone && !zoneTaken(Layouts.zoneRect(zones[z], area), p.output, p.window)) {
+            if (z !== p.zone && !zoneTaken(Layouts.windowRect(zones[z], area, gaps), p.output, p.window)) {
                 empty.push(z);
             }
         }

@@ -64,6 +64,11 @@ PageScroll {
         revision;
         return String(System.config("wildosrc", "Taskbar", "Search", "off"));
     }
+    // Windows mode's status: at the far end of the bar, or "clock".
+    readonly property string winModePlace: {
+        revision;
+        return String(System.config("wildosrc", "Taskbar", "WinModePlace", "left"));
+    }
     // With Start alone the taskbar leaves the line out whatever is chosen.
     readonly property bool startAlone: searchLook === "off" && !taskbarOption("TaskView", true)
 
@@ -96,6 +101,9 @@ PageScroll {
     // settings, which are read and written through Plasma's scripting
     // interface like the rest of the panel.
     property var trayPlaces: ({})
+    // The order they were put in, which also remembers where an app that
+    // isn't running goes.
+    property var trayOrder: []
     ListModel {
         id: trayIcons
     }
@@ -127,15 +135,16 @@ PageScroll {
 
     function readTrayIcons() {
         plasmaScript(trayScript + "if (t.length) { t[0].currentConfigGroup = ['General'];"
-            + " print(JSON.stringify([String(t[0].readConfig('seenIcons', '')), String(t[0].readConfig('iconPlaces', ''))])); }", answer => {
+            + " print(JSON.stringify([String(t[0].readConfig('seenIcons', '')), String(t[0].readConfig('iconPlaces', '')), String(t[0].readConfig('iconOrder', ''))])); }", answer => {
             if (answer.length === 0) {
                 return;
             }
-            let icons, places;
+            let icons, places, order;
             try {
                 const parts = JSON.parse(answer);
                 icons = parts[0].length > 0 ? JSON.parse(parts[0]) : [];
                 places = parts[1].length > 0 ? JSON.parse(parts[1]) : {};
+                order = parts[2].length > 0 ? JSON.parse(parts[2]) : [];
             } catch (e) {
                 return;
             }
@@ -143,7 +152,10 @@ PageScroll {
                 return;
             }
             trayPlaces = places;
-            showTrayIcons(icons.filter(icon => icon && typeof icon.key === "string" && String(icon.title || "").length > 0));
+            trayOrder = Array.isArray(order) ? order : [];
+            const rank = key => trayOrder.indexOf(key) < 0 ? trayOrder.length : trayOrder.indexOf(key);
+            showTrayIcons(icons.filter(icon => icon && typeof icon.key === "string" && String(icon.title || "").length > 0)
+                .sort((a, b) => rank(a.key) - rank(b.key)));
         });
     }
 
@@ -166,7 +178,7 @@ PageScroll {
                 trayIcons.remove(i);
             }
         }
-        icons.forEach(icon => {
+        icons.forEach((icon, index) => {
             const place = trayPlaces[icon.key];
             const row = {
                 iconKey: icon.key,
@@ -176,9 +188,12 @@ PageScroll {
             };
             const at = trayIconRow(icon.key);
             if (at < 0) {
-                trayIcons.append(row);
+                trayIcons.insert(index, row);
             } else {
                 trayIcons.set(at, row);
+                if (at !== index) {
+                    trayIcons.move(at, index, 1);
+                }
             }
         });
     }
@@ -196,6 +211,29 @@ PageScroll {
         plasmaScript(trayScript + "t.forEach(function (w) { w.currentConfigGroup = ['General'];"
             + " w.writeConfig('iconPlaces', " + JSON.stringify(JSON.stringify(places)) + "); w.reloadConfig(); });",
             () => readTrayIcons());
+    }
+
+    // One place up or down the list. An icon whose app isn't running is not
+    // in the list but keeps its place in the saved order.
+    function moveTrayIcon(key, step) {
+        const at = trayIconRow(key);
+        const to = at + step;
+        if (at < 0 || to < 0 || to >= trayIcons.count) {
+            return;
+        }
+        const order = trayOrder.slice();
+        for (let i = 0; i < trayIcons.count; i++) {
+            if (order.indexOf(trayIcons.get(i).iconKey) < 0) {
+                order.push(trayIcons.get(i).iconKey);
+            }
+        }
+        const beside = trayIcons.get(to).iconKey;
+        order.splice(order.indexOf(key), 1);
+        order.splice(order.indexOf(beside) + (step > 0 ? 1 : 0), 0, key);
+        trayOrder = order;
+        trayIcons.move(at, to, 1);
+        plasmaScript(trayScript + "t.forEach(function (w) { w.currentConfigGroup = ['General'];"
+            + " w.writeConfig('iconOrder', " + JSON.stringify(JSON.stringify(order)) + "); w.reloadConfig(); });");
     }
 
     // The Start button shows the app grid unless the W logo is chosen. Its
@@ -696,6 +734,26 @@ PageScroll {
                 }
 
                 UI.SettingRow {
+                    visible: System.taskbarWinModeStatus
+                    title: qsTr("Where Windows mode status sits")
+
+                    Segmented {
+                        anchors.verticalCenter: parent.verticalCenter
+                        Accessible.role: Accessible.Grouping
+                        Accessible.name: qsTr("Where Windows mode status sits")
+                        options: [
+                            { value: "left", text: page.upright ? qsTr("By Start") : qsTr("Far left") },
+                            { value: "clock", text: qsTr("By the clock") }
+                        ]
+                        value: page.winModePlace === "clock" ? "clock" : "left"
+                        onPicked: value => {
+                            System.setConfig("wildosrc", "Taskbar", "WinModePlace", value);
+                            page.revision++;
+                        }
+                    }
+                }
+
+                UI.SettingRow {
                     iconName: "grid"
                     title: qsTr("Widgets on the taskbar")
                     description: qsTr("Lets you add widgets, like network speed or the weather. The taskbar is locked while this is off, so it can't be changed by accident.")
@@ -800,7 +858,7 @@ PageScroll {
         UI.Label {
             visible: trayIcons.count > 0
             Layout.fillWidth: true
-            text: qsTr("Choose which app icons stay on the taskbar. The rest wait behind the arrow.")
+            text: qsTr("Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.")
             color: UI.Style.inkMuted
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
@@ -822,6 +880,7 @@ PageScroll {
                         required property string iconTitle
                         required property string iconTheme
                         required property bool kept
+                        required property int index
                         themeIcon: iconTheme.length > 0 ? iconTheme : "application-x-executable"
                         title: iconTitle
                         status: kept ? qsTr("On") : qsTr("Off")
@@ -831,6 +890,42 @@ PageScroll {
                             checked: iconRow.kept
                             Accessible.name: iconRow.iconTitle
                             onToggled: page.setTrayIconOnBar(iconRow.iconKey, checked)
+                        }
+
+                        Row {
+                            visible: trayIcons.count > 1
+                            anchors.verticalCenter: parent.verticalCenter
+
+                            // At either end of the list the button that got
+                            // the icon there goes out, and the keyboard
+                            // moves to the other.
+                            UI.IconButton {
+                                id: upButton
+                                iconName: "chevron-up"
+                                tip: qsTr("Move %1 up").arg(iconRow.iconTitle)
+                                enabled: iconRow.index > 0
+                                onClicked: {
+                                    const keyboard = visualFocus;
+                                    page.moveTrayIcon(iconRow.iconKey, -1);
+                                    if (keyboard && !enabled) {
+                                        downButton.forceActiveFocus(Qt.TabFocusReason);
+                                    }
+                                }
+                            }
+
+                            UI.IconButton {
+                                id: downButton
+                                iconName: "chevron-down"
+                                tip: qsTr("Move %1 down").arg(iconRow.iconTitle)
+                                enabled: iconRow.index < trayIcons.count - 1
+                                onClicked: {
+                                    const keyboard = visualFocus;
+                                    page.moveTrayIcon(iconRow.iconKey, 1);
+                                    if (keyboard && !enabled) {
+                                        upButton.forceActiveFocus(Qt.TabFocusReason);
+                                    }
+                                }
+                            }
                         }
                     }
                 }

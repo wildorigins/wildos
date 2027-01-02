@@ -6,6 +6,8 @@
 
 #include "edges.h"
 
+#include "../gaps.h"
+
 #include <effect/effecthandler.h>
 #include <input_event.h>
 #include <options.h>
@@ -48,7 +50,9 @@ Qt::Edges bandless(KWin::Window *window)
         edges |= Qt::TopEdge | Qt::BottomEdge;
     }
     const KWin::QuickTileMode tile = window->quickTileMode();
-    if (tile == KWin::QuickTileMode(KWin::QuickTileFlag::None)) {
+    // With a gap round it, a tiled window has its band on every side, and
+    // the decoration, told of no anchors, draws it so too.
+    if (tile == KWin::QuickTileMode(KWin::QuickTileFlag::None) || KWin::WildOS::gapsOn()) {
         return edges;
     }
     if (tile & KWin::QuickTileFlag::Custom) {

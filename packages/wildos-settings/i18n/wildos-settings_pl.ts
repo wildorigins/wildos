@@ -12725,6 +12725,14 @@
             <translation>Po przyciągnięciu okna wybierz inne otwarte okna, aby wypełnić puste miejsca obok niego</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Odstępy wokół przyciągniętych okien</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Zostawia trochę miejsca wokół zmaksymalizowanych okien i między oknami przyciągniętymi obok siebie</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktywne rogi</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>Po skonfigurowaniu trybu Windows: czy działa i ile pamięci zajmuje</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Położenie stanu trybu Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Przy Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Z lewej strony</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Przy zegarze</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widżety na pasku zadań</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Inne ikony w rogu paska zadań</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Wybierz, które ikony aplikacji pozostają na pasku zadań. Pozostałe czekają za strzałką.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Jeśli otwartym aplikacjom zabraknie miejsca, pasek zadań zmniejsza się o jeden rozmiar, aż znów się zmieszczą</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Wybierz, które ikony aplikacji pozostają na pasku zadań i w jakiej kolejności. Pozostałe czekają za strzałką.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Przenieś w górę: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Przenieś w dół: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

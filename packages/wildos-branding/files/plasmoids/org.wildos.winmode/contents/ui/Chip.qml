@@ -6,9 +6,9 @@ import org.wildos.shell as WildOS
 
 // The taskbar item from board 4.13: the window-with-shield mark that
 // Settings uses for Windows apps, its status dot, and two lines, "Windows
-// mode" and the state. It sits at the left end of the bar in both styles and
-// carries its own gap from the screen edge, so the bar needs no spacer
-// before it. Docked it is a 40 px button with 8 px corners, 8 px in.
+// mode" and the state. It sits at the left end of the bar in both styles,
+// unless Settings puts it by the clock, and carries its own gap from the
+// screen edge, so the bar needs no spacer before it. Docked it is a 40 px button with 8 px corners, 8 px in.
 // Floating, its pill is the button and starts 17 px in, as far as the status
 // pill is from the right. It takes no room at all until Windows mode is set
 // up or when it is turned off. On a rail at the left or right the two lines
@@ -31,7 +31,8 @@ MouseArea {
     readonly property bool whole: spaced && barAlone
     // A larger floating bar has a wider gap inside its pill, and the pill
     // stays 17 px from the screen's edge.
-    readonly property int edge: whole ? Math.max(13, 5 + WildOS.TaskbarStyle.pillGap) : spaced ? WildOS.TaskbarStyle.buttonLead
+    readonly property bool byClock: WildOS.TaskbarStyle.winModePlace === "clock"
+    readonly property int edge: byClock ? (spaced ? WildOS.TaskbarStyle.buttonLead : Math.round(4 * s)) : whole ? Math.max(13, 5 + WildOS.TaskbarStyle.pillGap) : spaced ? WildOS.TaskbarStyle.buttonLead
         : Math.round((WildOS.TaskbarStyle.floating ? 13 : 8) * s)
     // The words are 16 px from the pill's left end and 18 from its right.
     readonly property int padLeft: whole ? Math.round(16 * s) - WildOS.TaskbarStyle.pillGap : Math.round(10 * s)
@@ -94,7 +95,7 @@ MouseArea {
         }
         entries.push({ text: qsTr("Windows mode settings"), icon: "menu-settings", run: () => winmode.openSettings() });
         menu.entries = entries;
-        if (chip.vertical) {
+        if (chip.vertical || chip.byClock) {
             const at = WildOS.TaskbarStyle.popupPosition(chip, menu.implicitWidth, menu.implicitHeight, px, py);
             menu.x = Math.round(at.x);
             menu.y = Math.round(at.y);

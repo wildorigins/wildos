@@ -33,5 +33,7 @@
         -->
         <entry name="ShowLayouts" type="Bool"><default>true</default></entry>
         <entry name="SnapAssist" type="Bool"><default>true</default></entry>
+        <!-- Gaps around maximised and snapped windows. wildos-shell's wildos_tiling plugin reads it too, for KWin's own halves and quarters. -->
+        <entry name="Gaps" type="Bool"><default>false</default></entry>
     </group>
 </kcfg>

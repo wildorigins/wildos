@@ -147,8 +147,10 @@ Item {
     }
 
     // Start leads the rail, so upright Windows mode's chip goes under Task
-    // view rather than above Start. Only the items move, not the saved
-    // order, so the bar along the bottom keeps the chip at its left end.
+    // view rather than above Start. Placed by the clock in Settings, it goes
+    // just before the clock on every edge. Only the items move, not the
+    // saved order, so the bar along the bottom keeps the chip at its left
+    // end whenever that is where it belongs.
     Item { id: reorderHolder; visible: false }
     property bool reordering: false
     // Moving widgets changes the layout's children, which calls this again.
@@ -170,7 +172,8 @@ Item {
             return;
         }
         const rest = all.filter(c => c !== chip);
-        const at = verticalPanel ? rest.indexOf(view) + 1 : rest.findIndex(c => c.applet);
+        const clock = WildOS.TaskbarStyle.winModePlace === "clock" ? rest.findIndex(c => name(c) === "org.wildos.clock") : -1;
+        const at = clock >= 0 ? clock : verticalPanel ? rest.indexOf(view) + 1 : rest.findIndex(c => c.applet);
         rest.splice(at, 0, chip);
         const first = rest.findIndex((c, i) => c !== all[i]);
         if (first < 0) {
@@ -186,7 +189,14 @@ Item {
         tail.forEach(c => c.parent = layout);
         reordering = false;
     }
-    onVerticalPanelChanged: placeLeadingSpacer()
+    // Asked for, so never one of the moves that get counted as undone.
+    function placeAfresh(): void {
+        reorders = 0;
+        placeLeadingSpacer();
+    }
+    onVerticalPanelChanged: placeAfresh()
+    readonly property string winModePlace: WildOS.TaskbarStyle.winModePlace
+    onWinModePlaceChanged: placeAfresh()
 
     function syncThickness(): void {
         if (root.settled && root.usePills && !root.topBar && panel.thickness !== root.wantedThickness) {
@@ -315,11 +325,16 @@ Item {
     // between two of them has to be wide enough for both ends and 8 px of
     // wallpaper, or on a full or large bar the pills run into each other.
     property var pillSpacers: []
+    // Every spacer on the bar. One that is no longer between two pills gets
+    // its own width back only when a Binding lets go of it, which one that is
+    // deleted doesn't do.
+    property var spacers: []
     Instantiator {
-        model: root.pillSpacers
+        model: root.spacers
         delegate: QtObject {
             id: room
             required property var modelData
+            readonly property bool between: WildOS.TaskbarStyle.spaced && root.pillSpacers.includes(modelData)
             readonly property int least: 2 * WildOS.TaskbarStyle.pillGap + 8 - 2 * WildOS.TaskbarStyle.widgetSpacing
             readonly property int wide: Math.max(least, modelData?.applet?.plasmoid?.configuration?.length ?? 0)
             readonly property bool fixed: modelData?.applet?.plasmoid?.configuration?.expanding === false
@@ -329,21 +344,21 @@ Item {
                 target: room.modelData
                 property: "Layout.minimum" + room.side
                 value: room.least
-                when: WildOS.TaskbarStyle.spaced
+                when: room.between
             }
             readonly property Binding preferred: Binding {
                 delayed: true
                 target: room.modelData
                 property: "Layout.preferred" + room.side
                 value: room.wide
-                when: WildOS.TaskbarStyle.spaced && room.fixed
+                when: room.between && room.fixed
             }
             readonly property Binding maximum: Binding {
                 delayed: true
                 target: room.modelData
                 property: "Layout.maximum" + room.side
                 value: room.wide
-                when: WildOS.TaskbarStyle.spaced && room.fixed
+                when: room.between && room.fixed
             }
         }
     }
@@ -408,6 +423,10 @@ Item {
                 run.right = end;
             }
             run.children.push(child);
+        }
+        const everySpacer = Array.from(layout.children).filter(c => c.applet?.plasmoid?.pluginName === "org.kde.plasma.panelspacer");
+        if (everySpacer.length !== root.spacers.length || everySpacer.some((c, i) => c !== root.spacers[i])) {
+            root.spacers = everySpacer;
         }
         if (spacers.length !== pillSpacers.length || spacers.some((c, i) => c !== pillSpacers[i])) {
             pillSpacers = spacers;

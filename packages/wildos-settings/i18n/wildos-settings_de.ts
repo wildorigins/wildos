@@ -12717,6 +12717,14 @@
             <translation>Nach dem Andocken eines Fensters andere geöffnete Fenster auswählen, die den freien Platz daneben füllen</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Abstände um angedockte Fenster</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Lässt etwas Platz um maximierte Fenster und zwischen nebeneinander angedockten Fenstern</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktive Ecken</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Sobald der Windows-Modus eingerichtet ist: ob er läuft und wie viel Arbeitsspeicher er belegt</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Position des Windows-Modus-Status</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Bei Start</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Ganz links</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Bei der Uhr</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Widgets in der Taskleiste</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Weitere Symbole in der Taskleistenecke</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Wählen Sie, welche App-Symbole in der Taskleiste bleiben. Der Rest wartet hinter dem Pfeil.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Wenn für geöffnete Apps kein Platz mehr ist, wird die Taskleiste um eine Größe kleiner, bis sie wieder passen</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Wählen Sie, welche App-Symbole in der Taskleiste bleiben und in welcher Reihenfolge. Der Rest wartet hinter dem Pfeil.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>%1 nach oben</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>%1 nach unten</translation>
         </message>
         <message>
             <source>%1 px</source>

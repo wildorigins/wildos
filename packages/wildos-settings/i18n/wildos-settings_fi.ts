@@ -12717,6 +12717,14 @@
             <translation>Kun olet kiinnittänyt ikkunan, valitse muita avoimia ikkunoita täyttämään sen viereiset tyhjät tilat</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Raot kiinnitettyjen ikkunoiden ympärillä</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Jättää hieman tilaa suurennettujen ikkunoiden ympärille ja vierekkäin kiinnitettyjen ikkunoiden väliin</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktiiviset kulmat</translation>
         </message>
@@ -23591,6 +23599,22 @@
             <translation>Kun Windows-tila on määritetty: onko se käynnissä ja kuinka paljon muistia se varaa</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Windows-tilan tilatiedon paikka</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Käynnistä-painikkeen vieressä</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Vasemmassa reunassa</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Kellon vieressä</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Pienoisohjelmat tehtäväpalkissa</translation>
         </message>
@@ -23621,10 +23645,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Muut tehtäväpalkin kulmakuvakkeet</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Valitse, mitkä sovelluskuvakkeet pysyvät tehtäväpalkissa. Loput odottavat nuolen takana.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23673,6 +23693,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Jos avoimille sovelluksille ei riitä tilaa, tehtäväpalkki pienenee yhden koon, kunnes ne mahtuvat taas</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Valitse, mitkä sovelluskuvakkeet pysyvät tehtäväpalkissa ja missä järjestyksessä. Loput odottavat nuolen takana.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Siirrä ylös: %1</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Siirrä alas: %1</translation>
         </message>
         <message>
             <source>%1 px</source>

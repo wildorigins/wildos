@@ -2,6 +2,12 @@ wildos-branding (0.1.408) trixie; urgency=medium
 
   * Clear all closes the notifications up smoothly to the end on fast
     screens, and no longer leaves Do not disturb underlined (#909).
+  * Tapping Space a few times to wake the lock screen no longer puts spaces in
+    the password (#998).
+  * The speaker on a taskbar button sits at the top of its icon, where a click
+    meant for the app no longer mutes it (#832).
+  * The icons by the clock keep the order chosen in Settings (#938).
+  * Snap layouts leave the gaps when they're on (#809).
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 12:30:00 +0000
 

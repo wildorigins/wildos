@@ -12725,6 +12725,14 @@
             <translation>Po prichytení okna vyberte ďalšie otvorené okná, ktoré vyplnia prázdne miesta vedľa neho</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Medzery okolo prichytených okien</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Nechá trochu miesta okolo maximalizovaných okien a medzi oknami prichytenými vedľa seba</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Aktívne rohy</translation>
         </message>
@@ -23606,6 +23614,22 @@
             <translation>Po nastavení režimu Windows: či beží a koľko pamäte zaberá</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Kde je stav režimu Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Pri Štarte</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Úplne vľavo</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Pri hodinách</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Miniaplikácie na paneli úloh</translation>
         </message>
@@ -23636,10 +23660,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Ďalšie ikony v rohu panela úloh</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Vyberte, ktoré ikony aplikácií zostanú na paneli úloh. Ostatné čakajú za šípkou.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23688,6 +23708,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Keď otvoreným aplikáciám dôjde miesto, panel úloh sa zmenší o jednu veľkosť, kým sa znova nezmestia</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Vyberte, ktoré ikony aplikácií zostanú na paneli úloh a v akom poradí. Ostatné čakajú za šípkou.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Posunúť %1 nahor</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Posunúť %1 nadol</translation>
         </message>
         <message>
             <source>%1 px</source>

@@ -48,6 +48,11 @@ bool alongside(const QRectF &a, const QRectF &b, Qt::Edge edge)
 
 }
 
+double outward(Qt::Edge edge, double step)
+{
+    return edge == Qt::LeftEdge || edge == Qt::TopEdge ? -step : step;
+}
+
 double edgeOf(const QRectF &rect, Qt::Edge edge)
 {
     switch (edge) {
@@ -82,7 +87,32 @@ QRectF withEdge(const QRectF &rect, Qt::Edge edge, double at)
     return r;
 }
 
-QList<bool> snapped(const QRectF &area, const QList<QRectF> &windows)
+namespace
+{
+
+enum class Against {
+    Nothing,
+    Screen,
+    Window,
+};
+
+Against against(const QRectF &area, const QList<QRectF> &windows, const QList<bool> &in, int index, Qt::Edge edge, double gap)
+{
+    const double reach = edgeOf(windows[index], edge) + outward(edge, gap);
+    if (near(reach, edgeOf(area, edge))) {
+        return Against::Screen;
+    }
+    for (int j = 0; j < windows.size(); ++j) {
+        if (j != index && in[j] && near(reach, edgeOf(windows[j], opposite(edge))) && alongside(windows[index], windows[j], edge)) {
+            return Against::Window;
+        }
+    }
+    return Against::Nothing;
+}
+
+}
+
+QList<bool> snapped(const QRectF &area, const QList<QRectF> &windows, double gap)
 {
     QList<bool> in(windows.size(), true);
     // Leaving one window out can leave its neighbour with nothing to lie
@@ -95,12 +125,7 @@ QList<bool> snapped(const QRectF &area, const QList<QRectF> &windows)
             }
             int held = 0;
             for (const Qt::Edge edge : edges) {
-                const double at = edgeOf(windows[i], edge);
-                bool touches = near(at, edgeOf(area, edge));
-                for (int j = 0; j < windows.size() && !touches; ++j) {
-                    touches = j != i && in[j] && near(at, edgeOf(windows[j], opposite(edge))) && alongside(windows[i], windows[j], edge);
-                }
-                held += touches;
+                held += against(area, windows, in, i, edge, gap) != Against::Nothing;
             }
             if (held < 3) {
                 in[i] = false;
@@ -111,9 +136,33 @@ QList<bool> snapped(const QRectF &area, const QList<QRectF> &windows)
     return in;
 }
 
-QList<Follower> followers(const QRectF &area, const QList<QRectF> &windows, int dragged, Qt::Edge edge)
+QList<QRectF> withGap(const QRectF &area, const QList<QRectF> &windows, double from, double to)
 {
-    const QList<bool> in = snapped(area, windows);
+    const QList<bool> in = snapped(area, windows, from);
+    QList<QRectF> placed = windows;
+    for (int i = 0; i < windows.size(); ++i) {
+        if (!in[i]) {
+            continue;
+        }
+        for (const Qt::Edge edge : edges) {
+            switch (against(area, windows, in, i, edge, from)) {
+            case Against::Screen:
+                placed[i] = withEdge(placed[i], edge, edgeOf(area, edge) - outward(edge, to));
+                break;
+            case Against::Window:
+                placed[i] = withEdge(placed[i], edge, edgeOf(windows[i], edge) + outward(edge, (from - to) / 2));
+                break;
+            case Against::Nothing:
+                break;
+            }
+        }
+    }
+    return placed;
+}
+
+QList<Follower> followers(const QRectF &area, const QList<QRectF> &windows, int dragged, Qt::Edge edge, double gap)
+{
+    const QList<bool> in = snapped(area, windows, gap);
     if (dragged < 0 || dragged >= windows.size() || !in[dragged]) {
         return {};
     }
@@ -129,7 +178,7 @@ QList<Follower> followers(const QRectF &area, const QList<QRectF> &windows, int 
             if (!in[i] || reached.contains(i) || !alongside(from, windows[i], edge)) {
                 continue;
             }
-            const bool facing = near(edgeOf(windows[i], opposite(edge)), at);
+            const bool facing = near(edgeOf(windows[i], opposite(edge)), at + outward(edge, gap));
             if (!facing && !near(edgeOf(windows[i], edge), at)) {
                 continue;
             }

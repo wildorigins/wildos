@@ -391,7 +391,9 @@ Item {
             ? Math.min(plate.width + over, plate.width - Style.markBottom - Style.markHeight - 1) : plate.width + over
         readonly property real bottom: Style.vertical
             ? task.height + over : task.height - Style.markBottom - Style.markHeight - 1
-        readonly property real x: snap(Math.min(icon.x + icon.box / 2 + dx * Style.s - size / 2, right - length), icon.origin.x)
+        // Beside a rail's line, or hanging off the button as far as above it.
+        readonly property real left: Style.vertical && Style.leftEdge ? Style.markBottom + Style.markHeight + 1 : -over
+        readonly property real x: snap(Math.max(left, Math.min(icon.x + icon.box / 2 + dx * Style.s - size / 2, right - length)), icon.origin.x)
         readonly property real y: snap(Math.max(-over, Math.min(icon.y + icon.box / 2 + dy * Style.s - size / 2, bottom - size)), icon.origin.y)
 
         // A half goes down: the box is an odd number of pixels, so its
@@ -597,8 +599,10 @@ Item {
         }
     }
 
-    // Sound: a speaker at the bottom right of the icon of an app playing sound,
-    // crossed out when it is muted. Clicking it mutes or unmutes the app.
+    // Sound: a speaker at the top left of the icon of an app playing sound,
+    // crossed out when it is muted. Clicking it mutes or unmutes the app. It
+    // is out of the way of a click meant for the icon, which lands on the
+    // middle or lower down, and of the count in the other top corner.
     property var audioStreams: []
     readonly property bool hasAudioStream: audioStreams.length > 0
     readonly property bool playingAudio: hasAudioStream && audioStreams.some(stream => !stream.corked)
@@ -670,8 +674,11 @@ Item {
     Rectangle {
         id: audioBadge
         visible: task.playingAudio || task.muted
+        // A count of 99+ on a button narrowed by a full bar reaches across
+        // to this corner, and then the speaker waits just under it.
+        readonly property bool crowded: countBadge.visible && countSpot.x < audioSpot.x + width + 1
         x: audioSpot.x
-        y: audioSpot.y
+        y: crowded ? Math.min(countBadge.y + countBadge.height + 1, audioSpot.bottom - height) : audioSpot.y
         width: Math.round(16 * Style.s)
         height: width
         radius: width / 2
@@ -688,8 +695,8 @@ Item {
             id: audioSpot
             size: audioBadge.width
             length: audioBadge.width
-            dx: 12
-            dy: 10
+            dx: -12
+            dy: -11
         }
 
         Glyph {

@@ -12709,6 +12709,14 @@
             <translation>Sau khi gắn một cửa sổ, hãy chọn các cửa sổ đang mở khác để lấp khoảng trống bên cạnh</translation>
         </message>
         <message>
+            <source>Gaps around snapped windows</source>
+            <translation>Khoảng cách quanh cửa sổ được gắn</translation>
+        </message>
+        <message>
+            <source>Leaves a little space around maximised windows, and between windows snapped side by side</source>
+            <translation>Chừa một chút khoảng trống quanh cửa sổ phóng to và giữa các cửa sổ gắn cạnh nhau</translation>
+        </message>
+        <message>
             <source>Hot corners</source>
             <translation>Góc nóng</translation>
         </message>
@@ -23576,6 +23584,22 @@
             <translation>Sau khi thiết lập chế độ Windows: cho biết chế độ có đang chạy không và bộ nhớ nó giữ</translation>
         </message>
         <message>
+            <source>Where Windows mode status sits</source>
+            <translation>Vị trí của trạng thái chế độ Windows</translation>
+        </message>
+        <message>
+            <source>By Start</source>
+            <translation>Cạnh Bắt đầu</translation>
+        </message>
+        <message>
+            <source>Far left</source>
+            <translation>Ngoài cùng bên trái</translation>
+        </message>
+        <message>
+            <source>By the clock</source>
+            <translation>Cạnh đồng hồ</translation>
+        </message>
+        <message>
             <source>Widgets on the taskbar</source>
             <translation>Tiện ích trên thanh tác vụ</translation>
         </message>
@@ -23606,10 +23630,6 @@
         <message>
             <source>Other taskbar corner icons</source>
             <translation>Biểu tượng góc thanh tác vụ khác</translation>
-        </message>
-        <message>
-            <source>Choose which app icons stay on the taskbar. The rest wait behind the arrow.</source>
-            <translation>Chọn biểu tượng ứng dụng nào ở lại trên thanh tác vụ. Phần còn lại nằm sau mũi tên.</translation>
         </message>
         <message>
             <source>Windows stop below it</source>
@@ -23658,6 +23678,18 @@
         <message>
             <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
             <translation>Nếu ứng dụng đang mở hết chỗ, thanh tác vụ giảm một cỡ cho đến khi chúng vừa trở lại</translation>
+        </message>
+        <message>
+            <source>Choose which app icons stay on the taskbar, and their order. The rest wait behind the arrow.</source>
+            <translation>Chọn biểu tượng ứng dụng nào ở lại trên thanh tác vụ và thứ tự của chúng. Phần còn lại nằm sau mũi tên.</translation>
+        </message>
+        <message>
+            <source>Move %1 up</source>
+            <translation>Di chuyển %1 lên</translation>
+        </message>
+        <message>
+            <source>Move %1 down</source>
+            <translation>Di chuyển %1 xuống</translation>
         </message>
         <message>
             <source>%1 px</source>

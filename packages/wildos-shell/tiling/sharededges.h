@@ -35,7 +35,8 @@ class SharedEdges : public QObject
 public:
     // inLayout says whether a window belongs to an arranged desktop, whose
     // layout sizes it instead.
-    explicit SharedEdges(std::function<bool(KWin::Window *)> inLayout, QObject *parent = nullptr);
+    // gap says how far apart snapped windows are kept.
+    SharedEdges(std::function<bool(KWin::Window *)> inLayout, std::function<double()> gap, QObject *parent = nullptr);
     ~SharedEdges() override;
 
 private:
@@ -54,6 +55,7 @@ private:
     void joinAlong(const QList<KWin::Window *> &windows, const QList<QRectF> &rects, const QRectF &area, Qt::Edge edge);
 
     std::function<bool(KWin::Window *)> m_inLayout;
+    std::function<double()> m_gap;
     QPointer<KWin::Window> m_dragged;
     // The edges of the dragged window that others follow.
     Qt::Edges m_edges;
