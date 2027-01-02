@@ -46,7 +46,6 @@ qt_add_qml_module(wildos-files
         src/gallery.cpp src/gallery.h src/foldermodelgallery.cpp
         src/fileops.cpp src/fileops.h src/clipboardpicture.h src/desktopexec.h src/weblinks.h src/shortcuts.h src/dropmenu.h src/windowspath.h
         src/safetransfer.cpp src/safetransfer.h
-        src/renamemany.cpp src/renamemany.h
         src/newitems.cpp
         src/iteminfo.cpp src/iteminfo.h
         src/sharemodel.cpp src/sharemodel.h
@@ -105,10 +104,6 @@ if(WILDOS_FILES_TESTS)
     target_include_directories(safetransfer-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(safetransfer-test PRIVATE Qt6::Core Qt6::Test KF6::KIOCore KF6::I18n)
     add_test(NAME safetransfer COMMAND safetransfer-test)
-    qt_add_executable(renamemany-test tests/renamemany_test.cpp src/renamemany.cpp)
-    target_include_directories(renamemany-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(renamemany-test PRIVATE Qt6::Core Qt6::Test)
-    add_test(NAME renamemany COMMAND renamemany-test)
     qt_add_executable(searchquery-test tests/searchquery_test.cpp src/searchquery.cpp)
     target_include_directories(searchquery-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(searchquery-test PRIVATE Qt6::Core Qt6::Test)

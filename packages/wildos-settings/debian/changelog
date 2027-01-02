@@ -1,21 +1,3 @@
-wildos-settings (0.1.423) trixie; urgency=medium
-
-  * Updates to the parts the desktop is using (Qt, KWin, the taskbar, drivers,
-    the Linux kernel) are downloaded while the PC is in use and install with the
-    next restart or shutdown, once everyone is signed out. Replaced under a
-    running desktop, they left old and new parts side by side. Everything else
-    installs straight away, and nothing restarts the PC. Restart or Shut down
-    without updating leaves them for the next time.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:50:00 +0000
-
-wildos-settings (0.1.422) trixie; urgency=medium
-
-  * The power mode in Settings follows a change made with the laptop's own key,
-    in quick settings or by battery saver.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:32:00 +0000
-
 wildos-settings (0.1.421) trixie; urgency=medium
 
   * An install that was cut off, by a crash or the power going, is finished by

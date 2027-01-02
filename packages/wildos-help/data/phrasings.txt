@@ -4497,12 +4497,6 @@ start in my own folder when i open files
 file manager opens in the wrong place
 
 [using/files#rename-a-file-or-folder]
-rename several files at once
-rename lots of photos together
-bulk rename
-batch rename files
-number my files in order
-give a group of files the same name
 rename a file
 change a file's name
 click the name to rename

@@ -128,10 +128,6 @@
             <translation>Hinihintay na magsara ang isang program</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Nag-i-install ng mga update. Huwag patayin ang PC</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Mas matagal ito kaysa karaniwan</translation>
         </message>

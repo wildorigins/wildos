@@ -128,10 +128,6 @@
             <translation>Warten, bis ein Programm geschlossen ist</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>Updates werden installiert. PC nicht ausschalten</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>Das dauert länger als üblich</translation>
         </message>

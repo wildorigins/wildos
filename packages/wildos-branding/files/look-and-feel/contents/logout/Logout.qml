@@ -50,19 +50,15 @@ Item {
     readonly property bool isReboot: sdtype === ShutdownType.ShutdownTypeReboot
     readonly property bool isHalt: sdtype === ShutdownType.ShutdownTypeHalt
     readonly property bool isLogout: !showAllOptions && !isReboot && !isHalt
-    // Prepared by PackageKit to install at start-up, which takes signals of
-    // its own.
-    readonly property bool updatesPrepared: typeof softwareUpdatePending !== "undefined" && softwareUpdatePending
-    // Or downloaded by Settings, to install on the way down (updates-at-restart).
-    readonly property bool updatesPending: updatesPrepared || (waitingUpdates.status === FolderListModel.Ready && waitingUpdates.count > 0)
+    readonly property bool updatesPending: typeof softwareUpdatePending !== "undefined" && softwareUpdatePending
 
     // What happens when the countdown runs out: the action the screen was
     // opened for.
     function runCurrentAction(): void {
         if (root.isReboot) {
-            root.updatesPrepared ? root.rebootUpdateRequested() : root.rebootRequested();
+            root.updatesPending ? root.rebootUpdateRequested() : root.rebootRequested();
         } else if (root.isHalt) {
-            root.updatesPrepared ? root.haltUpdateRequested() : root.haltRequested();
+            root.updatesPending ? root.haltUpdateRequested() : root.haltRequested();
         } else {
             root.logoutRequested();
         }
@@ -118,50 +114,6 @@ Item {
         folder: "file:///usr/share/applications"
         nameFilters: ["org.wildos.taskmanager.desktop"]
         showDirs: false
-    }
-
-    FolderListModel {
-        id: waitingUpdates
-        folder: "file:///var/lib/wildos"
-        nameFilters: ["updates-at-restart.json"]
-        showDirs: false
-    }
-
-    // The update is told to stay out of this one first, as it would install
-    // once everyone is signed out.
-    property var skipping: null
-
-    P5Support.DataSource {
-        id: skipUpdates
-        engine: "executable"
-        onNewData: source => {
-            disconnectSource(source);
-            root.skipped();
-        }
-    }
-
-    Timer {
-        id: skippingLimit
-        interval: 3000
-        onTriggered: root.skipped()
-    }
-
-    function withoutUpdating(go: var): void {
-        if (root.skipping) {
-            return;
-        }
-        root.skipping = go;
-        skippingLimit.start();
-        skipUpdates.connectSource("systemctl --no-ask-password restart wildos-updates-skip.service");
-    }
-
-    function skipped(): void {
-        const go = root.skipping;
-        root.skipping = null;
-        skippingLimit.stop();
-        if (go) {
-            go();
-        }
     }
 
     // kstart starts it as an app, with launch feedback and the taskbar's
@@ -424,7 +376,7 @@ Item {
                 visible: maysd
                 primary: root.isReboot
                 focus: root.isReboot
-                onClicked: root.askThenLeave("restart", root.updatesPending, () => root.updatesPrepared ? root.rebootUpdateRequested() : root.rebootRequested())
+                onClicked: root.askThenLeave("restart", root.updatesPending, () => root.updatesPending ? root.rebootUpdateRequested() : root.rebootRequested())
                 onNavigate: step => choices.step(restartButton, step)
             }
 
@@ -435,7 +387,7 @@ Item {
                 visible: maysd
                 primary: root.isHalt || root.showAllOptions
                 focus: root.isHalt || root.showAllOptions
-                onClicked: root.askThenLeave("shutdown", root.updatesPending, () => root.updatesPrepared ? root.haltUpdateRequested() : root.haltRequested())
+                onClicked: root.askThenLeave("shutdown", root.updatesPending, () => root.updatesPending ? root.haltUpdateRequested() : root.haltRequested())
                 onNavigate: step => choices.step(shutDownButton, step)
             }
         }
@@ -480,13 +432,13 @@ Item {
             SecondaryButton {
                 text: qsTr("Restart without updating")
                 visible: root.updatesPending && maysd
-                onClicked: root.withoutUpdating(() => root.askThenLeave("restart", false, () => root.rebootRequested()))
+                onClicked: root.askThenLeave("restart", false, () => root.rebootRequested())
             }
 
             SecondaryButton {
                 text: qsTr("Shut down without updating")
                 visible: root.updatesPending && maysd
-                onClicked: root.withoutUpdating(() => root.askThenLeave("shutdown", false, () => root.haltRequested()))
+                onClicked: root.askThenLeave("shutdown", false, () => root.haltRequested())
             }
 
             SecondaryButton {

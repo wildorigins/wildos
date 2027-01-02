@@ -128,10 +128,6 @@
             <translation>ஒரு நிரல் மூடக் காத்திருக்கிறது</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>புதுப்பிப்புகள் நிறுவப்படுகின்றன. கணினியை அணைக்க வேண்டாம்</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>இதற்கு வழக்கத்தைவிட அதிக நேரம் ஆகிறது</translation>
         </message>

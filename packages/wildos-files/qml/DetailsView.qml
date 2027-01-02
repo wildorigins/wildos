@@ -485,7 +485,7 @@ FocusScope {
                         fileName: row.fileName
                         onCommit: text => {
                             details.renameRow = -1;
-                            details.view.commitRename(row.url, row.fileName, row.isDir, text);
+                            FileOps.rename(row.url, row.fileName, row.isDir, text);
                             details.forceActiveFocus();
                         }
                         onCancel: {

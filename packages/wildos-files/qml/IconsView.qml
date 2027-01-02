@@ -390,7 +390,7 @@ FocusScope {
 
     function commitRename(tile, text) {
         renameRow = -1;
-        view.commitRename(tile.url, tile.fileName, tile.isDir, text);
+        FileOps.rename(tile.url, tile.fileName, tile.isDir, text);
         forceActiveFocus();
     }
 

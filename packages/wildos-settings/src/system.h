@@ -348,8 +348,6 @@ public:
     Q_INVOKABLE void reloadPowerManagement();
     Q_INVOKABLE void reloadScreenLocker();
     Q_INVOKABLE void refreshPower();
-    // Connected to Plasma's signal by name.
-    Q_SLOT void onPowerProfileChanged(const QString &profile);
     Q_INVOKABLE void setPowerProfile(const QString &profile);
 
     Q_INVOKABLE bool hasProgram(const QString &program) const;
@@ -460,7 +458,6 @@ private:
     void applyLockTimes(const QString &level);
     QString m_powerProfile;
     QStringList m_powerProfiles;
-    bool m_followingPower = false;
 
     KConfigWatcher::Ptr m_globals;
 

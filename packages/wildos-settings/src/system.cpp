@@ -2487,21 +2487,8 @@ const QString profilePath = QStringLiteral("/org/kde/Solid/PowerManagement/Actio
 const QString profileInterface = QStringLiteral("org.kde.Solid.PowerManagement.Actions.PowerProfile");
 }
 
-void System::onPowerProfileChanged(const QString &profile)
-{
-    if (profile != m_powerProfile) {
-        m_powerProfile = profile;
-        Q_EMIT powerChanged();
-    }
-}
-
 void System::refreshPower()
 {
-    // A laptop's own key, quick settings or battery saver change the mode too.
-    if (!m_followingPower) {
-        m_followingPower = QDBusConnection::sessionBus().connect(profileService, profilePath, profileInterface, QStringLiteral("currentProfileChanged"),
-                                                                 this, SLOT(onPowerProfileChanged(QString)));
-    }
     auto choices = QDBusMessage::createMethodCall(profileService, profilePath, profileInterface, QStringLiteral("profileChoices"));
     auto watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(choices), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {

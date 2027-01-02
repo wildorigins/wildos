@@ -128,10 +128,6 @@
             <translation>किसी प्रोग्राम के बंद होने का इंतज़ार है</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>अपडेट इंस्टॉल हो रहे हैं। PC चालू रखें</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>इसमें सामान्य से ज़्यादा समय लग रहा है</translation>
         </message>

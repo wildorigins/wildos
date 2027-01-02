@@ -128,10 +128,6 @@
             <translation>একটি প্রোগ্রাম বন্ধ হওয়ার অপেক্ষায়</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>আপডেট ইনস্টল হচ্ছে। পিসি চালু রাখুন</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>এতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে</translation>
         </message>

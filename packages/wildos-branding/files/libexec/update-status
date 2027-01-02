@@ -73,7 +73,6 @@ until a refresh is newer than that, which holds however the clock moves. Whoever
 """
 
 import calendar
-import json
 import os
 import re
 import shutil
@@ -89,9 +88,6 @@ from gi.repository import Gio, GLib  # noqa: E402
 PK = "org.freedesktop.PackageKit"
 PK_PATH = "/org/freedesktop/PackageKit"
 TX = "org.freedesktop.PackageKit.Transaction"
-
-# What updates-at-restart (wildos-settings) has downloaded.
-AT_RESTART = "/var/lib/wildos/updates-at-restart.json"
 
 # PackageKit's enums (pk-enum.h), as they travel over D-Bus.
 ROLE_REFRESH_CACHE = 13
@@ -404,20 +400,11 @@ class PackageKit:
     def updates(self):
         """(updates, security fixes), as Settings counts them, or None."""
         found = {"all": 0, "security": 0}
-        # Downloaded already, and installing with the next restart.
-        try:
-            with open(AT_RESTART, encoding="utf-8") as f:
-                waiting = json.load(f)["packages"]
-        except (OSError, ValueError, KeyError):
-            waiting = {}
 
-        def package(info, package_id):
+        def package(info, _package_id):
             # Blocked updates are held back on purpose and cannot be installed,
             # and what the updates would remove is not an update.
             if info in (INFO_BLOCKED, INFO_REMOVE, INFO_OBSOLETE):
-                return
-            name, version = package_id.split(";")[:2]
-            if waiting.get(name) == version:
                 return
             found["all"] += 1
             if info in (INFO_SECURITY, INFO_IMPORTANT):
@@ -1066,7 +1053,7 @@ def main():
         busy, by = "", ""
 
     checked = last_checked(pk)
-    key = "%d %d %d %d" % (mtime("/var/lib/dpkg/status"), mtime(LISTS), mtime(AT_RESTART), checked)
+    key = "%d %d %d" % (mtime("/var/lib/dpkg/status"), mtime(LISTS), checked)
     cached = read_lines(counts_file)
     known = len(cached) == 2
     updates, security = (number(x) for x in (cached[1].split() + ["0", "0"])[:2]) if known else (0, 0)

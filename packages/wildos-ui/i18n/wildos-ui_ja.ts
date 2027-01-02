@@ -128,10 +128,6 @@
             <translation>プログラムが閉じるのを待っています</translation>
         </message>
         <message>
-            <source>Installing updates. Keep your PC on</source>
-            <translation>更新をインストールしています。電源を切らないでください</translation>
-        </message>
-        <message>
             <source>This is taking longer than usual</source>
             <translation>いつもより時間がかかっています</translation>
         </message>

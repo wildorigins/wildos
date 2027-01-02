@@ -267,7 +267,6 @@ ENDINGS = (
 )
 REASONS = (
     ("ending-program", "Waiting for a program to close"),
-    ("ending-updating", "Installing updates. Keep your PC on"),
     ("ending-slow", "This is taking longer than usual"),
 )
 
