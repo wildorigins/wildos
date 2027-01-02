@@ -509,6 +509,18 @@ def at_restart():
     return module, later, fresh
 
 
+def held_back(names):
+    """The setting that has unattended-upgrades leave these alone, as one
+    entry: it goes through every package name there is for each entry, every
+    time it opens apt's lists, which took minutes of a core with a few
+    hundred."""
+    if not names:
+        return []
+    # A dot or a plus in brackets means only itself, and needs no backslash,
+    # which apt's settings would take as their own.
+    return ['Unattended-Upgrade::Package-Blacklist:: "^(%s)$";' % "|".join(re.sub(r"([.+])", r"[\1]", name) for name in names)]
+
+
 def install():
     if not os.path.exists(AUTO_INSTALL) or paused():
         return 0
@@ -543,9 +555,7 @@ def install():
         # Updates must go on without this.
         print("Could not tell which updates wait for a restart: %s" % error, file=sys.stderr)
         keeper, later, fresh = None, [], []
-    # A dot or a plus in brackets means only itself, and needs no backslash,
-    # which apt's settings would take as their own.
-    lines += ['Unattended-Upgrade::Package-Blacklist:: "^%s$";' % re.sub(r"([.+])", r"[\1]", name) for name in later]
+    lines += held_back(later)
     write_file(main_conf, "\n".join(lines) + "\n")
     write_file(os.path.join(RUN_DIR, "apt.conf"), 'Dir::Etc::main "%s";\n' % main_conf)
 

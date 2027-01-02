@@ -8,6 +8,7 @@ import importlib.machinery
 import importlib.util
 import itertools
 import os
+import re
 import tempfile
 import time
 import unittest
@@ -345,6 +346,21 @@ class Turn(unittest.TestCase):
                 with mock.patch.object(ub.subprocess, 'run', return_value=mock.Mock(stdout=state + '\n')):
                     self.assertEqual(ub.installing(), expected, state)
 
+
+
+class HeldBack(unittest.TestCase):
+    def test_one_entry_that_names_each_exactly(self):
+        names = ['libstdc++6', 'python3.13', 'kwin-wayland', 'libgbm1:i386']
+        entry, = ub.held_back(names)
+        pattern = re.fullmatch(r'Unattended-Upgrade::Package-Blacklist:: "(.*)";', entry).group(1)
+        for name in names:
+            self.assertTrue(re.match(pattern, name), name)
+        for name in ('libstdc++6-dev', 'python3x13', 'kwin-wayland-data', 'x-kwin-wayland', 'libgbm1'):
+            self.assertFalse(re.match(pattern, name), name)
+
+    def test_nothing_held_back(self):
+        # An entry with no names would match, and so hold back, nothing or all.
+        self.assertEqual(ub.held_back([]), [])
 
 if __name__ == '__main__':
     unittest.main()
