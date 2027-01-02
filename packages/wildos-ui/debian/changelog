@@ -1,3 +1,10 @@
+wildos-ui (0.1.151) trixie; urgency=medium
+
+  * Right-click menus open at the pointer again instead of in the bottom left
+    corner, and taskbar tips open beside their button (#970, #976, #990).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:09:50 +0000
+
 wildos-ui (0.1.150) trixie; urgency=medium
 
   * Taskbar icons are centred by what is drawn at the size shown (#912).

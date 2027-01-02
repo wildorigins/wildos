@@ -438,6 +438,17 @@ def answer_for(option):
     return str(default)
 
 
+def answers_for(option):
+    """What to answer, best first. Microsoft lists parts of some accounts that
+    can't be opened, such as the Personal Vault, next to the drive itself and
+    sometimes before it, so the others are tried when one is refused."""
+    first = answer_for(option)
+    if option.get("Name") != "config_driveid":
+        return [first]
+    drives = [str(e["Value"]) for e in option.get("Examples") or [] if isinstance(e, dict) and e.get("Value")]
+    return [first] + [d for d in drives if d != first]
+
+
 def accounts(config=None):
     """Every account rclone has, by name, from the person's config or
     another one."""
@@ -590,9 +601,13 @@ def ask(signin, exe, spec, key=None):
         if answer.get("Error") or not answer.get("State"):
             break
         option = answer.get("Option")
-        result = answer_for(option) if isinstance(option, dict) else ""
-        answer = signin.run([exe, "config", "update", remote, "--continue", "--non-interactive",
-                             "--state", str(answer["State"]), "--result", result])
+        results = answers_for(option) if isinstance(option, dict) else [""]
+        state = str(answer["State"])
+        for result in results:
+            answer = signin.run([exe, "config", "update", remote, "--continue", "--non-interactive",
+                                 "--state", state, "--result", result])
+            if not answer.get("Error"):
+                break
     return answer
 
 

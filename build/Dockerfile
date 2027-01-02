@@ -264,3 +264,9 @@ RUN apt-get update \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libxcb-composite0-dev libxcb-randr0-dev libxcb-sync-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# wildos-ui puts a menu's own window where it was asked for, which takes the
+# pop-up's private parts. Last, so no layer above is built again.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends qt6-declarative-private-dev \
+    && rm -rf /var/lib/apt/lists/*

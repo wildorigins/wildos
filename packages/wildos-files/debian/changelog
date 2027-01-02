@@ -1,3 +1,11 @@
+wildos-files (0.1.126) trixie; urgency=medium
+
+  * Signing in to OneDrive tries every drive Microsoft lists for the account, so
+    one that can't be opened no longer ends the sign-in (#964).
+  * When a cloud drive can't be added, Report a problem includes the reason.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:09:50 +0000
+
 wildos-files (0.1.125) trixie; urgency=medium
 
   * Shortcuts to files and folders have a small arrow.

@@ -7,7 +7,9 @@ include(GNUInstallDirs)
 
 option(WILDOS_UI_GALLERY "Build the gallery that shows every control in every state" ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 DBus ShaderTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 QuickTemplates2 DBus ShaderTools)
+# Qt 6.10 and later want the private parts asked for by name.
+find_package(Qt6 6.12 REQUIRED COMPONENTS QuickPrivate QuickTemplates2Private)
 find_package(KF6Config REQUIRED)
 find_package(KF6Service REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
@@ -47,6 +49,7 @@ qt_add_qml_module(wildosui
         src/historyswipe.cpp src/historyswipe.h
         src/nopaste.cpp src/nopaste.h
         src/nopopupresize.cpp src/nopopupresize.h
+        src/popupplace.cpp src/popupplace.h
         src/secretcopy.cpp src/secretcopy.h
         src/timeformat.cpp src/timeformat.h src/clockformat.h src/longdate.h
         src/regionformat.cpp src/regionformat.h src/regionlocale.h
@@ -95,7 +98,7 @@ qt_add_shaders(wildosui "wildosui-icon-shaders"
 
 target_include_directories(wildosui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildosui PRIVATE
-    Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
+    Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::QuickPrivate Qt6::QuickTemplates2Private Qt6::DBus
     KF6::ConfigCore KF6::Service KF6::WindowSystem
 )
 
@@ -253,6 +256,11 @@ if(WILDOS_UI_TESTS)
     add_test(NAME menu-settles COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_settles.qml)
     set_tests_properties(menu-settles PROPERTIES ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=1.25;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
+
+    # A menu in a window of its own is asked for at its own x and y.
+    add_test(NAME menu-window COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_window.qml)
+    set_tests_properties(menu-window PROPERTIES ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
 
     # Answers from the search service, which a stand-in plays, Show me and the
     # way into Help. Needs python3-gi.

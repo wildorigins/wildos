@@ -34,9 +34,19 @@ T.ToolTip {
         return room - top - parent.height >= need || top < need;
     }
 
+    readonly property PopupPlace place: PopupPlace {
+        popup: control
+        item: control.background
+        active: control.ownWindow
+        onPlacing: control.chooseSide()
+    }
+
     // Positions are not bindable, so the room is measured each time it opens.
-    onAboutToShow: {
+    function chooseSide(): void {
         above = side === "above" || (side === "auto" && !fitsBelow());
+    }
+    onAboutToShow: {
+        chooseSide();
         arrivedWarm = Style.tooltipWarm;
     }
     onAboutToHide: Style.tooltipClosed()

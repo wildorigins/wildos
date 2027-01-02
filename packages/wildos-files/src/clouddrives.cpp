@@ -442,7 +442,12 @@ void CloudDrives::startAdd(const QString &kind, const QStringList &args, const Q
         while (p->canReadLine()) {
             const QJsonObject o = QJsonDocument::fromJson(p->readLine()).object();
             const QString step = o.value(QStringLiteral("step")).toString();
-            if (step == QLatin1String("browser")) {
+            if (step == QLatin1String("failed")) {
+                // The dialog only says that it failed. Why goes to the log,
+                // for Report a problem.
+                qWarning("cloud drive %s: code %d, %s", qUtf8Printable(kind), o.value(QStringLiteral("code")).toInt(),
+                         qUtf8Printable(o.value(QStringLiteral("message")).toString().left(400)));
+            } else if (step == QLatin1String("browser")) {
                 const QUrl url(o.value(QStringLiteral("url")).toString());
                 if (kind == nextcloud) {
                     // The page is on the server that was typed, which the

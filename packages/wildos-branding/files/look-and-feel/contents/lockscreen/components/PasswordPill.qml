@@ -136,6 +136,13 @@ FocusScope {
                 pill.woken();
                 return;
             }
+            // A shortcut with the Windows key is never part of a password, and
+            // this field would type its letter. RustDesk sends Win+L to lock
+            // the PC as it disconnects.
+            if (event.modifiers & Qt.MetaModifier) {
+                event.accepted = true;
+                return;
+            }
             // A password shown as text could otherwise be copied or cut.
             if (pill.revealing && (event.matches(StandardKey.Copy) || event.matches(StandardKey.Cut))) {
                 event.accepted = true;

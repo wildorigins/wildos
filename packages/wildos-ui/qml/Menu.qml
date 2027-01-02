@@ -59,6 +59,14 @@ T.Menu {
     property Item backdrop: null
     property rect backdropRect: Qt.rect(0, 0, 0, 0)
 
+    // Submenus keep to the row they open from, which Qt places well.
+    readonly property PopupPlace place: PopupPlace {
+        popup: control
+        item: control.background
+        active: control.popupType === T.Popup.Window && control.opener === null
+        onPlacing: PressOrigin.settle()
+    }
+
     function updateBackdrop() {
         if (backdrop && background) {
             backdropRect = background.mapToItem(backdrop, 0, 0, background.width, background.height);

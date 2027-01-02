@@ -1,3 +1,10 @@
+wildos-branding (0.1.403) trixie; urgency=medium
+
+  * The password box on the lock and sign-in screens ignores shortcuts with the
+    Windows key instead of typing their letter (#935).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 09:09:50 +0000
+
 wildos-branding (0.1.402) trixie; urgency=medium
 
   * Quick settings has the power mode on laptops too, as a button beside the battery.
