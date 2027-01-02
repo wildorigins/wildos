@@ -4452,6 +4452,17 @@
         </message>
     </context>
     <context>
+        <name>DeviceBatteries</name>
+        <message>
+            <source>Battery %1%, charging</source>
+            <translation>Pin %1%, đang sạc</translation>
+        </message>
+        <message>
+            <source>Battery %1%</source>
+            <translation>Pin %1%</translation>
+        </message>
+    </context>
+    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5133,6 +5144,10 @@
         <message>
             <source>Check again</source>
             <translation>Kiểm tra lại</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Pin</translation>
         </message>
         <message>
             <source>Needs attention</source>

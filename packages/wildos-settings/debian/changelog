@@ -1,3 +1,10 @@
+wildos-settings (0.1.431) trixie; urgency=medium
+
+  * The charge of wireless devices shows on Devices, and a mouse's and a
+    keyboard's on their own pages.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 16:14:50 +0000
+
 wildos-settings (0.1.430) trixie; urgency=medium
 
   * Updates in the background no longer keep the processor busy for minutes

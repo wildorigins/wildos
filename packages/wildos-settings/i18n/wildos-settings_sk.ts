@@ -4458,6 +4458,17 @@
         </message>
     </context>
     <context>
+        <name>DeviceBatteries</name>
+        <message>
+            <source>Battery %1%, charging</source>
+            <translation>Batéria %1 %, nabíja sa</translation>
+        </message>
+        <message>
+            <source>Battery %1%</source>
+            <translation>Batéria %1 %</translation>
+        </message>
+    </context>
+    <context>
         <name>DeviceDetailDialog</name>
         <message>
             <source>Model</source>
@@ -5139,6 +5150,10 @@
         <message>
             <source>Check again</source>
             <translation>Skontrolovať znova</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batéria</translation>
         </message>
         <message>
             <source>Needs attention</source>

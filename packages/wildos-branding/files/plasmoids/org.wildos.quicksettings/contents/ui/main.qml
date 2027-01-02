@@ -375,6 +375,10 @@ PlasmoidItem {
                 : power.charging ? qsTr("Battery: %1%, charging").arg(power.percent)
                 : qsTr("Battery: %1% remaining").arg(power.percent));
         }
+        for (const device of power ? power.devices : []) {
+            lines.push(device.charging ? qsTr("%1: %2%, charging").arg(device.name).arg(device.percent)
+                : qsTr("%1: %2%").arg(device.name).arg(device.percent));
+        }
         return lines;
     }
 

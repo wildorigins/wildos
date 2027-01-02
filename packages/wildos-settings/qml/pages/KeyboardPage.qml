@@ -49,6 +49,11 @@ PageScroll {
         layoutMenu.popup(button, 0, button.height + 4);
     }
 
+    DeviceBatteries {
+        Layout.fillWidth: true
+        types: ["Keyboard", "KeyboardMouse"]
+    }
+
     ColumnLayout {
         Layout.fillWidth: true
         spacing: 10
