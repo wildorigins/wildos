@@ -26157,6 +26157,14 @@
             <translation>Pastabos gaunamos iš „Wild OS“ naujinimų svetainės ir pasirodo, kai Nustatymai ją pasiekia.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Paruošta diegti</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Naujinimai</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Versija %1, %2</translation>
         </message>

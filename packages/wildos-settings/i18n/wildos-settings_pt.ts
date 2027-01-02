@@ -26141,6 +26141,14 @@
             <translation>As notas vêm do site de atualizações do Wild OS e aparecem quando as Definições o conseguirem alcançar.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Pronto para instalar</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Atualizações</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Compilação %1, %2</translation>
         </message>

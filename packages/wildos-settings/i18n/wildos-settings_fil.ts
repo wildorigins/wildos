@@ -26141,6 +26141,14 @@
             <translation>Galing sa update site ng Wild OS ang mga tala, at lilitaw kapag naabot na ito ng Settings.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Handa nang i-install</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Mga Update</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Build %1, %2</translation>
         </message>

@@ -26141,6 +26141,14 @@
             <translation>De notities komen van de updatesite van Wild OS en verschijnen zodra Instellingen die heeft bereikt.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Klaar om te installeren</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Updates</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Build %1, %2</translation>
         </message>

@@ -26205,6 +26205,14 @@
             <translation>تأتي الملاحظات من موقع تحديثات Wild OS، وتظهر بمجرد أن تصل إليه الإعدادات.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>جاهز للتثبيت</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>التحديثات</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>الإصدار %1، %2</translation>
         </message>

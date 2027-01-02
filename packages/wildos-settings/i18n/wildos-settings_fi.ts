@@ -26141,6 +26141,14 @@
             <translation>Muistiinpanot tulevat Wild OS:n päivityssivustolta ja näkyvät, kun Asetukset on saanut siihen yhteyden.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Valmis asennettavaksi</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Päivitykset</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Koontiversio %1, %2</translation>
         </message>

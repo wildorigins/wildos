@@ -26141,6 +26141,14 @@
             <translation>Märkmed pärinevad Wild OS-i värskenduste saidilt ja ilmuvad, kui Sätted on sellega ühenduse saanud.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Valmis installimiseks</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Värskendused</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Järk %1, %2</translation>
         </message>

@@ -26125,6 +26125,14 @@
             <translation>Ghi chú được lấy từ trang cập nhật của Wild OS và sẽ xuất hiện khi Cài đặt kết nối được tới trang đó.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Sẵn sàng cài đặt</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Bản cập nhật</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Bản dựng %1, %2</translation>
         </message>

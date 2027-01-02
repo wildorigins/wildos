@@ -32,6 +32,10 @@ ColumnLayout {
     readonly property bool emptyShown: empty || emptying
     // On the way from one height to another.
     readonly property bool easing: swap.running
+    // The card moved and the pointer hasn't since, so what Qt has under it
+    // may be wrong: after Clear all, "Do not disturb" was underlined with the
+    // pointer above the card.
+    property bool pointerLeft: false
     readonly property real between: body.wanted - Math.ceil(body.wanted)
     onEmptyChanged: if (empty) emptying = false
     Timer {
@@ -301,7 +305,7 @@ ColumnLayout {
                 anchors.centerIn: parent
                 text: card.clock.doNotDisturb ? qsTr("Do not disturb is on") : qsTr("Do not disturb")
                 color: card.clock.doNotDisturb ? UI.Style.accentText : UI.Style.inkSubtle
-                font.underline: dndButton.hovered
+                font.underline: dndButton.hovered && !card.pointerLeft
             }
 
             MouseArea {
@@ -330,7 +334,7 @@ ColumnLayout {
                 text: qsTr("Clear all")
                 size: 12
                 color: UI.Style.accentText
-                font.underline: clearAll.hovered
+                font.underline: clearAll.hovered && !card.pointerLeft
             }
 
             // A finger-sized target around the short link.
@@ -370,7 +374,10 @@ ColumnLayout {
             from: 0
             to: 1
             duration: UI.Style.motionNormal
-            easing: UI.Style.easeOut
+            // Not the shared curve: a card this tall spends its last 100 ms
+            // creeping a pixel now and then, which shows as jerks on a fast
+            // screen (#909). This one stops while it still moves every frame.
+            easing.type: Easing.OutQuad
         }
 
         Connections {

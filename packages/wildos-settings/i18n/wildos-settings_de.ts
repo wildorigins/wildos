@@ -26141,6 +26141,14 @@
             <translation>Die Hinweise stammen von der Update-Website von Wild OS und erscheinen, sobald die Einstellungen sie erreicht haben.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Bereit zur Installation</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Updates</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Build %1, %2</translation>
         </message>

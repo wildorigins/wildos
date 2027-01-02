@@ -26157,6 +26157,14 @@
             <translation>Нотатки завантажуються із сайту оновлень Wild OS і з'являються, коли «Параметри» зв'яжуться з ним.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Готово до встановлення</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Оновлення</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Збірка %1, %2</translation>
         </message>

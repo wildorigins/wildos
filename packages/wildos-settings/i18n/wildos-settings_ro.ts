@@ -26157,6 +26157,14 @@
             <translation>Notele vin de pe site-ul de actualizări Wild OS și apar după ce Setări îl accesează.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Gata de instalare</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Actualizări</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Build %1, %2</translation>
         </message>

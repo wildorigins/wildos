@@ -26141,6 +26141,14 @@
             <translation>Les notes arriben del lloc d'actualitzacions de Wild OS i apareixen quan Configuració l'ha pogut contactar.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Preparat per instal·lar</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Actualitzacions</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Compilació %1, %2</translation>
         </message>

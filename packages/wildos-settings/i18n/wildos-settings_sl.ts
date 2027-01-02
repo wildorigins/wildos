@@ -26173,6 +26173,14 @@
             <translation>Opombe prihajajo s spletnega mesta za posodobitve Wild OS in se prikažejo, ko Nastavitve dosežejo to mesto.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Pripravljeno za namestitev</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Posodobitve</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Različica %1, %2</translation>
         </message>

@@ -26125,6 +26125,14 @@
             <translation>Nota datang daripada tapak kemas kini Wild OS, dan muncul setelah Tetapan berjaya mencapainya.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Sedia untuk dipasang</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Kemas kini</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Binaan %1, %2</translation>
         </message>

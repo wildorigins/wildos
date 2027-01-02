@@ -26141,6 +26141,14 @@
             <translation>Notatene kommer fra oppdateringssiden til Wild OS og vises når Innstillinger har fått kontakt med den.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Klar til å installeres</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Oppdateringer</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Bygg %1, %2</translation>
         </message>

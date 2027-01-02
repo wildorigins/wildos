@@ -26157,6 +26157,14 @@
             <translation>Заметки загружаются с сайта обновлений Wild OS и появляются, когда «Параметры» до него доберутся.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Готово к установке</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Обновления</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Сборка %1, %2</translation>
         </message>

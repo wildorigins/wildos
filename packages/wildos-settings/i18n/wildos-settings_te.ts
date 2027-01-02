@@ -26141,6 +26141,14 @@
             <translation>గమనికలు Wild OS నవీకరణ సైట్ నుండి వస్తాయి, సెట్టింగ్‌లు దాన్ని చేరుకున్న తర్వాత కనిపిస్తాయి.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>నవీకరణలు</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>బిల్డ్ %1, %2</translation>
         </message>

@@ -26125,6 +26125,14 @@
             <translation>說明來自 Wild OS 更新網站，在「設定」連線到該網站後顯示。</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>可供安裝</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>更新</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>組建 %1，%2</translation>
         </message>

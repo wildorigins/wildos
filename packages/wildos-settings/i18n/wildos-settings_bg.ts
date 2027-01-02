@@ -26141,6 +26141,14 @@
             <translation>Бележките идват от сайта за актуализации на Wild OS и се показват, след като Настройки го достигнат.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Готово за инсталиране</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Актуализации</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Компилация %1, %2</translation>
         </message>

@@ -26141,6 +26141,14 @@
             <translation>Les notes proviennent du site de mises à jour de Wild OS et apparaissent dès que les Paramètres l'ont atteint.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Prêt à installer</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Mises à jour</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Build %1, %2</translation>
         </message>

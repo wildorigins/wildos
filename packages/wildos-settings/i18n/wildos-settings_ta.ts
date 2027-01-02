@@ -26141,6 +26141,14 @@
             <translation>குறிப்புகள் Wild OS புதுப்பிப்புத் தளத்திலிருந்து வருகின்றன, அமைப்புகள் அதை அடைந்ததும் தோன்றும்.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>நிறுவத் தயார்</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>புதுப்பிப்புகள்</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>பதிப்பு %1, %2</translation>
         </message>

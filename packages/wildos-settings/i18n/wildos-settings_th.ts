@@ -26125,6 +26125,14 @@
             <translation>บันทึกย่อมาจากไซต์อัปเดตของ Wild OS และจะปรากฏเมื่อการตั้งค่าเชื่อมต่อไซต์ได้</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>พร้อมติดตั้ง</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>การอัปเดต</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>บิลด์ %1, %2</translation>
         </message>

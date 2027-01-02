@@ -26140,6 +26140,14 @@
             <source>Small changes under the surface.</source>
             <translation>目に見えない小さな変更です。</translation>
         </message>
+        <message>
+            <source>Ready to install</source>
+            <translation>インストールの準備完了</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>更新プログラム</translation>
+        </message>
     </context>
     <context>
         <name>WifiDriver</name>

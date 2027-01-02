@@ -26141,6 +26141,14 @@
             <translation>नोट्स Wild OS अपडेट साइटवरून येतात आणि सेटिंग्ज तिथे पोहोचल्यावर दिसतात.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>इंस्टॉल करण्यासाठी तयार</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>अपडेट्स</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>बिल्ड %1, %2</translation>
         </message>

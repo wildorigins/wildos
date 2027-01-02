@@ -26141,6 +26141,14 @@
             <translation>নোটগুলো Wild OS আপডেট সাইট থেকে আসে এবং সেটিংস সেখানে পৌঁছালে দেখা যায়।</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>ইনস্টলের জন্য প্রস্তুত</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>আপডেট</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>বিল্ড %1, %2</translation>
         </message>

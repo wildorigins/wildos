@@ -52,6 +52,43 @@ PageScroll {
         }
     }
 
+    // Somebody who comes here with an update on offer wants to know what is in
+    // that one, before what the earlier ones brought (#725).
+    SectionTitle {
+        visible: waitingCard.visible
+        text: qsTr("Ready to install")
+    }
+
+    UI.Card {
+        id: waitingCard
+        objectName: "waiting"
+        readonly property var builds: Updates.notes.length > 0 && Updates.installedBuild > 0 && Updates.pendingBuild > Updates.installedBuild
+            ? Updates.notesBetween(Updates.installedBuild, Updates.pendingBuild) : []
+
+        Layout.fillWidth: true
+        visible: waitingNotes.lines.length > 0
+        padding: 18
+
+        ColumnLayout {
+            width: parent.width
+            spacing: 14
+
+            BuildNotes {
+                id: waitingNotes
+                Layout.fillWidth: true
+                builds: waitingCard.builds
+                limit: 12
+                // The setting isn't on this PC yet.
+                links: false
+            }
+
+            UI.Button {
+                text: qsTr("Updates")
+                onClicked: Navigator.open("update")
+            }
+        }
+    }
+
     Repeater {
         model: WhatsNew.builds
 

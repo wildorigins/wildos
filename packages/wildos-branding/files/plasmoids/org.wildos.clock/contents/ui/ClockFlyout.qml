@@ -227,6 +227,10 @@ FocusScope {
             // new place reach KWin with the same frame. Resizing first and
             // moving once the resize came back showed a frame at the new size
             // in the old place.
+            if (height !== card.height) {
+                pointer.parkedAt = pointer.point.scenePosition;
+                notifications.pointerLeft = true;
+            }
             card.setGeometry(x, y, card.width, height);
         }
     }
@@ -308,7 +312,14 @@ FocusScope {
             Component.onCompleted: height = flyout.shownHeight
 
             HoverHandler {
-                onPointChanged: Nav.keyboard = false
+                id: pointer
+                property point parkedAt
+                onPointChanged: {
+                    Nav.keyboard = false;
+                    if (point.scenePosition !== parkedAt) {
+                        notifications.pointerLeft = false;
+                    }
+                }
             }
 
             Rectangle {

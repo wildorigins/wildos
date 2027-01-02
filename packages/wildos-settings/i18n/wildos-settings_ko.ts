@@ -26125,6 +26125,14 @@
             <translation>노트는 Wild OS 업데이트 사이트에서 가져오며, 설정이 해당 사이트에 연결되면 표시됩니다.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>설치할 준비 완료</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>업데이트</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>빌드 %1, %2</translation>
         </message>

@@ -26125,6 +26125,14 @@
             <translation>A jegyzetek a Wild OS frissítési webhelyéről érkeznek, és akkor jelennek meg, ha a Beállítások elérte azt.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Telepítésre kész</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Frissítések</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>%1. összeállítás, %2</translation>
         </message>

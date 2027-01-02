@@ -26125,6 +26125,14 @@
             <translation>Notlar Wild OS güncelleştirme sitesinden gelir ve Ayarlar siteye ulaştığında görünür.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Yüklemeye hazır</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Güncelleştirmeler</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Derleme %1, %2</translation>
         </message>

@@ -26125,6 +26125,14 @@
             <translation>Catatan berasal dari situs pembaruan Wild OS, dan muncul setelah Pengaturan berhasil menjangkaunya.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Siap diinstal</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Pembaruan</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Build %1, %2</translation>
         </message>

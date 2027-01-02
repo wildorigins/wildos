@@ -26141,6 +26141,14 @@
             <translation>Οι σημειώσεις προέρχονται από τον ιστότοπο ενημερώσεων του Wild OS και εμφανίζονται όταν οι Ρυθμίσεις τον φτάσουν.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Έτοιμο για εγκατάσταση</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Ενημερώσεις</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Έκδοση %1, %2</translation>
         </message>

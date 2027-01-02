@@ -26157,6 +26157,14 @@
             <translation>Белешке долазе са Wild OS сајта за ажурирања и појављују се када Подешавања допру до њега.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Спремно за инсталацију</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Ажурирања</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Верзија %1, %2</translation>
         </message>

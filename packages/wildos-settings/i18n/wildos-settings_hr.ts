@@ -26157,6 +26157,14 @@
             <translation>Bilješke dolaze s web-mjesta za ažuriranja sustava Wild OS i pojavljuju se kad ih Postavke dohvate.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Spremno za instalaciju</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Ažuriranja</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Izgradnja %1, %2</translation>
         </message>

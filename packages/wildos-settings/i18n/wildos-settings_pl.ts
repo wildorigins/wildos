@@ -26157,6 +26157,14 @@
             <translation>Notatki pochodzą z witryny aktualizacji Wild OS i pojawią się, gdy Ustawienia ją osiągną.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Gotowe do zainstalowania</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Aktualizacje</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Kompilacja %1, %2</translation>
         </message>

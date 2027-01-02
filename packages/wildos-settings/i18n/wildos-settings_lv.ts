@@ -26157,6 +26157,14 @@
             <translation>Piezīmes tiek ielādētas no Wild OS atjauninājumu vietnes un parādās, tiklīdz Iestatījumi to sasniedz.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Gatavs instalēšanai</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Atjauninājumi</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Būvējums %1, %2</translation>
         </message>

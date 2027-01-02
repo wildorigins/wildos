@@ -26141,6 +26141,14 @@
             <translation>Anteckningarna kommer från Wild OS uppdateringssida och visas när Inställningar har nått den.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Redo att installeras</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Uppdateringar</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Bygge %1, %2</translation>
         </message>

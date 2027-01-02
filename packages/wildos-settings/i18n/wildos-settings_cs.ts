@@ -26157,6 +26157,14 @@
             <translation>Poznámky pocházejí z webu aktualizací Wild OS a objeví se, jakmile se k němu Nastavení připojí.</translation>
         </message>
         <message>
+            <source>Ready to install</source>
+            <translation>Připraveno k instalaci</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Aktualizace</translation>
+        </message>
+        <message>
             <source>Build %1, %2</source>
             <translation>Sestavení %1, %2</translation>
         </message>
