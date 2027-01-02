@@ -32,6 +32,7 @@ ColumnLayout {
     readonly property bool emptyShown: empty || emptying
     // On the way from one height to another.
     readonly property bool easing: swap.running
+    readonly property real between: body.wanted - Math.ceil(body.wanted)
     onEmptyChanged: if (empty) emptying = false
     Timer {
         id: emptyingTimer
@@ -351,7 +352,9 @@ ColumnLayout {
     Item {
         id: body
         Layout.fillWidth: true
-        Layout.preferredHeight: swap.running ? from + (natural - from) * progress : natural
+        readonly property real wanted: swap.running ? from + (natural - from) * progress : natural
+        // Layouts only know whole units. What they leave out is in between.
+        Layout.preferredHeight: Math.ceil(wanted)
         clip: swap.running
 
         readonly property real natural: card.emptyShown
@@ -604,7 +607,10 @@ ColumnLayout {
             Component.onCompleted: if (visible) opacity = 1
             spacing: 12
 
+            // Above the calendar on a small or strongly scaled screen there
+            // isn't room for all of it, and its top went off the screen.
             Rectangle {
+                visible: card.maxHeight >= 280
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: 64
                 Layout.preferredHeight: 64
@@ -630,6 +636,7 @@ ColumnLayout {
             }
 
             UI.Label {
+                visible: card.maxHeight >= 200
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: Math.min(280, card.width)
                 horizontalAlignment: Text.AlignHCenter

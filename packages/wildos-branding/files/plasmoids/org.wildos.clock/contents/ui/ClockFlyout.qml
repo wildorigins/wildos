@@ -204,7 +204,7 @@ FocusScope {
         const room = barAtTop ? screenBottom - 16 - (popup.y + popup.height + Metrics.cardGap)
                               : popup.y - Metrics.cardGap - (screenTop + 16);
         notifications.maxHeight = Math.max(160, room - 2 * (Metrics.glassBorder + 16));
-        const shown = flyout.shownHeight;
+        const shown = Math.ceil(flyout.shownHeight);
         // Every resize costs the window three frames, so a card that changes
         // height a little at a time crawls. While it does, the window stays
         // as it is, or goes straight to all the room there is, and the glass
@@ -233,8 +233,12 @@ FocusScope {
 
     // The glass's whole height. The list eases itself from one size to the
     // next (a notification closing up, Clear all, the empty state).
-    readonly property real cardHeight: notifications.implicitHeight + 2 * (Metrics.glassBorder + 16)
-    readonly property int shownHeight: Math.round(cardHeight)
+    readonly property real cardHeight: notifications.implicitHeight + notifications.between + 2 * (Metrics.glassBorder + 16)
+    // On its way it stops at every pixel of the screen. A unit is not a whole
+    // number of them at 125% or 165%, so moving by units went one pixel, then
+    // two, which shows once it slows down (#909).
+    readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1
+    readonly property real shownHeight: notifications.easing ? Math.round(cardHeight * dpr) / dpr : Math.round(cardHeight)
     readonly property bool barAtTop: Plasmoid.location === PlasmaCore.Types.TopEdge
     onShownHeightChanged: placeCard()
 
@@ -289,8 +293,8 @@ FocusScope {
             shadowColor: UI.Style.contrast ? "transparent" : Qt.rgba(10 / 255, 12 / 255, 16 / 255, 0.6)
             shadowOffset: 0
             shadowSoftness: 16
-            insetTop: flyout.barAtTop ? 0 : Math.max(0, card.height - flyout.shownHeight)
-            insetBottom: flyout.barAtTop ? Math.max(0, card.height - flyout.shownHeight) : 0
+            insetTop: flyout.barAtTop ? 0 : Math.max(0, Math.round(card.height - flyout.shownHeight))
+            insetBottom: flyout.barAtTop ? Math.max(0, Math.round(card.height - flyout.shownHeight)) : 0
         }
 
         // Its height is set by placeCard while the card is hidden and by

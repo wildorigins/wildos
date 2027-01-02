@@ -7,7 +7,32 @@ Forwarded: no
 
 --- a/src/plasmaquick/appletpopup.cpp
 +++ b/src/plasmaquick/appletpopup.cpp
-@@ -101,6 +101,15 @@
+@@ -59,6 +59,10 @@
+ 
+ using namespace PlasmaQuick;
+ 
++// The margins a size from the config was grown by. Not a member, which would
++// change the size of a class other programs build on.
++static constexpr char marginsGiven[] = "_wildos_margins_given";
++
+ AppletPopup::AppletPopup()
+     : PopupPlasmaWindow()
+ {
+@@ -97,10 +101,29 @@
+     connect(this, &PopupPlasmaWindow::effectivePopupDirectionChanged, this, updateWindowResizerEdges);
+ 
+     connect(this, &PlasmaWindow::mainItemChanged, this, &AppletPopup::onMainItemChanged);
++    // A size from the config was given the margins of that moment, and
++    // updateSize() leaves it alone from then on.
++    connect(this, &PlasmaWindow::paddingChanged, this, [this]() {
++        const QVariant given = property(marginsGiven);
++        if (m_sizeExplicitlySetFromConfig && given.isValid() && given.value<QMargins>() != padding()) {
++            const QSize wanted = size().shrunkBy(given.value<QMargins>()).grownBy(padding());
++            setProperty(marginsGiven, QVariant::fromValue(padding()));
++            resize(wanted);
++        }
++    });
+     connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateMaxSize);
      connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateSize);
      connect(this, &PlasmaWindow::paddingChanged, this, &AppletPopup::updateMinSize);
  
@@ -23,3 +48,11 @@ Forwarded: no
      connect(this, &PlasmaWindow::screenChanged, this, [this](QScreen *screen) {
          if (m_oldScreen) {
              disconnect(m_oldScreen, &QScreen::geometryChanged, this, &AppletPopup::updateMaxSize);
+@@ -139,6 +162,7 @@
+         if (!size.isEmpty()) {
+             m_sizeExplicitlySetFromConfig = true;
+             resize(size.grownBy(padding()));
++            setProperty(marginsGiven, QVariant::fromValue(padding()));
+             return;
+         }
+     }

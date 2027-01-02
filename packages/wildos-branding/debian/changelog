@@ -1,3 +1,14 @@
+wildos-branding (0.1.406) trixie; urgency=medium
+
+  * The notifications close up evenly to the end after Clear all, at any screen
+    scale (#909).
+  * On a small screen the empty notifications above the calendar no longer run
+    off the top.
+  * The calendar and quick settings are no longer cut off on the right the first
+    time they open after an update (#975).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 02 Jan 2027 10:16:00 +0000
+
 wildos-branding (0.1.405) trixie; urgency=medium
 
   * Discord no longer asks at every start which app should open systemsettings
